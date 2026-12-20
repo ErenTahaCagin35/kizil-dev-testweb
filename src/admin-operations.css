@@ -571,3 +571,12 @@
 /* Phase 6.12 — dashboard attention queue and customer commercial history */
 .admin-home-alerts{margin-top:16px}.admin-home-alert-count{padding:6px 9px;border:1px solid rgba(156,166,203,.15);border-radius:8px;color:#b8c3df;font-size:10px}.admin-home-alert-list{display:grid;gap:8px}.admin-home-alert{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:11px;padding:12px;border:1px solid rgba(156,166,203,.13);border-radius:10px;background:rgba(255,255,255,.018);text-decoration:none;transition:border-color .2s,transform .2s}.admin-home-alert:hover{transform:translateY(-1px);border-color:rgba(174,161,255,.4)}.admin-home-alert-count-number{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:rgba(180,166,255,.1);color:#c6baff;font-weight:700;font-size:13px}.admin-home-alert.urgent .admin-home-alert-count-number{background:rgba(255,112,138,.12);color:#ff9bad}.admin-home-alert.warning .admin-home-alert-count-number{background:rgba(255,190,100,.12);color:#ffd08b}.admin-home-alert b{display:block;color:#e7ebfb;font-size:11px}.admin-home-alert small{display:block;margin-top:4px;color:#8f9bb7;font-size:9px;line-height:1.5}.admin-home-alert>svg{color:#9ba8c7}.admin-home-alert-empty{display:flex;align-items:center;gap:9px;padding:16px;border-radius:9px;background:rgba(89,190,142,.07);color:#a9ddc0;font-size:11px}.admin-customer-related-link{display:inline-flex;align-items:center;gap:5px;margin-top:8px;color:#b9adff;font-size:10px;text-decoration:none}
 @media(max-width:600px){.admin-home-alert{grid-template-columns:30px minmax(0,1fr) auto;padding:10px}.admin-home-alert-count-number{width:28px;height:28px}}
+
+/* Phase 6.13 · Catalog package pricing */
+.admin-catalog-package-list{display:grid;gap:7px;margin-top:13px;padding:10px;border:1px solid rgba(156,166,203,.13);border-radius:9px;background:rgba(8,13,27,.35)}
+.admin-catalog-package-list>b{color:#8f9ab8;font-size:8px;letter-spacing:.12em}
+.admin-catalog-package-list>div{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding-top:7px;border-top:1px solid rgba(156,166,203,.1)}
+.admin-catalog-package-list span{color:#dfe3f7;font-size:10px;font-weight:650}
+.admin-catalog-package-list strong{color:#c7baff;font-size:10px}
+.admin-catalog-package-list small{grid-column:1/-1;color:#8994b0;font-size:9px;line-height:1.45}
+.admin-catalog-form label small{color:#8f9ab8;font-size:9px;font-weight:400;line-height:1.5}

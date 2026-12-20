@@ -297,3 +297,12 @@ console.log('Phase 6.12 dashboard alerts and customer commercial-history regress
 const dashboardSource=read('src/App.jsx').split('function AdminDashboard(){')[1].split('function Dashboard(')[0]
 assert.ok(dashboardSource.includes("useSharedAdminData('offers',offerSeed)")&&dashboardSource.includes('const expiredOffers=offers.filter'),'Dashboard alert calculations must read the shared offer store in the dashboard scope')
 console.log('Phase 6.12 dashboard data-scope regression guard passed.')
+
+const packageCatalogApp=read('src/App.jsx')
+const packageCatalogCss=read('src/admin-operations.css')
+assert.ok(packageCatalogApp.includes('packages:[]')&&packageCatalogApp.includes('Paket seçenekleri'),'Catalog editor must support optional package tiers')
+assert.ok(packageCatalogApp.includes('packageLines.some(line=>line.split(\'|\').length<2)'),'Malformed package rows must be rejected')
+assert.ok(packageCatalogApp.includes('features,packages}'),'Package variants must persist with catalog records')
+assert.ok(packageCatalogApp.includes('item.packages.map((pack,index)'),'Package prices and features must render on catalog cards')
+assert.ok(packageCatalogCss.includes('.admin-catalog-package-list'),'Package pricing must have dedicated styles')
+console.log('Phase 6.13 catalog package pricing regression guards passed.')
