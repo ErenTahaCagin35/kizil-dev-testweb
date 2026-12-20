@@ -86,6 +86,7 @@ console.log('Global route loading and Cloudflare cache/MIME regression guards pa
 const phase6App=read('src/App.jsx')
 const adminStyles=read('src/admin-operations.css')
 assert.ok(phase6App.includes('function AdminDashboard()'),'Admin Control Center dashboard must be registered')
+assert.ok(phase6App.includes("value:period==='7'?'₺48.200':period==='90'?'₺512.800':'₺184.500'")&&phase6App.includes("bars:period==='7'"),'Dashboard period selection must update demo revenue and trend data')
 assert.ok(phase6App.includes('function AdminCustomers()'),'Admin customer management module must exist')
 assert.ok(phase6App.includes("x==='musteriler'?<AdminCustomers/>"),'Admin customer route must render the CRM module')
 assert.ok(phase6App.includes("useSharedAdminData('customers',customerSeed')") || phase6App.includes("useSharedAdminData('customers',customerSeed)"),'Customer records must use shared demo persistence')
