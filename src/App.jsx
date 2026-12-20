@@ -112,7 +112,7 @@ function Contact(){
      <label>Şirket / marka <span className="phase2-optional">(İsteğe bağlı)</span><input name="company" autoComplete="organization" placeholder="Şirketinizin adı"/></label>
      <label>Hangi konuda görüşelim?<select required value={topic} onChange={e=>setTopic(e.target.value)}><option value="" disabled>Size en yakın alanı seçin</option><option>Özel yazılım</option><option>Yapay zekâ ve otomasyon</option><option>Web sitesi ve e-ticaret</option><option>SahaLink</option><option>Teknik danışmanlık</option><option>Henüz emin değilim</option></select></label>
      <label>Projeniz veya ihtiyacınız<textarea required name="message" rows="5" placeholder="Şu anda nasıl ilerliyorsunuz, neyi iyileştirmek istiyorsunuz?"/></label>
-     <label className="check-label"><input type="checkbox" required/> İletişim bilgilerimin bu talebe yanıt verilmesi amacıyla kullanılmasını kabul ediyorum.</label>
+     <p className="phase2-form-note">Bu önizleme formu herhangi bir veri göndermez. Canlı başvuru kanalı açıldığında veri işleme amaçları ve hukuki sebepler <Link to="/kvkk-aydinlatma">KVKK aydınlatma metninde</Link> açıklanacaktır. Ayrıca <Link to="/gizlilik">Gizlilik Politikası</Link>'nı inceleyebilirsiniz.</p>
      <button className="btn primary full" type="submit">Talep oluştur <Send size={16}/></button><small className="phase2-form-note">Demo form · Gönderim şu anda yalnızca arayüzde simüle edilir.</small>
     </>}
    </form>
