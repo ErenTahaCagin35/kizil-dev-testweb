@@ -3,7 +3,7 @@
 
 > Bu dosya Faz 6'nın kapsamını, ilerlemesini ve tamamlanan kalite kontrollerini takip etmek için ana kayıt noktasıdır. Tamamlanan işler `[x]` olarak işaretlenir; yarım kalan işler `[~]` ve engellenen işler `[!]` ile belirtilir.
 
-**Genel durum:** 10/10 modülün frontend arayüzü mevcut. Güncel PR head `692e288` üzerinde GitHub Actions `npm install`, `quality:check` ve production build adımları başarılı. Cloudflare branch preview, uygulama değişikliklerini içeren `1fd75d4` commit'i için başarılı; daha sonraki aktivite akışı senkronizasyonu için yeni dağıtım doğrulaması bekleniyor. Manuel tarayıcı/cihaz E2E testleri henüz yapılmadığı için modüller genel olarak tamamlandı sayılmıyor.
+**Genel durum:** 10/10 modülün frontend arayüzü mevcut. Güncel PR head `b436d99` üzerinde GitHub Actions `npm install`, bağımlılık denetimi, `quality:check` ve production build adımları başarılı; bağımlılık taraması 0 güvenlik açığı raporladı. Cloudflare branch preview, uygulama kaynak kodu ve React Router güncellemesini içeren `ec911f8` commit'i için başarılı; sonraki commit'ler CI kalite kapılarını güncelledi. Manuel tarayıcı/cihaz E2E testleri henüz yapılmadığı için modüller genel olarak tamamlandı sayılmıyor.
 **İlerleme özeti:** Arayüz kapsamı 10/10 uygulandı · CI kalite/build 2/2 başarılı · Cloudflare preview başarılı · Manuel E2E 0/1 tamamlandı · Backend entegrasyonu sonraki faza bağlı.  
 **Başlangıç:** 2026-12-20  
 **Kapsam:** 10 ana modül  
@@ -116,10 +116,10 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 ## Faz 6 genel kalite kontrol listesi
 
 ### Otomatik doğrulamalar
-- [x] npm install GitHub Actions üzerinde başarılı (güncel PR head `692e288`; çıktı ayrıca 1 orta ve 1 yüksek seviyeli bağımlılık güvenlik uyarısı gösterdi)
-- [x] npm run quality:check başarılı; Faz 6 modül/rota/marka, teklif dönüşümü, proje dosyaları, medya seçimi/silme koruması, dönem filtresi ve bildirim akışı regresyon kontrolleri dahil (güncel PR head `692e288`)
-- [x] npm run build production derlemesi başarılı (güncel PR head `692e288`)
-- [x] Cloudflare Pages branch preview dağıtımı başarılı (uygulama kaynak kodunu içeren commit `1fd75d4`; daha sonraki aktivite akışı senkronizasyonu için dağıtım doğrulaması bekleniyor)
+- [x] npm install GitHub Actions üzerinde başarılı (güncel PR head `b436d99`)
+- [x] npm run quality:check başarılı; Faz 6 modül/rota/marka, teklif dönüşümü, proje dosyaları, medya seçimi/silme koruması, dönem filtresi, bildirim akışı ve React Router güvenli sürüm regresyon kontrolleri dahil (güncel PR head `b436d99`)
+- [x] npm run build production derlemesi başarılı (güncel PR head `b436d99`)
+- [x] Cloudflare Pages branch preview dağıtımı başarılı (uygulama kodu ve React Router güncellemesini içeren commit `ec911f8`; sonraki commit'ler yalnızca CI güvenlik/kalite kapılarını güncelledi)
 - [x] Kalite kontrolüne 9 admin rotası, 10 modül bileşeni ve public/kizil-dev-logo.png varlık kontrolleri eklendi
 
 ### Manuel doğrulama — henüz tamamlanmadı
@@ -137,7 +137,10 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 **Test sınırı:** CI içindeki regresyon kontrolleri kaynak kodda modül/rota/varlık bulunmasını ve belirli kod yollarını doğrular; gerçek tarayıcı etkileşimi, görsel kalite veya tüm uçtan uca senaryoların yerine geçmez.
 
 ## Bağımlılık güvenliği
-- [!] GitHub Actions `npm install` çıktısı 1 orta ve 1 yüksek seviyeli bağımlılık güvenlik uyarısı bildirdi. Etkilenen paketler ve advisory ayrıntıları henüz ayrı ayrı incelenmedi; production öncesinde `npm audit` ile teşhis edilip uyumlu, gözden geçirilmiş güncellemeler uygulanmalı. `npm audit fix --force` otomatik olarak çalıştırılmadı.
+- [x] CI bağımlılık denetimi eklendi; `npm audit` raporunda yüksek veya kritik açık bulunursa workflow başarısız olur.
+- [x] İlk taramada tespit edilen React Router yüksek/orta seviye uyarıları için `react-router-dom` `^7.18.8` sürümüne yükseltildi.
+- [x] Güncelleme sonrası `npm install` ve `npm audit` çıktısı 0 güvenlik açığı gösterdi (CI run 156 ve sonraki doğrulamalar).
+- [x] Kalite kontrolü, React Router paketinin yamalı `7.18` hattında kalmasını doğrular.
 
 ## Teknik kapsam ve sınırlar
 Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Backend, veri tabanı veya harici servis bağlantısı bulunmayan yerlerde örnek/demo verileri ve istemci tarafı etkileşimler kullanılacaktır. Gerçek kimlik doğrulama, rol güvenliği, kalıcı dosya depolama, e-posta, faturalama veya ödeme işlemi varmış gibi sunulmayacaktır. Backend entegrasyonuna ihtiyaç duyan noktalar ayrıca işaretlenecektir.
@@ -165,6 +168,8 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | 2026-12-20 | İçerik stüdyosuna medya kütüphanesinden kapak görseli seçimi eklendi; projede veya içerikte kullanılan medyanın silinmesi engellendi. | CI başarılı; manuel test bekliyor |
 | 2026-12-20 | Dashboard dönem filtresi 7/30/90 günlük demo gelir ve trend serilerini değiştirecek şekilde bağlandı. | CI başarılı |
 | 2026-12-20 | Müşteri, proje, teklif ve destek işlemlerine bildirim tercihlerini dikkate alan yerel bildirim üretimi eklendi; uygun kayıtlar aktivite akışına da yazılıyor. | CI başarılı |
+| 2026-12-20 | React Router güvenlik taramasında bulunan 1 yüksek ve 1 orta seviye advisory, `react-router-dom` `^7.18.8` yükseltmesiyle giderildi; yeni CI denetimi 0 açık doğruladı. | CI başarılı |
+| 2026-12-20 | CI bağımlılık denetimi yüksek/kritik açıkları build'i durduracak şekilde güçlendirildi; kalite kontrolü yamalı React Router sürümünü doğruluyor. | CI başarılı |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
