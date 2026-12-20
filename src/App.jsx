@@ -203,7 +203,7 @@ const mediaSeed=[{id:'media-01',name:'kizil-dev-logo.png',type:'image/png',size:
 const postSeed=[{id:'post-01',title:'Dijital dönüşümde doğru başlangıç',slug:'dijital-donusumde-dogru-baslangic',excerpt:'İşletmeler için sürdürülebilir dijital dönüşümün temel adımları.',content:'Dijital dönüşüm, yalnızca yeni bir teknoloji satın almak değildir.\n\nÖnce gerçek ihtiyacı tanımlamak, sonra doğru süreçleri ve deneyimi tasarlamak gerekir.',category:'Strateji',tags:['Dijital dönüşüm','İş stratejisi'],status:'Yayında',seoTitle:'Dijital dönüşümde doğru başlangıç | kızıl.dev',seoDescription:'İşletmeler için dijital dönüşüm yol haritası ve doğru başlangıç adımları.',updatedAt:'2026-12-18'},{id:'post-02',title:'Yapay zekâ ve iş süreçleri',slug:'yapay-zeka-ve-is-surecleri',excerpt:'Yapay zekâyı günlük operasyonlara anlamlı şekilde entegre etmek.',content:'Yapay zekâ, doğru veri ve net iş hedefleriyle birleştiğinde güçlü bir yardımcıya dönüşür.',category:'Yapay Zekâ',tags:['AI','Otomasyon'],status:'Taslak',seoTitle:'',seoDescription:'',updatedAt:'2026-12-19'}]
 const catalogSeed=[{id:'svc-web',type:'Hizmet',name:'Web tasarım ve geliştirme',category:'Yazılım',price:35000,status:'Yayında',tags:['React','UX/UI'],features:['Kurumsal web sitesi','Responsive arayüz','Temel SEO']},{id:'svc-ai',type:'Hizmet',name:'Yapay zekâ ve otomasyon',category:'AI & Otomasyon',price:28000,status:'Yayında',tags:['AI','Workflow'],features:['Süreç analizi','AI asistanı','Otomasyon akışları']},{id:'prd-sahalink',type:'Ürün',name:'SahaLink',category:'SaaS',price:0,status:'Taslak',tags:['Saha operasyonu','SaaS'],features:['Görev yönetimi','Servis takibi','SahaLink Intelligence']}]
 const offerSeed=[{id:'offer-2026-018',number:'TKL-2026-018',customerId:'nova',title:'Kurumsal web deneyimi',status:'Gönderildi',validUntil:'2027-01-05',createdAt:'2026-12-18',items:[{name:'UX/UI tasarım',qty:1,unitPrice:18000},{name:'Web geliştirme',qty:1,unitPrice:42000}],notes:'Kapsam ve teslimat planı teklif dokümanında belirtilmiştir.'},{id:'offer-2026-016',number:'TKL-2026-016',customerId:'atlas',title:'Operasyon otomasyonu',status:'Kabul edildi',validUntil:'2027-01-10',createdAt:'2026-12-16',items:[{name:'Süreç analizi',qty:1,unitPrice:12000},{name:'Otomasyon kurulumu',qty:1,unitPrice:28000}],notes:'İlk faz kapsamı.'},{id:'offer-2026-014',number:'TKL-2026-014',customerId:'mavi',title:'Lojistik operasyon portalı',status:'Taslak',validUntil:'2027-01-15',createdAt:'2026-12-14',items:[{name:'Portal tasarımı ve geliştirme',qty:1,unitPrice:65000}],notes:''}]
-function addAdminNotification(ruleKey,category,title,detail,link){
+function addAdminNotification(ruleKey,category,title,detail,link,eventId){
  try{
   const defaults={newCustomer:true,projectUpdates:true,supportTickets:true,offerChanges:true}
   const storedRules=JSON.parse(localStorage.getItem('cw_notificationRules')||'null')
@@ -211,14 +211,14 @@ function addAdminNotification(ruleKey,category,title,detail,link){
   if(rules[ruleKey]!==false){
    const stored=JSON.parse(localStorage.getItem('cw_notifications')||'null')
    const notifications=Array.isArray(stored)?stored:notificationSeed
-   const record={id:'ntf-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,detail,category,createdAt:'Şimdi',read:false,link}
-   localStorage.setItem('cw_notifications',JSON.stringify([record,...notifications].slice(0,100)))
+   const record={id:eventId?'ntf-'+eventId:'ntf-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,detail,category,createdAt:'Şimdi',read:false,link}
+   if(!notifications.some(item=>item.id===record.id))localStorage.setItem('cw_notifications',JSON.stringify([record,...notifications].slice(0,100)))
   }
   if(ruleKey!=='projectUpdates'){
    const storedActivity=JSON.parse(localStorage.getItem('cw_activity')||'null')
    const activities=Array.isArray(storedActivity)?storedActivity:activitySeed
-   const event={id:'act-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,detail,actor:'Yönetim',createdAt:'Şimdi',category}
-   localStorage.setItem('cw_activity',JSON.stringify([event,...activities].slice(0,100)))
+   const event={id:eventId?'act-ntf-'+eventId:'act-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,detail,actor:'Yönetim',createdAt:'Şimdi',category}
+   if(!activities.some(item=>item.id===event.id))localStorage.setItem('cw_activity',JSON.stringify([event,...activities].slice(0,100)))
   }
  }catch{}
 }
@@ -525,8 +525,8 @@ function AdminOffers(){
   const orderId='order-'+o.id
   const order={id:orderId,offerId:o.id,number:'SIP-'+new Date().getFullYear()+'-'+String(orders.length+1).padStart(3,'0'),customerId:o.customerId,title:o.title,total:total(o),status:'Onaylandı',createdAt:new Date().toISOString().slice(0,10)}
   setOrders(list=>list.some(x=>x.offerId===o.id)?list:[order,...list])
-  setActivity(list=>[{id:'act-'+Date.now(),title:'Sipariş oluşturuldu',detail:o.number+' · '+o.title,actor:'Yönetim',createdAt:'Şimdi',category:'Sipariş',customerId:o.customerId,offerId:o.id,orderId},...list].slice(0,100))
-  addAdminNotification('offerChanges','Sipariş','Teklif siparişe dönüştürüldü',o.number+' · '+o.title,'/admin/teklifler')
+  setActivity(list=>[{id:'act-ntf-order-'+o.id,title:'Sipariş oluşturuldu',detail:o.number+' · '+o.title,actor:'Yönetim',createdAt:'Şimdi',category:'Sipariş',customerId:o.customerId,offerId:o.id,orderId},...list].slice(0,100))
+  addAdminNotification('offerChanges','Sipariş','Teklif siparişe dönüştürüldü',o.number+' · '+o.title,'/admin/teklifler','order-'+o.id)
   setToast('Teklif sipariş kaydına dönüştürüldü.')
  }
  const convertToProject=o=>{
@@ -549,8 +549,8 @@ function AdminOffers(){
   const project={id:projectId,offerId:o.id,orderId,name:o.title,client:customer.name,customerId:o.customerId,status:'Planlandı',progress:0,dueDate:o.validUntil,owner:'Proje ekibi',priority:'Orta',description:'Kabul edilen '+o.number+' teklifinden oluşturuldu.'}
   setProjects(list=>list.some(p=>p.offerId===o.id)?list:[project,...list])
   setCustomers(list=>list.map(c=>c.id===o.customerId?{...c,projects:[...new Set([...(c.projects||[]),o.title])]}:c))
-  setActivity(list=>[{id:'act-'+Date.now(),title:'Proje oluşturuldu',detail:o.number+' · '+o.title,actor:'Yönetim',createdAt:'Şimdi',category:'Proje',customerId:o.customerId,offerId:o.id,orderId,projectId},...list].slice(0,100))
-  addAdminNotification('projectUpdates','Proje','Kabul edilen tekliften proje oluşturuldu',o.number+' · '+o.title,'/admin/projeler')
+  setActivity(list=>[{id:'act-ntf-project-'+o.id,title:'Proje oluşturuldu',detail:o.number+' · '+o.title,actor:'Yönetim',createdAt:'Şimdi',category:'Proje',customerId:o.customerId,offerId:o.id,orderId,projectId},...list].slice(0,100))
+  addAdminNotification('projectUpdates','Proje','Kabul edilen tekliften proje oluşturuldu',o.number+' · '+o.title,'/admin/projeler','project-'+o.id)
   setToast('Teklif, sipariş ve proje kayıtları birbirine bağlandı.')
  }
  const accepted=offers.filter(o=>o.status==='Kabul edildi')
