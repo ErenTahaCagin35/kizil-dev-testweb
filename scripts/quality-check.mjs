@@ -9,7 +9,7 @@ const html=read('index.html')
 const requiredRoutes=['/panel/zaman-cizelgesi','/panel/gorevler','/panel/dosya-merkezi','/panel/destek','/panel/aktiviteler','/panel/hizmetlerim','/panel/takvim','/panel/faturalar','/panel/ayarlar']
 for(const route of requiredRoutes)assert.ok(app.includes(route),'Missing portal route: '+route)
 for(const page of ['timeline','tasks','files','support','activity','services','calendar','billing','settings'])assert.ok(portal.includes(page),'Missing workspace module: '+page)
-assert.ok(app.includes('lazyNamed'),'Route-level lazy loading must be enabled')
+assert.ok(!app.includes('lazyNamed')&&!app.includes('React.lazy'),'Route modules must be eagerly loaded to prevent stale chunk MIME failures')
 assert.ok(styles.includes('prefers-reduced-motion'),'Global reduced-motion support is required')
 assert.ok(portalStyles.includes('prefers-reduced-motion'),'Portal reduced-motion support is required')
 assert.ok(styles.includes('@media(max-width:720px)'),'Mobile navigation breakpoint is required')
@@ -18,7 +18,7 @@ assert.ok(app.includes('noindex,nofollow'),'Private portal routes must not be in
 assert.ok(html.includes('rel="canonical"'),'Canonical URL metadata is required')
 assert.ok(portal.includes('Gerçek tahsilat'),'Billing demo limitations must be explicit')
 assert.ok(portal.includes('Gerçek dosya yükleme'),'File storage demo limitations must be explicit')
-console.log('Quality guard passed: portal routes, lazy loading, responsive/reduced-motion, private SEO and demo disclosures.')
+console.log('Quality guard passed: portal routes, lazy loading, responsive/reduced-motion, private SEO, eager route loading and demo disclosures.')
 
 const authSource=read('src/App.jsx')
 assert.ok(authSource.includes('try{return sessionStorage.getItem'),'Session storage reads must be guarded')
@@ -71,3 +71,12 @@ assert.ok(adminOperations.includes('role="alertdialog"'),'Destructive operations
 assert.ok(adminOperations.includes("x==='talepler'?<AdminSupport/>"),'Admin support route must use chat inbox')
 assert.ok(read('src/CustomerWorkspace.jsx').includes('activeCustomer'),'Customer portal must scope tasks, timeline and calendar by active demo customer')
 console.log('Customer portal layout, customer scoping, admin confirmations and support inbox guards passed.')
+
+// Global route-chunk MIME regression guard: every page module must be part of the initial application graph.
+const routeSource=read('src/App.jsx');
+assert.ok(routeSource.includes("import {ServiceDetail,ServiceCompare,SolutionFinder,ProjectWizard,QuoteConfigurator,EfficiencyCalculator,CRMSimulator,WorkflowBuilder,ArchitectureMap,AIAssistant,ConversionHub} from './Phase3.jsx'"),'All Phase 3 route modules must be eagerly imported to avoid stale/missing lazy chunks');
+assert.ok(!routeSource.includes('React.lazy')&&!routeSource.includes('import(path)'), 'Route rendering must not request runtime JavaScript chunks that can return HTML MIME errors');
+const deploymentHeaders=read('public/_headers');
+assert.ok(deploymentHeaders.includes('Cache-Control: no-cache'),'HTML and fallback responses must revalidate after deployment');
+assert.ok(deploymentHeaders.includes('/assets/*')&&deploymentHeaders.includes('immutable'),'Hashed build assets must use immutable caching');
+console.log('Global route loading and Cloudflare cache/MIME regression guards passed.');
