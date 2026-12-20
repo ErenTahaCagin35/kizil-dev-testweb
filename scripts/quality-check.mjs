@@ -1,6 +1,8 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const read=path=>fs.readFileSync(path,'utf8')
+const dependencyMeta=JSON.parse(read('package.json'))
+assert.ok(dependencyMeta.dependencies['react-router-dom'].startsWith('^7.18.'),'React Router must remain on the patched 7.18 line')
 const app=read('src/App.jsx')
 const portal=read('src/CustomerWorkspace.jsx')
 const styles=read('src/styles.css')
