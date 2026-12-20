@@ -196,3 +196,22 @@ assert.ok(phase6SettingsApp.includes('const addMember=e=>'),'Team management mus
 assert.ok(phase6SettingsApp.includes('audit:[{id:'),'Admin changes must append audit events')
 assert.ok(phase6SettingsCss.includes('.admin-permission-table')&&phase6SettingsCss.includes('@media(max-width:600px){.admin-settings-form'),'Settings, team and permission layouts must be responsive')
 console.log('Phase 6 admin settings regression guards passed.')
+
+
+// Phase 6 route registry and approved brand asset guards.
+const phase6Routes=read('src/App.jsx')
+const phase6RouteChecks=[
+  ["/admin/musteriler","Customer management navigation"],
+  ["/admin/projeler","Project management navigation"],
+  ["/admin/teklifler","Offers and orders navigation"],
+  ["/admin/talepler","Support navigation"],
+  ["/admin/hizmetler","Catalog navigation"],
+  ["/admin/icerik","Content studio navigation"],
+  ["/admin/medya","Media library navigation"],
+  ["/admin/aktivite-merkezi","Notifications and activity navigation"],
+  ["/admin/ayarlar","Admin settings navigation"]
+]
+for(const [route,label] of phase6RouteChecks)assert.ok(phase6Routes.includes(route),label+" must be reachable from admin navigation")
+for(const component of ["AdminDashboard","AdminCustomers","AdminProjects","AdminOffers","AdminSupport","AdminCatalog","AdminContentStudio","AdminMediaLibrary","AdminActivityCenter","AdminSettingsCenter"])assert.ok(phase6Routes.includes("function "+component+"("),component+" must be implemented")
+assert.ok(fs.existsSync('public/kizil-dev-logo.png'),'Approved kızıl.dev logo asset must exist in the public bundle')
+console.log('Phase 6 route registry, module presence and brand asset guards passed.')
