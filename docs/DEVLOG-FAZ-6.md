@@ -198,4 +198,4 @@ Her çalışma oturumu sonunda:
 3. Bilinen sorunlar ve backend gereksinimleri açıkça yazılır.
 4. Başarısız kontroller varsa faz tamamlandı olarak işaretlenmez.
 
-| 2026-12-21 | Katalog yönetimine opsiyonel paket katmanları eklendi: her paket için ayrı fiyat ve özellik listesi girilebiliyor; kayıt düzenleme, doğrulama ve kart üzerinde paket gösterimi bağlandı. | CI sonucu bekleniyor |
+| 2026-12-21 | Katalog yönetimine opsiyonel paket katmanları eklendi: her paket için ayrı fiyat ve özellik listesi girilebiliyor; kayıt düzenleme, doğrulama ve kart üzerinde paket gösterimi bağlandı. | CI çalışması tetiklendi; sonuç doğrulaması bekleniyor |

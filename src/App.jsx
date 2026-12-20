@@ -464,7 +464,7 @@ function AdminCatalog(){
   if(!draft.name.trim()||!draft.category.trim()){setError('Ad ve kategori alanları zorunludur.');return}
   const packageLines=(Array.isArray(draft.packages)?draft.packages.join('\n'):draft.packages||'').split('\n').map(line=>line.trim()).filter(Boolean)
   const packages=packageLines.map(line=>{const [name,price,features='']=line.split('|').map(x=>x.trim());return {name,price:Math.max(0,Number(price)||0),features:features.split(';').map(x=>x.trim()).filter(Boolean)}})
-  if(packageLines.some(line=>line.split('|').length<2)||packages.some(p=>!p.name)){setError('Paketleri “Ad | fiyat | özellik 1; özellik 2” biçiminde girin.');return}
+  if(packageLines.some(line=>{const fields=line.split('|');return fields.length<2||fields.length>3||!fields[0]?.trim()||!fields[1]?.trim()||!Number.isFinite(Number(fields[1]))||Number(fields[1])<0})||packages.some(p=>!p.name)){setError('Paketleri “Ad | fiyat | özellik 1; özellik 2” biçiminde girin.');return}
   const record={...draft,name:draft.name.trim(),category:draft.category.trim(),price:Math.max(0,Number(draft.price)||0),tags:(Array.isArray(draft.tags)?draft.tags:draft.tags.split(',')).map(x=>x.trim()).filter(Boolean),features:(Array.isArray(draft.features)?draft.features:draft.features.split('\n')).map(x=>x.trim()).filter(Boolean),packages}
   if(selected){setItems(list=>list.map(x=>x.id===selected.id?{...x,...record}:x));setToast('Katalog kaydı güncellendi.')}
   else{setItems(list=>[{...record,id:'catalog-'+Date.now()},...list]);setToast('Yeni katalog kaydı oluşturuldu.')}
