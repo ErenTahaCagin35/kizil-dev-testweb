@@ -3,7 +3,8 @@
 
 > Bu dosya Faz 6'nın kapsamını, ilerlemesini ve tamamlanan kalite kontrollerini takip etmek için ana kayıt noktasıdır. Tamamlanan işler `[x]` olarak işaretlenir; yarım kalan işler `[~]` ve engellenen işler `[!]` ile belirtilir.
 
-**Genel durum:** İlk 10 modülün frontend arayüzleri uygulandı; GitHub Actions kalite kontrolü/production build ve Cloudflare preview başarılı. Manuel tarayıcı E2E doğrulaması bekliyor.  
+**Genel durum:** 10/10 modülün frontend arayüzü mevcut. GitHub Actions kalite kontrolü, production build ve Cloudflare branch preview başarılı. Bu sonuçlar uygulama derlemesini ve statik regresyon kontrollerini doğrular; manuel tarayıcı/cihaz E2E testleri henüz yapılmadığı için modüller genel olarak tamamlandı sayılmıyor.
+**İlerleme özeti:** Arayüz kapsamı 10/10 uygulandı · CI kalite/build 2/2 başarılı · Cloudflare preview başarılı · Manuel E2E 0/1 tamamlandı · Backend entegrasyonu sonraki faza bağlı.  
 **Başlangıç:** 2026-12-20  
 **Kapsam:** 10 ana modül  
 **Çalışma ilkesi:** Önce mevcut mimariyi incele, modülleri birbiriyle tutarlı şekilde uygula, ardından fonksiyonel ve responsive testleri yap.
@@ -42,7 +43,7 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [~] Kanban pano görünümü ve mevcut görev yönetimine geçiş bağlantıları eklendi
 - [~] Proje sorumlusu alanı eklendi; gerçek ekip/rol ataması backend gerektirir
 - [~] Teslim tarihi alanı ve zaman çizelgesi bağlantısı eklendi
-- [ ] Proje dosyaları ve aktivite geçmişi (medya/aktivite modülleriyle entegre edilecek)
+- [ ] Proje dosyaları ve aktivite geçmişi (medya/aktivite modülleriyle entegre edilecek; henüz tamamlanmadı)
 - [~] Proje arama ve durum filtreleri eklendi
 
 ## 4. Teklif ve Sipariş Yönetimi
@@ -70,7 +71,7 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [~] Kategori ve etiket alanları eklendi
 - [~] Fiyat ve özellik listesi yönetimi eklendi; paket varyantları sonraki iterasyonda
 - [~] Yayında/taslak görünürlük durumu eklendi
-- [ ] Canlı web sitesi ürün/hizmet alanlarıyla senkronizasyon (CMS/backend entegrasyonu gerektirir)
+- [!] Canlı web sitesi ürün/hizmet alanlarıyla senkronizasyon (CMS/backend entegrasyonu olmadan tamamlanamaz; sonraki backend fazına bağlı)
 - [~] Katalog araması, tür ve yayın durumu filtreleri eklendi
 
 ## 7. Blog ve İçerik Editörü
@@ -113,18 +114,27 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 ---
 
 ## Faz 6 genel kalite kontrol listesi
-- [ ] Tüm admin rotaları açılıyor; boş ekran veya runtime hatası yok
-- [ ] Navigasyon, aktif menü ve geri dönüş akışları doğru
-- [ ] Tüm butonlar, formlar, modal pencereler ve menüler çalışıyor
-- [ ] Arama, filtreleme, sıralama ve sayfalama kontrolleri doğrulandı
-- [ ] Form doğrulama, hata ve başarı bildirimleri doğrulandı
-- [ ] Boş durum, yükleniyor durumu ve hata durumları tasarlandı
-- [ ] Modüller arası ilişkiler tutarlı (müşteri / proje / teklif / destek)
-- [ ] Mobil, tablet ve masaüstü görünümleri kontrol edildi
-- [ ] Klavye erişilebilirliği ve reduced-motion davranışı kontrol edildi
-- [x] `npm run quality:check` başarılı (GitHub Actions, commit 423ca58)
-- [x] `npm run build` başarılı (GitHub Actions, commit 423ca58)
+
+### Otomatik doğrulamalar
+- [x] npm install GitHub Actions üzerinde başarılı (commit 9535ebe)
+- [x] npm run quality:check başarılı; Faz 6 modül/rota/marka varlığı regresyon kontrolleri dahil (commit 9535ebe)
+- [x] npm run build production derlemesi başarılı (commit 9535ebe)
+- [x] Cloudflare Pages branch preview dağıtımı başarılı (commit 9535ebe)
+- [x] Kalite kontrolüne 9 admin rotası, 10 modül bileşeni ve public/kizil-dev-logo.png varlık kontrolleri eklendi
+
+### Manuel doğrulama — henüz tamamlanmadı
+- [ ] Tüm admin rotaları tarayıcıda tek tek açılıyor; boş ekran veya runtime hatası yok
+- [ ] Navigasyon, aktif menü ve geri dönüş akışları gerçek tarayıcıda doğrulandı
+- [ ] Tüm butonlar, formlar, modal pencereler ve menüler etkileşimli olarak test edildi
+- [ ] Arama, filtreleme, sıralama ve sayfalama davranışları test edildi
+- [ ] Form doğrulama, hata ve başarı bildirimleri test edildi
+- [ ] Boş durum, yükleniyor durumu ve hata durumları uçtan uca kontrol edildi
+- [ ] Modüller arası ilişkiler (müşteri / proje / teklif / destek) senaryolarla doğrulandı
+- [ ] Mobil, tablet ve masaüstü görünümleri gerçek ekranlarda kontrol edildi
+- [ ] Klavye erişilebilirliği, odak yönetimi ve reduced-motion davranışı manuel kontrol edildi
 - [ ] Mümkün olan kritik kullanıcı akışları uçtan uca test edildi
+
+**Test sınırı:** CI içindeki regresyon kontrolleri kaynak kodda modül/rota/varlık bulunmasını ve belirli kod yollarını doğrular; gerçek tarayıcı etkileşimi, görsel kalite veya tüm uçtan uca senaryoların yerine geçmez.
 
 ## Teknik kapsam ve sınırlar
 Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Backend, veri tabanı veya harici servis bağlantısı bulunmayan yerlerde örnek/demo verileri ve istemci tarafı etkileşimler kullanılacaktır. Gerçek kimlik doğrulama, rol güvenliği, kalıcı dosya depolama, e-posta, faturalama veya ödeme işlemi varmış gibi sunulmayacaktır. Backend entegrasyonuna ihtiyaç duyan noktalar ayrıca işaretlenecektir.
@@ -143,8 +153,10 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | 2026-12-20 | Faz 6.8 medya kütüphanesi; dosya seçimi, yerel görsel önizleme, klasör/tür filtreleri ve metadata paneli eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.9 bildirim ve aktivite merkezi; okundu durumu, deep link, filtre ve bildirim kural tercihleri eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.10 yönetici profili, ekip/rol matrisi, sistem tercihleri, güvenlik ayarları ve audit log arayüzü eklendi. | Uygulandı |
-| 2026-12-20 | GitHub Actions: npm install, quality:check ve production build başarılı (423ca58; tüm 10 modülün statik regresyon kontrolleri dahil). | Başarılı |
-| 2026-12-20 | Cloudflare Pages branch preview dağıtımı başarılı. | Başarılı |
+| 2026-12-20 | Faz 6 kalite kontrolü güçlendirildi: 9 admin rotası, 10 modül bileşeni ve onaylı logo dosyası için statik regresyon kontrolleri eklendi (f363d5a). | Uygulandı |
+| 2026-12-20 | Güncel commit 9535ebe üzerinde GitHub Actions: npm install, quality:check ve production build başarılı. | Başarılı |
+| 2026-12-20 | Güncel commit 9535ebe için Cloudflare Pages branch preview dağıtımı başarılı. | Başarılı |
+| 2026-12-20 | Faz 6 görev listesi yeniden karşılaştırıldı: arayüzü bulunan 10 modül, manuel test bekleyenler ve backend bağımlılıkları ayrı ayrı netleştirildi. | Liste güncellendi |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
