@@ -3,7 +3,7 @@
 
 > Bu dosya Faz 6'nın kapsamını, ilerlemesini ve tamamlanan kalite kontrollerini takip etmek için ana kayıt noktasıdır. Tamamlanan işler `[x]` olarak işaretlenir; yarım kalan işler `[~]` ve engellenen işler `[!]` ile belirtilir.
 
-**Genel durum:** Devam ediyor  
+**Genel durum:** İlk 10 modül uygulandı; otomatik kalite kontrolü ve preview derlemesi başarılı. Tarayıcı üzerinden manuel E2E doğrulaması bekliyor.  
 **Başlangıç:** 2026-12-20  
 **Kapsam:** 10 ana modül  
 **Çalışma ilkesi:** Önce mevcut mimariyi incele, modülleri birbiriyle tutarlı şekilde uygula, ardından fonksiyonel ve responsive testleri yap.
@@ -122,8 +122,8 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [ ] Modüller arası ilişkiler tutarlı (müşteri / proje / teklif / destek)
 - [ ] Mobil, tablet ve masaüstü görünümleri kontrol edildi
 - [ ] Klavye erişilebilirliği ve reduced-motion davranışı kontrol edildi
-- [ ] `npm run quality:check` başarılı
-- [ ] `npm run build` başarılı
+- [x] `npm run quality:check` başarılı (GitHub Actions, commit c2871db)
+- [x] `npm run build` başarılı (GitHub Actions, commit c2871db)
 - [ ] Mümkün olan kritik kullanıcı akışları uçtan uca test edildi
 
 ## Teknik kapsam ve sınırlar
@@ -142,7 +142,9 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | 2026-12-20 | Faz 6.7 içerik stüdyosu; yazı düzenleme, yayın durumu, zamanlama, SEO alanları ve önizleme eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.8 medya kütüphanesi; dosya seçimi, yerel görsel önizleme, klasör/tür filtreleri ve metadata paneli eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.9 bildirim ve aktivite merkezi; okundu durumu, deep link, filtre ve bildirim kural tercihleri eklendi. | Devam ediyor |
-| 2026-12-20 | Faz 6.10 yönetici profili, ekip/rol matrisi, sistem tercihleri, güvenlik ayarları ve audit log arayüzü eklendi. | Devam ediyor |
+| 2026-12-20 | Faz 6.10 yönetici profili, ekip/rol matrisi, sistem tercihleri, güvenlik ayarları ve audit log arayüzü eklendi. | Uygulandı |
+| 2026-12-20 | GitHub Actions: npm install, quality:check ve production build başarılı (c2871db). | Başarılı |
+| 2026-12-20 | Cloudflare Pages branch preview dağıtımı başarılı. | Başarılı |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
