@@ -135,3 +135,15 @@ assert.ok(phase6SupportApp.includes('aria-label="Destek taleplerinde ara"'),'Sup
 assert.ok(phase6SupportApp.includes("useSharedAdminData('support',seed)"),'Support tickets must share demo records with the customer portal')
 assert.ok(phase6SupportCss.includes('.admin-support-stats')&&phase6SupportCss.includes('@media(max-width:600px){.admin-support-stats'),'Support desk must have responsive metrics and forms')
 console.log('Phase 6 support desk regression guards passed.')
+
+
+// Phase 6 service/product catalog regression guards.
+const phase6CatalogApp=read('src/App.jsx')
+const phase6CatalogCss=read('src/admin-operations.css')
+assert.ok(phase6CatalogApp.includes('function AdminCatalog()'),'Service and product catalog module must exist')
+assert.ok(phase6CatalogApp.includes("x==='hizmetler'?<AdminCatalog/>"),'Catalog route must render the catalog module')
+assert.ok(phase6CatalogApp.includes("useSharedAdminData('catalog',catalogSeed)"),'Catalog entries must persist in shared demo storage')
+assert.ok(phase6CatalogApp.includes('toggleVisibility=x=>setItems'),'Catalog publish visibility must be interactive')
+assert.ok(phase6CatalogApp.includes('admin-catalog-form-grid'),'Catalog create/edit form must be present')
+assert.ok(phase6CatalogCss.includes('.admin-catalog-grid')&&phase6CatalogCss.includes('@media(max-width:600px){.admin-catalog'),'Catalog must have a responsive card layout')
+console.log('Phase 6 service/product catalog regression guards passed.')
