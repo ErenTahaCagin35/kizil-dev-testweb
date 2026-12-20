@@ -306,3 +306,13 @@ assert.ok(packageCatalogApp.includes('filter(Boolean),packages}'),'Package varia
 assert.ok(packageCatalogApp.includes('item.packages.map((pack,index)'),'Package prices and features must render on catalog cards')
 assert.ok(packageCatalogCss.includes('.admin-catalog-package-list'),'Package pricing must have dedicated styles')
 console.log('Phase 6.13 catalog package pricing regression guards passed.')
+
+const quoteCatalogApp=read('src/App.jsx')
+const quoteCatalogCss=read('src/admin-operations.css')
+const offerEditor=quoteCatalogApp.split('function AdminOffers(){')[1].split('function AdminProjects(){')[0]
+assert.ok(offerEditor.includes("useSharedAdminData('catalog',catalogSeed)"),'Offer editor must read the shared service/product catalog')
+assert.ok(offerEditor.includes('selectCatalogItem')&&offerEditor.includes('selectCatalogPackage'),'Offer editor must map catalog and package selection into line items')
+assert.ok(offerEditor.includes("catalog.filter(x=>x.status==='Yayında')"),'Only published catalog entries may be selected for new quotes')
+assert.ok(offerEditor.includes("packageName:packageName||''")&&offerEditor.includes('unitPrice:pack?Number(pack.price)'),'Selected package name and price must be stored in the quote line')
+assert.ok(quoteCatalogCss.includes('.admin-offer-item-catalog'),'Catalog selectors must have responsive styling')
+console.log('Phase 6.14 catalog-to-quote workflow regression guards passed.')

@@ -199,3 +199,5 @@ Her çalışma oturumu sonunda:
 4. Başarısız kontroller varsa faz tamamlandı olarak işaretlenmez.
 
 | 2026-12-21 | Katalog yönetimine opsiyonel paket katmanları eklendi: her paket için ayrı fiyat ve özellik listesi girilebiliyor; kayıt düzenleme, doğrulama ve kart üzerinde paket gösterimi bağlandı. | CI çalışması tetiklendi; sonuç doğrulaması bekleniyor |
+
+| 2026-12-21 | Teklif hazırlama ekranı ortak hizmet/ürün kataloğuna bağlandı. Yayındaki katalog kayıtları ve paketleri seçilebiliyor; seçilen standart/paket fiyatı teklif kalemine aktarılıyor. Serbest kalem ekleme ve manuel fiyat düzenleme korunuyor. | CI sonucu bekleniyor |
