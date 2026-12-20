@@ -208,11 +208,12 @@ function addAdminNotification(ruleKey,category,title,detail,link){
   const defaults={newCustomer:true,projectUpdates:true,supportTickets:true,offerChanges:true}
   const storedRules=JSON.parse(localStorage.getItem('cw_notificationRules')||'null')
   const rules=storedRules&&typeof storedRules==='object'?{...defaults,...storedRules}:defaults
-  if(rules[ruleKey]===false)return
-  const stored=JSON.parse(localStorage.getItem('cw_notifications')||'null')
-  const notifications=Array.isArray(stored)?stored:notificationSeed
-  const record={id:'ntf-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,detail,category,createdAt:'Şimdi',read:false,link}
-  localStorage.setItem('cw_notifications',JSON.stringify([record,...notifications].slice(0,100)))
+  if(rules[ruleKey]!==false){
+   const stored=JSON.parse(localStorage.getItem('cw_notifications')||'null')
+   const notifications=Array.isArray(stored)?stored:notificationSeed
+   const record={id:'ntf-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,detail,category,createdAt:'Şimdi',read:false,link}
+   localStorage.setItem('cw_notifications',JSON.stringify([record,...notifications].slice(0,100)))
+  }
   if(ruleKey!=='projectUpdates'){
    const storedActivity=JSON.parse(localStorage.getItem('cw_activity')||'null')
    const activities=Array.isArray(storedActivity)?storedActivity:activitySeed
