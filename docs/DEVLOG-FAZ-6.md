@@ -3,7 +3,7 @@
 
 > Bu dosya Faz 6'nın kapsamını, ilerlemesini ve tamamlanan kalite kontrollerini takip etmek için ana kayıt noktasıdır. Tamamlanan işler `[x]` olarak işaretlenir; yarım kalan işler `[~]` ve engellenen işler `[!]` ile belirtilir.
 
-**Genel durum:** Planlandı  
+**Genel durum:** Devam ediyor  
 **Başlangıç:** 2026-12-20  
 **Kapsam:** 10 ana modül  
 **Çalışma ilkesi:** Önce mevcut mimariyi incele, modülleri birbiriyle tutarlı şekilde uygula, ardından fonksiyonel ve responsive testleri yap.
@@ -28,13 +28,13 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [ ] Mobil ve tablet dashboard düzeni
 
 ## 2. Müşteri Yönetimi
-- [ ] Müşteri listesi, arama ve filtreleme
-- [ ] Müşteri oluşturma ve düzenleme
-- [ ] Müşteri detay profili
-- [ ] Müşteri geçmişi ve iletişim kayıtları
-- [ ] Müşteri yaşam döngüsü / durum takibi
-- [ ] Müşteriye bağlı proje, teklif ve destek kayıtları
-- [ ] Müşteri segmentleri ve arşivleme
+- [~] Müşteri listesi, arama, durum/segment filtreleri, sıralama ve sayfalama eklendi; test bekliyor
+- [~] Müşteri oluşturma ve düzenleme formları eklendi; doğrulama testi bekliyor
+- [~] Müşteri detay profili ve ilişkili kayıt özeti eklendi; test bekliyor
+- [~] İletişim bilgileri ve not alanları eklendi; detaylı geçmiş entegrasyonu sonraki iterasyonda
+- [~] Aktif, teklif aşamasında, pasif ve arşiv durumları eklendi
+- [~] Müşteriye bağlı proje ve destek sayıları profilde gösteriliyor; teklif ilişkisi sonraki modüle bağlı
+- [~] Kurumsal/KOBİ/Startup/İç ekip segmentleri ve arşivleme/yeniden aktifleştirme eklendi
 
 ## 3. Proje Yönetimi
 - [ ] Proje oluşturma ve düzenleme
