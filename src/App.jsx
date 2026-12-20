@@ -1,7 +1,20 @@
 import React, {Suspense, useEffect, useState} from 'react'
-import {ServiceDetail,ServiceCompare,SolutionFinder,ProjectWizard,QuoteConfigurator,EfficiencyCalculator,CRMSimulator,WorkflowBuilder,ArchitectureMap,AIAssistant,ConversionHub} from './Phase3.jsx'
-import {WorkShowcase,InsightsPage,ProcessPage} from './Phase4.jsx'
-import CustomerWorkspace from './CustomerWorkspace.jsx'
+const lazyNamed=(path,name)=>React.lazy(()=>import(path).then(module=>({default:module[name]})))
+const ServiceDetail=lazyNamed('./Phase3.jsx','ServiceDetail')
+const ServiceCompare=lazyNamed('./Phase3.jsx','ServiceCompare')
+const SolutionFinder=lazyNamed('./Phase3.jsx','SolutionFinder')
+const ProjectWizard=lazyNamed('./Phase3.jsx','ProjectWizard')
+const QuoteConfigurator=lazyNamed('./Phase3.jsx','QuoteConfigurator')
+const EfficiencyCalculator=lazyNamed('./Phase3.jsx','EfficiencyCalculator')
+const CRMSimulator=lazyNamed('./Phase3.jsx','CRMSimulator')
+const WorkflowBuilder=lazyNamed('./Phase3.jsx','WorkflowBuilder')
+const ArchitectureMap=lazyNamed('./Phase3.jsx','ArchitectureMap')
+const AIAssistant=lazyNamed('./Phase3.jsx','AIAssistant')
+const ConversionHub=lazyNamed('./Phase3.jsx','ConversionHub')
+const WorkShowcase=lazyNamed('./Phase4.jsx','WorkShowcase')
+const InsightsPage=lazyNamed('./Phase4.jsx','InsightsPage')
+const ProcessPage=lazyNamed('./Phase4.jsx','ProcessPage')
+const CustomerWorkspace=lazyNamed('./CustomerWorkspace.jsx','default')
 import {Routes,Route,Link,NavLink,Navigate,useNavigate,useLocation} from 'react-router-dom'
 import {ArrowUpRight,ArrowRight,ArrowUp,Menu,X,Code2,Sparkles,Workflow,ShieldCheck,Layers,Activity,ChevronDown,Check,Play,Plus,Minus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Command,Globe2,Zap,MonitorSmartphone,Database,Mail,Phone,MapPin,Clock,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,EyeOff,ExternalLink,CheckCircle2,AlertCircle,PanelLeftClose} from 'lucide-react'
 
@@ -394,6 +407,14 @@ export default function App(){
   if(ogTitle)ogTitle.setAttribute('content',meta.title)
   const ogDescription=document.querySelector('meta[property="og:description"]')
   if(ogDescription)ogDescription.setAttribute('content',meta.description)
+  const isPrivateRoute=loc.pathname.startsWith('/panel')||loc.pathname.startsWith('/admin')
+  const robots=document.querySelector('meta[name="robots"]')
+  if(robots)robots.setAttribute('content',isPrivateRoute?'noindex,nofollow':'index,follow')
+  let canonical=document.querySelector('link[rel="canonical"]')
+  if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical)}
+  canonical.href=window.location.origin+loc.pathname
+  const ogUrl=document.querySelector('meta[property="og:url"]')
+  if(ogUrl)ogUrl.setAttribute('content',canonical.href)
  },[loc.pathname])
  const isAdminRoute=loc.pathname==='/admin'||loc.pathname.startsWith('/admin/')
  const isClientRoute=loc.pathname==='/panel'||loc.pathname.startsWith('/panel/')

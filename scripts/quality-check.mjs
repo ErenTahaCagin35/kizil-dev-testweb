@@ -1,0 +1,21 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+const read=path=>fs.readFileSync(path,'utf8')
+const app=read('src/App.jsx')
+const portal=read('src/CustomerWorkspace.jsx')
+const styles=read('src/styles.css')
+const portalStyles=read('src/customer-workspace.css')
+const html=read('index.html')
+const requiredRoutes=['/panel/zaman-cizelgesi','/panel/gorevler','/panel/dosya-merkezi','/panel/destek','/panel/aktiviteler','/panel/hizmetlerim','/panel/takvim','/panel/faturalar','/panel/ayarlar']
+for(const route of requiredRoutes)assert.ok(app.includes(route),'Missing portal route: '+route)
+for(const page of ['timeline','tasks','files','support','activity','services','calendar','billing','settings'])assert.ok(portal.includes(page),'Missing workspace module: '+page)
+assert.ok(app.includes('lazyNamed'),'Route-level lazy loading must be enabled')
+assert.ok(styles.includes('prefers-reduced-motion'),'Global reduced-motion support is required')
+assert.ok(portalStyles.includes('prefers-reduced-motion'),'Portal reduced-motion support is required')
+assert.ok(styles.includes('@media(max-width:720px)'),'Mobile navigation breakpoint is required')
+assert.ok(portalStyles.includes('@media(max-width:680px)'),'Portal mobile layout breakpoint is required')
+assert.ok(app.includes('noindex,nofollow'),'Private portal routes must not be indexed')
+assert.ok(html.includes('rel="canonical"'),'Canonical URL metadata is required')
+assert.ok(portal.includes('Gerçek tahsilat'),'Billing demo limitations must be explicit')
+assert.ok(portal.includes('Gerçek dosya yükleme'),'File storage demo limitations must be explicit')
+console.log('Quality guard passed: portal routes, lazy loading, responsive/reduced-motion, private SEO and demo disclosures.')
