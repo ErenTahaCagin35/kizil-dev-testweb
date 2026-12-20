@@ -919,3 +919,19 @@
   .side-nav .side-link{padding:8px 9px;font-size:8px}
   .table-scroll table{min-width:520px}
 }
+
+
+/* Demo content manager */
+.simple-row .content-row-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.simple-row .content-row-copy b{overflow-wrap:anywhere}
+.simple-row .content-row-copy small{color:var(--muted);font-size:9px;line-height:1.5;overflow-wrap:anywhere}
+.content-editor-form{display:flex;flex-direction:column;gap:14px}
+.content-editor-form label{display:flex;flex-direction:column;gap:7px;color:#cbd1e3;font-size:11px}
+.content-editor-form input,.content-editor-form textarea,.content-editor-form select{width:100%;border:1px solid var(--line);border-radius:8px;background:#0d1221;color:#f3f4fb;padding:11px 12px;font:inherit;outline:none}
+.content-editor-form input:focus,.content-editor-form textarea:focus,.content-editor-form select:focus{border-color:#8d7bff;box-shadow:0 0 0 3px #8d7bff22}
+@media(max-width:520px){
+ .simple-row{align-items:flex-start;flex-wrap:wrap}
+ .simple-row .content-row-copy{flex:1 1 calc(100% - 42px)}
+ .simple-row .status{margin-left:34px}
+ .simple-row button{margin-left:auto}
+}
