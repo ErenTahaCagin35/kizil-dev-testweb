@@ -37,13 +37,13 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [~] Kurumsal/KOBİ/Startup/İç ekip segmentleri ve arşivleme/yeniden aktifleştirme eklendi
 
 ## 3. Proje Yönetimi
-- [ ] Proje oluşturma ve düzenleme
-- [ ] Proje aşamaları ve ilerleme takibi
-- [ ] Kanban panosu ve görev yönetimi
-- [ ] Ekip / sorumlu atamaları
-- [ ] Teslim tarihleri ve zaman çizelgesi
-- [ ] Proje dosyaları ve aktivite geçmişi
-- [ ] Proje filtreleri ve arama
+- [~] Proje oluşturma ve düzenleme formu eklendi; test bekliyor
+- [~] Proje aşamaları, durum ve ilerleme takibi eklendi; test bekliyor
+- [~] Kanban pano görünümü ve mevcut görev yönetimine geçiş bağlantıları eklendi
+- [~] Proje sorumlusu alanı eklendi; gerçek ekip/rol ataması backend gerektirir
+- [~] Teslim tarihi alanı ve zaman çizelgesi bağlantısı eklendi
+- [ ] Proje dosyaları ve aktivite geçmişi (medya/aktivite modülleriyle entegre edilecek)
+- [~] Proje arama ve durum filtreleri eklendi
 
 ## 4. Teklif ve Sipariş Yönetimi
 - [ ] Teklif oluşturma ve düzenleme
@@ -134,7 +134,8 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 |---|---|---|
 | 2026-12-20 | Faz 6 kapsamı birleştirildi ve takip listesi oluşturuldu. | Planlandı |
 | 2026-12-20 | Faz 6.1 dashboard geliştirildi; Cloudflare preview derlemesi başarıyla tamamlandı. | Önizleme başarılı |
-| 2026-12-20 | Faz 6.2 müşteri yönetimi arayüzü, arama/filtreleme, profil, düzenleme ve arşivleme eklendi. Kalite kontrolü bekliyor. | Devam ediyor |
+| 2026-12-20 | Faz 6.2 müşteri yönetimi arayüzü, arama/filtreleme, profil, düzenleme ve arşivleme eklendi. | Devam ediyor |
+| 2026-12-20 | Faz 6.3 proje panosu, liste görünümü, müşteri bağlantısı, durum/ilerleme ve teslim tarihi yönetimi eklendi. | Devam ediyor |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
