@@ -183,3 +183,16 @@ assert.ok(phase6ActivityApp.includes('const markAll=()=>setNotifications'),'Mark
 assert.ok(phase6ActivityApp.includes("useSharedAdminData('notificationRules'"),'Notification preferences must persist in demo storage')
 assert.ok(phase6ActivityCss.includes('.admin-notification-list')&&phase6ActivityCss.includes('@media(max-width:600px){.admin-activity-stats'),'Activity center must be responsive')
 console.log('Phase 6 notifications and activity center regression guards passed.')
+
+
+// Phase 6 admin settings regression guards.
+const phase6SettingsApp=read('src/App.jsx')
+const phase6SettingsCss=read('src/admin-operations.css')
+assert.ok(phase6SettingsApp.includes('function AdminSettingsCenter()'),'Admin settings center must exist')
+assert.ok(phase6SettingsApp.includes("x==='ayarlar'?<AdminSettingsCenter/>"),'Admin settings route must render the settings center')
+assert.ok(phase6SettingsApp.includes("useSharedAdminData('adminSettings',adminSettingsSeed)"),'Admin settings must persist in shared demo storage')
+assert.ok(phase6SettingsApp.includes('function togglePermission')||phase6SettingsApp.includes('const togglePermission='),'Role permissions must be interactive')
+assert.ok(phase6SettingsApp.includes('const addMember=e=>'),'Team management must support adding members')
+assert.ok(phase6SettingsApp.includes('audit:[{id:'),'Admin changes must append audit events')
+assert.ok(phase6SettingsCss.includes('.admin-permission-table')&&phase6SettingsCss.includes('@media(max-width:600px){.admin-settings-form'),'Settings, team and permission layouts must be responsive')
+console.log('Phase 6 admin settings regression guards passed.')
