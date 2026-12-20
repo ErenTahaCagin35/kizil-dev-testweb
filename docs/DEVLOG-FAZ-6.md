@@ -3,7 +3,7 @@
 
 > Bu dosya Faz 6'nın kapsamını, ilerlemesini ve tamamlanan kalite kontrollerini takip etmek için ana kayıt noktasıdır. Tamamlanan işler `[x]` olarak işaretlenir; yarım kalan işler `[~]` ve engellenen işler `[!]` ile belirtilir.
 
-**Genel durum:** 10/10 modülün frontend arayüzü mevcut. Güncel PR head `f804b96` üzerinde GitHub Actions kalite kontrolü ve production build başarılı; uygulama kaynak kodunu içeren `70cbeee` commit'i için Cloudflare branch preview başarılı. Bu sonuçlar derleme ve statik regresyon kontrollerini doğrular; manuel tarayıcı/cihaz E2E testleri henüz yapılmadığı için modüller genel olarak tamamlandı sayılmıyor.
+**Genel durum:** 10/10 modülün frontend arayüzü mevcut. Güncel PR head `692e288` üzerinde GitHub Actions `npm install`, `quality:check` ve production build adımları başarılı. Cloudflare branch preview, uygulama değişikliklerini içeren `1fd75d4` commit'i için başarılı; daha sonraki aktivite akışı senkronizasyonu için yeni dağıtım doğrulaması bekleniyor. Manuel tarayıcı/cihaz E2E testleri henüz yapılmadığı için modüller genel olarak tamamlandı sayılmıyor.
 **İlerleme özeti:** Arayüz kapsamı 10/10 uygulandı · CI kalite/build 2/2 başarılı · Cloudflare preview başarılı · Manuel E2E 0/1 tamamlandı · Backend entegrasyonu sonraki faza bağlı.  
 **Başlangıç:** 2026-12-20  
 **Kapsam:** 10 ana modül  
@@ -22,10 +22,10 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 ## 1. Admin Dashboard Yenilemesi
 - [~] Premium yönetim paneli ana görünümü ve Control Center hero alanı eklendi; manuel ekran testi bekliyor
 - [~] KPI ve performans kartları demo verileriyle eklendi; gerçek veri entegrasyonu backend gerektirir
-- [~] Dönem seçimi ve mini performans görselleştirmeleri eklendi; gelir/gider karşılaştırmalı gerçek grafikler sonraki iterasyonda
+- [~] 7/30/90 gün seçimi demo gelir değerini ve mini trend serilerini değiştiriyor; gerçek gelir/gider verileri ve karşılaştırmalı grafikler backend/sonraki iterasyon gerektirir
 - [~] Öncelikli proje listesi, arama ve hızlı işlemler eklendi; kritik uyarı akışı sonraki iterasyonda
 - [~] Son hareketler özeti demo kayıtlarıyla eklendi; merkezi aktivite modülü ayrı ekranda
-- [~] Dönem seçimi arayüzü eklendi; seçime göre KPI değerleri henüz dinamik hesaplanmıyor
+- [~] Dönem seçimi demo dönem geliri ve trend verilerini değiştiriyor; müşteri/proje/destek toplamları demo sabit değerlerdir
 - [~] Responsive kırılımlar ve reduced-motion stilleri eklendi; gerçek cihaz manuel kontrolü bekliyor
 
 ## 2. Müşteri Yönetimi
@@ -43,7 +43,7 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [~] Kanban pano görünümü ve mevcut görev yönetimine geçiş bağlantıları eklendi
 - [~] Proje sorumlusu alanı eklendi; gerçek ekip/rol ataması backend gerektirir
 - [~] Teslim tarihi alanı ve zaman çizelgesi bağlantısı eklendi
-- [ ] Proje dosyaları ve aktivite geçmişi (medya/aktivite modülleriyle entegre edilecek; henüz tamamlanmadı)
+- [~] Proje detay penceresinde dosya ekleme/kaldırma ve proje bazlı aktivite geçmişi eklendi; medya ve aktivite depolarıyla ortak demo kayıtları kullanılıyor, manuel test ve kalıcı dosya depolama bekliyor
 - [~] Proje arama ve durum filtreleri eklendi
 
 ## 4. Teklif ve Sipariş Yönetimi
@@ -89,15 +89,15 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [~] Marka/Projeler/Blog/Diğer klasör organizasyonu eklendi
 - [~] Dosya adı, klasör ve tür araması/filtrelemesi eklendi
 - [~] Görsel önizlemesi ve dosya metadata detay paneli eklendi
-- [~] İçerik editörüne medya kütüphanesi bağlantısı eklendi; doğrudan asset picker sonraki iterasyonda
-- [~] Silme onayı eklendi; kullanımda olan dosya kontrolü sonraki iterasyonda
+- [~] İçerik editörüne medya kütüphanesinden kapak görseli seçen doğrudan asset picker eklendi; manuel test bekliyor
+- [~] Silme onayı ve projede/içerikte kullanılan dosyalar için silme engeli eklendi; manuel test bekliyor
 
 ## 9. Bildirim ve Aktivite Merkezi
 - [~] Merkezi bildirim ekranı ve okunmamış sayaçları eklendi
 - [~] Okundu/okunmadı durumları ve tümünü okundu işaretleme eklendi
 - [~] Müşteri, proje, teklif ve destek olayları için demo bildirimleri eklendi
 - [~] Sistem ve yönetici aktivite akışı görünümü eklendi
-- [~] Bildirim kuralı tercih arayüzleri eklendi; gerçek otomasyon tetikleyicileri backend gerektirir
+- [~] Müşteri, proje, teklif ve destek işlemleri için tercih kurallarına bağlı yerel demo bildirimleri ve aktivite kayıtları üretildi; gerçek e-posta/push ve sunucu otomasyonları backend gerektirir
 - [~] Bildirim tercihleri ve uyarı ayarları yerel demo depoya kaydediliyor
 - [~] Bildirimlerden ilgili yönetim kayıtlarına doğrudan geçiş eklendi
 
@@ -116,10 +116,10 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 ## Faz 6 genel kalite kontrol listesi
 
 ### Otomatik doğrulamalar
-- [x] npm install GitHub Actions üzerinde başarılı (güncel PR head `f804b96`)
-- [x] npm run quality:check başarılı; Faz 6 modül/rota/marka ve tekliften projeye dönüşüm regresyon kontrolleri dahil (güncel PR head `f804b96`)
-- [x] npm run build production derlemesi başarılı (güncel PR head `f804b96`)
-- [x] Cloudflare Pages branch preview dağıtımı başarılı (uygulama kaynak kodunu içeren commit `70cbeee`; son `f804b96` değişikliği kalite kontrol betiğindedir)
+- [x] npm install GitHub Actions üzerinde başarılı (güncel PR head `692e288`; çıktı ayrıca 1 orta ve 1 yüksek seviyeli bağımlılık güvenlik uyarısı gösterdi)
+- [x] npm run quality:check başarılı; Faz 6 modül/rota/marka, teklif dönüşümü, proje dosyaları, medya seçimi/silme koruması, dönem filtresi ve bildirim akışı regresyon kontrolleri dahil (güncel PR head `692e288`)
+- [x] npm run build production derlemesi başarılı (güncel PR head `692e288`)
+- [x] Cloudflare Pages branch preview dağıtımı başarılı (uygulama kaynak kodunu içeren commit `1fd75d4`; daha sonraki aktivite akışı senkronizasyonu için dağıtım doğrulaması bekleniyor)
 - [x] Kalite kontrolüne 9 admin rotası, 10 modül bileşeni ve public/kizil-dev-logo.png varlık kontrolleri eklendi
 
 ### Manuel doğrulama — henüz tamamlanmadı
@@ -135,6 +135,9 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [ ] Mümkün olan kritik kullanıcı akışları uçtan uca test edildi
 
 **Test sınırı:** CI içindeki regresyon kontrolleri kaynak kodda modül/rota/varlık bulunmasını ve belirli kod yollarını doğrular; gerçek tarayıcı etkileşimi, görsel kalite veya tüm uçtan uca senaryoların yerine geçmez.
+
+## Bağımlılık güvenliği
+- [!] GitHub Actions `npm install` çıktısı 1 orta ve 1 yüksek seviyeli bağımlılık güvenlik uyarısı bildirdi. Etkilenen paketler ve advisory ayrıntıları henüz ayrı ayrı incelenmedi; production öncesinde `npm audit` ile teşhis edilip uyumlu, gözden geçirilmiş güncellemeler uygulanmalı. `npm audit fix --force` otomatik olarak çalıştırılmadı.
 
 ## Teknik kapsam ve sınırlar
 Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Backend, veri tabanı veya harici servis bağlantısı bulunmayan yerlerde örnek/demo verileri ve istemci tarafı etkileşimler kullanılacaktır. Gerçek kimlik doğrulama, rol güvenliği, kalıcı dosya depolama, e-posta, faturalama veya ödeme işlemi varmış gibi sunulmayacaktır. Backend entegrasyonuna ihtiyaç duyan noktalar ayrıca işaretlenecektir.
@@ -154,10 +157,14 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | 2026-12-20 | Faz 6.9 bildirim ve aktivite merkezi; okundu durumu, deep link, filtre ve bildirim kural tercihleri eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.10 yönetici profili, ekip/rol matrisi, sistem tercihleri, güvenlik ayarları ve audit log arayüzü eklendi. | Uygulandı |
 | 2026-12-20 | Faz 6 kalite kontrolü güçlendirildi: 9 admin rotası, 10 modül bileşeni ve onaylı logo dosyası için statik regresyon kontrolleri eklendi (f363d5a). | Uygulandı |
-| 2026-12-20 | Güncel PR head `f804b96` üzerinde GitHub Actions: npm install, quality:check ve production build başarılı. | Başarılı |
-| 2026-12-20 | Uygulama kaynak kodunu içeren `70cbeee` commit'i için Cloudflare Pages branch preview dağıtımı başarılı; sonraki `f804b96` değişikliği yalnızca kalite kontrol betiğini güncelledi. | Başarılı |
+| 2026-12-20 | Güncel PR head `692e288` üzerinde GitHub Actions: npm install, quality:check ve production build başarılı. | Başarılı |
+| 2026-12-20 | Uygulama kaynak kodunu içeren `1fd75d4` commit'i için Cloudflare Pages branch preview dağıtımı başarılı; daha sonraki `ab43401` aktivite akışı senkronizasyonu için dağıtım doğrulaması bekleniyor. | Başarılı / yeni dağıtım bekleniyor |
 | 2026-12-20 | Faz 6 görev listesi yeniden karşılaştırıldı: arayüzü bulunan 10 modül, manuel test bekleyenler ve backend bağımlılıkları ayrı ayrı netleştirildi. | Liste güncellendi |
 | 2026-12-20 | Kaynak kod incelemesinde tekliften oluşturulan projelere kaynak teklif kimliği eklendi; aynı teklifin tekrar projeye dönüştürülmesi engellendi. Bu davranış için quality:check regresyon kontrolü eklendi. | CI başarılı |
+| 2026-12-20 | Proje detay ekranına dosya arşivi ve proje bazlı aktivite geçmişi eklendi; dosyalar medya deposuyla, hareketler aktivite merkeziyle paylaşılıyor. | CI başarılı; manuel test bekliyor |
+| 2026-12-20 | İçerik stüdyosuna medya kütüphanesinden kapak görseli seçimi eklendi; projede veya içerikte kullanılan medyanın silinmesi engellendi. | CI başarılı; manuel test bekliyor |
+| 2026-12-20 | Dashboard dönem filtresi 7/30/90 günlük demo gelir ve trend serilerini değiştirecek şekilde bağlandı. | CI başarılı |
+| 2026-12-20 | Müşteri, proje, teklif ve destek işlemlerine bildirim tercihlerini dikkate alan yerel bildirim üretimi eklendi; uygun kayıtlar aktivite akışına da yazılıyor. | CI başarılı |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
