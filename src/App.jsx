@@ -229,6 +229,8 @@ export default function App(){
    "/admin-giris":{title:"Yönetici girişi — kızıl.dev",description:"kızıl.dev yönetim alanı."},
    "/destek":{title:"Destek merkezi — kızıl.dev",description:"Projeler, destek talepleri ve çalışma süreçleri hakkında yardım alın."},
    "/gizlilik":{title:"Gizlilik politikası — kızıl.dev",description:"kızıl.dev gizlilik ve veri işleme bilgilendirmesi."},
+   "/kvkk-aydinlatma":{title:"KVKK aydınlatma metni — kızıl.dev",description:"Kişisel verilerin işlenmesine ilişkin aydınlatma taslağı."},
+   "/cerezler":{title:"Çerez politikası — kızıl.dev",description:"kızıl.dev çerez ve tarayıcı depolama bilgilendirmesi."},
    "/kosullar":{title:"Kullanım koşulları — kızıl.dev",description:"kızıl.dev web sitesi kullanım koşulları."}
   }
   const meta=metadata[loc.pathname]||{title:"Sayfa bulunamadı — kızıl.dev",description:"Aradığınız sayfa bulunamadı. kızıl.dev ana sayfasına dönün."}
