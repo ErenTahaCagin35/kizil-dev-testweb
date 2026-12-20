@@ -1017,7 +1017,7 @@
 .p3-hero>p{max-width:680px;color:#aab2ca;font-size:clamp(14px,1.6vw,17px);line-height:1.8}
 .p3-panel{min-width:0;padding:clamp(20px,3vw,34px);border:1px solid rgba(157,164,210,.17);border-radius:22px;background:linear-gradient(145deg,rgba(22,29,55,.82),rgba(12,17,34,.88));box-shadow:0 24px 70px rgba(0,0,0,.14)}
 .p3-label{display:block;margin-bottom:17px;color:#a99aff;font:10px ui-monospace,SFMono-Regular,monospace;letter-spacing:.14em}
-.p3-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 17px;border:1px solid transparent;border-radius:11px;background:linear-gradient(110deg,#7767ed,#a36ce8);color:#fff;text-decoration:none;font:600 12px inherit;cursor:pointer;transition:transform .2s,border-color .2s,filter .2s}
+.p3-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 17px;border:1px solid transparent;border-radius:11px;background:linear-gradient(110deg,#7767ed,#a36ce8);color:#fff;text-decoration:none;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer;transition:transform .2s,border-color .2s,filter .2s}
 .p3-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .p3-btn.secondary{border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:#dce1f4}
 .p3-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
