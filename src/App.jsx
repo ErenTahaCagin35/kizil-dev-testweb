@@ -32,7 +32,7 @@ const services=[
 const products=[{name:"SahaLink",type:"Field operations platform",desc:"Saha ekipleri, servis operasyonları ve yönetim süreçleri tek merkezde.",status:"Ürün ailesi",color:"blue",features:["Canlı görev takibi","Ekip & müşteri yönetimi","Servis ve iş emirleri","SahaLink Intelligence"]},{name:"İzora",type:"Business management SaaS",desc:"Operasyonunuzu sadeleştiren, veriye dayalı yeni nesil işletme yönetimi.",status:"Konsept",color:"pink",features:["Akıllı iş akışları","Performans panelleri","Merkezi operasyon","Gelişmiş raporlama"]}]
 const projects=[{name:"SahaLink Platform",client:"Kızıl.dev Product Studio",status:"Devam ediyor",progress:78,date:"24 Ara 2026"},{name:"Kurumsal web deneyimi",client:"Nova Teknoloji",status:"İncelemede",progress:92,date:"28 Ara 2026"},{name:"Operasyon otomasyonu",client:"Atlas Servis",status:"Planlandı",progress:18,date:"12 Oca 2027"}]
 const money=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0}).format(n)
-function Brand({light=false}){return <Link to="/" className={'brand '+(light?'brand-light':'')} aria-label="Kızıl.dev ana sayfa"><span className="brand-mark" aria-hidden="true"><span/></span><span>kızıl<span className="brand-dot">.dev</span></span></Link>}
+function Brand({light=false}){return <Link to="/" className={'brand '+(light?'brand-light':'')} aria-label="Kızıl.dev ana sayfa"><img className="brand-logo" src="/kizil-dev-logo.png" alt="" /><span>kızıl<span className="brand-dot">.dev</span></span></Link>}
 function Button({children,to,onClick,variant='primary',className='',...p}){return to?<Link className={`btn ${variant} ${className}`} to={to} {...p}>{children}</Link>:<button className={`btn ${variant} ${className}`} onClick={onClick} {...p}>{children}</button>}
 function Orb({className=''}){return <div className={'orb '+className}/>}
 function GlowLine(){return <div className="glow-line"/>}
@@ -71,7 +71,7 @@ function SiteLoader({exiting}){
  return <div className={`site-loader ${exiting?'is-exiting':''}`} role="status" aria-label="Kızıl.dev yükleniyor">
   <div className="loader-atmosphere"><i/><i/><i/></div>
   <div className="loader-content">
-   <div className="loader-brand"><span className="loader-mark"><i/><i/><i/></span><span>kızıl<span>.dev</span></span></div>
+   <div className="loader-brand"><img className="loader-logo" src="/kizil-dev-logo.png" alt="" /><span>kızıl<span>.dev</span></span></div>
    <div className="loader-orbit"><span/><span/><span/><b/></div>
    <div className="loader-copy"><span className="eyebrow"><i/> DIGITAL EXPERIENCE / 001</span><h2>Fikirden <span className="gradient-text">teknolojiye.</span></h2><p>{['Dijital mimari hazırlanıyor','Deneyim katmanları yükleniyor','Sistem başlatılıyor'][stage]}</p></div>
    <div className="loader-progress"><span style={{width:stage===0?'32%':stage===1?'68%':'100%'}}/></div>
