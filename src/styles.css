@@ -877,3 +877,10 @@
 .notification-dot{width:7px;height:7px;flex:none;margin:4px 2px 0;border-radius:50%;background:#a99aff;box-shadow:0 0 12px rgba(169,154,255,.6)}
 .notification-menu>p{margin:8px 2px 0}
 @media(max-width:680px){.notification-menu{right:0;top:calc(100% + 10px)}}
+
+.record-detail-list{display:grid;gap:0;margin:18px 0 22px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.record-detail-list>div{display:grid;grid-template-columns:minmax(100px,.7fr) minmax(0,1.3fr);gap:14px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.record-detail-list>div:last-child{border-bottom:0}
+.record-detail-list small{color:var(--muted);font-size:10px;letter-spacing:.04em}
+.record-detail-list b{font-size:12px;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:480px){.record-detail-list>div{grid-template-columns:1fr;gap:5px}}
