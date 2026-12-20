@@ -789,6 +789,7 @@ function AdminDashboard(){
  const [customers]=useSharedAdminData('customers',customerSeed)
  const [projects]=useSharedAdminData('projects',projectSeed)
  const [tickets]=useSharedAdminData('support',[{id:'TK-1042',title:'SahaLink erişim desteği',status:'Yanıt bekliyor',priority:'Yüksek',created:'20 Ara 2026',assignee:'Deniz Yılmaz',project:'SahaLink Platform',customerId:'studio',messages:[]}])
+ const [offers]=useSharedAdminData('offers',offerSeed)
  const [activities]=useSharedAdminData('activity',activitySeed)
  const periodLabel=period==='7'?'Son 7 gün':period==='90'?'Son 90 gün':'Son 30 gün'
  const activeCustomers=customers.filter(c=>c.status!=='Arşivlendi')

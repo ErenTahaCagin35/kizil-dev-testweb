@@ -291,3 +291,9 @@ assert.ok(operationsApp.includes("useSharedAdminData('offers',offerSeed)")&&oper
 assert.ok(operationsApp.includes('Teklif geçmişi')&&operationsApp.includes('Sipariş ve sözleşmeler'),'Customer profile must show related commercial history')
 assert.ok(operationsCss.includes('.admin-home-alert-list')&&operationsCss.includes('.admin-customer-related-link'),'Dashboard alerts and customer relationship links must be styled')
 console.log('Phase 6.12 dashboard alerts and customer commercial-history regression guards passed.')
+
+
+// Dashboard alert data must be declared in the dashboard's own hook scope.
+const dashboardSource=read('src/App.jsx').split('function AdminDashboard(){')[1].split('function Dashboard(')[0]
+assert.ok(dashboardSource.includes("useSharedAdminData('offers',offerSeed)")&&dashboardSource.includes('const expiredOffers=offers.filter'),'Dashboard alert calculations must read the shared offer store in the dashboard scope')
+console.log('Phase 6.12 dashboard data-scope regression guard passed.')
