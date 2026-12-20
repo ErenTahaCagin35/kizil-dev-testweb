@@ -462,3 +462,46 @@
 @media(max-width:980px){.admin-activity-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-activity-layout{grid-template-columns:1fr}}
 @media(max-width:600px){.admin-activity-stats{gap:8px}.admin-activity-stats article{padding:12px}.admin-activity-stats b{font-size:21px}.admin-activity-panel-head{align-items:flex-start;flex-direction:column}.admin-activity-panel-head>label{width:100%;box-sizing:border-box}.admin-activity-panel-head input{width:100%}.admin-notification-list>article{grid-template-columns:8px minmax(0,1fr)}.admin-notification-actions{grid-column:2;display:flex;justify-items:unset;justify-content:flex-start;flex-wrap:wrap}.admin-activity-filter{padding-inline:12px}.admin-notification-panel>.admin-activity-panel-head{padding-inline:13px}}
 @media(prefers-reduced-motion:reduce){.admin-notification-actions button{transition:none}}
+
+/* Phase 6.10 · Admin profile, team and system settings */
+.admin-settings-center{display:grid;gap:15px;min-width:0}
+.admin-settings-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:13px;align-items:start}
+.admin-settings-tabs{display:grid;gap:5px;padding:8px;border:1px solid rgba(156,166,203,.13);border-radius:12px;background:rgba(18,24,42,.88)}
+.admin-settings-tabs button{padding:10px 11px;border:1px solid transparent;border-radius:8px;background:transparent;color:#9ba6c1;font-size:11px;text-align:left;cursor:pointer}
+.admin-settings-tabs button.active{border-color:rgba(169,156,255,.22);background:rgba(140,123,255,.1);color:#d4caff}
+.admin-settings-content{display:grid;gap:15px;min-width:0}
+.admin-settings-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.admin-settings-head h3{margin:0 0 5px;color:#f0f2ff;font-size:15px}.admin-settings-head p{margin:0;color:#8792ad;font-size:10px}
+.admin-settings-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.admin-settings-form label,.admin-member-form label{display:grid;gap:6px;color:#aeb8d3;font-size:11px}
+.admin-settings-form input,.admin-member-form input,.admin-member-form select{width:100%;box-sizing:border-box;padding:10px;border:1px solid rgba(156,166,203,.2);border-radius:8px;background:#101629;color:#eef0ff;font-size:12px}
+.admin-settings-form>button{justify-self:start}
+.admin-team-list{display:grid}
+.admin-team-list article{display:grid;grid-template-columns:36px minmax(0,1fr) 150px 100px 30px;align-items:center;gap:10px;padding:12px 0;border-top:1px solid rgba(156,166,203,.1)}
+.admin-team-avatar{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(169,156,255,.22);border-radius:10px;background:rgba(140,123,255,.1);color:#c6baff;font-size:13px;font-weight:700}
+.admin-team-list article>div{display:grid;gap:4px;min-width:0}.admin-team-list b{color:#e8ebff;font-size:11px}.admin-team-list small{color:#8792ad;font-size:9px;overflow-wrap:anywhere}
+.admin-team-list select,.admin-setting-options select{height:34px;padding:0 8px;border:1px solid rgba(156,166,203,.17);border-radius:8px;background:#101629;color:#dfe4fa;font-size:10px;min-width:0}
+.admin-team-list article>button{width:29px;height:29px;display:grid;place-items:center;border:1px solid rgba(224,120,145,.2);border-radius:7px;background:rgba(210,85,120,.08);color:#e4a4b5}
+.admin-settings-note{display:flex;align-items:flex-start;gap:8px;color:#8994b0;font-size:10px;line-height:1.5}
+.admin-settings-note svg{flex:none;color:#b6a8ff}
+.admin-permission-table{width:100%;overflow-x:auto;border:1px solid rgba(156,166,203,.12);border-radius:9px}
+.admin-permission-row{display:grid;grid-template-columns:145px repeat(8,minmax(58px,1fr));min-width:620px;align-items:center;gap:5px;padding:11px;border-top:1px solid rgba(156,166,203,.1)}
+.admin-permission-row.header{border-top:0;background:rgba(255,255,255,.025)}
+.admin-permission-row b{color:#e5eaff;font-size:10px}
+.admin-permission-row span{color:#8792ad;font-size:8px;text-align:center;overflow-wrap:anywhere}
+.admin-permission-row label{display:grid;place-items:center}
+.admin-permission-row input{width:15px;height:15px;accent-color:#9c8cff}
+.admin-setting-options{display:grid}
+.admin-setting-options>label{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-top:1px solid rgba(156,166,203,.1)}
+.admin-setting-options>label>span{display:grid;gap:5px}.admin-setting-options b{color:#e5eaff;font-size:11px}.admin-setting-options small{color:#8792ad;font-size:9px}
+.admin-setting-options input[type="checkbox"]{width:16px;height:16px;accent-color:#9c8cff;flex:none}
+.admin-audit-list{display:grid}
+.admin-audit-list article{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 0;border-top:1px solid rgba(156,166,203,.1)}
+.admin-audit-list article>span{width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(169,156,255,.18);border-radius:9px;color:#b6a8ff;background:rgba(140,123,255,.08)}
+.admin-audit-list article>div{display:grid;gap:4px}.admin-audit-list b{color:#e7eaff;font-size:10px}.admin-audit-list small,.admin-audit-list time{color:#8792ad;font-size:9px}
+.admin-member-form{display:grid;gap:12px}
+.admin-member-form-actions,.admin-member-form>div:last-child{display:flex;justify-content:flex-end;gap:8px}
+.admin-settings-center :focus-visible{outline:2px solid #a99aff;outline-offset:2px}
+@media(max-width:900px){.admin-settings-layout{grid-template-columns:1fr}.admin-settings-tabs{display:flex;overflow-x:auto}.admin-settings-tabs button{flex:none;white-space:nowrap}}
+@media(max-width:600px){.admin-settings-form{grid-template-columns:1fr}.admin-team-list article{grid-template-columns:34px minmax(0,1fr) 30px;gap:8px}.admin-team-list article select{grid-column:2}.admin-team-list article>button{grid-column:3;grid-row:1}.admin-audit-list article{grid-template-columns:30px minmax(0,1fr)}.admin-audit-list time{grid-column:2}.admin-member-form-actions,.admin-member-form>div:last-child{display:grid;grid-template-columns:1fr}.admin-member-form .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.admin-settings-tabs button{transition:none}}
