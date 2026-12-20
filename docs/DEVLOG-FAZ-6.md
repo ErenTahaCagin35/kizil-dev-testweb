@@ -3,7 +3,7 @@
 
 > Bu dosya Faz 6'nın kapsamını, ilerlemesini ve tamamlanan kalite kontrollerini takip etmek için ana kayıt noktasıdır. Tamamlanan işler `[x]` olarak işaretlenir; yarım kalan işler `[~]` ve engellenen işler `[!]` ile belirtilir.
 
-**Genel durum:** İlk 10 modül uygulandı; otomatik kalite kontrolü ve preview derlemesi başarılı. Tarayıcı üzerinden manuel E2E doğrulaması bekliyor.  
+**Genel durum:** İlk 10 modülün frontend arayüzleri uygulandı; GitHub Actions kalite kontrolü/production build ve Cloudflare preview başarılı. Manuel tarayıcı E2E doğrulaması bekliyor.  
 **Başlangıç:** 2026-12-20  
 **Kapsam:** 10 ana modül  
 **Çalışma ilkesi:** Önce mevcut mimariyi incele, modülleri birbiriyle tutarlı şekilde uygula, ardından fonksiyonel ve responsive testleri yap.
@@ -19,13 +19,13 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 ---
 
 ## 1. Admin Dashboard Yenilemesi
-- [ ] Premium yönetim paneli ana görünümünün yenilenmesi
-- [ ] KPI ve performans göstergeleri
-- [ ] Gelir, gider ve büyüme grafikleri
-- [ ] Bekleyen işler, kritik uyarılar ve hızlı işlemler
-- [ ] Son aktiviteler özeti
-- [ ] Tarih aralığına göre filtreleme
-- [ ] Mobil ve tablet dashboard düzeni
+- [~] Premium yönetim paneli ana görünümü ve Control Center hero alanı eklendi; manuel ekran testi bekliyor
+- [~] KPI ve performans kartları demo verileriyle eklendi; gerçek veri entegrasyonu backend gerektirir
+- [~] Dönem seçimi ve mini performans görselleştirmeleri eklendi; gelir/gider karşılaştırmalı gerçek grafikler sonraki iterasyonda
+- [~] Öncelikli proje listesi, arama ve hızlı işlemler eklendi; kritik uyarı akışı sonraki iterasyonda
+- [~] Son hareketler özeti demo kayıtlarıyla eklendi; merkezi aktivite modülü ayrı ekranda
+- [~] Dönem seçimi arayüzü eklendi; seçime göre KPI değerleri henüz dinamik hesaplanmıyor
+- [~] Responsive kırılımlar ve reduced-motion stilleri eklendi; gerçek cihaz manuel kontrolü bekliyor
 
 ## 2. Müşteri Yönetimi
 - [~] Müşteri listesi, arama, durum/segment filtreleri, sıralama ve sayfalama eklendi; test bekliyor
@@ -122,8 +122,8 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [ ] Modüller arası ilişkiler tutarlı (müşteri / proje / teklif / destek)
 - [ ] Mobil, tablet ve masaüstü görünümleri kontrol edildi
 - [ ] Klavye erişilebilirliği ve reduced-motion davranışı kontrol edildi
-- [x] `npm run quality:check` başarılı (GitHub Actions, commit c2871db)
-- [x] `npm run build` başarılı (GitHub Actions, commit c2871db)
+- [x] `npm run quality:check` başarılı (GitHub Actions, commit 423ca58)
+- [x] `npm run build` başarılı (GitHub Actions, commit 423ca58)
 - [ ] Mümkün olan kritik kullanıcı akışları uçtan uca test edildi
 
 ## Teknik kapsam ve sınırlar
@@ -143,7 +143,7 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | 2026-12-20 | Faz 6.8 medya kütüphanesi; dosya seçimi, yerel görsel önizleme, klasör/tür filtreleri ve metadata paneli eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.9 bildirim ve aktivite merkezi; okundu durumu, deep link, filtre ve bildirim kural tercihleri eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.10 yönetici profili, ekip/rol matrisi, sistem tercihleri, güvenlik ayarları ve audit log arayüzü eklendi. | Uygulandı |
-| 2026-12-20 | GitHub Actions: npm install, quality:check ve production build başarılı (c2871db). | Başarılı |
+| 2026-12-20 | GitHub Actions: npm install, quality:check ve production build başarılı (423ca58; tüm 10 modülün statik regresyon kontrolleri dahil). | Başarılı |
 | 2026-12-20 | Cloudflare Pages branch preview dağıtımı başarılı. | Başarılı |
 
 ### Güncelleme kuralı
