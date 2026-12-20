@@ -264,6 +264,7 @@ function AdminOperations({type}){
  const scopedEvents=events.filter(e=>(e.customerId||'studio')===customerId)
  const scopedPlanNames=Object.keys(plans).filter(name=>(plans[name].customerId||projectCustomer[name]||'studio')===customerId)
  useEffect(()=>{if(!customerProjects.includes(project))setProject(customerProjects[0]||'')},[customerId])
+ useEffect(()=>{if(type==='timeline'&&project&&!plans[project])setPlans(current=>({...current,[project]:{customerId,progress:0,steps:[['Keşif ve analiz','Planlandı','','Kapsam ve gereksinimler netleştirilecek.',0],['Tasarım','Planlandı','','Arayüz ve deneyim tasarlanacak.',0],['Geliştirme','Planlandı','','Proje kapsamındaki geliştirmeler yapılacak.',0],['Test ve teslim','Planlandı','','Kontroller tamamlanıp teslim edilecek.',0]]}}))},[type,project,customerId,plans,setPlans])
  const changeCustomer=e=>{const next=e.target.value;setCustomerId(next);try{localStorage.setItem('cw_customer_id',next)}catch{}setToast('')}
  const submit=e=>{e.preventDefault();if(!title.trim()||!customerId)return
   if(taskMode){setTasks(a=>[{id:Date.now(),title:title.trim(),project,customerId,owner:owner.trim()||'Proje ekibi',date:new Date(date+'T12:00:00').toLocaleDateString('tr-TR',{day:'2-digit',month:'short'}),status:'todo',priority},...a]);setToast('Görev seçilen müşterinin portalına eklendi.')}
