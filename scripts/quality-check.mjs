@@ -96,3 +96,16 @@ assert.ok(phase6App.includes('Segment')&&phase6App.includes('Önceki')&&phase6Ap
 assert.ok(adminStyles.includes('.admin-customer-table')&&adminStyles.includes('@media(max-width:600px){.admin-customers'),'Customer management must have responsive table and mobile layouts')
 assert.ok(adminStyles.includes('admin-customer-profile-actions')&&adminStyles.includes('prefers-reduced-motion'),'Customer profile actions and reduced-motion support must be styled')
 console.log('Phase 6 dashboard and CRM regression guards passed.')
+
+
+// Phase 6 project management regression guards.
+const phase6ProjectApp=read('src/App.jsx')
+const phase6ProjectCss=read('src/admin-operations.css')
+assert.ok(phase6ProjectApp.includes('function AdminProjects()'),'Project management module must exist')
+assert.ok(phase6ProjectApp.includes("x==='projeler'?<AdminProjects/>"),'Admin projects route must render the project workspace')
+assert.ok(phase6ProjectApp.includes("useSharedAdminData('projects',projectSeed)"),'Project records must persist in the shared demo store')
+assert.ok(phase6ProjectApp.includes('syncCustomerProjects'),'Project create/edit/delete must maintain customer-project relationships')
+assert.ok(phase6ProjectApp.includes('function AdminOperations({type})'),'Task and timeline operations must remain available')
+assert.ok(phase6ProjectApp.includes('changeStatus=(p,next)=>setItems'),'Project status updates must be interactive')
+assert.ok(phase6ProjectCss.includes('.admin-project-board')&&phase6ProjectCss.includes('@media(max-width:600px){.admin-projects'),'Project board must support responsive horizontal mobile navigation')
+console.log('Phase 6 project management regression guards passed.')
