@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kizil-dev-testweb.pages.dev/sitemap.xml
