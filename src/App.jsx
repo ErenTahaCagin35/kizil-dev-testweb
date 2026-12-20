@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react'
 import {Routes,Route,Link,NavLink,Navigate,useNavigate,useLocation} from 'react-router-dom'
-import {ArrowUpRight,ArrowRight,ArrowUp,Menu,X,Code2,Sparkles,Workflow,ShieldCheck,Layers,Activity,ChevronDown,Check,Play,Plus,Minus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Command,Globe2,Zap,MonitorSmartphone,Database,Mail,Phone,MapPin,Clock,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Eye,EyeOff,ExternalLink,CheckCircle2,AlertCircle,PanelLeftClose} from 'lucide-react'
+import {ArrowUpRight,ArrowRight,ArrowUp,Menu,X,Code2,Sparkles,Workflow,ShieldCheck,Layers,Activity,ChevronDown,Check,Play,Plus,Minus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Command,Globe2,Zap,MonitorSmartphone,Database,Mail,Phone,MapPin,Clock,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,EyeOff,ExternalLink,CheckCircle2,AlertCircle,PanelLeftClose} from 'lucide-react'
 
 const HERO_PHRASES=['dijital sistemler.','akıllı deneyimler.','güçlü ürünler.']
 function useTypewriter(phrases){
