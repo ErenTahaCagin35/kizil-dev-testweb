@@ -46,14 +46,14 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [~] Proje arama ve durum filtreleri eklendi
 
 ## 4. Teklif ve Sipariş Yönetimi
-- [ ] Teklif oluşturma ve düzenleme
-- [ ] Teklif kalemleri, paketler ve fiyatlandırma
-- [ ] Taslak / gönderildi / kabul edildi / reddedildi durumları
-- [ ] Teklifin müşteriyle ilişkilendirilmesi
-- [ ] Tekliften siparişe ve projeye geçiş
-- [ ] Sözleşme ve sipariş takibi
-- [ ] Teklif geçmişi ve çıktı / önizleme deneyimi
-- [ ] Gelir, fatura ve ödeme durumları için operasyon görünümü (demo kapsamı)
+- [~] Teklif oluşturma ve düzenleme formu eklendi; test bekliyor
+- [~] Çoklu teklif kalemi, adet ve birim fiyat hesaplaması eklendi
+- [~] Taslak / gönderildi / kabul edildi / reddedildi / süresi doldu durumları eklendi
+- [~] Teklifler ortak müşteri deposuna bağlandı
+- [~] Kabul edilen tekliften sipariş ve proje oluşturma akışı eklendi
+- [~] Sipariş kayıt listesi ve teklif bağlantısı eklendi; sözleşme yönetimi sonraki iterasyonda
+- [~] Teklif detay ve kalem önizlemesi eklendi; PDF çıktısı sonraki iterasyonda
+- [~] Kabul edilen teklif tutarı ve sipariş durumu operasyon görünümü eklendi (demo)
 
 ## 5. Destek Talepleri Yönetimi
 - [ ] Destek talepleri listesi
@@ -136,6 +136,7 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | 2026-12-20 | Faz 6.1 dashboard geliştirildi; Cloudflare preview derlemesi başarıyla tamamlandı. | Önizleme başarılı |
 | 2026-12-20 | Faz 6.2 müşteri yönetimi arayüzü, arama/filtreleme, profil, düzenleme ve arşivleme eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.3 proje panosu, liste görünümü, müşteri bağlantısı, durum/ilerleme ve teslim tarihi yönetimi eklendi. | Devam ediyor |
+| 2026-12-20 | Faz 6.4 teklif kalemleri/fiyatlandırma, durum takibi, siparişe ve projeye dönüştürme akışı eklendi. | Devam ediyor |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
