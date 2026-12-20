@@ -92,13 +92,13 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [~] Silme onayı eklendi; kullanımda olan dosya kontrolü sonraki iterasyonda
 
 ## 9. Bildirim ve Aktivite Merkezi
-- [ ] Merkezi bildirim ekranı
-- [ ] Okundu / okunmadı durumları
-- [ ] Proje, teklif ve destek olayları için bildirimler
-- [ ] Sistem ve yönetici aktivite akışı
-- [ ] Otomatik iş akışı / kural arayüzleri
-- [ ] Bildirim tercihleri ve uyarı ayarları
-- [ ] İlgili kayda bildirimden doğrudan geçiş
+- [~] Merkezi bildirim ekranı ve okunmamış sayaçları eklendi
+- [~] Okundu/okunmadı durumları ve tümünü okundu işaretleme eklendi
+- [~] Müşteri, proje, teklif ve destek olayları için demo bildirimleri eklendi
+- [~] Sistem ve yönetici aktivite akışı görünümü eklendi
+- [~] Bildirim kuralı tercih arayüzleri eklendi; gerçek otomasyon tetikleyicileri backend gerektirir
+- [~] Bildirim tercihleri ve uyarı ayarları yerel demo depoya kaydediliyor
+- [~] Bildirimlerden ilgili yönetim kayıtlarına doğrudan geçiş eklendi
 
 ## 10. Yönetici Profili ve Sistem Tercihleri
 - [ ] Yönetici profil bilgilerini görüntüleme ve düzenleme
@@ -141,6 +141,7 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | 2026-12-20 | Faz 6.6 hizmet ve ürün kataloğu; CRUD, kategori/etiket, fiyat, özellik ve yayın durumu arayüzleri eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.7 içerik stüdyosu; yazı düzenleme, yayın durumu, zamanlama, SEO alanları ve önizleme eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.8 medya kütüphanesi; dosya seçimi, yerel görsel önizleme, klasör/tür filtreleri ve metadata paneli eklendi. | Devam ediyor |
+| 2026-12-20 | Faz 6.9 bildirim ve aktivite merkezi; okundu durumu, deep link, filtre ve bildirim kural tercihleri eklendi. | Devam ediyor |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
