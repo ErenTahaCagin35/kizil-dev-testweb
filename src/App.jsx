@@ -203,6 +203,18 @@ const mediaSeed=[{id:'media-01',name:'kizil-dev-logo.png',type:'image/png',size:
 const postSeed=[{id:'post-01',title:'Dijital dönüşümde doğru başlangıç',slug:'dijital-donusumde-dogru-baslangic',excerpt:'İşletmeler için sürdürülebilir dijital dönüşümün temel adımları.',content:'Dijital dönüşüm, yalnızca yeni bir teknoloji satın almak değildir.\n\nÖnce gerçek ihtiyacı tanımlamak, sonra doğru süreçleri ve deneyimi tasarlamak gerekir.',category:'Strateji',tags:['Dijital dönüşüm','İş stratejisi'],status:'Yayında',seoTitle:'Dijital dönüşümde doğru başlangıç | kızıl.dev',seoDescription:'İşletmeler için dijital dönüşüm yol haritası ve doğru başlangıç adımları.',updatedAt:'2026-12-18'},{id:'post-02',title:'Yapay zekâ ve iş süreçleri',slug:'yapay-zeka-ve-is-surecleri',excerpt:'Yapay zekâyı günlük operasyonlara anlamlı şekilde entegre etmek.',content:'Yapay zekâ, doğru veri ve net iş hedefleriyle birleştiğinde güçlü bir yardımcıya dönüşür.',category:'Yapay Zekâ',tags:['AI','Otomasyon'],status:'Taslak',seoTitle:'',seoDescription:'',updatedAt:'2026-12-19'}]
 const catalogSeed=[{id:'svc-web',type:'Hizmet',name:'Web tasarım ve geliştirme',category:'Yazılım',price:35000,status:'Yayında',tags:['React','UX/UI'],features:['Kurumsal web sitesi','Responsive arayüz','Temel SEO']},{id:'svc-ai',type:'Hizmet',name:'Yapay zekâ ve otomasyon',category:'AI & Otomasyon',price:28000,status:'Yayında',tags:['AI','Workflow'],features:['Süreç analizi','AI asistanı','Otomasyon akışları']},{id:'prd-sahalink',type:'Ürün',name:'SahaLink',category:'SaaS',price:0,status:'Taslak',tags:['Saha operasyonu','SaaS'],features:['Görev yönetimi','Servis takibi','SahaLink Intelligence']}]
 const offerSeed=[{id:'offer-2026-018',number:'TKL-2026-018',customerId:'nova',title:'Kurumsal web deneyimi',status:'Gönderildi',validUntil:'2027-01-05',createdAt:'2026-12-18',items:[{name:'UX/UI tasarım',qty:1,unitPrice:18000},{name:'Web geliştirme',qty:1,unitPrice:42000}],notes:'Kapsam ve teslimat planı teklif dokümanında belirtilmiştir.'},{id:'offer-2026-016',number:'TKL-2026-016',customerId:'atlas',title:'Operasyon otomasyonu',status:'Kabul edildi',validUntil:'2027-01-10',createdAt:'2026-12-16',items:[{name:'Süreç analizi',qty:1,unitPrice:12000},{name:'Otomasyon kurulumu',qty:1,unitPrice:28000}],notes:'İlk faz kapsamı.'},{id:'offer-2026-014',number:'TKL-2026-014',customerId:'mavi',title:'Lojistik operasyon portalı',status:'Taslak',validUntil:'2027-01-15',createdAt:'2026-12-14',items:[{name:'Portal tasarımı ve geliştirme',qty:1,unitPrice:65000}],notes:''}]
+function addAdminNotification(ruleKey,category,title,detail,link){
+ try{
+  const defaults={newCustomer:true,projectUpdates:true,supportTickets:true,offerChanges:true}
+  const storedRules=JSON.parse(localStorage.getItem('cw_notificationRules')||'null')
+  const rules=storedRules&&typeof storedRules==='object'?{...defaults,...storedRules}:defaults
+  if(rules[ruleKey]===false)return
+  const stored=JSON.parse(localStorage.getItem('cw_notifications')||'null')
+  const notifications=Array.isArray(stored)?stored:notificationSeed
+  const record={id:'ntf-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,detail,category,createdAt:'Şimdi',read:false,link}
+  localStorage.setItem('cw_notifications',JSON.stringify([record,...notifications].slice(0,100)))
+ }catch{}
+}
 function AdminOperations({type}){
  const routeLocation=useLocation()
  const [customers]=useSharedAdminData('customers',customerSeed)
@@ -493,7 +505,7 @@ function AdminOffers(){
   else{const id='offer-'+Date.now();setOffers(list=>[{...record,id,number:'TKL-'+new Date().getFullYear()+'-'+String(list.length+19).padStart(3,'0'),createdAt:new Date().toISOString().slice(0,10)},...list]);setToast('Teklif taslağı oluşturuldu.')}
   setEditor(false);setError('')
  }
- const updateStatus=(o,next)=>{setOffers(list=>list.map(x=>x.id===o.id?{...x,status:next}:x));setSelected(current=>current?.id===o.id?{...current,status:next}:current);setToast('Teklif durumu güncellendi.')}
+ const updateStatus=(o,next)=>{setOffers(list=>list.map(x=>x.id===o.id?{...x,status:next}:x));setSelected(current=>current?.id===o.id?{...current,status:next}:current);addAdminNotification('offerChanges','Teklif','Teklif durumu güncellendi',o.number+' · '+next,'/admin/teklifler');setToast('Teklif durumu güncellendi.')}
  const convertToOrder=o=>{
   if(o.status!=='Kabul edildi')return
   if(orders.some(x=>x.offerId===o.id)){setToast('Bu teklif daha önce siparişe dönüştürülmüş.');return}
@@ -577,7 +589,7 @@ function AdminProjects(){
   const customer=customers.find(c=>c.id===draft.customerId)
   const record={...draft,name:draft.name.trim(),client:customer.name,progress:Math.max(0,Math.min(100,Number(draft.progress)||0))}
   if(selected){setItems(list=>list.map(p=>p.id===selected.id?{...p,...record}:p));syncCustomerProjects(selected.customerId,draft.customerId,selected.name);if(selected.name!==record.name){setCustomers(list=>list.map(c=>({...c,projects:(c.projects||[]).map(x=>x===selected.name&&c.id===draft.customerId?record.name:x)})))}logProjectActivity(selected.id,'Proje bilgileri güncellendi',record.name);setToast('Proje bilgileri güncellendi.')}
-  else{const id='project-'+Date.now();setItems(list=>[{...record,id},...list]);syncCustomerProjects(null,draft.customerId,record.name);logProjectActivity(id,'Yeni proje oluşturuldu',record.name);setToast('Yeni proje oluşturuldu.')}
+  else{const id='project-'+Date.now();setItems(list=>[{...record,id},...list]);syncCustomerProjects(null,draft.customerId,record.name);logProjectActivity(id,'Yeni proje oluşturuldu',record.name);addAdminNotification('projectUpdates','Proje','Yeni proje oluşturuldu',record.name,'/admin/projeler');setToast('Yeni proje oluşturuldu.')}
   setEditor(false);setError('')
  }
  const removeProject=()=>{
@@ -587,7 +599,7 @@ function AdminProjects(){
   logProjectActivity(confirm.id,'Proje kaydı silindi',confirm.name)
   setConfirm(null);setToast('Proje kaydı silindi.')
  }
- const changeStatus=(p,next)=>{setItems(list=>list.map(x=>x.id===p.id?{...x,status:next}:x));if(p.status!==next)logProjectActivity(p.id,'Proje durumu güncellendi',p.name+' · '+next)}
+ const changeStatus=(p,next)=>{setItems(list=>list.map(x=>x.id===p.id?{...x,status:next}:x));if(p.status!==next){logProjectActivity(p.id,'Proje durumu güncellendi',p.name+' · '+next);addAdminNotification('projectUpdates','Proje','Proje durumu güncellendi',p.name+' · '+next,'/admin/projeler')}}
  const formatDate=value=>{if(!value)return 'Tarih yok';const d=new Date(value);return Number.isNaN(d.getTime())?value:d.toLocaleDateString('tr-TR',{day:'2-digit',month:'short',year:'numeric'})}
  return <div className="admin-projects">
   <div className="page-title-row"><div><span className="eyebrow"><i/> DELIVERY / PROJECT CONTROL</span><h1>Proje yönetimi</h1><p>Projeleri, ekip sorumluluklarını, teslim tarihlerini ve ilerlemeyi tek panoda yönetin.</p></div><Button onClick={openCreate}><Plus size={16}/> Proje oluştur</Button></div>
@@ -637,7 +649,7 @@ function AdminCustomers(){
   if(!draft.name.trim()||!draft.email.trim()){setError('Firma adı ve e-posta alanları zorunludur.');return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())){setError('Geçerli bir e-posta adresi girin.');return}
   if(selected){setCustomers(list=>list.map(c=>c.id===selected.id?{...c,...draft,name:draft.name.trim(),email:draft.email.trim()}:c));setToast('Müşteri bilgileri güncellendi.')}
-  else{const id='customer-'+Date.now();setCustomers(list=>[{...draft,id,name:draft.name.trim(),email:draft.email.trim(),createdAt:new Date().toISOString().slice(0,10),projects:[]},...list]);setToast('Yeni müşteri kaydı oluşturuldu.');setPage(1)}
+  else{const id='customer-'+Date.now();setCustomers(list=>[{...draft,id,name:draft.name.trim(),email:draft.email.trim(),createdAt:new Date().toISOString().slice(0,10),projects:[]},...list]);addAdminNotification('newCustomer','Müşteri','Yeni müşteri kaydı oluşturuldu',draft.name.trim(),'/admin/musteriler');setToast('Yeni müşteri kaydı oluşturuldu.');setPage(1)}
   setEditor(false);setError('')
  }
  const archiveCustomer=()=>{
@@ -709,7 +721,7 @@ function AdminSupport(){
   const customer=customers.find(c=>c.id===draft.customerId)
   const id='TK-'+String(Date.now()).slice(-5)
   const ticket={id,title:draft.title.trim(),customerId:draft.customerId,project:customer?.projects?.[0]||'',priority:draft.priority,status:'Yanıt bekliyor',created:'Bugün',assignee:draft.assignee,messages:[{from:'customer',name:customer?.name||'Müşteri',time:'Şimdi',text:draft.message.trim()}]}
-  setTickets(a=>[ticket,...a]);setActive(id);setCustomerId('all');setStatusFilter('Tümü');setPriorityFilter('Tümü');setQuery('');setCreating(false);setError('');setDraft({title:'',customerId:customers[0]?.id||'studio',priority:'Normal',assignee:'Destek ekibi',message:''})
+  setTickets(a=>[ticket,...a]);addAdminNotification('supportTickets','Destek','Yeni destek talebi oluşturuldu',ticket.id+' · '+ticket.title,'/admin/talepler');setActive(id);setCustomerId('all');setStatusFilter('Tümü');setPriorityFilter('Tümü');setQuery('');setCreating(false);setError('');setDraft({title:'',customerId:customers[0]?.id||'studio',priority:'Normal',assignee:'Destek ekibi',message:''})
  }
  return <div className="admin-support-page">
   <div className="page-title-row"><div><span className="eyebrow"><i/> SUPPORT / SERVICE DESK</span><h1>Destek merkezi</h1><p>Müşteri taleplerini sınıflandırın, sorumlu atayın ve görüşmeleri tek merkezden yönetin.</p></div><Button onClick={()=>{setCreating(true);setError('')}}><Plus size={16}/> Talep oluştur</Button></div>
