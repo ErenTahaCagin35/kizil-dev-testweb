@@ -349,3 +349,13 @@ assert.ok(activityCenter.includes("'Sipariş'")&&activityCenter.includes("'Tekli
 assert.ok(activityCenter.includes('disabled={unread===0}'),'Mark-all-read action must be disabled when no unread notifications remain')
 assert.ok(activityCenterCss.includes('.admin-activity-feed-controls'),'Activity feed controls must have responsive styling')
 console.log('Phase 6.17 activity center regression guards passed.')
+
+
+// Phase 6.18 cross-record commercial integrity regression guards.
+const commercialApp=read('src/App.jsx')
+const offerEditor=commercialApp.split('const saveOffer=e=>{')[1].split('const updateStatus=')[0]
+assert.ok(offerEditor.includes('const linkedOrder=orders.find(order=>order.offerId===selected.id)')&&offerEditor.includes('const linkedProject=projectsData.find(project=>project.offerId===selected.id)'),'Offer editing must resolve linked orders and projects by source offer')
+assert.ok(offerEditor.includes('draft.customerId!==selected.customerId')&&offerEditor.includes('Müşteri bağlantısını değiştirmek için önce ilişkili kayıtları ayrı bir işlemle taşıyın.'),'Converted offers must not silently change their customer relationship')
+assert.ok(offerEditor.includes('title:record.title,total:total(record)')&&offerEditor.includes('name:record.title,client:linkedCustomer.name'),'Offer title and total changes must synchronize linked order and project records')
+assert.ok(offerEditor.includes('customer.projects')&&offerEditor.includes('Teklif bağlantıları eşitlendi'),'Linked project names must update the customer relationship list and audit feed')
+console.log('Phase 6.18 commercial relationship integrity regression guards passed.')

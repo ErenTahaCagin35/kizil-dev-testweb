@@ -210,3 +210,12 @@ Her çalışma oturumu sonunda:
 | 2026-12-21 | Faz 6.16 kalite kontrolünde kullanım filtresinin uygulanışını doğrulayan regresyon ifadesi gerçek koşulla eşleştirildi; ilk çalıştırmada yalnızca test beklentisi hatalıydı, uygulama mantığı değil. | Düzeltme commit'i CI doğrulamasında |
 
 | 2026-12-21 | Faz 6.17: Aktivite akışına başlık, detay, aktör ve kategori alanlarında arama; kategori filtresi ve boş sonuç durumu eklendi. Bildirim filtresine sipariş kategorisi eklendi; okunmamış bildirim yokken toplu okundu işlemi devre dışı. | CI doğrulaması bekleniyor |
+
+
+## Faz 6.18 — Ticari kayıt bağlantı bütünlüğü
+- [x] Siparişe/projeye dönüştürülmüş teklifin müşteri bağlantısı, ilişkili kayıtlar ayrı bir taşıma akışı olmadan sessizce değiştirilemeyecek şekilde korundu.
+- [x] Bağlı teklif düzenlendiğinde sipariş başlığı ve toplam tutarı güncelleniyor.
+- [x] Bağlı teklif başlığı değiştiğinde proje adı, müşteri etiketi ve müşterinin proje listesi eşitleniyor.
+- [x] Bağlantılı teklif düzenlemeleri ilişkilendirilmiş kimliklerle aktivite akışına kaydediliyor.
+- [ ] Otomatik regresyon, bağımlılık denetimi ve production build sonucu bekleniyor.
+- [ ] Manuel tarayıcı/cihaz E2E doğrulaması yapılmadı; frontend demo verileri tarayıcı yerel depolamasında tutulur.

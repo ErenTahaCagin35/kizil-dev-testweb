@@ -532,7 +532,19 @@ function AdminOffers(){
   if(linkedCustomer.status==='Arşivlendi'&&(!selected||selected.customerId!==draft.customerId)){setError('Arşivlenmiş müşteriye yeni teklif bağlanamaz. Önce müşteriyi yeniden aktifleştirin.');return}
   if(!draft.items.length||draft.items.some(x=>!x.name.trim()||Number(x.qty)<1||Number(x.unitPrice)<0)){setError('Her teklif kalemi için açıklama, adet ve geçerli tutar girin.');return}
   const record={...draft,title:draft.title.trim(),items:draft.items.map(x=>({...x,qty:Number(x.qty),unitPrice:Number(x.unitPrice)})),updatedAt:new Date().toISOString()}
-  if(selected){setOffers(list=>list.map(o=>o.id===selected.id?{...o,...record}:o));setToast('Teklif güncellendi.')}
+  if(selected){
+   const linkedOrder=orders.find(order=>order.offerId===selected.id)
+   const linkedProject=projectsData.find(project=>project.offerId===selected.id)
+   if((linkedOrder||linkedProject)&&draft.customerId!==selected.customerId){setError('Bu teklif siparişe veya projeye bağlanmış. Müşteri bağlantısını değiştirmek için önce ilişkili kayıtları ayrı bir işlemle taşıyın.');return}
+   setOffers(list=>list.map(o=>o.id===selected.id?{...o,...record}:o))
+   if(linkedOrder)setOrders(list=>list.map(order=>order.id===linkedOrder.id?{...order,title:record.title,total:total(record)}:order))
+   if(linkedProject){
+    setProjects(list=>list.map(project=>project.id===linkedProject.id?{...project,name:record.title,client:linkedCustomer.name}:project))
+    if(selected.title!==record.title)setCustomers(list=>list.map(customer=>customer.id===selected.customerId?{...customer,projects:[...new Set((customer.projects||[]).filter(name=>name!==selected.title).concat(record.title))]}:customer))
+   }
+   if(linkedOrder||linkedProject)setActivity(list=>[{id:'act-offer-sync-'+selected.id+'-'+Date.now(),title:'Teklif bağlantıları eşitlendi',detail:record.title+' · '+(linkedOrder?'Sipariş tutarı ve başlığı':'')+(linkedOrder&&linkedProject?' · ':'')+(linkedProject?'Proje adı ve müşteri etiketi':''),actor:'Yönetim',createdAt:'Şimdi',category:'Teklif',customerId:selected.customerId,offerId:selected.id,orderId:linkedOrder?.id,projectId:linkedProject?.id},...list].slice(0,100))
+   setToast(linkedOrder||linkedProject?'Teklif güncellendi; ilişkili sipariş ve proje bilgileri eşitlendi.':'Teklif güncellendi.')
+  }
   else{const id='offer-'+Date.now();setOffers(list=>[{...record,id,number:'TKL-'+new Date().getFullYear()+'-'+String(list.length+19).padStart(3,'0'),createdAt:new Date().toISOString().slice(0,10)},...list]);setToast('Teklif taslağı oluşturuldu.')}
   setEditor(false);setError('')
  }
