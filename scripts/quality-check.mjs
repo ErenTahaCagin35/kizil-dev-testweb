@@ -316,3 +316,10 @@ assert.ok(offerEditor.includes("catalog.filter(x=>x.status==='Yayında')"),'Only
 assert.ok(offerEditor.includes("packageName:packageName||''")&&offerEditor.includes('unitPrice:pack?Number(pack.price)'),'Selected package name and price must be stored in the quote line')
 assert.ok(quoteCatalogCss.includes('.admin-offer-item-catalog'),'Catalog selectors must have responsive styling')
 console.log('Phase 6.14 catalog-to-quote workflow regression guards passed.')
+
+const editorialApp=read('src/App.jsx')
+const editorialEditor=editorialApp.split('function AdminContentStudio(){')[1].split('function AdminCatalog(){')[0]
+assert.ok(editorialEditor.includes('posts.some(post=>post.slug===normalizedSlug&&post.id!==selected?.id)'),'Content editor must prevent duplicate slugs while allowing the current record')
+assert.ok(editorialEditor.includes('new Date(draft.scheduleAt).getTime()<=Date.now()'),'Scheduled content must require a future publication date')
+assert.ok(editorialEditor.includes('slug:normalizedSlug'),'Saved content must persist its normalized URL slug')
+console.log('Phase 6.15 editorial slug and scheduling regression guards passed.')

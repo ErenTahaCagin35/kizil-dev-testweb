@@ -419,7 +419,11 @@ function AdminContentStudio(){
   e.preventDefault()
   if(!draft.title.trim()||!draft.content.trim()){setError('Başlık ve içerik alanları zorunludur.');return}
   if(draft.status==='Zamanlandı'&&!draft.scheduleAt){setError('Zamanlanmış yayın için tarih ve saat seçin.');return}
-  const record={...draft,title:draft.title.trim(),slug:draft.slug.trim()||slugify(draft.title),tags:draft.tags.split(',').map(x=>x.trim()).filter(Boolean),updatedAt:new Date().toISOString()}
+  const normalizedSlug=slugify(draft.slug.trim()||draft.title)
+  if(!normalizedSlug){setError('Geçerli bir içerik bağlantısı oluşturulamadı.');return}
+  if(posts.some(post=>post.slug===normalizedSlug&&post.id!==selected?.id)){setError('Bu bağlantı adresi başka bir içerikte kullanılıyor. Farklı bir slug girin.');return}
+  if(draft.status==='Zamanlandı'&&new Date(draft.scheduleAt).getTime()<=Date.now()){setError('Zamanlanmış yayın tarihi gelecekte olmalıdır.');return}
+  const record={...draft,title:draft.title.trim(),slug:normalizedSlug,tags:draft.tags.split(',').map(x=>x.trim()).filter(Boolean),updatedAt:new Date().toISOString()}
   if(selected){setPosts(list=>list.map(p=>p.id===selected.id?{...p,...record}:p));setToast('İçerik güncellendi.')}
   else{setPosts(list=>[{...record,id:'post-'+Date.now()},...list]);setToast('Yeni içerik taslağı oluşturuldu.')}
   setEditor(false);setError('')
