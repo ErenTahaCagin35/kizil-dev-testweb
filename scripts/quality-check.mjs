@@ -1,6 +1,8 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const read=path=>fs.readFileSync(path,'utf8')
+const dependencyMeta=JSON.parse(read('package.json'))
+assert.ok(dependencyMeta.dependencies['react-router-dom'].startsWith('^7.18.'),'React Router must remain on the patched 7.18 line')
 const app=read('src/App.jsx')
 const portal=read('src/CustomerWorkspace.jsx')
 const styles=read('src/styles.css')
@@ -80,3 +82,280 @@ const deploymentHeaders=read('public/_headers');
 assert.ok(deploymentHeaders.includes('Cache-Control: no-cache'),'HTML and fallback responses must revalidate after deployment');
 assert.ok(deploymentHeaders.includes('/assets/*')&&deploymentHeaders.includes('immutable'),'Hashed build assets must use immutable caching');
 console.log('Global route loading and Cloudflare cache/MIME regression guards passed.');
+
+
+// Phase 6 customer management regression guards.
+const phase6App=read('src/App.jsx')
+const adminStyles=read('src/admin-operations.css')
+assert.ok(phase6App.includes('function AdminDashboard()'),'Admin Control Center dashboard must be registered')
+assert.ok(phase6App.includes("useSharedAdminData('customers',customerSeed)")&&phase6App.includes("useSharedAdminData('projects',projectSeed)")&&phase6App.includes("useSharedAdminData('support',[{id:'TK-1042'"),'Dashboard KPIs must read shared customer, project and support records')
+assert.ok(phase6App.includes("useSharedAdminData('activity',activitySeed)")&&phase6App.includes('const activity=activities.slice(0,5).map'),'Dashboard recent activity must read the shared activity feed')
+assert.ok(phase6App.includes('const activeProjects=projects.filter')&&phase6App.includes('const openTickets=tickets.filter'),'Dashboard active project and open ticket counts must be derived from records')
+assert.ok(phase6App.includes('const tasks=activeProjects.map')&&phase6App.includes('p.dueDate||p.date'),'Dashboard project list must reflect current project records and due dates')
+assert.ok(phase6App.includes("new Date().toLocaleDateString('tr-TR'"),'Dashboard hero date must not be hard-coded')
+assert.ok(phase6App.includes("value:period==='7'?'₺48.200':period==='90'?'₺512.800':'₺184.500'")&&phase6App.includes("bars:period==='7'"),'Dashboard period selection must update demo revenue and trend data')
+assert.ok(phase6App.includes('function AdminCustomers()'),'Admin customer management module must exist')
+assert.ok(phase6App.includes("x==='musteriler'?<AdminCustomers/>"),'Admin customer route must render the CRM module')
+assert.ok(phase6App.includes("useSharedAdminData('customers',customerSeed')") || phase6App.includes("useSharedAdminData('customers',customerSeed)"),'Customer records must use shared demo persistence')
+assert.ok(phase6App.includes('setCustomers(list=>list.map(c=>c.id===selected.id'),'Customer edit must update the selected record')
+assert.ok(phase6App.includes("status:'Arşivlendi'"),'Customer archive action must preserve the record')
+assert.ok(phase6App.includes('aria-label="Müşteri ara"'),'Customer search must be accessible')
+assert.ok(phase6App.includes('Segment')&&phase6App.includes('Önceki')&&phase6App.includes('Sonraki'),'Customer segmentation and pagination must be available')
+assert.ok(adminStyles.includes('.admin-customer-table')&&adminStyles.includes('@media(max-width:600px){.admin-customers'),'Customer management must have responsive table and mobile layouts')
+assert.ok(adminStyles.includes('admin-customer-profile-actions')&&adminStyles.includes('prefers-reduced-motion'),'Customer profile actions and reduced-motion support must be styled')
+console.log('Phase 6 dashboard and CRM regression guards passed.')
+
+
+// Phase 6 project management regression guards.
+const phase6ProjectApp=read('src/App.jsx')
+const phase6ProjectCss=read('src/admin-operations.css')
+assert.ok(phase6ProjectApp.includes('function AdminProjects()'),'Project management module must exist')
+assert.ok(phase6ProjectApp.includes("x==='projeler'?<AdminProjects/>"),'Admin projects route must render the project workspace')
+assert.ok(phase6ProjectApp.includes("useSharedAdminData('projects',projectSeed)"),'Project records must persist in the shared demo store')
+assert.ok(phase6ProjectApp.includes('syncCustomerProjects'),'Project create/edit must maintain customer-project relationships')
+assert.ok(phase6ProjectApp.includes("status:'Arşivlendi',archivedAt:new Date().toISOString()")&&phase6ProjectApp.includes('Proje arşivlendi. Dosyalar, müşteri bağlantısı ve aktivite geçmişi korundu.'),'Project removal must archive reversibly and preserve linked records')
+assert.ok(phase6ProjectApp.includes("status==='Tümü'?p.status!=='Arşivlendi':p.status===status")&&phase6ProjectApp.includes("{name:'Arşivlendi',tone:'archived'}"),'Archived projects must be hidden by default and available through a dedicated filter')
+assert.ok(phase6ProjectApp.includes('const activeProjects=items.filter(p=>p.status!==\'Arşivlendi\')'),'Archived projects must not distort active portfolio metrics')
+assert.ok(phase6ProjectCss.includes('.admin-project-lane-dot.archived'),'Archived project status must have a visual indicator')
+assert.ok(phase6ProjectApp.includes('function AdminOperations({type})'),'Task and timeline operations must remain available')
+assert.ok(phase6ProjectApp.includes("if(type==='timeline'&&project&&!plans[project])"),'New projects must receive a starter timeline when opened')
+assert.ok(phase6ProjectApp.includes('const changeStatus=(p,next)=>{setItems'),'Project status updates must be interactive')
+assert.ok(phase6ProjectCss.includes('.admin-project-board')&&phase6ProjectCss.includes('@media(max-width:600px){.admin-projects'),'Project board must support responsive horizontal mobile navigation')
+assert.ok(phase6ProjectApp.includes("useSharedAdminData('media',mediaSeed)")&&phase6ProjectApp.includes("useSharedAdminData('activity',activitySeed)"),'Project detail must share the media and activity stores')
+assert.ok(phase6ProjectApp.includes('const logProjectActivity=')&&phase6ProjectApp.includes('projectId:detail.id')&&phase6ProjectApp.includes('Proje dosyaları ve aktivite geçmişi'),'Projects must expose linked files and project-scoped activity history')
+assert.ok(phase6ProjectCss.includes('.admin-project-files')&&phase6ProjectCss.includes('.admin-project-history')&&phase6ProjectCss.includes('@media(max-width:600px){.admin-project-detail-actions'),'Project detail files and activity must have responsive styles')
+console.log('Phase 6 project management regression guards passed.')
+
+
+// Phase 6 offer and order workflow regression guards.
+const phase6OfferApp=read('src/App.jsx')
+const phase6OfferCss=read('src/admin-operations.css')
+assert.ok(phase6OfferApp.includes('function AdminOffers()'),'Offers and orders management module must exist')
+assert.ok(phase6OfferApp.includes("x==='teklifler'?<AdminOffers/>"),'Offers route must render the commercial workspace')
+assert.ok(phase6OfferApp.includes("useSharedAdminData('offers',offerSeed)"),'Offers must persist in the shared demo store')
+assert.ok(phase6OfferApp.includes("useSharedAdminData('orders',[])"),'Orders must persist in the shared demo store')
+assert.ok(phase6OfferApp.includes('convertToOrder=')&&phase6OfferApp.includes('convertToProject='),'Accepted offers must convert to orders and projects')
+assert.ok(phase6OfferApp.includes("const [projectsData,setProjects]=useSharedAdminData('projects',projectSeed)")&&phase6OfferApp.includes("const projectId='project-offer-'+o.id")&&phase6OfferApp.includes('setProjects(list=>list.some(p=>p.offerId===o.id)?list:[project,...list])'),'Accepted offer conversion must update the declared shared projects setter')
+assert.ok(phase6OfferApp.includes('p.offerId===o.id')&&phase6OfferApp.includes('offerId:o.id,orderId,name:o.title'),'Project conversion must be idempotent per accepted offer')
+assert.ok(phase6OfferApp.includes('projectsData.find(p=>p.offerId===o.id)')&&phase6OfferApp.includes('orderId:p.orderId||orderId'),'Project conversion must reuse only the project explicitly linked to the source offer')
+assert.ok(phase6OfferApp.includes('Teklif kalemleri')&&phase6OfferApp.includes('Birim fiyat'),'Offer editor must support line items and pricing')
+assert.ok(phase6OfferApp.includes('aria-label="Teklif ara"'),'Offer search must be accessible')
+assert.ok(phase6OfferCss.includes('.admin-offer-row')&&phase6OfferCss.includes('@media(max-width:600px){.admin-offers'),'Offers and orders UI must be responsive')
+console.log('Phase 6 offers and orders regression guards passed.')
+
+
+// Phase 6 support desk regression guards.
+const phase6SupportApp=read('src/App.jsx')
+const phase6SupportCss=read('src/admin-operations.css')
+assert.ok(phase6SupportApp.includes('function AdminSupport()'),'Admin support inbox must exist')
+assert.ok(phase6SupportApp.includes('const createTicket=e=>'),'Support desk must allow creating tickets')
+assert.ok(phase6SupportApp.includes('admin-support-assignment'),'Support tickets must expose assignee and priority controls')
+assert.ok(phase6SupportApp.includes('aria-label="Destek taleplerinde ara"'),'Support search must be accessible')
+assert.ok(phase6SupportApp.includes("useSharedAdminData('support',seed)"),'Support tickets must share demo records with the customer portal')
+assert.ok(phase6SupportCss.includes('.admin-support-stats')&&phase6SupportCss.includes('@media(max-width:600px){.admin-support-stats'),'Support desk must have responsive metrics and forms')
+console.log('Phase 6 support desk regression guards passed.')
+
+
+// Phase 6 service/product catalog regression guards.
+const phase6CatalogApp=read('src/App.jsx')
+const phase6CatalogCss=read('src/admin-operations.css')
+assert.ok(phase6CatalogApp.includes('function AdminCatalog()'),'Service and product catalog module must exist')
+assert.ok(phase6CatalogApp.includes("x==='hizmetler'?<AdminCatalog/>"),'Catalog route must render the catalog module')
+assert.ok(phase6CatalogApp.includes("useSharedAdminData('catalog',catalogSeed)"),'Catalog entries must persist in shared demo storage')
+assert.ok(phase6CatalogApp.includes('toggleVisibility=x=>setItems'),'Catalog publish visibility must be interactive')
+assert.ok(phase6CatalogApp.includes('admin-catalog-form-grid'),'Catalog create/edit form must be present')
+assert.ok(phase6CatalogCss.includes('.admin-catalog-grid')&&phase6CatalogCss.includes('@media(max-width:600px){.admin-catalog'),'Catalog must have a responsive card layout')
+console.log('Phase 6 service/product catalog regression guards passed.')
+
+
+// Phase 6 editorial content studio regression guards.
+const phase6ContentApp=read('src/App.jsx')
+const phase6ContentCss=read('src/admin-operations.css')
+assert.ok(phase6ContentApp.includes('function AdminContentStudio()'),'Editorial content studio must exist')
+assert.ok(phase6ContentApp.includes("x==='icerik'?<AdminContentStudio/>"),'Admin content route must render the editorial studio')
+assert.ok(phase6ContentApp.includes("useSharedAdminData('posts',postSeed)"),'Posts must persist in shared demo storage')
+assert.ok(phase6ContentApp.includes('SEO ayarları')&&phase6ContentApp.includes('Zamanlandı'),'Content editor must support SEO and scheduled status')
+assert.ok(phase6ContentApp.includes('setPreview(p)')&&phase6ContentApp.includes('addFormat='),'Content preview and formatting controls must be interactive')
+assert.ok(phase6ContentApp.includes("useSharedAdminData('media',mediaSeed)")&&phase6ContentApp.includes('setMediaPicker(true)')&&phase6ContentApp.includes('featuredMediaId'),'Content studio must select and preview media-library cover images')
+assert.ok(phase6ContentCss.includes('.admin-content-media-picker')&&phase6ContentCss.includes('@media(max-width:600px){.admin-content-media-picker'),'Content media picker must be responsive')
+assert.ok(phase6ContentCss.includes('.admin-content-preview')&&phase6ContentCss.includes('@media(max-width:600px){.admin-content-stats'),'Content editor and preview must be responsive')
+console.log('Phase 6 editorial content studio regression guards passed.')
+
+
+// Phase 6 media library regression guards.
+const phase6MediaApp=read('src/App.jsx')
+const phase6MediaCss=read('src/admin-operations.css')
+assert.ok(phase6MediaApp.includes('function AdminMediaLibrary()'),'Media library module must exist')
+assert.ok(phase6MediaApp.includes("x==='medya'?<AdminMediaLibrary/>"),'Admin media route must render the library')
+assert.ok(phase6MediaApp.includes("useSharedAdminData('media',mediaSeed)"),'Media metadata must persist in shared demo storage')
+assert.ok(phase6MediaApp.includes('reader.readAsDataURL(file)'),'Image upload must create a local preview')
+assert.ok(phase6MediaApp.includes('file.size>800*1024'),'Demo upload size must be bounded')
+assert.ok(phase6MediaCss.includes('.admin-media-grid')&&phase6MediaCss.includes('@media(max-width:600px){.admin-media-stats'),'Media library must have responsive grid and filters')
+assert.ok(phase6MediaApp.includes("useSharedAdminData('projects',projectSeed)")&&phase6MediaApp.includes("useSharedAdminData('posts',postSeed)")&&phase6MediaApp.includes('linkedProject||linkedPost'),'Media deletion must protect assets linked to projects and content')
+console.log('Phase 6 media library regression guards passed.')
+
+
+// Phase 6 notifications and activity center regression guards.
+const phase6ActivityApp=read('src/App.jsx')
+const phase6ActivityCss=read('src/admin-operations.css')
+assert.ok(phase6ActivityApp.includes('function AdminActivityCenter()'),'Activity center module must exist')
+assert.ok(phase6ActivityApp.includes("x==='aktivite-merkezi'?<AdminActivityCenter/>"),'Activity center route must render')
+assert.ok(phase6ActivityApp.includes("useSharedAdminData('notifications',notificationSeed)"),'Notifications must persist in shared demo storage')
+assert.ok(phase6ActivityApp.includes('const markAll=()=>setNotifications'),'Mark-all-read action must be available')
+assert.ok(phase6ActivityApp.includes("useSharedAdminData('notificationRules'"),'Notification preferences must persist in demo storage')
+assert.ok(phase6ActivityApp.includes('function addAdminNotification')&&phase6ActivityApp.includes('if(rules[ruleKey]!==false)'),'Notification rules must control locally generated events')
+assert.ok(phase6ActivityApp.includes("localStorage.setItem('cw_activity'")&&phase6ActivityApp.includes("ruleKey!=='projectUpdates'"),'Rule-aware notifications must also update the activity feed without duplicating project history')
+assert.ok(phase6ActivityApp.includes("addAdminNotification('newCustomer'")&&phase6ActivityApp.includes("addAdminNotification('projectUpdates'")&&phase6ActivityApp.includes("addAdminNotification('offerChanges'")&&phase6ActivityApp.includes("addAdminNotification('supportTickets'"),'Customer, project, offer and support workflows must emit rule-aware notifications')
+assert.ok(phase6ActivityCss.includes('.admin-notification-list')&&phase6ActivityCss.includes('@media(max-width:600px){.admin-activity-stats'),'Activity center must be responsive')
+console.log('Phase 6 notifications and activity center regression guards passed.')
+
+
+// Phase 6 admin settings regression guards.
+const phase6SettingsApp=read('src/App.jsx')
+const phase6SettingsCss=read('src/admin-operations.css')
+assert.ok(phase6SettingsApp.includes('function AdminSettingsCenter()'),'Admin settings center must exist')
+assert.ok(phase6SettingsApp.includes("x==='ayarlar'?<AdminSettingsCenter/>"),'Admin settings route must render the settings center')
+assert.ok(phase6SettingsApp.includes("useSharedAdminData('adminSettings',adminSettingsSeed)"),'Admin settings must persist in shared demo storage')
+assert.ok(phase6SettingsApp.includes('function togglePermission')||phase6SettingsApp.includes('const togglePermission='),'Role permissions must be interactive')
+assert.ok(phase6SettingsApp.includes('const addMember=e=>'),'Team management must support adding members')
+assert.ok(phase6SettingsApp.includes('audit:[{id:'),'Admin changes must append audit events')
+assert.ok(phase6SettingsCss.includes('.admin-permission-table')&&phase6SettingsCss.includes('@media(max-width:600px){.admin-settings-form'),'Settings, team and permission layouts must be responsive')
+console.log('Phase 6 admin settings regression guards passed.')
+
+
+// Phase 6 route registry and approved brand asset guards.
+const phase6Routes=read('src/App.jsx')
+const phase6RouteChecks=[
+  ["/admin/musteriler","Customer management navigation"],
+  ["/admin/projeler","Project management navigation"],
+  ["/admin/teklifler","Offers and orders navigation"],
+  ["/admin/talepler","Support navigation"],
+  ["/admin/hizmetler","Catalog navigation"],
+  ["/admin/icerik","Content studio navigation"],
+  ["/admin/medya","Media library navigation"],
+  ["/admin/aktivite-merkezi","Notifications and activity navigation"],
+  ["/admin/ayarlar","Admin settings navigation"]
+]
+for(const [route,label] of phase6RouteChecks)assert.ok(phase6Routes.includes(route),label+" must be reachable from admin navigation")
+for(const component of ["AdminDashboard","AdminCustomers","AdminProjects","AdminOffers","AdminSupport","AdminCatalog","AdminContentStudio","AdminMediaLibrary","AdminActivityCenter","AdminSettingsCenter"])assert.ok(phase6Routes.includes("function "+component+"("),component+" must be implemented")
+assert.ok(fs.existsSync('public/kizil-dev-logo.png'),'Approved kızıl.dev logo asset must exist in the public bundle')
+console.log('Phase 6 route registry, module presence and brand asset guards passed.')
+
+
+// Phase 6 cross-module relationship integrity regression guards.
+const relationshipApp=read('src/App.jsx')
+assert.ok(relationshipApp.includes("const availableCustomers=customers.filter(c=>c.status!=='Arşivlendi')"),'New operational records must use active customers only')
+assert.ok(relationshipApp.includes("Arşivlenmiş müşteriye yeni proje bağlanamaz."),'Projects must reject new links to archived customers')
+assert.ok(relationshipApp.includes("Arşivlenmiş müşteriye yeni teklif bağlanamaz."),'Offers must reject new links to archived customers')
+assert.ok(relationshipApp.includes("Arşivlenmiş müşteri için yeni destek talebi açılamaz."),'Support must reject new tickets for archived customers')
+assert.ok(relationshipApp.includes("setActivity(list=>[{id:'act-'+Date.now(),title:'Müşteri arşivlendi'")&&relationshipApp.includes("title:'Müşteri yeniden aktifleştirildi'"),'Customer archive and restore actions must be recorded in the shared activity feed')
+assert.ok(relationshipApp.includes("c.status!=='Arşivlendi'||c.id===draft.customerId"),'Existing records must retain their archived customer link while new associations are blocked')
+console.log('Phase 6 cross-module customer relationship regression guards passed.')
+
+
+// Phase 6 accepted-offer conversion and cross-record idempotency guards.
+const conversionApp=read('src/App.jsx')
+assert.ok(conversionApp.includes("const orderId='order-'+o.id"),'Orders must use a deterministic offer-linked identifier')
+assert.ok(conversionApp.includes("const projectId='project-offer-'+o.id"),'Projects created from offers must use a deterministic identifier')
+assert.ok(conversionApp.includes("list.some(x=>x.offerId===o.id)?list:[order,...list]"),'Order conversion must be idempotent inside the state updater')
+assert.ok(conversionApp.includes("list.some(p=>p.offerId===o.id)?list:[project,...list]"),'Project conversion must be idempotent inside the state updater')
+assert.ok(conversionApp.includes("offerId:o.id,orderId,name:o.title"),'Projects must retain both source offer and order references')
+assert.ok(conversionApp.includes("projectsData.find(p=>p.offerId===o.id)"),'Offer conversion must only reuse projects explicitly linked to that offer')
+assert.ok(conversionApp.includes("list.some(item=>item.id==='act-ntf-project-'+o.id)?list:"),'Offer conversion activity must be deduplicated by stable event ID')
+assert.ok(conversionApp.includes("projectsData.find(p=>p.customerId===customer.id&&p.status!=='Arşivlendi')?.name||''"),'New support tickets must link to an active customer project only')
+assert.ok(conversionApp.includes("if(!existingProject&&(!customer||customer.status==='Arşivlendi'))"),'Archived customers must not produce partial new project conversions')
+assert.ok(conversionApp.includes("function addAdminNotification(ruleKey,category,title,detail,link,eventId)")&&conversionApp.includes("if(!notifications.some(item=>item.id===record.id))"),'Stable notification IDs must prevent duplicate notifications')
+assert.ok(conversionApp.includes("if(!activities.some(item=>item.id===event.id))"),'Stable activity IDs must prevent duplicate activity events')
+assert.ok(conversionApp.includes("...new Set([...(c.projects||[]),o.title])"),'Customer project references must not duplicate on offer conversion')
+console.log('Phase 6 offer/order/project conversion regression guards passed.')
+
+
+// Phase 6.11 quote print and contract workflow regression guards.
+const commercialApp=read('src/App.jsx')
+const commercialCss=read('src/admin-operations.css')
+assert.ok(commercialApp.includes('admin-offer-printable')&&commercialApp.includes('window.print()'),'Offer details must provide a print/PDF export view')
+assert.ok(commercialApp.includes('admin-offer-print-footnote')&&commercialApp.includes('Resmî sözleşme veya tahsilat belgesi değildir'),'Printed demo offers must disclose their non-legal/demo scope')
+assert.ok(commercialApp.includes("const contractStates=['Hazırlanıyor','İmzaya gönderildi','İmzalandı','Gerekli değil']"),'Orders must expose a defined contract lifecycle')
+assert.ok(commercialApp.includes('updateContractStatus')&&commercialApp.includes('contractUpdatedAt'),'Contract status changes must persist and receive an update timestamp')
+assert.ok(commercialApp.includes('admin-order-contract')&&commercialApp.includes('Sözleşme durumu güncellendi'),'Contract updates must be visible in order management and activity history')
+assert.ok(commercialCss.includes('@media print')&&commercialCss.includes('.admin-offer-printable'),'Offer PDF print view must isolate and format the printable document')
+console.log('Phase 6.11 quote export and contract tracking regression guards passed.')
+
+
+// Phase 6.12 dashboard alerts and customer commercial-history guards.
+const operationsApp=read('src/App.jsx')
+const operationsCss=read('src/admin-operations.css')
+assert.ok(operationsApp.includes('const criticalAlerts=')&&operationsApp.includes('overdueProjects')&&operationsApp.includes('urgentTickets')&&operationsApp.includes('expiredOffers'),'Dashboard must derive overdue project, urgent support and expired offer alerts from shared records')
+assert.ok(operationsApp.includes('admin-home-alert-list')&&operationsApp.includes('ATTENTION REQUIRED'),'Dashboard must expose actionable priority alerts')
+assert.ok(operationsApp.includes("useSharedAdminData('offers',offerSeed)")&&operationsApp.includes("useSharedAdminData('orders',[])"),'Customer profile must read shared offers and orders')
+assert.ok(operationsApp.includes('Teklif geçmişi')&&operationsApp.includes('Sipariş ve sözleşmeler'),'Customer profile must show related commercial history')
+assert.ok(operationsCss.includes('.admin-home-alert-list')&&operationsCss.includes('.admin-customer-related-link'),'Dashboard alerts and customer relationship links must be styled')
+console.log('Phase 6.12 dashboard alerts and customer commercial-history regression guards passed.')
+
+
+// Dashboard alert data must be declared in the dashboard's own hook scope.
+const dashboardSource=read('src/App.jsx').split('function AdminDashboard(){')[1].split('function Dashboard(')[0]
+assert.ok(dashboardSource.includes("useSharedAdminData('offers',offerSeed)")&&dashboardSource.includes('const expiredOffers=offers.filter'),'Dashboard alert calculations must read the shared offer store in the dashboard scope')
+console.log('Phase 6.12 dashboard data-scope regression guard passed.')
+
+const packageCatalogApp=read('src/App.jsx')
+const packageCatalogCss=read('src/admin-operations.css')
+assert.ok(packageCatalogApp.includes('packages:[]')&&packageCatalogApp.includes('Paket seçenekleri'),'Catalog editor must support optional package tiers')
+assert.ok(packageCatalogApp.includes('Number.isFinite(Number(fields[1]))')&&packageCatalogApp.includes('fields.length>3'),'Malformed package prices and columns must be rejected')
+assert.ok(packageCatalogApp.includes('filter(Boolean),packages}'),'Package variants must persist with catalog records')
+assert.ok(packageCatalogApp.includes('item.packages.map((pack,index)'),'Package prices and features must render on catalog cards')
+assert.ok(packageCatalogCss.includes('.admin-catalog-package-list'),'Package pricing must have dedicated styles')
+console.log('Phase 6.13 catalog package pricing regression guards passed.')
+
+const quoteCatalogApp=read('src/App.jsx')
+const quoteCatalogCss=read('src/admin-operations.css')
+const offerEditor=quoteCatalogApp.split('function AdminOffers(){')[1].split('function AdminProjects(){')[0]
+assert.ok(offerEditor.includes("useSharedAdminData('catalog',catalogSeed)"),'Offer editor must read the shared service/product catalog')
+assert.ok(offerEditor.includes('selectCatalogItem')&&offerEditor.includes('selectCatalogPackage'),'Offer editor must map catalog and package selection into line items')
+assert.ok(offerEditor.includes("catalog.filter(x=>x.status==='Yayında')"),'Only published catalog entries may be selected for new quotes')
+assert.ok(offerEditor.includes("packageName:packageName||''")&&offerEditor.includes('unitPrice:pack?Number(pack.price)'),'Selected package name and price must be stored in the quote line')
+assert.ok(quoteCatalogCss.includes('.admin-offer-item-catalog'),'Catalog selectors must have responsive styling')
+console.log('Phase 6.14 catalog-to-quote workflow regression guards passed.')
+
+const editorialApp=read('src/App.jsx')
+const editorialEditor=editorialApp.split('function AdminContentStudio(){')[1].split('function AdminCatalog(){')[0]
+assert.ok(editorialEditor.includes('posts.some(post=>post.slug===normalizedSlug&&post.id!==selected?.id)'),'Content editor must prevent duplicate slugs while allowing the current record')
+assert.ok(editorialEditor.includes('new Date(draft.scheduleAt).getTime()<=Date.now()'),'Scheduled content must require a future publication date')
+assert.ok(editorialEditor.includes('slug:normalizedSlug'),'Saved content must persist its normalized URL slug')
+console.log('Phase 6.15 editorial slug and scheduling regression guards passed.')
+
+
+// Phase 6.16 media usage and team governance regression guards.
+const governanceApp=read('src/App.jsx')
+const governanceCss=read('src/admin-operations.css')
+const mediaModule=governanceApp.split('function AdminMediaLibrary(){')[1].split('function AdminContentStudio(){')[0]
+const settingsModule=governanceApp.split('function AdminSettingsCenter(){')[1].split('function AdminActivityCenter(){')[0]
+assert.ok(mediaModule.includes('const usageCount=item=>')&&mediaModule.includes("usage==='Kullanımda'")&&mediaModule.includes('usageCount(m)===0'),'Media library must filter assets by cross-module usage')
+assert.ok(mediaModule.includes('usageCount(preview)>0')&&mediaModule.includes('disabled={usageCount(preview)>0}'),'Linked media must be protected from deletion in the detail view')
+assert.ok(settingsModule.includes("toLocaleLowerCase('en')")&&settingsModule.includes("settings.team.some(m=>String(m.email||'').trim().toLocaleLowerCase('en')===email)"),'Team creation must reject duplicate email addresses')
+assert.ok(settingsModule.includes('Ekip üyesi güncellendi:')&&settingsModule.includes('Yetki matrisi güncellendi:'),'Team role/status and permission changes must be audited')
+assert.ok(settingsModule.includes('teamRoleFilter')&&settingsModule.includes('teamQuery'),'Team list must support role and text filters')
+assert.ok(governanceCss.includes('.admin-team-filters')&&governanceCss.includes('.admin-media-linked-note'),'Governance and media usage controls must be responsive and styled')
+console.log('Phase 6.16 media usage and team governance regression guards passed.')
+
+
+// Phase 6.17 activity center filtering and empty-state regression guards.
+const activityCenterApp=read('src/App.jsx')
+const activityCenterCss=read('src/admin-operations.css')
+const activityCenter=activityCenterApp.split('function AdminActivityCenter(){')[1].split('function AdminMediaLibrary(){')[0]
+assert.ok(activityCenter.includes('const activityRows=activities.filter')&&activityCenter.includes('activityQuery.trim()'),'Activity feed must search across title, detail, actor and category')
+assert.ok(activityCenter.includes("activityFilter==='Tümü'||a.category===activityFilter")&&activityCenter.includes('!activityRows.length'),'Activity feed must filter by category and show an empty state')
+assert.ok(activityCenter.includes("'Sipariş'")&&activityCenter.includes("'Teklif'"),'Activity and notification filters must include commercial order events')
+assert.ok(activityCenter.includes('disabled={unread===0}'),'Mark-all-read action must be disabled when no unread notifications remain')
+assert.ok(activityCenterCss.includes('.admin-activity-feed-controls'),'Activity feed controls must have responsive styling')
+console.log('Phase 6.17 activity center regression guards passed.')
+
+
+// Phase 6.18 cross-record commercial integrity regression guards.
+const linkedCommercialApp=read('src/App.jsx')
+const linkedOfferEditor=linkedCommercialApp.split('const saveOffer=e=>{')[1].split('const updateStatus=')[0]
+assert.ok(linkedOfferEditor.includes('const linkedOrder=orders.find(order=>order.offerId===selected.id)')&&linkedOfferEditor.includes('const linkedProject=projectsData.find(project=>project.offerId===selected.id)'),'Offer editing must resolve linked orders and projects by source offer')
+assert.ok(linkedOfferEditor.includes('draft.customerId!==selected.customerId')&&linkedOfferEditor.includes('Müşteri bağlantısını değiştirmek için önce ilişkili kayıtları ayrı bir işlemle taşıyın.'),'Converted offers must not silently change their customer relationship')
+assert.ok(linkedOfferEditor.includes('title:record.title,total:total(record)')&&linkedOfferEditor.includes('name:record.title,client:linkedCustomer.name'),'Offer title and total changes must synchronize linked order and project records')
+assert.ok(linkedOfferEditor.includes('customer.projects')&&linkedOfferEditor.includes('Teklif bağlantıları eşitlendi'),'Linked project names must update the customer relationship list and audit feed')
+console.log('Phase 6.18 commercial relationship integrity regression guards passed.')
