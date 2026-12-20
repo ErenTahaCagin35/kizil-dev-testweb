@@ -213,6 +213,12 @@ function addAdminNotification(ruleKey,category,title,detail,link){
   const notifications=Array.isArray(stored)?stored:notificationSeed
   const record={id:'ntf-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,detail,category,createdAt:'Şimdi',read:false,link}
   localStorage.setItem('cw_notifications',JSON.stringify([record,...notifications].slice(0,100)))
+  if(ruleKey!=='projectUpdates'){
+   const storedActivity=JSON.parse(localStorage.getItem('cw_activity')||'null')
+   const activities=Array.isArray(storedActivity)?storedActivity:activitySeed
+   const event={id:'act-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,detail,actor:'Yönetim',createdAt:'Şimdi',category}
+   localStorage.setItem('cw_activity',JSON.stringify([event,...activities].slice(0,100)))
+  }
  }catch{}
 }
 function AdminOperations({type}){
