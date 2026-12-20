@@ -1238,3 +1238,9 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @media(hover:none){
  .service-card:hover,.product-card:hover,.p4-work-card:hover{transform:none}
 }
+
+/* iOS portal recovery: keep a visible fallback if a route render fails */
+.app-error{min-height:100vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;width:min(620px,calc(100% - 40px));margin:auto;color:#f5f6ff}
+.app-error h1{margin:0;font-size:clamp(30px,7vw,46px);letter-spacing:-.05em}
+.app-error p{color:#a5abc1;line-height:1.7;font-size:14px}
+.app-error button,.app-error a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:9px;border:1px solid rgba(180,190,255,.2);background:linear-gradient(105deg,#6f9cff,#a27bff);color:white;font-weight:700;font-size:13px}
