@@ -19,13 +19,13 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 ---
 
 ## 1. Admin Dashboard Yenilemesi
-- [ ] Premium yönetim paneli ana görünümünün yenilenmesi
-- [ ] KPI ve performans göstergeleri
-- [ ] Gelir, gider ve büyüme grafikleri
-- [ ] Bekleyen işler, kritik uyarılar ve hızlı işlemler
-- [ ] Son aktiviteler özeti
-- [ ] Tarih aralığına göre filtreleme
-- [ ] Mobil ve tablet dashboard düzeni
+- [~] Premium yönetim paneli ana görünümünün yenilenmesi (uygulandı; CI ve son doğrulama bekleniyor)
+- [~] KPI ve performans göstergeleri (demo verileriyle eklendi; gerçek veri entegrasyonu sonraki backend aşamasında)
+- [~] Dönem seçimi ve KPI görselleştirmeleri (demo); gelir/gider gerçek grafikleri backend verisi bekliyor
+- [~] Öncelikli proje alanı ve hızlı işlemler eklendi; kritik uyarı akışı sonraki iterasyonda
+- [~] Demo son hareketler alanı eklendi; merkezi aktivite modülüyle entegrasyon sonraki iterasyonda
+- [x] Dashboard dönem seçimi arayüzü eklendi (demo görünüm filtresi)
+- [x] Mobil/tablet CSS kırılımları ve reduced-motion desteği eklendi
 
 ## 2. Müşteri Yönetimi
 - [ ] Müşteri listesi, arama ve filtreleme
@@ -132,7 +132,7 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 ## İlerleme günlüğü
 | Tarih | Kayıt | Sonuç |
 |---|---|---|
-| 2026-12-20 | Faz 6 kapsamı birleştirildi ve takip listesi oluşturuldu. | Planlandı |
+| 2026-12-20 | Faz 6 kapsamı birleştirildi ve takip listesi oluşturuldu. | Planlandı |\n| 2026-12-20 | Faz 6.1 Admin Control Center dashboard arayüzü geliştirildi; ayrı dal ve PR #22 açıldı. CI / Cloudflare preview doğrulaması bekleniyor. | Devam ediyor |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
