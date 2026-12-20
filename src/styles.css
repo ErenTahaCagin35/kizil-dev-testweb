@@ -1244,3 +1244,25 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 .app-error h1{margin:0;font-size:clamp(30px,7vw,46px);letter-spacing:-.05em}
 .app-error p{color:#a5abc1;line-height:1.7;font-size:14px}
 .app-error button,.app-error a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:9px;border:1px solid rgba(180,190,255,.2);background:linear-gradient(105deg,#6f9cff,#a27bff);color:white;font-weight:700;font-size:13px}
+
+
+/* MOBILE CLIENT PORTAL — viewport containment and readable navigation */
+@media(max-width:720px){
+  html,body,#root{width:100%;min-width:0;max-width:100%;overflow-x:hidden}
+  .portal-shell{display:block;width:100%;min-width:0;max-width:100%;overflow-x:clip;box-sizing:border-box}
+  .sidebar{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:12px 16px}
+  .sidebar-brand{width:100%;min-width:0;box-sizing:border-box}
+  .sidebar-brand .brand{min-width:0;max-width:100%}
+  .side-nav{display:flex;width:100%;min-width:0;max-width:100%;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;touch-action:pan-x}
+  .side-nav .side-link{display:inline-flex;flex:0 0 auto;width:auto;max-width:none;white-space:nowrap}
+  .portal-main{display:flex;width:100%;min-width:0;max-width:100%;box-sizing:border-box;overflow-x:clip}
+  .portal-top{width:100%;min-width:0;max-width:100%;box-sizing:border-box;gap:8px;padding-left:14px;padding-right:14px}
+  .portal-top>div:first-child{flex:1 1 auto;min-width:0;overflow:hidden}
+  .portal-crumb{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:7px;letter-spacing:1px}
+  .portal-top h2{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;line-height:1.25}
+  .portal-top-actions{display:flex;flex:0 0 auto;gap:8px;min-width:0}
+  .profile-btn{display:flex;flex:0 0 auto;gap:5px;padding:0}
+  .profile-btn>span:nth-child(2){display:none}
+  .portal-content{width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:22px 15px}
+  .portal-footer{width:100%;min-width:0;box-sizing:border-box}
+}

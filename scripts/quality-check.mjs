@@ -31,3 +31,10 @@ assert.ok(portalApp.includes("import CustomerWorkspace from './CustomerWorkspace
 assert.ok(!portalApp.includes("lazyNamed('./CustomerWorkspace.jsx'"),'Customer portal must not rely on a separate lazy chunk')
 assert.ok(portalApp.includes('errorMessage'),'Error boundary must expose a concise diagnostic message')
 console.log('Portal loading regression guard passed: eager workspace module and visible diagnostic.')
+
+const appSource=read('src/App.jsx')
+const stylesSource=read('src/styles.css')
+assert.ok(appSource.includes("admin?'Yönetim merkezi':'Müşteri Paneli'"),'Client portal heading must use the short mobile-safe label')
+assert.ok(stylesSource.includes('MOBILE CLIENT PORTAL — viewport containment and readable navigation'),'Mobile portal viewport and navigation overrides must be present')
+assert.ok(stylesSource.includes('.side-nav .side-link{display:inline-flex;flex:0 0 auto'),'Mobile portal navigation items must remain horizontally scrollable')
+console.log('Mobile portal layout regression guard passed.')
