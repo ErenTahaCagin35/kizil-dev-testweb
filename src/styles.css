@@ -998,3 +998,13 @@
 @keyframes skeletonShimmer{100%{transform:translateX(100%)}}
 @media(max-width:640px){.page-skeleton{width:calc(100% - 28px);margin:28px auto;padding:22px 17px;border-radius:18px}.skeleton-grid{grid-template-columns:1fr}.skeleton-grid i{height:90px}}
 @media(prefers-reduced-motion:reduce){.skeleton-line:after,.skeleton-grid i:after{animation:none;transform:none;background:rgba(200,203,255,.04)}}
+
+
+/* MOBILE QUICK NAVIGATION — align with menu and prevent iOS input zoom */
+@media(max-width:720px){
+  .global-search-trigger{margin-left:auto;margin-right:10px;flex:0 0 auto}
+  .menu-btn{flex:0 0 auto}
+}
+@media(max-width:760px){
+  .command-search input{font-size:16px}
+}
