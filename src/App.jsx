@@ -171,6 +171,7 @@ function ContentManager(){
   {id:4,title:'Duyurular',description:'Site üzerinde gösterilecek duyuru alanı.',status:'Taslak'}
  ])
  const [editing,setEditing]=useState(null)
+ const [modalOpen,setModalOpen]=useState(false)
  const [draft,setDraft]=useState({title:'',description:'',status:'Taslak'})
  const [error,setError]=useState('')
  const openEditor=item=>{
