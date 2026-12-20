@@ -80,3 +80,19 @@ const deploymentHeaders=read('public/_headers');
 assert.ok(deploymentHeaders.includes('Cache-Control: no-cache'),'HTML and fallback responses must revalidate after deployment');
 assert.ok(deploymentHeaders.includes('/assets/*')&&deploymentHeaders.includes('immutable'),'Hashed build assets must use immutable caching');
 console.log('Global route loading and Cloudflare cache/MIME regression guards passed.');
+
+
+// Phase 6 customer management regression guards.
+const phase6App=read('src/App.jsx')
+const adminStyles=read('src/admin-operations.css')
+assert.ok(phase6App.includes('function AdminDashboard()'),'Admin Control Center dashboard must be registered')
+assert.ok(phase6App.includes('function AdminCustomers()'),'Admin customer management module must exist')
+assert.ok(phase6App.includes("x==='musteriler'?<AdminCustomers/>"),'Admin customer route must render the CRM module')
+assert.ok(phase6App.includes("useSharedAdminData('customers',customerSeed')") || phase6App.includes("useSharedAdminData('customers',customerSeed)"),'Customer records must use shared demo persistence')
+assert.ok(phase6App.includes('setCustomers(list=>list.map(c=>c.id===selected.id'),'Customer edit must update the selected record')
+assert.ok(phase6App.includes("status:'Arşivlendi'"),'Customer archive action must preserve the record')
+assert.ok(phase6App.includes('aria-label="Müşteri ara"'),'Customer search must be accessible')
+assert.ok(phase6App.includes('Segment')&&phase6App.includes('Önceki')&&phase6App.includes('Sonraki'),'Customer segmentation and pagination must be available')
+assert.ok(adminStyles.includes('.admin-customer-table')&&adminStyles.includes('@media(max-width:600px){.admin-customers'),'Customer management must have responsive table and mobile layouts')
+assert.ok(adminStyles.includes('admin-customer-profile-actions')&&adminStyles.includes('prefers-reduced-motion'),'Customer profile actions and reduced-motion support must be styled')
+console.log('Phase 6 dashboard and CRM regression guards passed.')
