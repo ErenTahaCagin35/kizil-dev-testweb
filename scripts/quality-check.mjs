@@ -191,7 +191,7 @@ assert.ok(phase6ActivityApp.includes("x==='aktivite-merkezi'?<AdminActivityCente
 assert.ok(phase6ActivityApp.includes("useSharedAdminData('notifications',notificationSeed)"),'Notifications must persist in shared demo storage')
 assert.ok(phase6ActivityApp.includes('const markAll=()=>setNotifications'),'Mark-all-read action must be available')
 assert.ok(phase6ActivityApp.includes("useSharedAdminData('notificationRules'"),'Notification preferences must persist in demo storage')
-assert.ok(phase6ActivityApp.includes('function addAdminNotification')&&phase6ActivityApp.includes('if(rules[ruleKey]===false)return'),'Notification rules must control locally generated events')
+assert.ok(phase6ActivityApp.includes('function addAdminNotification')&&phase6ActivityApp.includes('if(rules[ruleKey]!==false)'),'Notification rules must control locally generated events')
 assert.ok(phase6ActivityApp.includes("localStorage.setItem('cw_activity'")&&phase6ActivityApp.includes("ruleKey!=='projectUpdates'"),'Rule-aware notifications must also update the activity feed without duplicating project history')
 assert.ok(phase6ActivityApp.includes("addAdminNotification('newCustomer'")&&phase6ActivityApp.includes("addAdminNotification('projectUpdates'")&&phase6ActivityApp.includes("addAdminNotification('offerChanges'")&&phase6ActivityApp.includes("addAdminNotification('supportTickets'"),'Customer, project, offer and support workflows must emit rule-aware notifications')
 assert.ok(phase6ActivityCss.includes('.admin-notification-list')&&phase6ActivityCss.includes('@media(max-width:600px){.admin-activity-stats'),'Activity center must be responsive')
