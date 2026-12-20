@@ -106,7 +106,7 @@ assert.ok(phase6ProjectApp.includes("x==='projeler'?<AdminProjects/>"),'Admin pr
 assert.ok(phase6ProjectApp.includes("useSharedAdminData('projects',projectSeed)"),'Project records must persist in the shared demo store')
 assert.ok(phase6ProjectApp.includes('syncCustomerProjects'),'Project create/edit/delete must maintain customer-project relationships')
 assert.ok(phase6ProjectApp.includes('function AdminOperations({type})'),'Task and timeline operations must remain available')
-assert.ok(phase6ProjectApp.includes('changeStatus=(p,next)=>setItems'),'Project status updates must be interactive')
+assert.ok(phase6ProjectApp.includes('const changeStatus=(p,next)=>{setItems'),'Project status updates must be interactive')
 assert.ok(phase6ProjectCss.includes('.admin-project-board')&&phase6ProjectCss.includes('@media(max-width:600px){.admin-projects'),'Project board must support responsive horizontal mobile navigation')
 assert.ok(phase6ProjectApp.includes("useSharedAdminData('media',mediaSeed)")&&phase6ProjectApp.includes("useSharedAdminData('activity',activitySeed)"),'Project detail must share the media and activity stores')
 assert.ok(phase6ProjectApp.includes('const logProjectActivity=')&&phase6ProjectApp.includes('projectId:detail.id')&&phase6ProjectApp.includes('Proje dosyaları ve aktivite geçmişi'),'Projects must expose linked files and project-scoped activity history')
