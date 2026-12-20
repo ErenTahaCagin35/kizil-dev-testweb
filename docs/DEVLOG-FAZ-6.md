@@ -74,13 +74,13 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [~] Katalog araması, tür ve yayın durumu filtreleri eklendi
 
 ## 7. Blog ve İçerik Editörü
-- [ ] Blog yazısı oluşturma ve düzenleme
-- [ ] Zengin metin editörü
-- [ ] Taslak / yayında / zamanlandı durumları
-- [ ] Kategori ve etiket yönetimi
-- [ ] SEO başlığı, açıklaması ve slug alanları
-- [ ] İçerik önizleme
-- [ ] Yayınlama ve yayın durumunu yönetme
+- [~] Blog yazısı oluşturma ve düzenleme akışı eklendi
+- [~] Başlık/kalın/liste biçimlendirme kontrolleri olan metin editörü eklendi; tam WYSIWYG sonraki iterasyonda
+- [~] Taslak / yayında / zamanlandı durumları eklendi
+- [~] Kategori ve etiket alanları eklendi
+- [~] SEO başlığı/açıklaması, karakter sayaçları ve slug alanları eklendi
+- [~] İçerik önizleme penceresi eklendi
+- [~] Yayın durumunu yönetme eklendi; gerçek yayınlama backend/CMS gerektirir
 
 ## 8. Medya Kütüphanesi
 - [ ] Medya arşivi ve liste / grid görünümleri
@@ -139,6 +139,7 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | 2026-12-20 | Faz 6.4 teklif kalemleri/fiyatlandırma, durum takibi, siparişe ve projeye dönüştürme akışı eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.5 destek merkezi; talep oluşturma, öncelik/durum, sorumlu atama ve yanıt akışı geliştirildi. | Devam ediyor |
 | 2026-12-20 | Faz 6.6 hizmet ve ürün kataloğu; CRUD, kategori/etiket, fiyat, özellik ve yayın durumu arayüzleri eklendi. | Devam ediyor |
+| 2026-12-20 | Faz 6.7 içerik stüdyosu; yazı düzenleme, yayın durumu, zamanlama, SEO alanları ve önizleme eklendi. | Devam ediyor |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
