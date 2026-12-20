@@ -36,6 +36,9 @@ npm run preview
 - Demo müşteri ve yönetim panelleri, arama, modal, toast ve örnek dosya indirme
 - `prefers-reduced-motion` desteği ve klavye odak stilleri
 
+## Faz ve geliştirme günlüğü
+- [Faz 6 — Yönetim ve Operasyon Merkezi Devlog](docs/DEVLOG-FAZ-6.md): kapsam, alt görevler, kalite kontrol listesi ve ilerleme kayıtları.
+
 ## Demo davranışı ve güvenlik notu
 Giriş, `sessionStorage` üzerinde yalnızca arayüz önizlemesi için oturum işareti tutar. Gerçek kimlik doğrulama, yetkilendirme, veri tabanı, e-posta gönderimi, dosya depolama veya ödeme entegrasyonu yoktur. İstemci tarafındaki yönlendirme güvenlik sınırı değildir. Canlı kullanımdan önce sunucu tarafında güvenli kimlik doğrulama ve yetkilendirme uygulanmalıdır.
 
@@ -48,5 +51,4 @@ Giriş, `sessionStorage` üzerinde yalnızca arayüz önizlemesi için oturum i�
 
 Mevcut GitHub deposundaki dosyaları bu proje içeriğiyle değiştirip commit ettiğinizde Cloudflare Pages yeni sürümü derleyebilir.
 
-
-Resmî Kızıl.dev logosu: `public/kizil-dev-logo.png` (şeffaf PNG). Navbar ve footer marka işareti olarak; açılış ekranında ise animasyonlu orbit çekirdeğinin içinde kullanılır.
+Resmî kızıl.dev logosu: `public/kizil-dev-logo.png` (şeffaf PNG). Navbar ve footer marka işareti olarak; açılış ekranında ise animasyonlu orbit çekirdeğinin içinde kullanılır.
