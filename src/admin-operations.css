@@ -276,3 +276,28 @@
 @media(max-width:900px){.admin-offer-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-offer-row{grid-template-columns:minmax(0,1fr) minmax(120px,.7fr);}.admin-offer-actions{grid-column:2;justify-self:end}.admin-offer-status{grid-column:1}.admin-order-list article{grid-template-columns:100px minmax(0,1fr) auto}.admin-order-list small{grid-column:2}.admin-order-list strong,.admin-order-list em{grid-row:2}}
 @media(max-width:600px){.admin-offers{gap:14px}.admin-offer-stats{gap:8px}.admin-offer-stats article{padding:12px}.admin-offer-stats b{font-size:20px}.admin-offer-toolbar{align-items:flex-start;flex-direction:column;padding:15px}.admin-offer-controls{display:grid;grid-template-columns:1fr;width:100%}.admin-offer-controls label{width:100%;box-sizing:border-box}.admin-offer-controls input{width:100%}.admin-offer-controls select{width:100%}.admin-offer-row{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:13px}.admin-offer-total{grid-column:1}.admin-offer-status{grid-column:1}.admin-offer-actions{grid-column:2;grid-row:2;align-self:end}.admin-order-list article{grid-template-columns:1fr auto}.admin-order-list article>span,.admin-order-list small{grid-column:1}.admin-order-list strong,.admin-order-list em{grid-column:2;grid-row:auto}.admin-offer-form-grid{grid-template-columns:1fr}.admin-offer-item{grid-template-columns:minmax(0,1fr) 60px 90px 25px;gap:6px}.admin-offer-item label{font-size:9px}.admin-offer-item input{padding:8px 6px;font-size:11px}.admin-offer-detail-actions,.admin-offer-form-actions{display:grid;grid-template-columns:1fr}.admin-offer-detail-actions .btn,.admin-offer-form-actions .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.admin-offer-actions button{transition:none}}
+
+/* Phase 6.5 · Support desk enhancements */
+.admin-support-page{display:grid;gap:16px;min-width:0}
+.admin-support-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.admin-support-stats article{display:grid;gap:7px;padding:15px;border:1px solid rgba(156,166,203,.14);border-radius:13px;background:linear-gradient(145deg,rgba(28,35,58,.94),rgba(17,23,40,.96))}
+.admin-support-stats span{color:#aeb7d0;font-size:10px}.admin-support-stats b{color:#f3f4ff;font-size:24px}.admin-support-stats small{color:#8792ad;font-size:9px}
+.admin-support-search{display:flex;align-items:center;gap:8px;margin:0 13px 10px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#101629;color:#8792ad}
+.admin-support-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#eef0ff;font-size:11px}
+.admin-support-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0 13px 12px}
+.admin-support-filters select,.admin-support-assignment select,.admin-support-create select,.admin-support-create input,.admin-support-create textarea{width:100%;min-width:0;box-sizing:border-box;padding:9px;border:1px solid var(--line);border-radius:8px;background:#101629;color:#e8ebff;font-size:10px}
+.admin-support-ticket{margin:0 10px 8px!important;padding:12px!important}
+.admin-support-ticket small:last-child{color:#b7a8ed}
+.admin-support-assignment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.admin-support-assignment label,.admin-support-create label{display:grid;gap:6px;color:#9ba6c1;font-size:10px}
+.admin-support-assignment select{margin-top:0}
+.admin-support-create{display:grid;gap:12px}
+.admin-support-create-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.admin-support-create textarea{resize:vertical;font:inherit}
+.admin-support-create-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.admin-support-page .admin-support-empty{padding:30px 15px}
+.admin-support-page :focus-visible{outline:2px solid #a99aff;outline-offset:2px}
+@media(max-width:980px){.admin-support-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.admin-support-filters{grid-template-columns:1fr}.admin-support-assignment{grid-template-columns:1fr}}
+@media(max-width:600px){.admin-support-stats{gap:8px}.admin-support-stats article{padding:12px}.admin-support-stats b{font-size:21px}.admin-support-create-grid{grid-template-columns:1fr}.admin-support-create-actions{display:grid;grid-template-columns:1fr}.admin-support-create-actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.admin-support-ticket{transition:none}}
