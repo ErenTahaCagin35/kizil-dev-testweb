@@ -1,38 +1,49 @@
-# Kızıl.dev — Frontend
+# Kızıl.dev — Frontend Prototype
 
-Kızıl.dev kurumsal web sitesi ve etkileşimli arayüz demosu. React + Vite ile hazırlanmıştır.
+React 18 + Vite tabanlı, mobil uyumlu Kızıl.dev web sitesi ve portal arayüzü.
 
 ## Gereksinimler
 - Node.js 18 veya üzeri
 - npm
 
-## Kurulum ve çalıştırma
-
+## Yerel çalıştırma
 ```bash
 npm install
 npm run dev
 ```
+Vite'ın yazdırdığı yerel adresi açın.
 
-Terminalde görünen yerel adresi tarayıcıda açın (genellikle http://localhost:5173).
-
-## Yayına hazırlama
-
+## Üretim derlemesi
 ```bash
 npm run build
 npm run preview
 ```
 
-Derleme çıktısı `dist/` klasörüne oluşturulur. Cloudflare Pages / Netlify gibi statik hosting servislerinde build komutu `npm run build`, çıktı klasörü `dist` olmalıdır.
-
 ## Sayfalar
-- `/` — Ana sayfa, animasyonlu hero, ürün vitrinleri ve hizmetler
-- `/cozumler` — Çözüm alanları ve etkileşimli proje kapsamı aracı
-- `/projeler` — Filtrelenebilir ürün/proje vitrini
-- `/hakkimizda` — Marka anlatısı ve değerler
-- `/iletisim` — Etkileşimli demo iletişim formu
-- `/panel` — Örnek verilerle interaktif müşteri paneli
+- `/` — Kurumsal ana sayfa
+- `/hizmetler`, `/cozumler`, `/urunler`, `/hakkimizda`, `/iletisim`
+- `/giris` — Müşteri demo girişi
+- `/admin-giris` — Yönetici demo girişi
+- `/panel` — Müşteri paneli (demo oturumu gerekir)
+- `/admin` — Yönetim paneli (demo oturumu gerekir)
+- `/destek`, `/gizlilik`, `/kosullar`
 
-## Önemli notlar
-- Bu paket frontend demosudur. Form gönderimi, panel verileri, görevler ve filtreler tarayıcı içinde demo olarak çalışır; sunucuya veri göndermez ve kalıcı kayıt yapmaz.
-- Logo, kullanıcı tarafından sağlanan şeffaf PNG dosyasından `public/kizil-logo.png` olarak eklenmiştir.
-- Animasyonlar Framer Motion ve CSS ile hazırlanmıştır. `prefers-reduced-motion` tercihi desteklenir.
+## Arayüz özellikleri
+- Açılış animasyonu ve typewriter başlık
+- Scroll progress, sayfa geçişi, scroll reveal ve hareketli hero
+- Mobil navigasyon; seçim sonrası otomatik kapanır
+- Responsive kurumsal sayfalar, proje/ürün kartları ve iletişim formu
+- Demo müşteri ve yönetim panelleri, arama, modal, toast ve örnek dosya indirme
+- `prefers-reduced-motion` desteği ve klavye odak stilleri
+
+## Demo davranışı ve güvenlik notu
+Giriş, `sessionStorage` üzerinde yalnızca arayüz önizlemesi için oturum işareti tutar. Gerçek kimlik doğrulama, yetkilendirme, veri tabanı, e-posta gönderimi, dosya depolama veya ödeme entegrasyonu yoktur. İstemci tarafındaki yönlendirme güvenlik sınırı değildir. Canlı kullanımdan önce sunucu tarafında güvenli kimlik doğrulama ve yetkilendirme uygulanmalıdır.
+
+İletişim formu gönderimi tarayıcı içinde simüle edilir; gerçek e-posta göndermez. Paneldeki örnek kayıtlar temsili verilerdir. Dosyalar alanındaki indirmeler, gerçek müşteri belgeleri değil, indirilebilir metin örnekleridir.
+
+## Cloudflare Pages
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Root directory: `/`
+
+Mevcut GitHub deposundaki dosyaları bu proje içeriğiyle değiştirip commit ettiğinizde Cloudflare Pages yeni sürümü derleyebilir.
