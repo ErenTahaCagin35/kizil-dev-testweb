@@ -796,7 +796,7 @@
 .phase2-contact-form .form-head>div>b{font-size:20px}
 .phase2-contact-form .form-head>div>small{color:#929db7;font-size:12px}
 .phase2-contact-form label:not(.check-label){display:block;margin:18px 0;color:#c7cee0;font-size:12px;font-weight:600}
-.phase2-contact-form input:not([type=checkbox]),.phase2-contact-form select,.phase2-contact-form textarea{width:100%;margin-top:8px;padding:13px 14px;border:1px solid rgba(151,161,208,.2);border-radius:10px;outline:none;background:rgba(7,11,24,.55);color:#eef1fb;font:13px inherit;transition:border-color .2s,box-shadow .2s}
+.phase2-contact-form input:not([type=checkbox]),.phase2-contact-form select,.phase2-contact-form textarea{width:100%;margin-top:8px;padding:13px 14px;border:1px solid rgba(151,161,208,.2);border-radius:10px;outline:none;background:rgba(7,11,24,.55);color:#eef1fb;font:inherit;font-size:13px;transition:border-color .2s,box-shadow .2s}
 .phase2-contact-form input:focus,.phase2-contact-form select:focus,.phase2-contact-form textarea:focus{border-color:rgba(159,139,255,.72);box-shadow:0 0 0 3px rgba(137,119,245,.1)}
 .phase2-contact-form textarea{resize:vertical;min-height:120px}
 .phase2-contact-form select:invalid,.phase2-contact-form select:has(option:checked[value=""]){color:#8591ad}
