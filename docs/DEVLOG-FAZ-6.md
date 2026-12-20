@@ -3,7 +3,7 @@
 
 > Bu dosya Faz 6'nın kapsamını, ilerlemesini ve tamamlanan kalite kontrollerini takip etmek için ana kayıt noktasıdır. Tamamlanan işler `[x]` olarak işaretlenir; yarım kalan işler `[~]` ve engellenen işler `[!]` ile belirtilir.
 
-**Genel durum:** 10/10 modülün frontend arayüzü mevcut. GitHub Actions kalite kontrolü, production build ve Cloudflare branch preview başarılı. Bu sonuçlar uygulama derlemesini ve statik regresyon kontrollerini doğrular; manuel tarayıcı/cihaz E2E testleri henüz yapılmadığı için modüller genel olarak tamamlandı sayılmıyor.
+**Genel durum:** 10/10 modülün frontend arayüzü mevcut. Güncel PR head `f804b96` üzerinde GitHub Actions kalite kontrolü ve production build başarılı; uygulama kaynak kodunu içeren `70cbeee` commit'i için Cloudflare branch preview başarılı. Bu sonuçlar derleme ve statik regresyon kontrollerini doğrular; manuel tarayıcı/cihaz E2E testleri henüz yapılmadığı için modüller genel olarak tamamlandı sayılmıyor.
 **İlerleme özeti:** Arayüz kapsamı 10/10 uygulandı · CI kalite/build 2/2 başarılı · Cloudflare preview başarılı · Manuel E2E 0/1 tamamlandı · Backend entegrasyonu sonraki faza bağlı.  
 **Başlangıç:** 2026-12-20  
 **Kapsam:** 10 ana modül  
@@ -116,10 +116,10 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 ## Faz 6 genel kalite kontrol listesi
 
 ### Otomatik doğrulamalar
-- [x] npm install GitHub Actions üzerinde başarılı (commit 9535ebe)
-- [x] npm run quality:check başarılı; Faz 6 modül/rota/marka varlığı regresyon kontrolleri dahil (commit 9535ebe)
-- [x] npm run build production derlemesi başarılı (commit 9535ebe)
-- [x] Cloudflare Pages branch preview dağıtımı başarılı (commit 9535ebe)
+- [x] npm install GitHub Actions üzerinde başarılı (güncel PR head `f804b96`)
+- [x] npm run quality:check başarılı; Faz 6 modül/rota/marka ve tekliften projeye dönüşüm regresyon kontrolleri dahil (güncel PR head `f804b96`)
+- [x] npm run build production derlemesi başarılı (güncel PR head `f804b96`)
+- [x] Cloudflare Pages branch preview dağıtımı başarılı (uygulama kaynak kodunu içeren commit `70cbeee`; son `f804b96` değişikliği kalite kontrol betiğindedir)
 - [x] Kalite kontrolüne 9 admin rotası, 10 modül bileşeni ve public/kizil-dev-logo.png varlık kontrolleri eklendi
 
 ### Manuel doğrulama — henüz tamamlanmadı
@@ -154,9 +154,10 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | 2026-12-20 | Faz 6.9 bildirim ve aktivite merkezi; okundu durumu, deep link, filtre ve bildirim kural tercihleri eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.10 yönetici profili, ekip/rol matrisi, sistem tercihleri, güvenlik ayarları ve audit log arayüzü eklendi. | Uygulandı |
 | 2026-12-20 | Faz 6 kalite kontrolü güçlendirildi: 9 admin rotası, 10 modül bileşeni ve onaylı logo dosyası için statik regresyon kontrolleri eklendi (f363d5a). | Uygulandı |
-| 2026-12-20 | Güncel commit 9535ebe üzerinde GitHub Actions: npm install, quality:check ve production build başarılı. | Başarılı |
-| 2026-12-20 | Güncel commit 9535ebe için Cloudflare Pages branch preview dağıtımı başarılı. | Başarılı |
+| 2026-12-20 | Güncel PR head `f804b96` üzerinde GitHub Actions: npm install, quality:check ve production build başarılı. | Başarılı |
+| 2026-12-20 | Uygulama kaynak kodunu içeren `70cbeee` commit'i için Cloudflare Pages branch preview dağıtımı başarılı; sonraki `f804b96` değişikliği yalnızca kalite kontrol betiğini güncelledi. | Başarılı |
 | 2026-12-20 | Faz 6 görev listesi yeniden karşılaştırıldı: arayüzü bulunan 10 modül, manuel test bekleyenler ve backend bağımlılıkları ayrı ayrı netleştirildi. | Liste güncellendi |
+| 2026-12-20 | Kaynak kod incelemesinde tekliften oluşturulan projelere kaynak teklif kimliği eklendi; aynı teklifin tekrar projeye dönüştürülmesi engellendi. Bu davranış için quality:check regresyon kontrolü eklendi. | CI başarılı |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
