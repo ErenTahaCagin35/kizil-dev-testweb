@@ -1,4 +1,5 @@
 import React, {Suspense, useEffect, useState} from 'react'
+import CustomerWorkspace from './CustomerWorkspace.jsx'
 const lazyNamed=(path,name)=>React.lazy(()=>import(path).then(module=>({default:module[name]})))
 const ServiceDetail=lazyNamed('./Phase3.jsx','ServiceDetail')
 const ServiceCompare=lazyNamed('./Phase3.jsx','ServiceCompare')
@@ -14,7 +15,7 @@ const ConversionHub=lazyNamed('./Phase3.jsx','ConversionHub')
 const WorkShowcase=lazyNamed('./Phase4.jsx','WorkShowcase')
 const InsightsPage=lazyNamed('./Phase4.jsx','InsightsPage')
 const ProcessPage=lazyNamed('./Phase4.jsx','ProcessPage')
-const CustomerWorkspace=lazyNamed('./CustomerWorkspace.jsx','default')
+
 import {Routes,Route,Link,NavLink,Navigate,useNavigate,useLocation} from 'react-router-dom'
 import {ArrowUpRight,ArrowRight,ArrowUp,Menu,X,Code2,Sparkles,Workflow,ShieldCheck,Layers,Activity,ChevronDown,Check,Play,Plus,Minus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Command,Globe2,Zap,MonitorSmartphone,Database,Mail,Phone,MapPin,Clock,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,EyeOff,ExternalLink,CheckCircle2,AlertCircle,PanelLeftClose} from 'lucide-react'
 
@@ -377,9 +378,9 @@ function BackToTop(){
 class AppErrorBoundary extends React.Component{
  constructor(props){super(props);this.state={failed:false}}
  static getDerivedStateFromError(){return {failed:true}}
- componentDidCatch(error){console.error('kızıl.dev render error:',error)}
+ componentDidCatch(error){console.error('kızıl.dev render error:',error);this.setState({errorMessage:error?.message||'Bilinmeyen render hatası'})}
  render(){
-  if(this.state.failed)return <main className="app-error" role="alert"><span className="eyebrow"><i/> KIZIL.DEV / PORTAL</span><h1>Bu ekran yüklenemedi.</h1><p>Sayfa oluşturulurken beklenmeyen bir hata oluştu. Yenileyerek tekrar deneyebilir veya ana sayfaya dönebilirsiniz.</p><button type="button" onClick={()=>window.location.reload()}>Sayfayı yenile</button><a href="/">Ana sayfaya dön</a></main>
+  if(this.state.failed)return <main className="app-error" role="alert"><span className="eyebrow"><i/> KIZIL.DEV / PORTAL</span><h1>Bu ekran yüklenemedi.</h1><p>Sayfa oluşturulurken beklenmeyen bir hata oluştu. Yenileyerek tekrar deneyebilir veya ana sayfaya dönebilirsiniz.</p><details><summary>Teknik hata ayrıntısı</summary><code>{this.state.errorMessage||'Hata ayrıntısı alınamadı.'}</code></details><button type="button" onClick={()=>window.location.reload()}>Sayfayı yenile</button><a href="/">Ana sayfaya dön</a></main>
   return this.props.children
  }
 }
