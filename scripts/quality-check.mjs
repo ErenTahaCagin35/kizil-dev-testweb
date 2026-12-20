@@ -280,3 +280,14 @@ assert.ok(commercialApp.includes('updateContractStatus')&&commercialApp.includes
 assert.ok(commercialApp.includes('admin-order-contract')&&commercialApp.includes('Sözleşme durumu güncellendi'),'Contract updates must be visible in order management and activity history')
 assert.ok(commercialCss.includes('@media print')&&commercialCss.includes('.admin-offer-printable'),'Offer PDF print view must isolate and format the printable document')
 console.log('Phase 6.11 quote export and contract tracking regression guards passed.')
+
+
+// Phase 6.12 dashboard alerts and customer commercial-history guards.
+const operationsApp=read('src/App.jsx')
+const operationsCss=read('src/admin-operations.css')
+assert.ok(operationsApp.includes('const criticalAlerts=')&&operationsApp.includes('overdueProjects')&&operationsApp.includes('urgentTickets')&&operationsApp.includes('expiredOffers'),'Dashboard must derive overdue project, urgent support and expired offer alerts from shared records')
+assert.ok(operationsApp.includes('admin-home-alert-list')&&operationsApp.includes('ATTENTION REQUIRED'),'Dashboard must expose actionable priority alerts')
+assert.ok(operationsApp.includes("useSharedAdminData('offers',offerSeed)")&&operationsApp.includes("useSharedAdminData('orders',[])"),'Customer profile must read shared offers and orders')
+assert.ok(operationsApp.includes('Teklif geçmişi')&&operationsApp.includes('Sipariş ve sözleşmeler'),'Customer profile must show related commercial history')
+assert.ok(operationsCss.includes('.admin-home-alert-list')&&operationsCss.includes('.admin-customer-related-link'),'Dashboard alerts and customer relationship links must be styled')
+console.log('Phase 6.12 dashboard alerts and customer commercial-history regression guards passed.')

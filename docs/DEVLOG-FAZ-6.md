@@ -3,8 +3,8 @@
 
 > Bu dosya Faz 6'nın kapsamını, ilerlemesini ve tamamlanan kalite kontrollerini takip etmek için ana kayıt noktasıdır. Tamamlanan işler `[x]` olarak işaretlenir; yarım kalan işler `[~]` ve engellenen işler `[!]` ile belirtilir.
 
-**Genel durum:** 10/10 modülün frontend arayüzü mevcut. Faz 6.11 kapsamında teklif yazdırma/PDF çıktısı ve sipariş sözleşme durum takibi geliştirildi; yeni regresyon kontrolleri CI ile doğrulanacak. Manuel tarayıcı/cihaz E2E testleri henüz tamamlanmadığı için faz kapatılmıyor.
-**İlerleme özeti:** Arayüz kapsamı 10/10 · CI ve production build: yeni commit doğrulaması bekliyor · Manuel E2E: 0/1 tamamlandı · Backend entegrasyonu sonraki faza bağlı.  
+**Genel durum:** 10/10 modülün frontend arayüzü mevcut. Faz 6.11 ticari çıktı ve sözleşme takibi CI #185 ile başarılı doğrulandı. Faz 6.12 dashboard öncelikli uyarıları ve müşteri ticari geçmişi geliştirildi; CI doğrulaması bekleniyor. Manuel tarayıcı/cihaz E2E testleri henüz tamamlanmadığı için faz kapatılmıyor.
+**İlerleme özeti:** Arayüz kapsamı 10/10 · Faz 6.11 CI/build başarılı · Faz 6.12 CI doğrulaması bekliyor · Manuel E2E: 0/1 tamamlandı · Backend entegrasyonu sonraki faza bağlı.  
 **Başlangıç:** 2026-12-20  
 **Kapsam:** 10 ana modül  
 **Çalışma ilkesi:** Önce mevcut mimariyi incele, modülleri birbiriyle tutarlı şekilde uygula, ardından fonksiyonel ve responsive testleri yap.
@@ -151,6 +151,11 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 - [~] Demo teklif çıktısına müşteri iletişim bilgileri, geçerlilik, kalemler, toplam ve demo/yasal kapsam uyarısı eklendi.
 - [~] Sipariş kayıtlarına sözleşme yaşam döngüsü (Hazırlanıyor / İmzaya gönderildi / İmzalandı / Gerekli değil) eklendi.
 - [~] Sözleşme durumu değişiklikleri yerel demo depoda saklanıyor ve aktivite akışına yazılıyor; gerçek imza/e-posta entegrasyonu kapsam dışı.
+
+## Faz 6.12 — Operasyon uyarıları ve müşteri ilişkileri
+- [~] Dashboard; yüksek öncelikli açık destek, teslim tarihi geçmiş proje ve süresi dolmuş gönderilmiş teklif uyarılarını ortak demo kayıtlardan hesaplıyor.
+- [~] Uyarılar ilgili yönetim modülüne doğrudan bağlantı veriyor; gerçek zamanlı sunucu izleme backend gerektirir.
+- [~] Müşteri profilinde teklif geçmişi, sipariş ve sözleşme durumları gösteriliyor; kayıtlar ortak demo depolarından okunuyor.
 
 ## İlerleme günlüğü
 | Tarih | Kayıt | Sonuç |
