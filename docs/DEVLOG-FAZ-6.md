@@ -56,13 +56,13 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [~] Kabul edilen teklif tutarı ve sipariş durumu operasyon görünümü eklendi (demo)
 
 ## 5. Destek Talepleri Yönetimi
-- [ ] Destek talepleri listesi
-- [ ] Talep oluşturma ve detay görünümü
-- [ ] Öncelik ve durum yönetimi
-- [ ] Destek sorumlusu atama
-- [ ] Mesajlaşma ve yanıt geçmişi
-- [ ] Çözüm süresi ve performans göstergeleri
-- [ ] Müşteri profili ve projelerle bağlantı
+- [~] Destek talepleri listesi, müşteri/durum/öncelik filtreleri ve arama eklendi
+- [~] Yeni talep oluşturma formu ve görüşme detay paneli eklendi
+- [~] Öncelik ve durum yönetimi kontrolleri eklendi
+- [~] Destek sorumlusu atama alanı eklendi
+- [~] Mesaj geçmişi ve yanıt gönderme akışı mevcut ortak demo depoya bağlandı
+- [~] Açık/yüksek öncelik/kapatılan/toplam talep KPI alanları eklendi; gerçek SLA ölçümü backend gerektirir
+- [~] Müşteri ve ilişkili proje bilgisi talep görünümünde gösteriliyor
 
 ## 6. Hizmet ve Ürün Yönetimi
 - [ ] Hizmet oluşturma ve düzenleme
@@ -137,6 +137,7 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | 2026-12-20 | Faz 6.2 müşteri yönetimi arayüzü, arama/filtreleme, profil, düzenleme ve arşivleme eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.3 proje panosu, liste görünümü, müşteri bağlantısı, durum/ilerleme ve teslim tarihi yönetimi eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.4 teklif kalemleri/fiyatlandırma, durum takibi, siparişe ve projeye dönüştürme akışı eklendi. | Devam ediyor |
+| 2026-12-20 | Faz 6.5 destek merkezi; talep oluşturma, öncelik/durum, sorumlu atama ve yanıt akışı geliştirildi. | Devam ediyor |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
