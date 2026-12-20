@@ -137,7 +137,7 @@ assert.ok(phase6OfferApp.includes("useSharedAdminData('orders',[])"),'Orders mus
 assert.ok(phase6OfferApp.includes('convertToOrder=')&&phase6OfferApp.includes('convertToProject='),'Accepted offers must convert to orders and projects')
 assert.ok(phase6OfferApp.includes("const [projectsData,setProjects]=useSharedAdminData('projects',projectSeed)")&&phase6OfferApp.includes("const projectId='project-offer-'+o.id")&&phase6OfferApp.includes('setProjects(list=>list.some(p=>p.offerId===o.id)?list:[project,...list])'),'Accepted offer conversion must update the declared shared projects setter')
 assert.ok(phase6OfferApp.includes('p.offerId===o.id')&&phase6OfferApp.includes('offerId:o.id,orderId,name:o.title'),'Project conversion must be idempotent per accepted offer')
-assert.ok(phase6OfferApp.includes('p.name===o.title&&p.customerId===o.customerId')&&phase6OfferApp.includes('orderId:p.orderId||orderId'),'Project conversion must reuse an existing matching customer project and link its offer')
+assert.ok(phase6OfferApp.includes('projectsData.find(p=>p.offerId===o.id)')&&phase6OfferApp.includes('orderId:p.orderId||orderId'),'Project conversion must reuse only the project explicitly linked to the source offer')
 assert.ok(phase6OfferApp.includes('Teklif kalemleri')&&phase6OfferApp.includes('Birim fiyat'),'Offer editor must support line items and pricing')
 assert.ok(phase6OfferApp.includes('aria-label="Teklif ara"'),'Offer search must be accessible')
 assert.ok(phase6OfferCss.includes('.admin-offer-row')&&phase6OfferCss.includes('@media(max-width:600px){.admin-offers'),'Offers and orders UI must be responsive')
