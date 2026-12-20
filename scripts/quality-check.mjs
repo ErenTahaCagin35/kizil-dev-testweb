@@ -120,6 +120,7 @@ assert.ok(phase6OfferApp.includes("useSharedAdminData('offers',offerSeed)"),'Off
 assert.ok(phase6OfferApp.includes("useSharedAdminData('orders',[])"),'Orders must persist in the shared demo store')
 assert.ok(phase6OfferApp.includes('convertToOrder=')&&phase6OfferApp.includes('convertToProject='),'Accepted offers must convert to orders and projects')
 assert.ok(phase6OfferApp.includes("const [projectsData,setProjects]=useSharedAdminData('projects',projectSeed)")&&phase6OfferApp.includes('setProjects(list=>[{id:\'project-\'+Date.now()'),'Accepted offer conversion must update the declared shared projects setter')
+assert.ok(phase6OfferApp.includes('p.offerId===o.id')&&phase6OfferApp.includes('offerId:o.id,name:o.title'),'Project conversion must be idempotent per accepted offer')
 assert.ok(phase6OfferApp.includes('Teklif kalemleri')&&phase6OfferApp.includes('Birim fiyat'),'Offer editor must support line items and pricing')
 assert.ok(phase6OfferApp.includes('aria-label="Teklif ara"'),'Offer search must be accessible')
 assert.ok(phase6OfferCss.includes('.admin-offer-row')&&phase6OfferCss.includes('@media(max-width:600px){.admin-offers'),'Offers and orders UI must be responsive')
