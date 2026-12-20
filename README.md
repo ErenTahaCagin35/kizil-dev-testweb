@@ -47,3 +47,6 @@ Giriş, `sessionStorage` üzerinde yalnızca arayüz önizlemesi için oturum i�
 - Root directory: `/`
 
 Mevcut GitHub deposundaki dosyaları bu proje içeriğiyle değiştirip commit ettiğinizde Cloudflare Pages yeni sürümü derleyebilir.
+
+
+Resmî Kızıl.dev logosu: `public/kizil-dev-logo.png` (şeffaf PNG). Navbar ve footer marka işareti olarak; açılış ekranında ise animasyonlu orbit çekirdeğinin içinde kullanılır.
