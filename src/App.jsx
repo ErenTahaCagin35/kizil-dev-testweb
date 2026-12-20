@@ -257,7 +257,7 @@ function Legal({type="privacy"}){
  };
  const doc=docs[type]||docs.privacy;
  return <PageShell eyebrow={type==="privacy"?"PRIVACY / DATA INFORMATION":type==="kvkk"?"KVKK / DATA SUBJECT NOTICE":type==="cookies"?"COOKIE / STORAGE NOTICE":"TERMS / SITE USAGE"} title={doc.title} intro={doc.intro}><div className="phase2-legal-layout"><aside><span className="eyebrow"><i/> DOCUMENT / {type==="privacy"?"01":type==="kvkk"?"02":type==="cookies"?"03":"04"}</span><div className="phase2-legal-aside-icon">{type==="privacy"?<Lock size={25}/>:<FileText size={25}/>}</div><b>{doc.name}</b><small>Son düzenleme: 20 Aralık 2026</small><span className="phase2-legal-note">Yayına hazırlık taslağı · İşletme kuruluşu, gerçek veri akışları ve iletişim bilgileri doğrulanmadan nihai hukuki belge olarak kullanılmamalıdır.</span></aside><div className="phase2-legal-content">{doc.sections.map(([h,p])=><section key={h}><h2>{h}</h2><p>{p}</p></section>)}</div></div></PageShell>
-}function NotFound(){return <div className="not-found"><span>404</span><h1>Bu sayfayı bulamadık.</h1><p>Aradığınız sayfa taşınmış veya mevcut olmayabilir.</p><Button to="/">Ana sayfaya dön <ArrowRight/></Button></div>}
+}function NotFound(){return <div className="not-found" role="main"><span aria-hidden="true">404</span><p className="eyebrow">PAGE NOT FOUND</p><h1>Bu sayfayı bulamadık.</h1><p>Aradığınız sayfa taşınmış veya mevcut olmayabilir. Ana sayfaya dönerek keşfe devam edebilirsiniz.</p><Button to="/">Ana sayfaya dön <ArrowRight/></Button></div>}
 function SiteLoader({exiting}){
  const [stage,setStage]=useState(0)
  useEffect(()=>{const timers=[window.setTimeout(()=>setStage(1),1250),window.setTimeout(()=>setStage(2),2750)];return ()=>timers.forEach(window.clearTimeout)},[])
@@ -307,9 +307,50 @@ function GlobalCommandMenu(){
 
 function ScrollProgress(){
  const [progress,setProgress]=useState(0)
- useEffect(()=>{const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;setProgress(max>0?(window.scrollY/max)*100:0)};update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);return ()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update)}},[])
- return <div className="scroll-progress" aria-hidden="true"><span style={{transform:`scaleX(${progress/100})`}}/></div>
+ const [sections,setSections]=useState([])
+ const [active,setActive]=useState(0)
+ useEffect(()=>{
+  const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;setProgress(max>0?Math.min(100,Math.max(0,(window.scrollY/max)*100)):0)}
+  update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update)
+  const collect=()=>{const nodes=[...document.querySelectorAll('main section[id],main section[data-section]')].filter(n=>n.id||n.dataset.section);setSections(nodes.map((n,i)=>({id:n.id||n.dataset.section,label:n.dataset.label||n.getAttribute('aria-label')||`Bölüm ${i+1}` })))}
+  collect();const observer=new MutationObserver(collect);const main=document.querySelector('main');if(main)observer.observe(main,{childList:true,subtree:true})
+  const onSection=()=>{const nodes=[...document.querySelectorAll('main section[id],main section[data-section]')];let current=0;nodes.forEach((n,i)=>{if(n.getBoundingClientRect().top<window.innerHeight*.45)current=i});setActive(current)}
+  window.addEventListener('scroll',onSection,{passive:true});onSection()
+  return()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update);window.removeEventListener('scroll',onSection);observer.disconnect()}
+ },[])
+ return <><div className="scroll-progress" role="progressbar" aria-label="Sayfa ilerlelemesi" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}><span style={{transform:`scaleX(${progress/100})`}}/></div>{sections.length>1&&<nav className="section-indicator" aria-label="Sayfa bölümleri">{sections.map((s,i)=><a key={s.id} href={`#${s.id}`} className={active===i?'is-active':''} aria-label={s.label} aria-current={active===i?'location':undefined} title={s.label}/>)}</nav>}</>
 }
+
+function MediaLightbox(){
+ const [media,setMedia]=useState(null)
+ useEffect(()=>{
+  const onClick=e=>{
+   const img=e.target?.closest?.('img')
+   if(!img||img.closest('a,button')||img.classList.contains('brand-logo')||img.classList.contains('footer-single-emblem')||img.closest('.site-loader'))return
+   if(!img.currentSrc&&!img.src)return
+   setMedia({src:img.currentSrc||img.src,alt:img.alt||'Görsel önizlemesi'})
+  }
+  const onKey=e=>{if(e.key==='Escape')setMedia(null)}
+  document.addEventListener('click',onClick);window.addEventListener('keydown',onKey)
+  return()=>{document.removeEventListener('click',onClick);window.removeEventListener('keydown',onKey)}
+ },[])
+ useEffect(()=>{if(!media)return;const previous=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=previous}},[media])
+ if(!media)return null
+ return <div className="media-lightbox" role="dialog" aria-modal="true" aria-label="Tam ekran görsel görüntüleyici" onMouseDown={e=>{if(e.target===e.currentTarget)setMedia(null)}}><button className="media-lightbox-close" type="button" onClick={()=>setMedia(null)} aria-label="Görseli kapat"><X size={22}/></button><img src={media.src} alt={media.alt}/><p>{media.alt}</p></div>
+}
+function CustomCursor(){
+ useEffect(()=>{
+  if(!window.matchMedia?.('(pointer:fine)').matches||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
+  const root=document.documentElement
+  let raf=0
+  const move=e=>{if(raf)return;raf=window.requestAnimationFrame(()=>{root.style.setProperty('--cursor-x',e.clientX+'px');root.style.setProperty('--cursor-y',e.clientY+'px');root.classList.add('has-custom-cursor');raf=0})}
+  const leave=()=>root.classList.remove('has-custom-cursor')
+  window.addEventListener('pointermove',move,{passive:true});document.addEventListener('pointerleave',leave)
+  return()=>{window.removeEventListener('pointermove',move);document.removeEventListener('pointerleave',leave);if(raf)window.cancelAnimationFrame(raf);root.classList.remove('has-custom-cursor')}
+ },[])
+ return <div className="custom-cursor" aria-hidden="true"><i/></div>
+}
+
 function BackToTop(){
  const [visible,setVisible]=useState(false)
  useEffect(()=>{const update=()=>setVisible(window.scrollY>650);window.addEventListener('scroll',update,{passive:true});update();return ()=>window.removeEventListener('scroll',update)},[])
@@ -364,6 +405,6 @@ export default function App(){
  const portalAuthorized=portal&&sessionStorage.getItem(admin?'kizil_demo_admin':'kizil_demo_client')==='1'
  const content=portal
   ? (portalAuthorized ? <PortalLayout admin={admin}><Routes><Route path="/panel" element={<Dashboard/>}/><Route path="/admin" element={<Dashboard admin/>}/>{['projeler','destek','faturalar','dosyalar','ayarlar'].map(x=><Route key={x} path={'/panel/'+x} element={<DataPage type={x}/>}/>)}{['musteriler','projeler','talepler','leadler','icerik','ayarlar'].map(x=><Route key={x} path={'/admin/'+x} element={<DataPage type={x} admin/>}/>)}<Route path="*" element={<NotFound/>}/></Routes></PortalLayout> : <Navigate to={admin?'/admin-giris':'/giris'} replace/>)
-  : <><Header/><main key={loc.pathname} className="route-enter"><Routes><Route path="/" element={<Home/>}/><Route path="/hizmetler" element={<Services/>}/><Route path="/cozumler" element={<Solutions/>}/><Route path="/urunler" element={<Products/>}/><Route path="/hakkimizda" element={<About/>}/><Route path="/iletisim" element={<Contact/>}/><Route path="/giris" element={<Auth/>}/><Route path="/admin-giris" element={<Auth admin/>}/><Route path="/destek" element={<Support/>}/><Route path="/gizlilik" element={<Legal type="privacy"/>}/><Route path="/kvkk-aydinlatma" element={<Legal type="kvkk"/>}/><Route path="/cerezler" element={<Legal type="cookies"/>}/><Route path="/kosullar" element={<Legal type="terms"/>}/><Route path="*" element={<NotFound/>}/></Routes></main><Footer/></>
- return <><GlobalCommandMenu/><ScrollProgress/>{loading&&<SiteLoader exiting={exiting}/>}<div className="app-shell">{content}</div><BackToTop/></>
+  : <><Header/><main id="main-content" tabIndex="-1" key={loc.pathname} className="route-enter"><Routes><Route path="/" element={<Home/>}/><Route path="/hizmetler" element={<Services/>}/><Route path="/cozumler" element={<Solutions/>}/><Route path="/urunler" element={<Products/>}/><Route path="/hakkimizda" element={<About/>}/><Route path="/iletisim" element={<Contact/>}/><Route path="/giris" element={<Auth/>}/><Route path="/admin-giris" element={<Auth admin/>}/><Route path="/destek" element={<Support/>}/><Route path="/gizlilik" element={<Legal type="privacy"/>}/><Route path="/kvkk-aydinlatma" element={<Legal type="kvkk"/>}/><Route path="/cerezler" element={<Legal type="cookies"/>}/><Route path="/kosullar" element={<Legal type="terms"/>}/><Route path="*" element={<NotFound/>}/></Routes></main><Footer/></>
+ return <><GlobalCommandMenu/><MediaLightbox/><CustomCursor/><a className="skip-link" href="#main-content">İçeriğe geç</a><ScrollProgress/>{loading&&<SiteLoader exiting={exiting}/>}<div className="app-shell">{content}</div><BackToTop/></>
 }
