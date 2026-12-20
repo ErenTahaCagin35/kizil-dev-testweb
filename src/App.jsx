@@ -596,7 +596,7 @@ function AdminProjects(){
   if(!draft.customerId||!customers.some(c=>c.id===draft.customerId)){setError('Geçerli bir müşteri seçin.');return}
   const customer=customers.find(c=>c.id===draft.customerId)
   const record={...draft,name:draft.name.trim(),client:customer.name,progress:Math.max(0,Math.min(100,Number(draft.progress)||0))}
-  if(selected){setItems(list=>list.map(p=>p.id===selected.id?{...p,...record}:p));syncCustomerProjects(selected.customerId,draft.customerId,selected.name);if(selected.name!==record.name){setCustomers(list=>list.map(c=>({...c,projects:(c.projects||[]).map(x=>x===selected.name&&c.id===draft.customerId?record.name:x)})))}logProjectActivity(selected.id,'Proje bilgileri güncellendi',record.name);setToast('Proje bilgileri güncellendi.')}
+  if(selected){setItems(list=>list.map(p=>p.id===selected.id?{...p,...record}:p));syncCustomerProjects(selected.customerId,draft.customerId,selected.name);if(selected.name!==record.name){setCustomers(list=>list.map(c=>({...c,projects:(c.projects||[]).map(x=>x===selected.name&&c.id===draft.customerId?record.name:x)})))}logProjectActivity(selected.id,'Proje bilgileri güncellendi',record.name);addAdminNotification('projectUpdates','Proje','Proje bilgileri güncellendi',record.name,'/admin/projeler');setToast('Proje bilgileri güncellendi.')}
   else{const id='project-'+Date.now();setItems(list=>[{...record,id},...list]);syncCustomerProjects(null,draft.customerId,record.name);logProjectActivity(id,'Yeni proje oluşturuldu',record.name);addAdminNotification('projectUpdates','Proje','Yeni proje oluşturuldu',record.name,'/admin/projeler');setToast('Yeni proje oluşturuldu.')}
   setEditor(false);setError('')
  }
