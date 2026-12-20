@@ -67,12 +67,12 @@ function Legal({privacy=false}){return <PageShell eyebrow="INFORMATION" title={p
 function NotFound(){return <div className="not-found"><span>404</span><h1>Bu sayfayı bulamadık.</h1><p>Aradığınız sayfa taşınmış veya mevcut olmayabilir.</p><Button to="/">Ana sayfaya dön <ArrowRight/></Button></div>}
 function SiteLoader({exiting}){
  const [stage,setStage]=useState(0)
- useEffect(()=>{const timers=[window.setTimeout(()=>setStage(1),420),window.setTimeout(()=>setStage(2),860)];return ()=>timers.forEach(window.clearTimeout)},[])
+ useEffect(()=>{const timers=[window.setTimeout(()=>setStage(1),1250),window.setTimeout(()=>setStage(2),2750)];return ()=>timers.forEach(window.clearTimeout)},[])
  return <div className={`site-loader ${exiting?'is-exiting':''}`} role="status" aria-label="Kızıl.dev yükleniyor">
   <div className="loader-atmosphere"><i/><i/><i/></div>
   <div className="loader-content">
-   <div className="loader-brand"><img className="loader-logo" src="/kizil-dev-logo.png" alt="" /><span>kızıl<span>.dev</span></span></div>
-   <div className="loader-orbit"><span/><span/><span/><b/></div>
+   <div className="loader-brand"><span>kızıl<span>.dev</span></span></div>
+   <div className="loader-orbit"><span/><span/><span/><b><img src="/kizil-dev-logo.png" alt="" /></b></div>
    <div className="loader-copy"><span className="eyebrow"><i/> DIGITAL EXPERIENCE / 001</span><h2>Fikirden <span className="gradient-text">teknolojiye.</span></h2><p>{['Dijital mimari hazırlanıyor','Deneyim katmanları yükleniyor','Sistem başlatılıyor'][stage]}</p></div>
    <div className="loader-progress"><span style={{width:stage===0?'32%':stage===1?'68%':'100%'}}/></div>
    <div className="loader-meta"><span>INITIALIZING</span><span>0{stage+1} / 03</span></div>
@@ -95,7 +95,7 @@ export default function App(){
  const admin=loc.pathname.startsWith('/admin')
  const [loading,setLoading]=useState(true)
  const [exiting,setExiting]=useState(false)
- useEffect(()=>{const exitTimer=window.setTimeout(()=>setExiting(true),1450);const doneTimer=window.setTimeout(()=>setLoading(false),1950);return ()=>{window.clearTimeout(exitTimer);window.clearTimeout(doneTimer)}},[])
+ useEffect(()=>{const exitTimer=window.setTimeout(()=>setExiting(true),3900);const doneTimer=window.setTimeout(()=>setLoading(false),4550);return ()=>{window.clearTimeout(exitTimer);window.clearTimeout(doneTimer)}},[])
  useEffect(()=>{
   window.scrollTo(0,0)
   const selector='.section-head,.service-card,.split-band > div:first-child,.architecture,.product-card,.cta-inner,.page-hero .eyebrow,.page-hero h1,.page-hero p,.service-row,.solution-card,.process-item,.value-card,.contact-layout > *, .form-card,.panel-card,.stat-card,.activity-row,.file-card,.settings-grid > *'
