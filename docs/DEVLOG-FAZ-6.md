@@ -133,6 +133,8 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | Tarih | Kayıt | Sonuç |
 |---|---|---|
 | 2026-12-20 | Faz 6 kapsamı birleştirildi ve takip listesi oluşturuldu. | Planlandı |
+| 2026-12-20 | Faz 6.1 dashboard geliştirildi; Cloudflare preview derlemesi başarıyla tamamlandı. | Önizleme başarılı |
+| 2026-12-20 | Faz 6.2 müşteri yönetimi arayüzü, arama/filtreleme, profil, düzenleme ve arşivleme eklendi. Kalite kontrolü bekliyor. | Devam ediyor |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
