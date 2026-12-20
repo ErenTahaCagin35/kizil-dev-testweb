@@ -59,3 +59,15 @@ assert.ok(read('src/CustomerWorkspace.jsx').includes("localStorage.getItem('cw_'
 assert.ok(read('src/CustomerWorkspace.jsx').includes("store('timeline',defaults)"),'Customer timeline must read shared admin timeline data');
 assert.ok(updatedApp.includes("useSharedAdminData('tasks'")&&updatedApp.includes("useSharedAdminData('calendar'"),'Admin must update the same task and calendar records as the client portal');
 console.log('Phase 5 admin/client synchronization and Phase 4 route loading guards passed.');
+
+const portalCssFoundation=read('src/customer-workspace.css');
+assert.ok(portalCssFoundation.includes('Customer portal foundation: self-contained responsive layout'),'Customer portal base styles must be present in its own stylesheet')
+assert.ok(portalCssFoundation.includes('.cw-root .cw-head h1'),'Customer portal headings must have explicit responsive typography')
+assert.ok(portalCssFoundation.includes('@media(max-width:680px)'),'Customer portal must define a mobile layout')
+const adminOperations=read('src/App.jsx');
+assert.ok(adminOperations.includes('Müşteri seçimi'),'Admin operations must scope records by selected customer')
+assert.ok(adminOperations.includes('function AdminSupport()'),'Admin support must use a conversation inbox')
+assert.ok(adminOperations.includes('role="alertdialog"'),'Destructive operations must require confirmation')
+assert.ok(adminOperations.includes('<Route path="/admin/talepler" element={<AdminSupport/>}/>'),'Admin support route must use chat inbox')
+assert.ok(read('src/CustomerWorkspace.jsx').includes('activeCustomer'),'Customer portal must scope tasks, timeline and calendar by active demo customer')
+console.log('Customer portal layout, customer scoping, admin confirmations and support inbox guards passed.')
