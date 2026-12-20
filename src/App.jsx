@@ -488,6 +488,7 @@ function AdminOffers(){
  const [orders,setOrders]=useSharedAdminData('orders',[])
  const [projectsData,setProjects]=useSharedAdminData('projects',projectSeed)
  const [customers,setCustomers]=useSharedAdminData('customers',customerSeed)
+ const [activity,setActivity]=useSharedAdminData('activity',activitySeed)
  const [query,setQuery]=useState('')
  const [status,setStatus]=useState('Tümü')
  const [selected,setSelected]=useState(null)
@@ -519,18 +520,38 @@ function AdminOffers(){
  const updateStatus=(o,next)=>{setOffers(list=>list.map(x=>x.id===o.id?{...x,status:next}:x));setSelected(current=>current?.id===o.id?{...current,status:next}:current);addAdminNotification('offerChanges','Teklif','Teklif durumu güncellendi',o.number+' · '+next,'/admin/teklifler');setToast('Teklif durumu güncellendi.')}
  const convertToOrder=o=>{
   if(o.status!=='Kabul edildi')return
-  if(orders.some(x=>x.offerId===o.id)){setToast('Bu teklif daha önce siparişe dönüştürülmüş.');return}
-  setOrders(list=>[{id:'order-'+Date.now(),offerId:o.id,number:'SIP-'+new Date().getFullYear()+'-'+String(list.length+1).padStart(3,'0'),customerId:o.customerId,title:o.title,total:total(o),status:'Onaylandı',createdAt:new Date().toISOString().slice(0,10)},...list])
-  addAdminNotification('offerChanges','Teklif','Teklif siparişe dönüştürüldü',o.number+' · '+o.title,'/admin/teklifler')
+  const existingOrder=orders.find(x=>x.offerId===o.id)
+  if(existingOrder){setToast('Bu teklif daha önce siparişe dönüştürülmüş.');return}
+  const orderId='order-'+o.id
+  const order={id:orderId,offerId:o.id,number:'SIP-'+new Date().getFullYear()+'-'+String(orders.length+1).padStart(3,'0'),customerId:o.customerId,title:o.title,total:total(o),status:'Onaylandı',createdAt:new Date().toISOString().slice(0,10)}
+  setOrders(list=>list.some(x=>x.offerId===o.id)?list:[order,...list])
+  setActivity(list=>[{id:'act-'+Date.now(),title:'Sipariş oluşturuldu',detail:o.number+' · '+o.title,actor:'Yönetim',createdAt:'Şimdi',category:'Sipariş',customerId:o.customerId,offerId:o.id,orderId},...list].slice(0,100))
+  addAdminNotification('offerChanges','Sipariş','Teklif siparişe dönüştürüldü',o.number+' · '+o.title,'/admin/teklifler')
   setToast('Teklif sipariş kaydına dönüştürüldü.')
  }
  const convertToProject=o=>{
   if(o.status!=='Kabul edildi')return
-  const existingProject=projectsData.find(p=>p.offerId===o.id||(p.name===o.title&&p.customerId===o.customerId));if(existingProject){if(!existingProject.offerId)setProjects(list=>list.map(p=>p.id===existingProject.id?{...p,offerId:o.id}:p));setToast('Bu teklif için ilişkili proje zaten mevcut.');return}
+  const orderId='order-'+o.id
+  const existingOrder=orders.find(x=>x.offerId===o.id)
+  if(!existingOrder){
+   const order={id:orderId,offerId:o.id,number:'SIP-'+new Date().getFullYear()+'-'+String(orders.length+1).padStart(3,'0'),customerId:o.customerId,title:o.title,total:total(o),status:'Onaylandı',createdAt:new Date().toISOString().slice(0,10)}
+   setOrders(list=>list.some(x=>x.offerId===o.id)?list:[order,...list])
+  }
+  const existingProject=projectsData.find(p=>p.offerId===o.id||(p.name===o.title&&p.customerId===o.customerId))
+  if(existingProject){
+   setProjects(list=>list.map(p=>p.id===existingProject.id?{...p,offerId:o.id,orderId:p.orderId||orderId}:p))
+   setToast('İlişkili proje zaten mevcut; teklif ve sipariş bağlantısı eşitlendi.')
+   return
+  }
   const customer=customers.find(c=>c.id===o.customerId)
-  setProjects(list=>[{id:'project-'+Date.now(),offerId:o.id,name:o.title,client:customer?.name||'',customerId:o.customerId,status:'Planlandı',progress:0,dueDate:o.validUntil,owner:'Proje ekibi',priority:'Orta',description:'Kabul edilen '+o.number+' teklifinden oluşturuldu.'},...list])
-  setCustomers(list=>list.map(c=>c.id===o.customerId?{...c,projects:[...(c.projects||[]),o.title]}:c))
-  setToast('Kabul edilen tekliften proje oluşturuldu.')
+  if(!customer||customer.status==='Arşivlendi'){setToast('Arşivlenmiş veya bulunamayan müşteri için yeni proje oluşturulamaz. Müşteriyi aktifleştirin.');return}
+  const projectId='project-offer-'+o.id
+  const project={id:projectId,offerId:o.id,orderId,name:o.title,client:customer.name,customerId:o.customerId,status:'Planlandı',progress:0,dueDate:o.validUntil,owner:'Proje ekibi',priority:'Orta',description:'Kabul edilen '+o.number+' teklifinden oluşturuldu.'}
+  setProjects(list=>list.some(p=>p.offerId===o.id)?list:[project,...list])
+  setCustomers(list=>list.map(c=>c.id===o.customerId?{...c,projects:[...new Set([...(c.projects||[]),o.title])]}:c))
+  setActivity(list=>[{id:'act-'+Date.now(),title:'Proje oluşturuldu',detail:o.number+' · '+o.title,actor:'Yönetim',createdAt:'Şimdi',category:'Proje',customerId:o.customerId,offerId:o.id,orderId,projectId},...list].slice(0,100))
+  addAdminNotification('projectUpdates','Proje','Kabul edilen tekliften proje oluşturuldu',o.number+' · '+o.title,'/admin/projeler')
+  setToast('Teklif, sipariş ve proje kayıtları birbirine bağlandı.')
  }
  const accepted=offers.filter(o=>o.status==='Kabul edildi')
  const pending=offers.filter(o=>o.status==='Gönderildi')
