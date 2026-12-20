@@ -854,3 +854,12 @@
 @media(max-width:850px){.phase2-support-layout{grid-template-columns:.85fr 1.15fr;gap:25px}.phase2-legal-layout{grid-template-columns:230px 1fr;gap:25px}}
 @media(max-width:680px){.phase2-support-layout{grid-template-columns:1fr;gap:25px;padding:20px 0 45px}.phase2-support-aside{padding:22px}.phase2-support-orb{width:112px;height:112px;margin:25px auto}.phase2-support-aside h2{font-size:30px}.phase2-faq-item>button{padding:18px 2px}.phase2-faq-item>button>span{gap:10px;font-size:12px}.phase2-faq-item>p{margin-left:27px;font-size:12px}.phase2-legal-layout{grid-template-columns:1fr;gap:20px;padding:20px 0 55px}.phase2-legal-layout>aside{position:relative;top:auto;padding:19px}.phase2-legal-aside-icon{margin:7px 0 0}.phase2-legal-content h2{font-size:17px}.phase2-legal-content p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.phase2-support-orb:before,.phase2-support-orb:after{animation:none}}
+
+
+/* DEMO CLARITY — PORTAL */
+.demo-workspace-notice,.demo-settings-note{display:flex;align-items:flex-start;gap:10px;padding:12px 15px;margin:0 0 22px;border:1px solid rgba(160,145,255,.2);border-radius:11px;background:rgba(111,100,214,.08);color:#aab4ce;font-size:11px;line-height:1.65}
+.demo-workspace-notice svg,.demo-settings-note svg{flex:none;width:16px;height:16px;margin-top:1px;color:#b5a3ff}
+.demo-settings-note{margin:0 0 18px}
+.portal-top-actions{position:relative}
+.profile-menu{z-index:30}
+@media(max-width:680px){.demo-workspace-notice,.demo-settings-note{font-size:10px;padding:10px 12px;margin-bottom:15px}}
