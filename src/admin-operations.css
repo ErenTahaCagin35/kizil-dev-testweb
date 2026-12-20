@@ -337,3 +337,45 @@
 @media(max-width:980px){.admin-catalog-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-catalog-toolbar{align-items:flex-start;flex-direction:column}.admin-catalog-filters{width:100%}.admin-catalog-filters label{flex:1}.admin-catalog-filters input{width:100%}}
 @media(max-width:600px){.admin-catalog{gap:14px}.admin-catalog-stats{gap:8px}.admin-catalog-stats article{padding:12px}.admin-catalog-stats b{font-size:21px}.admin-catalog-filters{display:grid;grid-template-columns:1fr 1fr}.admin-catalog-filters label{grid-column:1/-1}.admin-catalog-filters select{width:100%}.admin-catalog-grid{grid-template-columns:1fr;padding:10px}.admin-catalog-form-grid{grid-template-columns:1fr}.admin-catalog-form-actions{display:grid;grid-template-columns:1fr}.admin-catalog-form-actions .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.admin-catalog-actions button{transition:none}}
+
+/* Phase 6.7 · Editorial content studio */
+.admin-content-studio{display:grid;gap:16px;min-width:0}
+.admin-content-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.admin-content-stats article{display:grid;gap:7px;padding:15px;border:1px solid rgba(156,166,203,.14);border-radius:13px;background:linear-gradient(145deg,rgba(28,35,58,.94),rgba(17,23,40,.96))}
+.admin-content-stats span{color:#aeb7d0;font-size:10px}.admin-content-stats b{color:#f3f4ff;font-size:24px}.admin-content-stats small{color:#8792ad;font-size:9px}
+.admin-content-panel{padding:0;overflow:hidden}
+.admin-content-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 19px;border-bottom:1px solid rgba(156,166,203,.12)}
+.admin-content-toolbar h3{margin:0 0 5px;color:#f0f2ff;font-size:15px}.admin-content-toolbar p{margin:0;color:#8792ad;font-size:10px}
+.admin-content-filters{display:flex;align-items:center;gap:8px}
+.admin-content-filters label{height:36px;display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid rgba(156,166,203,.17);border-radius:8px;background:#101629;color:#8994b0}
+.admin-content-filters input{width:200px;min-width:0;border:0;outline:0;background:transparent;color:#edf0ff;font-size:11px}
+.admin-content-filters select{height:36px;padding:0 9px;border:1px solid rgba(156,166,203,.17);border-radius:8px;background:#101629;color:#dfe4fa;font-size:10px}
+.admin-content-list{display:grid}
+.admin-content-list>article{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:15px;padding:15px 18px;border-bottom:1px solid rgba(156,166,203,.1)}
+.admin-content-list>article>div:first-child{display:grid;gap:5px;min-width:0}
+.admin-content-list>article>div:first-child>span{color:#b6a8ff;font-size:9px}.admin-content-list b{color:#edf0ff;font-size:12px}.admin-content-list small{color:#8792ad;font-size:9px}.admin-content-list p{margin:0;color:#9ba6c1;font-size:10px;line-height:1.5}
+.admin-content-actions{display:flex;gap:5px}.admin-content-actions button{width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(156,166,203,.15);border-radius:8px;background:transparent;color:#aeb8d3;cursor:pointer}
+.admin-content-empty{padding:30px;text-align:center;color:#8994b0;font-size:11px}
+.admin-content-note{display:flex;align-items:flex-start;gap:9px;padding:12px 14px;border:1px solid rgba(156,166,203,.12);border-radius:10px;background:rgba(255,255,255,.018);color:#8994b0;font-size:10px;line-height:1.5}
+.admin-content-note svg{flex:none;color:#b6a8ff}
+.admin-content-form{display:grid;gap:12px}
+.admin-content-form label{display:grid;gap:6px;color:#aeb8d3;font-size:11px}
+.admin-content-form label small{justify-self:end;color:#8792ad;font-size:9px}
+.admin-content-form input,.admin-content-form select,.admin-content-form textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid rgba(156,166,203,.2);border-radius:8px;background:#101629;color:#eef0ff;font:inherit;font-size:12px}
+.admin-content-form textarea{resize:vertical}
+.admin-content-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.admin-content-editor-head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#e7eaff;font-size:11px}
+.admin-content-editor-head>div{display:flex;gap:5px}
+.admin-content-editor-head button{padding:6px 8px;border:1px solid rgba(156,166,203,.17);border-radius:6px;background:#171e33;color:#c5cce0;font-size:9px}
+.admin-content-form .admin-content-body{min-height:210px;font:12px/1.65 ui-monospace,monospace}
+.admin-content-seo{display:grid;gap:10px;padding:13px;border:1px solid rgba(156,166,203,.15);border-radius:10px;background:rgba(255,255,255,.018)}
+.admin-content-seo>b{color:#dcdfff;font-size:12px}
+.admin-content-form-actions{display:flex;justify-content:flex-end;gap:8px}
+.admin-content-preview{display:grid;gap:12px}
+.admin-content-preview>span{color:#b6a8ff;font-size:10px}.admin-content-preview h2{margin:0;color:#f0f2ff;font-size:24px;line-height:1.2}.admin-content-preview p{margin:0;color:#b5bfd8;font-size:13px;line-height:1.6}
+.admin-content-preview>div{padding-top:13px;border-top:1px solid rgba(156,166,203,.14);color:#d0d7eb;font-size:12px;line-height:1.8;white-space:pre-wrap}
+.admin-content-preview>small{color:#8994b0;font-size:9px}
+.admin-content-studio :focus-visible{outline:2px solid #a99aff;outline-offset:2px}
+@media(max-width:980px){.admin-content-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-content-toolbar{align-items:flex-start;flex-direction:column}.admin-content-filters{width:100%}.admin-content-filters label{flex:1}.admin-content-filters input{width:100%}}
+@media(max-width:600px){.admin-content-stats{gap:8px}.admin-content-stats article{padding:12px}.admin-content-stats b{font-size:21px}.admin-content-filters{display:grid;grid-template-columns:1fr}.admin-content-filters select{width:100%}.admin-content-list>article{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:13px}.admin-content-list>article>.status{grid-column:1}.admin-content-actions{grid-column:2;grid-row:1/3}.admin-content-form-grid{grid-template-columns:1fr}.admin-content-editor-head{align-items:flex-start;flex-direction:column}.admin-content-form-actions{display:grid;grid-template-columns:1fr}.admin-content-form-actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.admin-content-actions button{transition:none}}
