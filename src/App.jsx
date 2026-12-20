@@ -5,7 +5,7 @@ import {ServiceDetail,ServiceCompare,SolutionFinder,ProjectWizard,QuoteConfigura
 import './admin-operations.css'
 
 import {Routes,Route,Link,NavLink,Navigate,useNavigate,useLocation} from 'react-router-dom'
-import {ArrowUpRight,ArrowRight,ArrowUp,Menu,X,Code2,Sparkles,Workflow,ShieldCheck,Layers,Activity,ChevronDown,Check,Play,Plus,Minus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Command,Globe2,Zap,MonitorSmartphone,Database,Mail,Phone,MapPin,Clock,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,EyeOff,Image as ImageIcon,ExternalLink,CheckCircle2,AlertCircle,PanelLeftClose} from 'lucide-react'
+import {ArrowUpRight,ArrowRight,ArrowUp,Menu,X,Code2,Sparkles,Workflow,ShieldCheck,Layers,Activity,ChevronDown,Check,Play,Plus,Minus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Command,Globe2,Zap,MonitorSmartphone,Database,Mail,Phone,MapPin,Clock,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,EyeOff,Image as ImageIcon,ExternalLink,CheckCircle2,AlertCircle,PanelLeftClose,FolderOpen} from 'lucide-react'
 
 const HERO_PHRASES=['dijital sistemler.','akıllı deneyimler.','güçlü ürünler.']
 function useTypewriter(phrases){
@@ -463,9 +463,6 @@ function AdminOffers(){
  const [orders,setOrders]=useSharedAdminData('orders',[])
  const [projectsData,setProjects]=useSharedAdminData('projects',projectSeed)
  const [customers,setCustomers]=useSharedAdminData('customers',customerSeed)
- const [media,setMedia]=useSharedAdminData('media',mediaSeed)
- const [activity,setActivity]=useSharedAdminData('activity',activitySeed)
- const [detail,setDetail]=useState(null)
  const [query,setQuery]=useState('')
  const [status,setStatus]=useState('Tümü')
  const [selected,setSelected]=useState(null)
@@ -527,6 +524,9 @@ function AdminOffers(){
 function AdminProjects(){
  const [items,setItems]=useSharedAdminData('projects',projectSeed)
  const [customers,setCustomers]=useSharedAdminData('customers',customerSeed)
+ const [media,setMedia]=useSharedAdminData('media',mediaSeed)
+ const [activity,setActivity]=useSharedAdminData('activity',activitySeed)
+ const [detail,setDetail]=useState(null)
  const [query,setQuery]=useState('')
  const [status,setStatus]=useState('Tümü')
  const [view,setView]=useState('board')
