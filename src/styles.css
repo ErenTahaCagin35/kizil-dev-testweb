@@ -629,3 +629,18 @@
 @keyframes core-mark-breathe{0%,100%{transform:translateY(0) scale(.97);filter:grayscale(1) brightness(0) invert(1) sepia(.2) saturate(3) hue-rotate(195deg) drop-shadow(0 0 7px rgba(111,157,255,.35))}50%{transform:translateY(-4px) scale(1.025);filter:grayscale(1) brightness(0) invert(1) sepia(.2) saturate(3) hue-rotate(195deg) drop-shadow(0 0 16px rgba(153,143,255,.68))}}
 @media(max-width:760px){.constellation-stage{min-height:590px;margin-top:27px;border-radius:17px}.constellation-core{width:150px;height:150px}.constellation-core b{font-size:21px}.constellation-node{width:calc(50% - 23px);min-height:100px;padding:12px 10px;grid-template-columns:25px 1fr;column-gap:7px}.constellation-node>svg{width:19px}.constellation-node>b{font-size:12px}.constellation-node>small{font-size:8px}.node-product{left:12px;top:12%}.node-engineering{right:12px;top:12%}.node-intelligence{bottom:12%;left:50%;width:min(250px,76%)}.constellation-caption{left:13px;right:13px;bottom:14px;font-size:6px;letter-spacing:.4px}.orbit-wide{width:94%;height:225px}.orbit-tall{width:230px;height:430px}.orbit-diagonal{width:88%;height:160px}}
 @media(prefers-reduced-motion:reduce){.constellation-orbit,.constellation-core-ring,.constellation-node,.constellation-data,.core-symbol img{animation:none!important;transition:none!important}}
+
+
+/* FINAL WORDMARK + FOOTER EMBLEM SPACING */
+.loader-brand{gap:0!important}
+.loader-brand>img{display:none!important}
+.footer-wordmark{display:inline-flex;align-items:center;gap:0;text-decoration:none}
+.footer-wordmark>span{color:#929bb9;font-size:clamp(25px,3vw,32px);font-weight:650;letter-spacing:-1.4px}
+.footer-wordmark .brand-dot{color:#b6a5ff}
+.footer-single-mark{margin-top:48px;transform:translateY(18px)}
+.footer-single-mark .footer-single-emblem{width:82px;height:82px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1) sepia(.42) saturate(2.7) hue-rotate(190deg) drop-shadow(0 0 16px rgba(112,166,255,.62));animation:footer-emblem-breathe 5.8s ease-in-out infinite}
+.footer-single-orbit.orbit-one{border-color:rgba(111,164,255,.34)}
+.footer-single-orbit.orbit-two{border-color:rgba(165,157,255,.27)}
+@keyframes footer-emblem-breathe{0%,100%{transform:translateY(0) scale(.97);filter:grayscale(1) brightness(0) invert(1) sepia(.42) saturate(2.7) hue-rotate(190deg) drop-shadow(0 0 10px rgba(112,166,255,.4))}50%{transform:translateY(-5px) scale(1.04);filter:grayscale(1) brightness(0) invert(1) sepia(.48) saturate(3.2) hue-rotate(195deg) drop-shadow(0 0 20px rgba(158,157,255,.72))}}
+@media(max-width:760px){.footer-single-mark{margin-top:52px;min-height:205px;transform:none}.footer-single-mark .footer-single-emblem{width:72px;height:72px}.footer-single-bottom>.footer-wordmark{width:100%}}
+@media(prefers-reduced-motion:reduce){.footer-single-mark .footer-single-emblem{animation:none!important}}
