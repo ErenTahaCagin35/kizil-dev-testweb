@@ -91,8 +91,10 @@ function BackToTop(){
 }
 export default function App(){
  const loc=useLocation()
- const portal=loc.pathname.startsWith('/panel')||loc.pathname.startsWith('/admin')
- const admin=loc.pathname.startsWith('/admin')
+ const isAdminRoute=loc.pathname==='/admin'||loc.pathname.startsWith('/admin/')
+ const isClientRoute=loc.pathname==='/panel'||loc.pathname.startsWith('/panel/')
+ const portal=isClientRoute||isAdminRoute
+ const admin=isAdminRoute
  const [loading,setLoading]=useState(true)
  const [exiting,setExiting]=useState(false)
  useEffect(()=>{const exitTimer=window.setTimeout(()=>setExiting(true),3900);const doneTimer=window.setTimeout(()=>setLoading(false),4550);return ()=>{window.clearTimeout(exitTimer);window.clearTimeout(doneTimer)}},[])
