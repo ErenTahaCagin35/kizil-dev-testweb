@@ -497,9 +497,9 @@ function AdminOffers(){
  }
  const convertToProject=o=>{
   if(o.status!=='Kabul edildi')return
-  if(projectsData.some(p=>p.name===o.title)){setToast('Bu başlıkla ilişkili proje zaten mevcut.');return}
+  if(projectsData.some(p=>p.offerId===o.id)){setToast('Bu teklif daha önce projeye dönüştürülmüş.');return}
   const customer=customers.find(c=>c.id===o.customerId)
-  setProjects(list=>[{id:'project-'+Date.now(),name:o.title,client:customer?.name||'',customerId:o.customerId,status:'Planlandı',progress:0,dueDate:o.validUntil,owner:'Proje ekibi',priority:'Orta',description:'Kabul edilen '+o.number+' teklifinden oluşturuldu.'},...list])
+  setProjects(list=>[{id:'project-'+Date.now(),offerId:o.id,name:o.title,client:customer?.name||'',customerId:o.customerId,status:'Planlandı',progress:0,dueDate:o.validUntil,owner:'Proje ekibi',priority:'Orta',description:'Kabul edilen '+o.number+' teklifinden oluşturuldu.'},...list])
   setCustomers(list=>list.map(c=>c.id===o.customerId?{...c,projects:[...(c.projects||[]),o.title]}:c))
   setToast('Kabul edilen tekliften proje oluşturuldu.')
  }
