@@ -209,7 +209,7 @@ Her çalışma oturumu sonunda:
 
 | 2026-12-21 | Faz 6.16 kalite kontrolünde kullanım filtresinin uygulanışını doğrulayan regresyon ifadesi gerçek koşulla eşleştirildi; ilk çalıştırmada yalnızca test beklentisi hatalıydı, uygulama mantığı değil. | Düzeltme commit'i CI doğrulamasında |
 
-| 2026-12-21 | Faz 6.17: Aktivite akışına başlık, detay, aktör ve kategori alanlarında arama; kategori filtresi ve boş sonuç durumu eklendi. Bildirim filtresine sipariş kategorisi eklendi; okunmamış bildirim yokken toplu okundu işlemi devre dışı. | CI doğrulaması bekleniyor |
+| 2026-12-21 | Faz 6.17: Aktivite akışına başlık, detay, aktör ve kategori alanlarında arama; kategori filtresi ve boş sonuç durumu eklendi. Bildirim filtresine sipariş kategorisi eklendi; okunmamış bildirim yokken toplu okundu işlemi devre dışı. | CI ve production build başarılı (commit `46264e6`) |
 
 
 ## Faz 6.18 — Ticari kayıt bağlantı bütünlüğü
@@ -217,5 +217,8 @@ Her çalışma oturumu sonunda:
 - [x] Bağlı teklif düzenlendiğinde sipariş başlığı ve toplam tutarı güncelleniyor.
 - [x] Bağlı teklif başlığı değiştiğinde proje adı, müşteri etiketi ve müşterinin proje listesi eşitleniyor.
 - [x] Bağlantılı teklif düzenlemeleri ilişkilendirilmiş kimliklerle aktivite akışına kaydediliyor.
-- [ ] Otomatik regresyon, bağımlılık denetimi ve production build sonucu bekleniyor.
-- [ ] Manuel tarayıcı/cihaz E2E doğrulaması yapılmadı; frontend demo verileri tarayıcı yerel depolamasında tutulur.
+- [x] Otomatik regresyon, bağımlılık denetimi (0 açık) ve production build başarıyla tamamlandı (commit `46264e6`).
+- [ ] Manuel tarayıcı/cihaz E2E doğrulaması kullanıcı cihazında bekliyor; frontend demo verileri tarayıcı yerel depolamasında tutulur.
+
+
+| 2026-12-21 | Faz 6.18 son doğrulaması: kalite kontrol betiğindeki yinelenen değişken tanımları düzeltildi. PR ve push CI işlerinde npm install, dependency audit (0 açık), quality:check ve production build başarılı; Cloudflare Pages preview son commit için başarıyla yayınlandı. | Otomatik doğrulama tamamlandı; gerçek cihaz/tarayıcı E2E kontrolü bekliyor |
