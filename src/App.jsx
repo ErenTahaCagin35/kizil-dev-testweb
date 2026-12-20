@@ -532,19 +532,19 @@ function AdminOffers(){
  const convertToProject=o=>{
   if(o.status!=='Kabul edildi')return
   const orderId='order-'+o.id
+  const existingProject=projectsData.find(p=>p.offerId===o.id||(p.name===o.title&&p.customerId===o.customerId))
+  const customer=customers.find(c=>c.id===o.customerId)
+  if(!existingProject&&(!customer||customer.status==='Arşivlendi')){setToast('Arşivlenmiş veya bulunamayan müşteri için yeni proje oluşturulamaz. Müşteriyi aktifleştirin.');return}
   const existingOrder=orders.find(x=>x.offerId===o.id)
   if(!existingOrder){
    const order={id:orderId,offerId:o.id,number:'SIP-'+new Date().getFullYear()+'-'+String(orders.length+1).padStart(3,'0'),customerId:o.customerId,title:o.title,total:total(o),status:'Onaylandı',createdAt:new Date().toISOString().slice(0,10)}
    setOrders(list=>list.some(x=>x.offerId===o.id)?list:[order,...list])
   }
-  const existingProject=projectsData.find(p=>p.offerId===o.id||(p.name===o.title&&p.customerId===o.customerId))
   if(existingProject){
    setProjects(list=>list.map(p=>p.id===existingProject.id?{...p,offerId:o.id,orderId:p.orderId||orderId}:p))
    setToast('İlişkili proje zaten mevcut; teklif ve sipariş bağlantısı eşitlendi.')
    return
   }
-  const customer=customers.find(c=>c.id===o.customerId)
-  if(!customer||customer.status==='Arşivlendi'){setToast('Arşivlenmiş veya bulunamayan müşteri için yeni proje oluşturulamaz. Müşteriyi aktifleştirin.');return}
   const projectId='project-offer-'+o.id
   const project={id:projectId,offerId:o.id,orderId,name:o.title,client:customer.name,customerId:o.customerId,status:'Planlandı',progress:0,dueDate:o.validUntil,owner:'Proje ekibi',priority:'Orta',description:'Kabul edilen '+o.number+' teklifinden oluşturuldu.'}
   setProjects(list=>list.some(p=>p.offerId===o.id)?list:[project,...list])
