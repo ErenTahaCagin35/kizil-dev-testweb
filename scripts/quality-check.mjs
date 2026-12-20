@@ -109,3 +109,17 @@ assert.ok(phase6ProjectApp.includes('function AdminOperations({type})'),'Task an
 assert.ok(phase6ProjectApp.includes('changeStatus=(p,next)=>setItems'),'Project status updates must be interactive')
 assert.ok(phase6ProjectCss.includes('.admin-project-board')&&phase6ProjectCss.includes('@media(max-width:600px){.admin-projects'),'Project board must support responsive horizontal mobile navigation')
 console.log('Phase 6 project management regression guards passed.')
+
+
+// Phase 6 offer and order workflow regression guards.
+const phase6OfferApp=read('src/App.jsx')
+const phase6OfferCss=read('src/admin-operations.css')
+assert.ok(phase6OfferApp.includes('function AdminOffers()'),'Offers and orders management module must exist')
+assert.ok(phase6OfferApp.includes("x==='teklifler'?<AdminOffers/>"),'Offers route must render the commercial workspace')
+assert.ok(phase6OfferApp.includes("useSharedAdminData('offers',offerSeed)"),'Offers must persist in the shared demo store')
+assert.ok(phase6OfferApp.includes("useSharedAdminData('orders',[])"),'Orders must persist in the shared demo store')
+assert.ok(phase6OfferApp.includes('convertToOrder=')&&phase6OfferApp.includes('convertToProject='),'Accepted offers must convert to orders and projects')
+assert.ok(phase6OfferApp.includes('Teklif kalemleri')&&phase6OfferApp.includes('Birim fiyat'),'Offer editor must support line items and pricing')
+assert.ok(phase6OfferApp.includes('aria-label="Teklif ara"'),'Offer search must be accessible')
+assert.ok(phase6OfferCss.includes('.admin-offer-row')&&phase6OfferCss.includes('@media(max-width:600px){.admin-offers'),'Offers and orders UI must be responsive')
+console.log('Phase 6 offers and orders regression guards passed.')
