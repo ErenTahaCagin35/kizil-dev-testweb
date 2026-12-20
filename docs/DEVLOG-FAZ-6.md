@@ -3,7 +3,7 @@
 
 > Bu dosya Faz 6'nın kapsamını, ilerlemesini ve tamamlanan kalite kontrollerini takip etmek için ana kayıt noktasıdır. Tamamlanan işler `[x]` olarak işaretlenir; yarım kalan işler `[~]` ve engellenen işler `[!]` ile belirtilir.
 
-**Genel durum:** 10/10 modülün frontend arayüzü mevcut. Güncel PR head `c99f014` üzerinde GitHub Actions `npm install`, bağımlılık denetimi, `quality:check` ve production build adımları başarılı; bağımlılık taraması 0 güvenlik açığı raporladı. Cloudflare branch preview, yeni proje zaman çizelgesi başlangıcını içeren `8fbd186` commit'i için başarılı; son `c99f014` commit'i kalite kontrol betiğini güncelledi. Manuel tarayıcı/cihaz E2E testleri henüz yapılmadığı için modüller genel olarak tamamlandı sayılmıyor.
+**Genel durum:** 10/10 modülün frontend arayüzü mevcut. Güncel PR head `4e4ede3` üzerinde GitHub Actions `npm install`, bağımlılık denetimi, `quality:check` ve production build adımları başarılı; bağımlılık taraması 0 güvenlik açığı raporladı. Cloudflare branch preview da `4e4ede3` üzerinde başarılı. Son uygulama kodu commit'i `c99f014`, sonraki `4e4ede3` commit'i devlog güncellemesidir. Manuel tarayıcı/cihaz E2E testleri henüz yapılmadığı için modüller genel olarak tamamlandı sayılmıyor.
 **İlerleme özeti:** Arayüz kapsamı 10/10 uygulandı · CI kalite/build 2/2 başarılı · Cloudflare preview başarılı · Manuel E2E 0/1 tamamlandı · Backend entegrasyonu sonraki faza bağlı.  
 **Başlangıç:** 2026-12-20  
 **Kapsam:** 10 ana modül  
@@ -116,10 +116,10 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 ## Faz 6 genel kalite kontrol listesi
 
 ### Otomatik doğrulamalar
-- [x] npm install GitHub Actions üzerinde başarılı (güncel PR head `c99f014`)
+- [x] npm install GitHub Actions üzerinde başarılı (güncel PR head `4e4ede3`)
 - [x] npm run quality:check başarılı; Faz 6 modül/rota/marka, teklif dönüşümü, proje dosyaları, medya seçimi/silme koruması, dönem filtresi, bildirim akışı ve React Router güvenli sürüm regresyon kontrolleri dahil (güncel PR head `b436d99`)
 - [x] npm run build production derlemesi başarılı (güncel PR head `b436d99`)
-- [x] Cloudflare Pages branch preview dağıtımı başarılı (uygulama kodu ve React Router güncellemesini içeren commit `ec911f8`; sonraki commit'ler yalnızca CI güvenlik/kalite kapılarını güncelledi)
+- [x] Cloudflare Pages branch preview dağıtımı başarılı (güncel branch preview commit'i `4e4ede3`; bu dağıtım güncel uygulama kodunu ve devlog'u içeriyor)
 - [x] Kalite kontrolüne 9 admin rotası, 10 modül bileşeni ve public/kizil-dev-logo.png varlık kontrolleri eklendi
 
 ### Manuel doğrulama — henüz tamamlanmadı
