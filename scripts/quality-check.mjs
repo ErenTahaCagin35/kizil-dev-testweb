@@ -247,3 +247,17 @@ assert.ok(relationshipApp.includes("Arşivlenmiş müşteri için yeni destek ta
 assert.ok(relationshipApp.includes("setActivity(list=>[{id:'act-'+Date.now(),title:'Müşteri arşivlendi'")&&relationshipApp.includes("title:'Müşteri yeniden aktifleştirildi'"),'Customer archive and restore actions must be recorded in the shared activity feed')
 assert.ok(relationshipApp.includes("c.status!=='Arşivlendi'||c.id===draft.customerId"),'Existing records must retain their archived customer link while new associations are blocked')
 console.log('Phase 6 cross-module customer relationship regression guards passed.')
+
+
+// Phase 6 accepted-offer conversion and cross-record idempotency guards.
+const conversionApp=read('src/App.jsx')
+assert.ok(conversionApp.includes("const orderId='order-'+o.id"),'Orders must use a deterministic offer-linked identifier')
+assert.ok(conversionApp.includes("const projectId='project-offer-'+o.id"),'Projects created from offers must use a deterministic identifier')
+assert.ok(conversionApp.includes("list.some(x=>x.offerId===o.id)?list:[order,...list]"),'Order conversion must be idempotent inside the state updater')
+assert.ok(conversionApp.includes("list.some(p=>p.offerId===o.id)?list:[project,...list]"),'Project conversion must be idempotent inside the state updater')
+assert.ok(conversionApp.includes("offerId:o.id,orderId,name:o.title"),'Projects must retain both source offer and order references')
+assert.ok(conversionApp.includes("if(!existingProject&&(!customer||customer.status==='Arşivlendi'))"),'Archived customers must not produce partial new project conversions')
+assert.ok(conversionApp.includes("function addAdminNotification(ruleKey,category,title,detail,link,eventId)")&&conversionApp.includes("if(!notifications.some(item=>item.id===record.id))"),'Stable notification IDs must prevent duplicate notifications')
+assert.ok(conversionApp.includes("if(!activities.some(item=>item.id===event.id))"),'Stable activity IDs must prevent duplicate activity events')
+assert.ok(conversionApp.includes("...new Set([...(c.projects||[]),o.title])"),'Customer project references must not duplicate on offer conversion')
+console.log('Phase 6 offer/order/project conversion regression guards passed.')
