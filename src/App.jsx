@@ -164,6 +164,29 @@ function BackToTop(){
 }
 export default function App(){
  const loc=useLocation()
+ useEffect(()=>{
+  const metadata={
+   "/":{title:"kızıl.dev — Fikirden teknolojiye",description:"Özel yazılım, yapay zekâ ve otomasyonla işletmeler için akıllı dijital ürünler ve sürdürülebilir sistemler geliştiriyoruz."},
+   "/hizmetler":{title:"Hizmetlerimiz — kızıl.dev",description:"Özel yazılım, yapay zekâ, otomasyon, dijital ürün, web ve e-ticaret çözümlerimizi keşfedin."},
+   "/cozumler":{title:"İşletmeniz için dijital çözümler — kızıl.dev",description:"Saha operasyonları, yönetim raporları, yapay zekâ ve müşteri deneyimi için ihtiyacınıza uygun çözümler."},
+   "/urunler":{title:"Ürünlerimiz — kızıl.dev",description:"SahaLink saha operasyonları platformunu ve kızıl.dev ürün ekosistemini keşfedin."},
+   "/hakkimizda":{title:"Hakkımızda — kızıl.dev",description:"kızıl.dev yaklaşımını, üretim ilkelerini ve strateji, tasarım ve mühendislik modelini tanıyın."},
+   "/iletisim":{title:"İletişim — kızıl.dev",description:"Dijital ürün, özel yazılım veya otomasyon fikrinizi kızıl.dev ekibiyle konuşun."},
+   "/giris":{title:"Müşteri girişi — kızıl.dev",description:"kızıl.dev müşteri çalışma alanı."},
+   "/admin-giris":{title:"Yönetici girişi — kızıl.dev",description:"kızıl.dev yönetim alanı."},
+   "/destek":{title:"Destek merkezi — kızıl.dev",description:"Projeler, destek talepleri ve çalışma süreçleri hakkında yardım alın."},
+   "/gizlilik":{title:"Gizlilik politikası — kızıl.dev",description:"kızıl.dev gizlilik ve veri işleme bilgilendirmesi."},
+   "/kosullar":{title:"Kullanım koşulları — kızıl.dev",description:"kızıl.dev web sitesi kullanım koşulları."}
+  }
+  const meta=metadata[loc.pathname]||{title:"Sayfa bulunamadı — kızıl.dev",description:"Aradığınız sayfa bulunamadı. kızıl.dev ana sayfasına dönün."}
+  document.title=meta.title
+  const description=document.querySelector('meta[name="description"]')
+  if(description)description.setAttribute('content',meta.description)
+  const ogTitle=document.querySelector('meta[property="og:title"]')
+  if(ogTitle)ogTitle.setAttribute('content',meta.title)
+  const ogDescription=document.querySelector('meta[property="og:description"]')
+  if(ogDescription)ogDescription.setAttribute('content',meta.description)
+ },[loc.pathname])
  const isAdminRoute=loc.pathname==='/admin'||loc.pathname.startsWith('/admin/')
  const isClientRoute=loc.pathname==='/panel'||loc.pathname.startsWith('/panel/')
  const portal=isClientRoute||isAdminRoute
