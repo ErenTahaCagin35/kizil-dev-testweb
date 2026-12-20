@@ -505,3 +505,36 @@
 @media(max-width:900px){.admin-settings-layout{grid-template-columns:1fr}.admin-settings-tabs{display:flex;overflow-x:auto}.admin-settings-tabs button{flex:none;white-space:nowrap}}
 @media(max-width:600px){.admin-settings-form{grid-template-columns:1fr}.admin-team-list article{grid-template-columns:34px minmax(0,1fr) 30px;gap:8px}.admin-team-list article select{grid-column:2}.admin-team-list article>button{grid-column:3;grid-row:1}.admin-audit-list article{grid-template-columns:30px minmax(0,1fr)}.admin-audit-list time{grid-column:2}.admin-member-form-actions,.admin-member-form>div:last-child{display:grid;grid-template-columns:1fr}.admin-member-form .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.admin-settings-tabs button{transition:none}}
+
+
+/* Phase 6 QA · Project detail, linked files and activity history */
+.admin-project-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.admin-project-card-top button{flex:none}
+.admin-project-detail{display:grid;gap:16px;min-width:0}
+.admin-project-detail>header{display:grid;gap:7px;padding:14px;border:1px solid rgba(156,166,203,.13);border-radius:10px;background:linear-gradient(145deg,rgba(34,42,69,.8),rgba(18,24,42,.8))}
+.admin-project-detail>header h3{margin:0;color:#f0f2ff;font-size:19px}
+.admin-project-detail>header p{margin:0;color:#aeb8d3;font-size:11px;line-height:1.6}
+.admin-project-detail>section{display:grid;gap:10px}
+.admin-project-detail-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.admin-project-detail-head>b{color:#e9edff;font-size:12px}
+.admin-project-detail-head>span{color:#8792ad;font-size:10px}
+.admin-project-detail-head .btn{height:32px;display:inline-flex;align-items:center;gap:6px;font-size:10px}
+.admin-project-detail-head input{display:none}
+.admin-project-files{display:grid;gap:7px}
+.admin-project-files>article{display:grid;grid-template-columns:38px minmax(0,1fr) 30px;align-items:center;gap:10px;padding:9px;border:1px solid rgba(156,166,203,.12);border-radius:9px;background:rgba(255,255,255,.02);color:#b6a8ff}
+.admin-project-files>article>img{width:38px;height:38px;object-fit:cover;border-radius:6px}
+.admin-project-files>article>span{display:grid;gap:4px;min-width:0}
+.admin-project-files>article b{overflow-wrap:anywhere;color:#e8ebff;font-size:10px}
+.admin-project-files>article small{color:#8792ad;font-size:9px}
+.admin-project-files>article>button{width:28px;height:28px;display:grid;place-items:center;border:1px solid rgba(224,120,145,.2);border-radius:7px;background:rgba(210,85,120,.08);color:#e4a4b5}
+.admin-project-detail-empty{margin:0;padding:16px;border:1px dashed rgba(156,166,203,.18);border-radius:9px;color:#8792ad;font-size:10px;text-align:center}
+.admin-project-history{display:grid}
+.admin-project-history>article{display:grid;grid-template-columns:8px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid rgba(156,166,203,.1)}
+.admin-project-history>article>i{width:7px;height:7px;margin-top:4px;border-radius:50%;background:#a99aff}
+.admin-project-history>article>div{display:grid;gap:4px}
+.admin-project-history b{color:#e6eaff;font-size:10px}
+.admin-project-history small,.admin-project-history time{color:#8792ad;font-size:9px;line-height:1.5}
+.admin-project-detail-actions{display:flex;justify-content:flex-end;gap:8px}
+.admin-project-detail :focus-visible{outline:2px solid #a99aff;outline-offset:2px}
+@media(max-width:600px){.admin-project-detail-actions{display:grid;grid-template-columns:1fr}.admin-project-detail-actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.admin-project-files>article>button{transition:none}}
