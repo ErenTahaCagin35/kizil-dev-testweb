@@ -9,7 +9,7 @@ const html=read('index.html')
 const requiredRoutes=['/panel/zaman-cizelgesi','/panel/gorevler','/panel/dosya-merkezi','/panel/destek','/panel/aktiviteler','/panel/hizmetlerim','/panel/takvim','/panel/faturalar','/panel/ayarlar']
 for(const route of requiredRoutes)assert.ok(app.includes(route),'Missing portal route: '+route)
 for(const page of ['timeline','tasks','files','support','activity','services','calendar','billing','settings'])assert.ok(portal.includes(page),'Missing workspace module: '+page)
-assert.ok(app.includes('lazyNamed'),'Route-level lazy loading must be enabled')
+assert.ok(!app.includes('lazyNamed')&&!app.includes('React.lazy'),'Route modules must be eagerly loaded to prevent stale chunk MIME failures')
 assert.ok(styles.includes('prefers-reduced-motion'),'Global reduced-motion support is required')
 assert.ok(portalStyles.includes('prefers-reduced-motion'),'Portal reduced-motion support is required')
 assert.ok(styles.includes('@media(max-width:720px)'),'Mobile navigation breakpoint is required')
@@ -18,7 +18,7 @@ assert.ok(app.includes('noindex,nofollow'),'Private portal routes must not be in
 assert.ok(html.includes('rel="canonical"'),'Canonical URL metadata is required')
 assert.ok(portal.includes('Gerçek tahsilat'),'Billing demo limitations must be explicit')
 assert.ok(portal.includes('Gerçek dosya yükleme'),'File storage demo limitations must be explicit')
-console.log('Quality guard passed: portal routes, lazy loading, responsive/reduced-motion, private SEO and demo disclosures.')
+console.log('Quality guard passed: portal routes, lazy loading, responsive/reduced-motion, private SEO, eager route loading and demo disclosures.')
 
 const authSource=read('src/App.jsx')
 assert.ok(authSource.includes('try{return sessionStorage.getItem'),'Session storage reads must be guarded')
