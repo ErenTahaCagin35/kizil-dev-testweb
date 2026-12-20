@@ -171,3 +171,15 @@ assert.ok(phase6MediaApp.includes('reader.readAsDataURL(file)'),'Image upload mu
 assert.ok(phase6MediaApp.includes('file.size>800*1024'),'Demo upload size must be bounded')
 assert.ok(phase6MediaCss.includes('.admin-media-grid')&&phase6MediaCss.includes('@media(max-width:600px){.admin-media-stats'),'Media library must have responsive grid and filters')
 console.log('Phase 6 media library regression guards passed.')
+
+
+// Phase 6 notifications and activity center regression guards.
+const phase6ActivityApp=read('src/App.jsx')
+const phase6ActivityCss=read('src/admin-operations.css')
+assert.ok(phase6ActivityApp.includes('function AdminActivityCenter()'),'Activity center module must exist')
+assert.ok(phase6ActivityApp.includes("x==='aktivite-merkezi'?<AdminActivityCenter/>"),'Activity center route must render')
+assert.ok(phase6ActivityApp.includes("useSharedAdminData('notifications',notificationSeed)"),'Notifications must persist in shared demo storage')
+assert.ok(phase6ActivityApp.includes('const markAll=()=>setNotifications'),'Mark-all-read action must be available')
+assert.ok(phase6ActivityApp.includes("useSharedAdminData('notificationRules'"),'Notification preferences must persist in demo storage')
+assert.ok(phase6ActivityCss.includes('.admin-notification-list')&&phase6ActivityCss.includes('@media(max-width:600px){.admin-activity-stats'),'Activity center must be responsive')
+console.log('Phase 6 notifications and activity center regression guards passed.')
