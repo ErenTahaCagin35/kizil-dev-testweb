@@ -236,3 +236,14 @@ for(const [route,label] of phase6RouteChecks)assert.ok(phase6Routes.includes(rou
 for(const component of ["AdminDashboard","AdminCustomers","AdminProjects","AdminOffers","AdminSupport","AdminCatalog","AdminContentStudio","AdminMediaLibrary","AdminActivityCenter","AdminSettingsCenter"])assert.ok(phase6Routes.includes("function "+component+"("),component+" must be implemented")
 assert.ok(fs.existsSync('public/kizil-dev-logo.png'),'Approved kızıl.dev logo asset must exist in the public bundle')
 console.log('Phase 6 route registry, module presence and brand asset guards passed.')
+
+
+// Phase 6 cross-module relationship integrity regression guards.
+const relationshipApp=read('src/App.jsx')
+assert.ok(relationshipApp.includes("const availableCustomers=customers.filter(c=>c.status!=='Arşivlendi')"),'New operational records must use active customers only')
+assert.ok(relationshipApp.includes("Arşivlenmiş müşteriye yeni proje bağlanamaz."),'Projects must reject new links to archived customers')
+assert.ok(relationshipApp.includes("Arşivlenmiş müşteriye yeni teklif bağlanamaz."),'Offers must reject new links to archived customers')
+assert.ok(relationshipApp.includes("Arşivlenmiş müşteri için yeni destek talebi açılamaz."),'Support must reject new tickets for archived customers')
+assert.ok(relationshipApp.includes("setActivity(list=>[{id:'act-'+Date.now(),title:'Müşteri arşivlendi'")&&relationshipApp.includes("title:'Müşteri yeniden aktifleştirildi'"),'Customer archive and restore actions must be recorded in the shared activity feed')
+assert.ok(relationshipApp.includes("c.status!=='Arşivlendi'||c.id===draft.customerId"),'Existing records must retain their archived customer link while new associations are blocked')
+console.log('Phase 6 cross-module customer relationship regression guards passed.')
