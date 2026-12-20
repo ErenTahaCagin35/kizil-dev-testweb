@@ -101,14 +101,14 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [~] Bildirimlerden ilgili yönetim kayıtlarına doğrudan geçiş eklendi
 
 ## 10. Yönetici Profili ve Sistem Tercihleri
-- [ ] Yönetici profil bilgilerini görüntüleme ve düzenleme
-- [ ] Kullanıcı ve ekip yönetimi
-- [ ] Rol ve yetki matrisi arayüzü
-- [ ] Sistem genel ayarları
-- [ ] Tema ve görünüm tercihleri
-- [ ] Güvenlik ve oturum ayarları
-- [ ] Yönetici işlem kayıtları (audit log)
-- [ ] Hassas işlemler için onay / uyarı akışları
+- [~] Yönetici profil bilgilerini görüntüleme ve düzenleme eklendi
+- [~] Demo kullanıcı/ekip listesi, rol atama, durum ve üye ekleme/kaldırma eklendi
+- [~] Rol ve yetki matrisi arayüzü eklendi; gerçek yetkilendirme backend gerektirir
+- [~] Sistem genel tercihleri eklendi
+- [~] Tema ve görünüm tercihi kayıtları eklendi
+- [~] Güvenlik/oturum tercihleri ve hassas işlem uyarıları eklendi; gerçek güvenlik backend gerektirir
+- [~] Yönetici işlem kayıtları görünümü ve demo audit kayıtları eklendi
+- [~] Ekip üyesi kaldırma ve diğer hassas işlemler için onay akışları eklendi
 
 ---
 
@@ -142,6 +142,7 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | 2026-12-20 | Faz 6.7 içerik stüdyosu; yazı düzenleme, yayın durumu, zamanlama, SEO alanları ve önizleme eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.8 medya kütüphanesi; dosya seçimi, yerel görsel önizleme, klasör/tür filtreleri ve metadata paneli eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.9 bildirim ve aktivite merkezi; okundu durumu, deep link, filtre ve bildirim kural tercihleri eklendi. | Devam ediyor |
+| 2026-12-20 | Faz 6.10 yönetici profili, ekip/rol matrisi, sistem tercihleri, güvenlik ayarları ve audit log arayüzü eklendi. | Devam ediyor |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
