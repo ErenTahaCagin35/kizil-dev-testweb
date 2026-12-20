@@ -1,5 +1,6 @@
 import React, {Suspense, useEffect, useState} from 'react'
-import {ServiceDetail,ServiceCompare,SolutionFinder,ProjectWizard,QuoteConfigurator,EfficiencyCalculator,CRMSimulator,WorkflowBuilder,ArchitectureMap,AIAssistant,ConversionHub} from './Phase3.jsx'\nimport {WorkShowcase,InsightsPage,ProcessPage} from './Phase4.jsx'
+import {ServiceDetail,ServiceCompare,SolutionFinder,ProjectWizard,QuoteConfigurator,EfficiencyCalculator,CRMSimulator,WorkflowBuilder,ArchitectureMap,AIAssistant,ConversionHub} from './Phase3.jsx'
+import {WorkShowcase,InsightsPage,ProcessPage} from './Phase4.jsx'
 import {Routes,Route,Link,NavLink,Navigate,useNavigate,useLocation} from 'react-router-dom'
 import {ArrowUpRight,ArrowRight,ArrowUp,Menu,X,Code2,Sparkles,Workflow,ShieldCheck,Layers,Activity,ChevronDown,Check,Play,Plus,Minus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Command,Globe2,Zap,MonitorSmartphone,Database,Mail,Phone,MapPin,Clock,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,EyeOff,ExternalLink,CheckCircle2,AlertCircle,PanelLeftClose} from 'lucide-react'
 
@@ -197,7 +198,11 @@ function ContentManager(){
 }
 
 function downloadDemoFile(filename){
- const content=`kızıl.dev — Demo dosyası\n\nBu dosya arayüz önizlemesi için oluşturulmuştur. Gerçek müşteri dosyası değildir.\nDosya: ${filename}\n`;
+ const content=`kızıl.dev — Demo dosyası
+
+Bu dosya arayüz önizlemesi için oluşturulmuştur. Gerçek müşteri dosyası değildir.
+Dosya: ${filename}
+`;
  const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
@@ -363,7 +368,10 @@ export default function App(){
  useEffect(()=>{
   const metadata={
    "/":{title:"kızıl.dev — Fikirden teknolojiye",description:"Özel yazılım, yapay zekâ ve otomasyonla işletmeler için akıllı dijital ürünler ve sürdürülebilir sistemler geliştiriyoruz."},
-   "/hizmetler":{title:"Hizmetlerimiz — kızıl.dev",description:"Özel yazılım, yapay zekâ, otomasyon, dijital ürün, web ve e-ticaret çözümlerimizi keşfedin."},\n   "/calismalar":{title:"Çalışmalar & ürün laboratuvarı — kızıl.dev",description:"kızıl.dev ürün prototiplerini, etkileşimli demolarını ve teknik çalışmalarını keşfedin."},\n   "/notlar":{title:"Teknoloji notları — kızıl.dev",description:"Yazılım, ürün geliştirme, yapay zekâ ve otomasyon üzerine pratik notlar."},\n   "/surec":{title:"Çalışma sürecimiz — kızıl.dev",description:"Keşiften tasarıma, geliştirmeden teslim ve sürekli gelişime kızıl.dev çalışma yaklaşımı."},
+   "/hizmetler":{title:"Hizmetlerimiz — kızıl.dev",description:"Özel yazılım, yapay zekâ, otomasyon, dijital ürün, web ve e-ticaret çözümlerimizi keşfedin."},
+   "/calismalar":{title:"Çalışmalar & ürün laboratuvarı — kızıl.dev",description:"kızıl.dev ürün prototiplerini, etkileşimli demolarını ve teknik çalışmalarını keşfedin."},
+   "/notlar":{title:"Teknoloji notları — kızıl.dev",description:"Yazılım, ürün geliştirme, yapay zekâ ve otomasyon üzerine pratik notlar."},
+   "/surec":{title:"Çalışma sürecimiz — kızıl.dev",description:"Keşiften tasarıma, geliştirmeden teslim ve sürekli gelişime kızıl.dev çalışma yaklaşımı."},
    "/hizmet-karsilastir":{title:"Hizmet karşılaştırma — kızıl.dev",description:"kızıl.dev hizmetlerini karşılaştırın."}, "/cozum-bulucu":{title:"Akıllı çözüm bulucu — kızıl.dev",description:"İşletmeniz için uygun dijital çözüm yolunu keşfedin."}, "/proje-sihirbazi":{title:"Proje sihirbazı — kızıl.dev",description:"Projenizin kapsamını adım adım oluşturun."}, "/teklif":{title:"Teklif konfigüratörü — kızıl.dev",description:"İhtiyaçlarınıza göre proje kapsamı oluşturun."}, "/verimlilik":{title:"Verimlilik hesaplayıcısı — kızıl.dev",description:"Manuel iş yükünüzün zaman ve maliyet etkisini hesaplayın."}, "/crm-simulatoru":{title:"CRM simülatörü — kızıl.dev",description:"Örnek CRM satış akışını deneyimleyin."}, "/otomasyon-olusturucu":{title:"Otomasyon akışı oluşturucu — kızıl.dev",description:"Örnek otomasyon iş akışınızı tasarlayın."}, "/teknoloji-mimarisi":{title:"Teknoloji mimarisi — kızıl.dev",description:"Modern dijital ürün mimarisini keşfedin."}, "/ai-asistan":{title:"kızıl.dev AI asistanı — demo",description:"kızıl.dev AI keşif asistanı frontend demosu."}, "/baslangic-merkezi":{title:"Proje başlangıç merkezi — kızıl.dev",description:"Projeniz için interaktif araçları keşfedin."},
    "/cozumler":{title:"İşletmeniz için dijital çözümler — kızıl.dev",description:"Saha operasyonları, yönetim raporları, yapay zekâ ve müşteri deneyimi için ihtiyacınıza uygun çözümler."},
    "/urunler":{title:"Ürünlerimiz — kızıl.dev",description:"SahaLink saha operasyonları platformunu ve kızıl.dev ürün ekosistemini keşfedin."},
