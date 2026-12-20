@@ -71,3 +71,12 @@ assert.ok(adminOperations.includes('role="alertdialog"'),'Destructive operations
 assert.ok(adminOperations.includes("x==='talepler'?<AdminSupport/>"),'Admin support route must use chat inbox')
 assert.ok(read('src/CustomerWorkspace.jsx').includes('activeCustomer'),'Customer portal must scope tasks, timeline and calendar by active demo customer')
 console.log('Customer portal layout, customer scoping, admin confirmations and support inbox guards passed.')
+
+// Global route-chunk MIME regression guard: every page module must be part of the initial application graph.
+const routeSource=read('src/App.jsx');
+assert.ok(routeSource.includes("import {ServiceDetail,ServiceCompare,SolutionFinder,ProjectWizard,QuoteConfigurator,EfficiencyCalculator,CRMSimulator,WorkflowBuilder,ArchitectureMap,AIAssistant,ConversionHub} from './Phase3.jsx'"),'All Phase 3 route modules must be eagerly imported to avoid stale/missing lazy chunks');
+assert.ok(!routeSource.includes('React.lazy')&&!routeSource.includes('import(path)'), 'Route rendering must not request runtime JavaScript chunks that can return HTML MIME errors');
+const deploymentHeaders=read('public/_headers');
+assert.ok(deploymentHeaders.includes('Cache-Control: no-cache'),'HTML and fallback responses must revalidate after deployment');
+assert.ok(deploymentHeaders.includes('/assets/*')&&deploymentHeaders.includes('immutable'),'Hashed build assets must use immutable caching');
+console.log('Global route loading and Cloudflare cache/MIME regression guards passed.');
