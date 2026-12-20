@@ -26,8 +26,8 @@ assert.ok(authSource.includes('onAuthorized?.()'),'Demo access must have an in-m
 assert.ok(authSource.includes('AppErrorBoundary'),'Render failures must show a recovery screen')
 console.log('iOS portal regression guard passed: safe session storage, in-memory demo access and render fallback.')
 
-const app=read('src/App.jsx')
-assert.ok(app.includes("import CustomerWorkspace from './CustomerWorkspace.jsx'"),'Customer portal must be bundled eagerly')
-assert.ok(!app.includes("lazyNamed('./CustomerWorkspace.jsx'"),'Customer portal must not rely on a separate lazy chunk')
-assert.ok(app.includes('errorMessage'),'Error boundary must expose a concise diagnostic message')
+const portalApp=read('src/App.jsx')
+assert.ok(portalApp.includes("import CustomerWorkspace from './CustomerWorkspace.jsx'"),'Customer portal must be bundled eagerly')
+assert.ok(!portalApp.includes("lazyNamed('./CustomerWorkspace.jsx'"),'Customer portal must not rely on a separate lazy chunk')
+assert.ok(portalApp.includes('errorMessage'),'Error boundary must expose a concise diagnostic message')
 console.log('Portal loading regression guard passed: eager workspace module and visible diagnostic.')
