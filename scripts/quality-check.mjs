@@ -108,6 +108,9 @@ assert.ok(phase6ProjectApp.includes('syncCustomerProjects'),'Project create/edit
 assert.ok(phase6ProjectApp.includes('function AdminOperations({type})'),'Task and timeline operations must remain available')
 assert.ok(phase6ProjectApp.includes('changeStatus=(p,next)=>setItems'),'Project status updates must be interactive')
 assert.ok(phase6ProjectCss.includes('.admin-project-board')&&phase6ProjectCss.includes('@media(max-width:600px){.admin-projects'),'Project board must support responsive horizontal mobile navigation')
+assert.ok(phase6ProjectApp.includes("useSharedAdminData('media',mediaSeed)")&&phase6ProjectApp.includes("useSharedAdminData('activity',activitySeed)"),'Project detail must share the media and activity stores')
+assert.ok(phase6ProjectApp.includes('const logProjectActivity=')&&phase6ProjectApp.includes('projectId:detail.id')&&phase6ProjectApp.includes('Proje dosyaları ve aktivite geçmişi'),'Projects must expose linked files and project-scoped activity history')
+assert.ok(phase6ProjectCss.includes('.admin-project-files')&&phase6ProjectCss.includes('.admin-project-history')&&phase6ProjectCss.includes('@media(max-width:600px){.admin-project-detail-actions'),'Project detail files and activity must have responsive styles')
 console.log('Phase 6 project management regression guards passed.')
 
 
