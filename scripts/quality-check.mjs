@@ -162,6 +162,8 @@ assert.ok(phase6ContentApp.includes("x==='icerik'?<AdminContentStudio/>"),'Admin
 assert.ok(phase6ContentApp.includes("useSharedAdminData('posts',postSeed)"),'Posts must persist in shared demo storage')
 assert.ok(phase6ContentApp.includes('SEO ayarları')&&phase6ContentApp.includes('Zamanlandı'),'Content editor must support SEO and scheduled status')
 assert.ok(phase6ContentApp.includes('setPreview(p)')&&phase6ContentApp.includes('addFormat='),'Content preview and formatting controls must be interactive')
+assert.ok(phase6ContentApp.includes("useSharedAdminData('media',mediaSeed)")&&phase6ContentApp.includes('setMediaPicker(true)')&&phase6ContentApp.includes('featuredMediaId'),'Content studio must select and preview media-library cover images')
+assert.ok(phase6ContentCss.includes('.admin-content-media-picker')&&phase6ContentCss.includes('@media(max-width:600px){.admin-content-media-picker'),'Content media picker must be responsive')
 assert.ok(phase6ContentCss.includes('.admin-content-preview')&&phase6ContentCss.includes('@media(max-width:600px){.admin-content-stats'),'Content editor and preview must be responsive')
 console.log('Phase 6 editorial content studio regression guards passed.')
 
@@ -175,6 +177,7 @@ assert.ok(phase6MediaApp.includes("useSharedAdminData('media',mediaSeed)"),'Medi
 assert.ok(phase6MediaApp.includes('reader.readAsDataURL(file)'),'Image upload must create a local preview')
 assert.ok(phase6MediaApp.includes('file.size>800*1024'),'Demo upload size must be bounded')
 assert.ok(phase6MediaCss.includes('.admin-media-grid')&&phase6MediaCss.includes('@media(max-width:600px){.admin-media-stats'),'Media library must have responsive grid and filters')
+assert.ok(phase6MediaApp.includes("useSharedAdminData('projects',projectSeed)")&&phase6MediaApp.includes("useSharedAdminData('posts',postSeed)")&&phase6MediaApp.includes('linkedProject||linkedPost'),'Media deletion must protect assets linked to projects and content')
 console.log('Phase 6 media library regression guards passed.')
 
 
