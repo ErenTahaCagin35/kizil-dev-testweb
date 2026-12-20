@@ -538,3 +538,5 @@
 .admin-project-detail :focus-visible{outline:2px solid #a99aff;outline-offset:2px}
 @media(max-width:600px){.admin-project-detail-actions{display:grid;grid-template-columns:1fr}.admin-project-detail-actions .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.admin-project-files>article>button{transition:none}}
+
+.admin-project-detail-note{color:#7f8ba8;font-size:9px;line-height:1.5}
