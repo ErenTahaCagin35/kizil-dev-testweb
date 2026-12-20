@@ -197,7 +197,7 @@
 .admin-project-lane{min-height:250px;padding:10px;border:1px solid rgba(156,166,203,.1);border-radius:12px;background:rgba(7,12,25,.22)}
 .admin-project-lane>header{display:flex;align-items:center;gap:8px;padding:3px 2px 12px;color:#dce2f7;font-size:11px}
 .admin-project-lane>header small{margin-left:auto;color:#8792ad}
-.admin-project-lane-dot{width:7px;height:7px;border-radius:50%;background:#a99aff}.admin-project-lane-dot.active{background:#8dbbff}.admin-project-lane-dot.review{background:#e5c18b}.admin-project-lane-dot.done{background:#83d4ae}
+.admin-project-lane-dot{width:7px;height:7px;border-radius:50%;background:#a99aff}.admin-project-lane-dot.active{background:#8dbbff}.admin-project-lane-dot.review{background:#e5c18b}.admin-project-lane-dot.done{background:#83d4ae}.admin-project-lane-dot.archived{background:#7d879f}
 .admin-project-card{display:grid;gap:10px;margin-bottom:9px;padding:12px;border:1px solid rgba(156,166,203,.13);border-radius:10px;background:linear-gradient(145deg,#1a2238,#131a2d)}
 .admin-project-card-top{display:flex;justify-content:space-between;align-items:center;color:#9e94dc;font-size:9px}
 .admin-project-card-top button,.admin-project-table td button{display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(156,166,203,.15);border-radius:7px;background:transparent;color:#9aa5c1;cursor:pointer}
