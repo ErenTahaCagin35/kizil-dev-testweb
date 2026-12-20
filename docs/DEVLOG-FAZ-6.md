@@ -83,13 +83,13 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [~] Yayın durumunu yönetme eklendi; gerçek yayınlama backend/CMS gerektirir
 
 ## 8. Medya Kütüphanesi
-- [ ] Medya arşivi ve liste / grid görünümleri
-- [ ] Görsel ve dosya ekleme arayüzü
-- [ ] Kategori ve klasör organizasyonu
-- [ ] Arama ve filtreleme
-- [ ] Medya önizleme ve dosya bilgileri
-- [ ] Blog, ürün ve hizmet editörleriyle medya seçimi
-- [ ] Silme ve kullanım kontrolü
+- [~] Medya arşivi ve grid görünümü eklendi
+- [~] Görsel/dosya seçme arayüzü ve sınırlı yerel görsel önizlemesi eklendi
+- [~] Marka/Projeler/Blog/Diğer klasör organizasyonu eklendi
+- [~] Dosya adı, klasör ve tür araması/filtrelemesi eklendi
+- [~] Görsel önizlemesi ve dosya metadata detay paneli eklendi
+- [~] İçerik editörüne medya kütüphanesi bağlantısı eklendi; doğrudan asset picker sonraki iterasyonda
+- [~] Silme onayı eklendi; kullanımda olan dosya kontrolü sonraki iterasyonda
 
 ## 9. Bildirim ve Aktivite Merkezi
 - [ ] Merkezi bildirim ekranı
@@ -140,6 +140,7 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | 2026-12-20 | Faz 6.5 destek merkezi; talep oluşturma, öncelik/durum, sorumlu atama ve yanıt akışı geliştirildi. | Devam ediyor |
 | 2026-12-20 | Faz 6.6 hizmet ve ürün kataloğu; CRUD, kategori/etiket, fiyat, özellik ve yayın durumu arayüzleri eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.7 içerik stüdyosu; yazı düzenleme, yayın durumu, zamanlama, SEO alanları ve önizleme eklendi. | Devam ediyor |
+| 2026-12-20 | Faz 6.8 medya kütüphanesi; dosya seçimi, yerel görsel önizleme, klasör/tür filtreleri ve metadata paneli eklendi. | Devam ediyor |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
