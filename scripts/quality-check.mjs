@@ -123,3 +123,15 @@ assert.ok(phase6OfferApp.includes('Teklif kalemleri')&&phase6OfferApp.includes('
 assert.ok(phase6OfferApp.includes('aria-label="Teklif ara"'),'Offer search must be accessible')
 assert.ok(phase6OfferCss.includes('.admin-offer-row')&&phase6OfferCss.includes('@media(max-width:600px){.admin-offers'),'Offers and orders UI must be responsive')
 console.log('Phase 6 offers and orders regression guards passed.')
+
+
+// Phase 6 support desk regression guards.
+const phase6SupportApp=read('src/App.jsx')
+const phase6SupportCss=read('src/admin-operations.css')
+assert.ok(phase6SupportApp.includes('function AdminSupport()'),'Admin support inbox must exist')
+assert.ok(phase6SupportApp.includes('const createTicket=e=>'),'Support desk must allow creating tickets')
+assert.ok(phase6SupportApp.includes('admin-support-assignment'),'Support tickets must expose assignee and priority controls')
+assert.ok(phase6SupportApp.includes('aria-label="Destek taleplerinde ara"'),'Support search must be accessible')
+assert.ok(phase6SupportApp.includes("useSharedAdminData('support',seed)"),'Support tickets must share demo records with the customer portal')
+assert.ok(phase6SupportCss.includes('.admin-support-stats')&&phase6SupportCss.includes('@media(max-width:600px){.admin-support-stats'),'Support desk must have responsive metrics and forms')
+console.log('Phase 6 support desk regression guards passed.')
