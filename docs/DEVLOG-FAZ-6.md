@@ -3,7 +3,7 @@
 
 > Bu dosya Faz 6'nın kapsamını, ilerlemesini ve tamamlanan kalite kontrollerini takip etmek için ana kayıt noktasıdır. Tamamlanan işler `[x]` olarak işaretlenir; yarım kalan işler `[~]` ve engellenen işler `[!]` ile belirtilir.
 
-**Genel durum:** 10/10 modülün frontend arayüzü mevcut. Güncel PR head `b436d99` üzerinde GitHub Actions `npm install`, bağımlılık denetimi, `quality:check` ve production build adımları başarılı; bağımlılık taraması 0 güvenlik açığı raporladı. Cloudflare branch preview, uygulama kaynak kodu ve React Router güncellemesini içeren `ec911f8` commit'i için başarılı; sonraki commit'ler CI kalite kapılarını güncelledi. Manuel tarayıcı/cihaz E2E testleri henüz yapılmadığı için modüller genel olarak tamamlandı sayılmıyor.
+**Genel durum:** 10/10 modülün frontend arayüzü mevcut. Güncel PR head `c99f014` üzerinde GitHub Actions `npm install`, bağımlılık denetimi, `quality:check` ve production build adımları başarılı; bağımlılık taraması 0 güvenlik açığı raporladı. Cloudflare branch preview, yeni proje zaman çizelgesi başlangıcını içeren `8fbd186` commit'i için başarılı; son `c99f014` commit'i kalite kontrol betiğini güncelledi. Manuel tarayıcı/cihaz E2E testleri henüz yapılmadığı için modüller genel olarak tamamlandı sayılmıyor.
 **İlerleme özeti:** Arayüz kapsamı 10/10 uygulandı · CI kalite/build 2/2 başarılı · Cloudflare preview başarılı · Manuel E2E 0/1 tamamlandı · Backend entegrasyonu sonraki faza bağlı.  
 **Başlangıç:** 2026-12-20  
 **Kapsam:** 10 ana modül  
@@ -116,7 +116,7 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 ## Faz 6 genel kalite kontrol listesi
 
 ### Otomatik doğrulamalar
-- [x] npm install GitHub Actions üzerinde başarılı (güncel PR head `b436d99`)
+- [x] npm install GitHub Actions üzerinde başarılı (güncel PR head `c99f014`)
 - [x] npm run quality:check başarılı; Faz 6 modül/rota/marka, teklif dönüşümü, proje dosyaları, medya seçimi/silme koruması, dönem filtresi, bildirim akışı ve React Router güvenli sürüm regresyon kontrolleri dahil (güncel PR head `b436d99`)
 - [x] npm run build production derlemesi başarılı (güncel PR head `b436d99`)
 - [x] Cloudflare Pages branch preview dağıtımı başarılı (uygulama kodu ve React Router güncellemesini içeren commit `ec911f8`; sonraki commit'ler yalnızca CI güvenlik/kalite kapılarını güncelledi)
@@ -170,6 +170,7 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | 2026-12-20 | Müşteri, proje, teklif ve destek işlemlerine bildirim tercihlerini dikkate alan yerel bildirim üretimi eklendi; uygun kayıtlar aktivite akışına da yazılıyor. | CI başarılı |
 | 2026-12-20 | React Router güvenlik taramasında bulunan 1 yüksek ve 1 orta seviye advisory, `react-router-dom` `^7.18.8` yükseltmesiyle giderildi; yeni CI denetimi 0 açık doğruladı. | CI başarılı |
 | 2026-12-20 | CI bağımlılık denetimi yüksek/kritik açıkları build'i durduracak şekilde güçlendirildi; kalite kontrolü yamalı React Router sürümünü doğruluyor. | CI başarılı |
+| 2026-12-20 | Yeni projeler zaman çizelgesi ekranında açıldığında otomatik başlangıç aşamalarıyla oluşturuluyor; görev yönetimi ve proje ilişkileri ortak müşteri kaydını kullanıyor. | CI ve Cloudflare preview başarılı |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
