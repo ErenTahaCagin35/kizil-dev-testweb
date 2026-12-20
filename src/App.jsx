@@ -510,6 +510,7 @@ function AdminOffers(){
   if(o.status!=='Kabul edildi')return
   if(orders.some(x=>x.offerId===o.id)){setToast('Bu teklif daha önce siparişe dönüştürülmüş.');return}
   setOrders(list=>[{id:'order-'+Date.now(),offerId:o.id,number:'SIP-'+new Date().getFullYear()+'-'+String(list.length+1).padStart(3,'0'),customerId:o.customerId,title:o.title,total:total(o),status:'Onaylandı',createdAt:new Date().toISOString().slice(0,10)},...list])
+  addAdminNotification('offerChanges','Teklif','Teklif siparişe dönüştürüldü',o.number+' · '+o.title,'/admin/teklifler')
   setToast('Teklif sipariş kaydına dönüştürüldü.')
  }
  const convertToProject=o=>{
@@ -712,7 +713,7 @@ function AdminSupport(){
  const openCount=tickets.filter(t=>t.status!=='Kapatıldı').length
  const urgentCount=tickets.filter(t=>t.priority==='Yüksek'&&t.status!=='Kapatıldı').length
  const closedCount=tickets.filter(t=>t.status==='Kapatıldı').length
- const send=e=>{e.preventDefault();if(!reply.trim()||!current)return;setTickets(a=>a.map(t=>t.id===active?{...t,messages:[...t.messages,{from:'agent',name:'kızıl.dev Destek',time:'Şimdi',text:reply.trim()}],status:'Yanıtlandı'}:t));setReply('')}
+ const send=e=>{e.preventDefault();if(!reply.trim()||!current)return;setTickets(a=>a.map(t=>t.id===active?{...t,messages:[...t.messages,{from:'agent',name:'kızıl.dev Destek',time:'Şimdi',text:reply.trim()}],status:'Yanıtlandı'}:t));addAdminNotification('supportTickets','Destek','Destek talebine yanıt verildi',current.id+' · '+current.title,'/admin/talepler');setReply('')}
  const updateTicket=(id,patch)=>setTickets(a=>a.map(t=>t.id===id?{...t,...patch}:t))
  const toggleStatus=()=>{if(!current)return;updateTicket(active,{status:current.status==='Kapatıldı'?'Yanıt bekliyor':'Kapatıldı'});setConfirm(null)}
  const createTicket=e=>{
