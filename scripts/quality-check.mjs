@@ -147,3 +147,15 @@ assert.ok(phase6CatalogApp.includes('toggleVisibility=x=>setItems'),'Catalog pub
 assert.ok(phase6CatalogApp.includes('admin-catalog-form-grid'),'Catalog create/edit form must be present')
 assert.ok(phase6CatalogCss.includes('.admin-catalog-grid')&&phase6CatalogCss.includes('@media(max-width:600px){.admin-catalog'),'Catalog must have a responsive card layout')
 console.log('Phase 6 service/product catalog regression guards passed.')
+
+
+// Phase 6 editorial content studio regression guards.
+const phase6ContentApp=read('src/App.jsx')
+const phase6ContentCss=read('src/admin-operations.css')
+assert.ok(phase6ContentApp.includes('function AdminContentStudio()'),'Editorial content studio must exist')
+assert.ok(phase6ContentApp.includes("x==='icerik'?<AdminContentStudio/>"),'Admin content route must render the editorial studio')
+assert.ok(phase6ContentApp.includes("useSharedAdminData('posts',postSeed)"),'Posts must persist in shared demo storage')
+assert.ok(phase6ContentApp.includes('SEO ayarları')&&phase6ContentApp.includes('Zamanlandı'),'Content editor must support SEO and scheduled status')
+assert.ok(phase6ContentApp.includes('setPreview(p)')&&phase6ContentApp.includes('addFormat='),'Content preview and formatting controls must be interactive')
+assert.ok(phase6ContentCss.includes('.admin-content-preview')&&phase6ContentCss.includes('@media(max-width:600px){.admin-content-stats'),'Content editor and preview must be responsive')
+console.log('Phase 6 editorial content studio regression guards passed.')
