@@ -419,3 +419,46 @@
 @media(max-width:980px){.admin-media-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-media-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.admin-media-toolbar{align-items:flex-start;flex-direction:column}.admin-media-filters{width:100%}.admin-media-filters label{flex:1}.admin-media-filters input{width:100%}}
 @media(max-width:600px){.admin-media-stats{gap:8px}.admin-media-stats article{padding:12px}.admin-media-stats b{font-size:21px}.admin-media-upload-area{width:100%}.admin-media-upload-area select{flex:1;min-width:0}.admin-media-upload-area .btn{white-space:nowrap}.admin-media-filters{display:grid;grid-template-columns:1fr 1fr}.admin-media-filters label{grid-column:1/-1}.admin-media-filters select{width:100%}.admin-media-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px}.admin-media-card-copy{padding:9px 8px 6px}.admin-media-card-actions{padding:7px 8px 9px}.admin-media-detail dl{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.admin-media-card-actions button{transition:none}}
+
+/* Phase 6.9 · Notifications and activity center */
+.admin-activity-center{display:grid;gap:16px;min-width:0}
+.admin-activity-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.admin-activity-stats article{display:grid;gap:7px;padding:15px;border:1px solid rgba(156,166,203,.14);border-radius:13px;background:linear-gradient(145deg,rgba(28,35,58,.94),rgba(17,23,40,.96))}
+.admin-activity-stats span{color:#aeb7d0;font-size:10px}.admin-activity-stats b{color:#f3f4ff;font-size:24px}.admin-activity-stats small{color:#8792ad;font-size:9px}
+.admin-activity-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.8fr);gap:13px;align-items:start}
+.admin-notification-panel{padding:0;overflow:hidden}
+.admin-activity-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.admin-activity-panel-head h3{margin:0 0 5px;color:#f0f2ff;font-size:14px}.admin-activity-panel-head p{margin:0;color:#8792ad;font-size:10px}
+.admin-notification-panel>.admin-activity-panel-head{padding:17px 18px 0}
+.admin-activity-panel-head>label{height:34px;display:flex;align-items:center;gap:7px;padding:0 9px;border:1px solid rgba(156,166,203,.15);border-radius:8px;background:#101629;color:#8792ad}
+.admin-activity-panel-head input{width:150px;min-width:0;border:0;outline:0;background:transparent;color:#edf0ff;font-size:10px}
+.admin-activity-filter{display:flex;gap:6px;overflow-x:auto;padding:0 18px 12px;border-bottom:1px solid rgba(156,166,203,.1)}
+.admin-activity-filter button{flex:none;padding:7px 9px;border:1px solid rgba(156,166,203,.14);border-radius:7px;background:transparent;color:#9ba6c1;font-size:9px}
+.admin-activity-filter button.active{border-color:rgba(169,156,255,.35);background:rgba(140,123,255,.1);color:#d4caff}
+.admin-notification-list{display:grid}
+.admin-notification-list>article{display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:start;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(156,166,203,.09)}
+.admin-notification-list>article.unread{background:rgba(140,123,255,.035)}
+.admin-notification-dot{width:7px;height:7px;margin-top:5px;border-radius:50%;background:transparent}
+.admin-notification-list article.unread .admin-notification-dot{background:#a99aff;box-shadow:0 0 10px rgba(169,154,255,.7)}
+.admin-notification-list article>div:nth-child(2){display:grid;gap:5px;min-width:0}
+.admin-notification-list b{color:#e9edff;font-size:11px}.admin-notification-list small{color:#9ba6c1;font-size:10px}.admin-notification-list time{color:#7884a1;font-size:9px}
+.admin-notification-actions{display:grid;justify-items:end;gap:7px}
+.admin-notification-actions button{padding:5px 7px;border:1px solid rgba(156,166,203,.14);border-radius:6px;background:transparent;color:#9ba6c1;font-size:8px}
+.admin-notification-actions button:disabled{opacity:.45}
+.admin-notification-actions a{display:flex;align-items:center;gap:4px;color:#b6a8ff;font-size:9px;text-decoration:none;white-space:nowrap}
+.admin-activity-side{display:grid;gap:13px}
+.admin-activity-side>.panel-card{padding:17px}
+.admin-notification-rules{display:grid}
+.admin-notification-rules label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid rgba(156,166,203,.1)}
+.admin-notification-rules label>span{display:grid;gap:4px}.admin-notification-rules b{color:#e5eaff;font-size:10px}.admin-notification-rules small{color:#8792ad;font-size:9px;line-height:1.4}
+.admin-notification-rules input{width:16px;height:16px;accent-color:#9c8cff;flex:none}
+.admin-activity-demo-note{display:block;margin-top:10px;color:#7f8ba8;font-size:9px;line-height:1.5}
+.admin-activity-feed{display:grid;gap:4px}
+.admin-activity-feed>article{display:grid;grid-template-columns:8px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid rgba(156,166,203,.1)}
+.admin-activity-feed>article>i{width:7px;height:7px;margin-top:4px;border-radius:50%;background:#8f85ef}
+.admin-activity-feed>article>div{display:grid;gap:4px}.admin-activity-feed b{color:#e6eaff;font-size:10px}.admin-activity-feed small{color:#8792ad;font-size:9px}.admin-activity-feed time{color:#7884a1;font-size:9px}
+.admin-activity-empty{padding:30px;text-align:center;color:#8792ad;font-size:11px}
+.admin-activity-center :focus-visible{outline:2px solid #a99aff;outline-offset:2px}
+@media(max-width:980px){.admin-activity-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-activity-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.admin-activity-stats{gap:8px}.admin-activity-stats article{padding:12px}.admin-activity-stats b{font-size:21px}.admin-activity-panel-head{align-items:flex-start;flex-direction:column}.admin-activity-panel-head>label{width:100%;box-sizing:border-box}.admin-activity-panel-head input{width:100%}.admin-notification-list>article{grid-template-columns:8px minmax(0,1fr)}.admin-notification-actions{grid-column:2;display:flex;justify-items:unset;justify-content:flex-start;flex-wrap:wrap}.admin-activity-filter{padding-inline:12px}.admin-notification-panel>.admin-activity-panel-head{padding-inline:13px}}
+@media(prefers-reduced-motion:reduce){.admin-notification-actions button{transition:none}}
