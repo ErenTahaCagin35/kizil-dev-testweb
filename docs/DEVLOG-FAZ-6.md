@@ -206,3 +206,5 @@ Her çalışma oturumu sonunda:
 
 
 | 2026-12-21 | Faz 6.16: Medya kütüphanesine proje/içerik bağlantı sayısı, kullanımda/kullanılmıyor filtresi ve bağlı varlıklar için silme koruması eklendi. Ekip yönetimine ad/e-posta araması, rol filtresi, yinelenen e-posta engeli ve rol/durum/yetki değişiklikleri için audit kayıtları eklendi. | CI ve production build doğrulaması bekleniyor |
+
+| 2026-12-21 | Faz 6.16 kalite kontrolünde kullanım filtresinin uygulanışını doğrulayan regresyon ifadesi gerçek koşulla eşleştirildi; ilk çalıştırmada yalnızca test beklentisi hatalıydı, uygulama mantığı değil. | Düzeltme commit'i CI doğrulamasında |
