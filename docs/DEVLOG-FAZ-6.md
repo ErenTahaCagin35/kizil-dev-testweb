@@ -203,3 +203,6 @@ Her çalışma oturumu sonunda:
 | 2026-12-21 | Teklif hazırlama ekranı ortak hizmet/ürün kataloğuna bağlandı. Yayındaki katalog kayıtları ve paketleri seçilebiliyor; seçilen standart/paket fiyatı teklif kalemine aktarılıyor. Serbest kalem ekleme ve manuel fiyat düzenleme korunuyor. | CI sonucu bekleniyor |
 
 | 2026-12-21 | İçerik stüdyosunda slug benzersizliği ve zamanlanmış yayın tarihi doğrulaması eklendi. Aynı kaydın slug'ı korunabiliyor; başka içerikle çakışma ve geçmiş tarihli zamanlama engelleniyor. | CI sonucu bekleniyor |
+
+
+| 2026-12-21 | Faz 6.16: Medya kütüphanesine proje/içerik bağlantı sayısı, kullanımda/kullanılmıyor filtresi ve bağlı varlıklar için silme koruması eklendi. Ekip yönetimine ad/e-posta araması, rol filtresi, yinelenen e-posta engeli ve rol/durum/yetki değişiklikleri için audit kayıtları eklendi. | CI ve production build doğrulaması bekleniyor |

@@ -323,3 +323,17 @@ assert.ok(editorialEditor.includes('posts.some(post=>post.slug===normalizedSlug&
 assert.ok(editorialEditor.includes('new Date(draft.scheduleAt).getTime()<=Date.now()'),'Scheduled content must require a future publication date')
 assert.ok(editorialEditor.includes('slug:normalizedSlug'),'Saved content must persist its normalized URL slug')
 console.log('Phase 6.15 editorial slug and scheduling regression guards passed.')
+
+
+// Phase 6.16 media usage and team governance regression guards.
+const governanceApp=read('src/App.jsx')
+const governanceCss=read('src/admin-operations.css')
+const mediaModule=governanceApp.split('function AdminMediaLibrary(){')[1].split('function AdminContentStudio(){')[0]
+const settingsModule=governanceApp.split('function AdminSettingsCenter(){')[1].split('function AdminActivityCenter(){')[0]
+assert.ok(mediaModule.includes('const usageCount=item=>')&&mediaModule.includes("usage==='Kullanımda'")&&mediaModule.includes("usage==='Kullanılmıyor'"),'Media library must filter assets by cross-module usage')
+assert.ok(mediaModule.includes('usageCount(preview)>0')&&mediaModule.includes('disabled={usageCount(preview)>0}'),'Linked media must be protected from deletion in the detail view')
+assert.ok(settingsModule.includes("toLocaleLowerCase('en')")&&settingsModule.includes("settings.team.some(m=>String(m.email||'').trim().toLocaleLowerCase('en')===email)"),'Team creation must reject duplicate email addresses')
+assert.ok(settingsModule.includes('Ekip üyesi güncellendi:')&&settingsModule.includes('Yetki matrisi güncellendi:'),'Team role/status and permission changes must be audited')
+assert.ok(settingsModule.includes('teamRoleFilter')&&settingsModule.includes('teamQuery'),'Team list must support role and text filters')
+assert.ok(governanceCss.includes('.admin-team-filters')&&governanceCss.includes('.admin-media-linked-note'),'Governance and media usage controls must be responsive and styled')
+console.log('Phase 6.16 media usage and team governance regression guards passed.')
