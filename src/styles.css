@@ -863,3 +863,17 @@
 .portal-top-actions{position:relative}
 .profile-menu{z-index:30}
 @media(max-width:680px){.demo-workspace-notice,.demo-settings-note{font-size:10px;padding:10px 12px;margin-bottom:15px}}
+
+
+/* PORTAL NOTIFICATIONS */
+.notification-menu{position:absolute;right:190px;top:calc(100% + 12px);z-index:40;width:min(330px,calc(100vw - 34px));padding:15px;border:1px solid var(--line);border-radius:15px;background:#10172a;box-shadow:0 22px 60px rgba(0,0,0,.38)}
+.notification-menu-head{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 11px;color:#f4f5ff;font-size:13px}
+.notification-menu-head span{font-size:9px;letter-spacing:.12em;color:#a99aff}
+.notification-menu>a{display:flex;gap:10px;padding:12px 4px;border-top:1px solid rgba(255,255,255,.07);color:#e8eaff;text-decoration:none}
+.notification-menu>a:hover{background:rgba(255,255,255,.035)}
+.notification-menu>a>span:last-child{display:grid;gap:4px}
+.notification-menu>a b{font-size:11px;font-weight:600}
+.notification-menu>a small,.notification-menu>p{font-size:10px;color:#8f9ab7;line-height:1.5}
+.notification-dot{width:7px;height:7px;flex:none;margin:4px 2px 0;border-radius:50%;background:#a99aff;box-shadow:0 0 12px rgba(169,154,255,.6)}
+.notification-menu>p{margin:8px 2px 0}
+@media(max-width:680px){.notification-menu{right:0;top:calc(100% + 10px)}}
