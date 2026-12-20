@@ -174,7 +174,7 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | 2026-12-20 | Yeni projeler zaman çizelgesi ekranında açıldığında otomatik başlangıç aşamalarıyla oluşturuluyor; görev yönetimi ve proje ilişkileri ortak müşteri kaydını kullanıyor. | CI ve Cloudflare preview başarılı |
 | 2026-12-21 | Admin dashboard müşteri, proje ve açık destek KPI'larını ortak demo depolarından hesaplıyor; son hareketler aktivite merkezinden, proje listesi proje yönetiminden besleniyor. Dashboard tarih alanı dinamik hale getirildi. | CI #166 ve #167 başarılı; Cloudflare preview başarılı |
 
-### Güncelleme kuralı
+| 2026-12-21 | Arşivlenmiş müşteriler için yeni proje, teklif ve destek ilişkisi oluşturulması engellendi; mevcut kayıt düzenlenirken tarihsel müşteri bağlantısı korunuyor. Müşteri arşivleme/yeniden aktifleştirme işlemleri ortak aktivite akışına kaydediliyor. | Kaynak kod ve statik regresyon guard'ları eklendi; CI doğrulaması bekleniyor |\n\n### Güncelleme kuralı
 Her çalışma oturumu sonunda:
 1. Yalnızca gerçekten tamamlanıp test edilen maddeler işaretlenir.
 2. Yapılan değişiklikler, test komutları ve sonuçları ilerleme günlüğüne eklenir.
