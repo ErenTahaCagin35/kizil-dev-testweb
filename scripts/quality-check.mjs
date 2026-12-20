@@ -268,3 +268,15 @@ assert.ok(conversionApp.includes("function addAdminNotification(ruleKey,category
 assert.ok(conversionApp.includes("if(!activities.some(item=>item.id===event.id))"),'Stable activity IDs must prevent duplicate activity events')
 assert.ok(conversionApp.includes("...new Set([...(c.projects||[]),o.title])"),'Customer project references must not duplicate on offer conversion')
 console.log('Phase 6 offer/order/project conversion regression guards passed.')
+
+
+// Phase 6.11 quote print and contract workflow regression guards.
+const commercialApp=read('src/App.jsx')
+const commercialCss=read('src/admin-operations.css')
+assert.ok(commercialApp.includes('admin-offer-printable')&&commercialApp.includes('window.print()'),'Offer details must provide a print/PDF export view')
+assert.ok(commercialApp.includes('admin-offer-print-footnote')&&commercialApp.includes('Resmî sözleşme veya tahsilat belgesi değildir'),'Printed demo offers must disclose their non-legal/demo scope')
+assert.ok(commercialApp.includes("const contractStates=['Hazırlanıyor','İmzaya gönderildi','İmzalandı','Gerekli değil']"),'Orders must expose a defined contract lifecycle')
+assert.ok(commercialApp.includes('updateContractStatus')&&commercialApp.includes('contractUpdatedAt'),'Contract status changes must persist and receive an update timestamp')
+assert.ok(commercialApp.includes('admin-order-contract')&&commercialApp.includes('Sözleşme durumu güncellendi'),'Contract updates must be visible in order management and activity history')
+assert.ok(commercialCss.includes('@media print')&&commercialCss.includes('.admin-offer-printable'),'Offer PDF print view must isolate and format the printable document')
+console.log('Phase 6.11 quote export and contract tracking regression guards passed.')

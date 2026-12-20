@@ -3,8 +3,8 @@
 
 > Bu dosya Faz 6'nın kapsamını, ilerlemesini ve tamamlanan kalite kontrollerini takip etmek için ana kayıt noktasıdır. Tamamlanan işler `[x]` olarak işaretlenir; yarım kalan işler `[~]` ve engellenen işler `[!]` ile belirtilir.
 
-**Genel durum:** 10/10 modülün frontend arayüzü mevcut. Güncel PR head `fdf0240` üzerinde GitHub Actions `npm install`, bağımlılık denetimi, `quality:check` ve production build adımları başarılı; bağımlılık taraması 0 güvenlik açığı raporladı. Dashboard müşteri, proje, destek ve aktivite modüllerinin ortak demo kayıtlarına bağlandı. Cloudflare branch preview, uygulama kodunu içeren `718bff8` commit'i için başarılı. Manuel tarayıcı/cihaz E2E testleri henüz yapılmadığı için modüller genel olarak tamamlandı sayılmıyor.
-**İlerleme özeti:** Arayüz kapsamı 10/10 uygulandı · CI kalite/build 2/2 başarılı · Cloudflare preview başarılı · Manuel E2E 0/1 tamamlandı · Backend entegrasyonu sonraki faza bağlı.  
+**Genel durum:** 10/10 modülün frontend arayüzü mevcut. Faz 6.11 kapsamında teklif yazdırma/PDF çıktısı ve sipariş sözleşme durum takibi geliştirildi; yeni regresyon kontrolleri CI ile doğrulanacak. Manuel tarayıcı/cihaz E2E testleri henüz tamamlanmadığı için faz kapatılmıyor.
+**İlerleme özeti:** Arayüz kapsamı 10/10 · CI ve production build: yeni commit doğrulaması bekliyor · Manuel E2E: 0/1 tamamlandı · Backend entegrasyonu sonraki faza bağlı.  
 **Başlangıç:** 2026-12-20  
 **Kapsam:** 10 ana modül  
 **Çalışma ilkesi:** Önce mevcut mimariyi incele, modülleri birbiriyle tutarlı şekilde uygula, ardından fonksiyonel ve responsive testleri yap.
@@ -145,6 +145,12 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 
 ## Teknik kapsam ve sınırlar
 Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Backend, veri tabanı veya harici servis bağlantısı bulunmayan yerlerde örnek/demo verileri ve istemci tarafı etkileşimler kullanılacaktır. Gerçek kimlik doğrulama, rol güvenliği, kalıcı dosya depolama, e-posta, faturalama veya ödeme işlemi varmış gibi sunulmayacaktır. Backend entegrasyonuna ihtiyaç duyan noktalar ayrıca işaretlenecektir.
+
+## Faz 6.11 — Ticari çıktı ve sözleşme takibi
+- [~] Teklif detayından A4 yazdırma/PDF kaydetme görünümü eklendi; gerçek cihazda yazdırma diyaloğu kontrolü bekliyor.
+- [~] Demo teklif çıktısına müşteri iletişim bilgileri, geçerlilik, kalemler, toplam ve demo/yasal kapsam uyarısı eklendi.
+- [~] Sipariş kayıtlarına sözleşme yaşam döngüsü (Hazırlanıyor / İmzaya gönderildi / İmzalandı / Gerekli değil) eklendi.
+- [~] Sözleşme durumu değişiklikleri yerel demo depoda saklanıyor ve aktivite akışına yazılıyor; gerçek imza/e-posta entegrasyonu kapsam dışı.
 
 ## İlerleme günlüğü
 | Tarih | Kayıt | Sonuç |
