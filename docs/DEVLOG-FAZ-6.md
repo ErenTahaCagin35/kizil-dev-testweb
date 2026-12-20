@@ -4,7 +4,7 @@
 > Bu dosya Faz 6'nın kapsamını, ilerlemesini ve tamamlanan kalite kontrollerini takip etmek için ana kayıt noktasıdır. Tamamlanan işler `[x]` olarak işaretlenir; yarım kalan işler `[~]` ve engellenen işler `[!]` ile belirtilir.
 
 **Genel durum:** 10/10 modülün frontend arayüzü mevcut. Faz 6.11 ticari çıktı ve sözleşme takibi CI #185 ile başarılı doğrulandı. Faz 6.12 dashboard öncelikli uyarıları ve müşteri ticari geçmişi geliştirildi; dashboard teklif deposu hook kapsamı için ek regresyon guard eklendi, CI doğrulaması bekleniyor. Manuel tarayıcı/cihaz E2E testleri henüz tamamlanmadığı için faz kapatılmıyor.
-**İlerleme özeti:** Arayüz kapsamı 10/10 · Faz 6.11 CI/build başarılı · Faz 6.12 CI doğrulaması bekliyor · Manuel E2E: 0/1 tamamlandı · Backend entegrasyonu sonraki faza bağlı.  
+**İlerleme özeti:** Arayüz kapsamı 10/10 · Faz 6.11 CI/build başarılı · Faz 6.12 CI/build başarılı (#190) · Manuel E2E: 0/1 tamamlandı · Backend entegrasyonu sonraki faza bağlı.  
 **Başlangıç:** 2026-12-20  
 **Kapsam:** 10 ana modül  
 **Çalışma ilkesi:** Önce mevcut mimariyi incele, modülleri birbiriyle tutarlı şekilde uygula, ardından fonksiyonel ve responsive testleri yap.
