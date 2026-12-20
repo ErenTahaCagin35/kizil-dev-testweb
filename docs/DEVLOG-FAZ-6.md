@@ -3,7 +3,7 @@
 
 > Bu dosya Faz 6'nın kapsamını, ilerlemesini ve tamamlanan kalite kontrollerini takip etmek için ana kayıt noktasıdır. Tamamlanan işler `[x]` olarak işaretlenir; yarım kalan işler `[~]` ve engellenen işler `[!]` ile belirtilir.
 
-**Genel durum:** 10/10 modülün frontend arayüzü mevcut. Güncel PR head `4e4ede3` üzerinde GitHub Actions `npm install`, bağımlılık denetimi, `quality:check` ve production build adımları başarılı; bağımlılık taraması 0 güvenlik açığı raporladı. Cloudflare branch preview da `4e4ede3` üzerinde başarılı. Son uygulama kodu commit'i `c99f014`, sonraki `4e4ede3` commit'i devlog güncellemesidir. Manuel tarayıcı/cihaz E2E testleri henüz yapılmadığı için modüller genel olarak tamamlandı sayılmıyor.
+**Genel durum:** 10/10 modülün frontend arayüzü mevcut. Güncel PR head `fdf0240` üzerinde GitHub Actions `npm install`, bağımlılık denetimi, `quality:check` ve production build adımları başarılı; bağımlılık taraması 0 güvenlik açığı raporladı. Dashboard müşteri, proje, destek ve aktivite modüllerinin ortak demo kayıtlarına bağlandı. Cloudflare branch preview, uygulama kodunu içeren `718bff8` commit'i için başarılı. Manuel tarayıcı/cihaz E2E testleri henüz yapılmadığı için modüller genel olarak tamamlandı sayılmıyor.
 **İlerleme özeti:** Arayüz kapsamı 10/10 uygulandı · CI kalite/build 2/2 başarılı · Cloudflare preview başarılı · Manuel E2E 0/1 tamamlandı · Backend entegrasyonu sonraki faza bağlı.  
 **Başlangıç:** 2026-12-20  
 **Kapsam:** 10 ana modül  
@@ -118,6 +118,7 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 ### Otomatik doğrulamalar
 - [x] npm install GitHub Actions üzerinde başarılı (güncel PR head `4e4ede3`)
 - [x] npm run quality:check başarılı; Faz 6 modül/rota/marka, teklif dönüşümü, proje dosyaları, medya seçimi/silme koruması, dönem filtresi, bildirim akışı ve React Router güvenli sürüm regresyon kontrolleri dahil (güncel PR head `b436d99`)
+- [x] Dashboard KPI, proje listesi, son aktivite ve tarih alanı için ortak veri bağlantısı regresyon kontrolleri eklendi (PR head `fdf0240`).
 - [x] npm run build production derlemesi başarılı (güncel PR head `b436d99`)
 - [x] Cloudflare Pages branch preview dağıtımı başarılı (güncel branch preview commit'i `4e4ede3`; bu dağıtım güncel uygulama kodunu ve devlog'u içeriyor)
 - [x] Kalite kontrolüne 9 admin rotası, 10 modül bileşeni ve public/kizil-dev-logo.png varlık kontrolleri eklendi
@@ -171,6 +172,7 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | 2026-12-20 | React Router güvenlik taramasında bulunan 1 yüksek ve 1 orta seviye advisory, `react-router-dom` `^7.18.8` yükseltmesiyle giderildi; yeni CI denetimi 0 açık doğruladı. | CI başarılı |
 | 2026-12-20 | CI bağımlılık denetimi yüksek/kritik açıkları build'i durduracak şekilde güçlendirildi; kalite kontrolü yamalı React Router sürümünü doğruluyor. | CI başarılı |
 | 2026-12-20 | Yeni projeler zaman çizelgesi ekranında açıldığında otomatik başlangıç aşamalarıyla oluşturuluyor; görev yönetimi ve proje ilişkileri ortak müşteri kaydını kullanıyor. | CI ve Cloudflare preview başarılı |
+| 2026-12-21 | Admin dashboard müşteri, proje ve açık destek KPI'larını ortak demo depolarından hesaplıyor; son hareketler aktivite merkezinden, proje listesi proje yönetiminden besleniyor. Dashboard tarih alanı dinamik hale getirildi. | CI #166 ve #167 başarılı; Cloudflare preview başarılı |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
