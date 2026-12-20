@@ -337,3 +337,15 @@ assert.ok(settingsModule.includes('Ekip üyesi güncellendi:')&&settingsModule.i
 assert.ok(settingsModule.includes('teamRoleFilter')&&settingsModule.includes('teamQuery'),'Team list must support role and text filters')
 assert.ok(governanceCss.includes('.admin-team-filters')&&governanceCss.includes('.admin-media-linked-note'),'Governance and media usage controls must be responsive and styled')
 console.log('Phase 6.16 media usage and team governance regression guards passed.')
+
+
+// Phase 6.17 activity center filtering and empty-state regression guards.
+const activityCenterApp=read('src/App.jsx')
+const activityCenterCss=read('src/admin-operations.css')
+const activityCenter=activityCenterApp.split('function AdminActivityCenter(){')[1].split('function AdminMediaLibrary(){')[0]
+assert.ok(activityCenter.includes('const activityRows=activities.filter')&&activityCenter.includes('activityQuery.trim()'),'Activity feed must search across title, detail, actor and category')
+assert.ok(activityCenter.includes("activityFilter==='Tümü'||a.category===activityFilter")&&activityCenter.includes('!activityRows.length'),'Activity feed must filter by category and show an empty state')
+assert.ok(activityCenter.includes("'Sipariş'")&&activityCenter.includes("'Teklif'"),'Activity and notification filters must include commercial order events')
+assert.ok(activityCenter.includes('disabled={unread===0}'),'Mark-all-read action must be disabled when no unread notifications remain')
+assert.ok(activityCenterCss.includes('.admin-activity-feed-controls'),'Activity feed controls must have responsive styling')
+console.log('Phase 6.17 activity center regression guards passed.')
