@@ -68,6 +68,6 @@ const adminOperations=read('src/App.jsx');
 assert.ok(adminOperations.includes('Müşteri seçimi'),'Admin operations must scope records by selected customer')
 assert.ok(adminOperations.includes('function AdminSupport()'),'Admin support must use a conversation inbox')
 assert.ok(adminOperations.includes('role="alertdialog"'),'Destructive operations must require confirmation')
-assert.ok(adminOperations.includes('<Route path="/admin/talepler" element={<AdminSupport/>}/>'),'Admin support route must use chat inbox')
+assert.ok(adminOperations.includes("x==='talepler'?<AdminSupport/>"),'Admin support route must use chat inbox')
 assert.ok(read('src/CustomerWorkspace.jsx').includes('activeCustomer'),'Customer portal must scope tasks, timeline and calendar by active demo customer')
 console.log('Customer portal layout, customer scoping, admin confirmations and support inbox guards passed.')
