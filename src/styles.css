@@ -553,7 +553,7 @@
 /* REFINEMENT: SINGLE FOOTER + STABLE HERO + REWORKED SECTIONS */
 .typewriter-text{display:inline-block;white-space:nowrap;min-width:18ch;min-height:1.12em;vertical-align:top;contain:layout paint}
 .hero-title{min-height:2.2em}
-@media(max-width:520px){.typewriter-text{font-size:clamp(25px,7.35vw,34px);min-width:0}.hero-title{min-height:0}}
+@media(max-width:520px){.typewriter-text{font-size:clamp(25px,7.35vw,34px);min-width:17ch}.hero-title{min-height:2.2em}}
 @media(prefers-reduced-motion:reduce){.core-symbol img{animation:none!important}}
 .premium-footer{padding:0;background:#070a14}
 .footer-single{position:relative;padding-top:65px}
