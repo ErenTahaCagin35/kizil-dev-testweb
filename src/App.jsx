@@ -1,19 +1,8 @@
 import React, {Suspense, useEffect, useState} from 'react'
 import CustomerWorkspace from './CustomerWorkspace.jsx'
 import {WorkShowcase,InsightsPage,ProcessPage} from './Phase4.jsx'
-import {ProjectWizard} from './Phase3.jsx'
+import {ServiceDetail,ServiceCompare,SolutionFinder,ProjectWizard,QuoteConfigurator,EfficiencyCalculator,CRMSimulator,WorkflowBuilder,ArchitectureMap,AIAssistant,ConversionHub} from './Phase3.jsx'
 import './admin-operations.css'
-const lazyNamed=(path,name)=>React.lazy(()=>import(path).then(module=>({default:module[name]})))
-const ServiceDetail=lazyNamed('./Phase3.jsx','ServiceDetail')
-const ServiceCompare=lazyNamed('./Phase3.jsx','ServiceCompare')
-const SolutionFinder=lazyNamed('./Phase3.jsx','SolutionFinder')
-const QuoteConfigurator=lazyNamed('./Phase3.jsx','QuoteConfigurator')
-const EfficiencyCalculator=lazyNamed('./Phase3.jsx','EfficiencyCalculator')
-const CRMSimulator=lazyNamed('./Phase3.jsx','CRMSimulator')
-const WorkflowBuilder=lazyNamed('./Phase3.jsx','WorkflowBuilder')
-const ArchitectureMap=lazyNamed('./Phase3.jsx','ArchitectureMap')
-const AIAssistant=lazyNamed('./Phase3.jsx','AIAssistant')
-const ConversionHub=lazyNamed('./Phase3.jsx','ConversionHub')
 
 import {Routes,Route,Link,NavLink,Navigate,useNavigate,useLocation} from 'react-router-dom'
 import {ArrowUpRight,ArrowRight,ArrowUp,Menu,X,Code2,Sparkles,Workflow,ShieldCheck,Layers,Activity,ChevronDown,Check,Play,Plus,Minus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Command,Globe2,Zap,MonitorSmartphone,Database,Mail,Phone,MapPin,Clock,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,EyeOff,ExternalLink,CheckCircle2,AlertCircle,PanelLeftClose} from 'lucide-react'
