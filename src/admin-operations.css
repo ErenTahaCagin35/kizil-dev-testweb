@@ -38,3 +38,25 @@
 .admin-support-empty svg{justify-self:center;color:#a99aff}
 .admin-support-empty h3{color:#eef0ff}
 @media(max-width:760px){.admin-op-scope,.admin-op-timeline{grid-template-columns:minmax(0,1fr)}.admin-op-form{grid-template-columns:minmax(0,1fr);padding:14px}.admin-op-form label:first-child{grid-column:auto}.admin-op-form input[type=date],.admin-op-form input[type=time]{width:100%;min-width:0;max-width:100%;display:block;box-sizing:border-box}.admin-op-form>.btn{grid-column:auto;width:100%}.admin-support-layout{grid-template-columns:minmax(0,1fr)}.admin-support-chat{min-height:400px}.admin-support-filters{width:100%}.admin-support-filters select{flex:1}}
+
+/* Admin event form, confirmation and mobile record fixes */
+.admin-op-form,
+.admin-op-form label,
+.admin-op-form input,
+.admin-op-form select{box-sizing:border-box;min-width:0;max-width:100%}
+.admin-op-form label{width:100%}
+.admin-op-form input[type="date"],
+.admin-op-form input[type="time"]{display:block;width:100%;min-width:0;max-width:100%;inline-size:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+.admin-confirm .btn:not(.danger){background:#20263a!important;border:1px solid rgba(173,184,220,.22)!important;color:#e6eaff!important;box-shadow:none}
+.admin-confirm .btn:not(.danger):hover{background:#2a324b!important;color:#fff!important}
+.admin-event-cards{display:none}
+@media(max-width:680px){
+ .admin-event-table{display:none}
+ .admin-event-cards{display:grid;gap:10px;padding:12px}
+ .admin-event-cards article{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+ .admin-event-cards article>div{display:grid;gap:6px;min-width:0}
+ .admin-event-cards b{color:#eef0ff;font-size:12px;overflow-wrap:anywhere}
+ .admin-event-cards small{color:#aeb6ce;font-size:10px}
+ .admin-event-cards .more-btn{flex:none}
+ .admin-op-form input[type="date"],.admin-op-form input[type="time"]{padding-inline:10px}
+}
