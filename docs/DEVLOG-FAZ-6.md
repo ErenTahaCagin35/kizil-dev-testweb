@@ -65,13 +65,13 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [~] Müşteri ve ilişkili proje bilgisi talep görünümünde gösteriliyor
 
 ## 6. Hizmet ve Ürün Yönetimi
-- [ ] Hizmet oluşturma ve düzenleme
-- [ ] Ürün oluşturma ve düzenleme
-- [ ] Kategori ve etiket yönetimi
-- [ ] Fiyatlandırma, paket ve özellik yönetimi
-- [ ] Yayın durumu ve görünürlük ayarları
-- [ ] Web sitesindeki ürün / hizmet alanlarıyla bağlantı
-- [ ] Liste arama, filtreleme ve sıralama
+- [~] Hizmet oluşturma ve düzenleme formu eklendi
+- [~] Ürün oluşturma ve düzenleme formu eklendi
+- [~] Kategori ve etiket alanları eklendi
+- [~] Fiyat ve özellik listesi yönetimi eklendi; paket varyantları sonraki iterasyonda
+- [~] Yayında/taslak görünürlük durumu eklendi
+- [ ] Canlı web sitesi ürün/hizmet alanlarıyla senkronizasyon (CMS/backend entegrasyonu gerektirir)
+- [~] Katalog araması, tür ve yayın durumu filtreleri eklendi
 
 ## 7. Blog ve İçerik Editörü
 - [ ] Blog yazısı oluşturma ve düzenleme
@@ -138,6 +138,7 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 | 2026-12-20 | Faz 6.3 proje panosu, liste görünümü, müşteri bağlantısı, durum/ilerleme ve teslim tarihi yönetimi eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.4 teklif kalemleri/fiyatlandırma, durum takibi, siparişe ve projeye dönüştürme akışı eklendi. | Devam ediyor |
 | 2026-12-20 | Faz 6.5 destek merkezi; talep oluşturma, öncelik/durum, sorumlu atama ve yanıt akışı geliştirildi. | Devam ediyor |
+| 2026-12-20 | Faz 6.6 hizmet ve ürün kataloğu; CRUD, kategori/etiket, fiyat, özellik ve yayın durumu arayüzleri eklendi. | Devam ediyor |
 
 ### Güncelleme kuralı
 Her çalışma oturumu sonunda:
