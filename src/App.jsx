@@ -532,7 +532,7 @@ function AdminOffers(){
  const convertToProject=o=>{
   if(o.status!=='Kabul edildi')return
   const orderId='order-'+o.id
-  const existingProject=projectsData.find(p=>p.offerId===o.id||(p.name===o.title&&p.customerId===o.customerId))
+  const existingProject=projectsData.find(p=>p.offerId===o.id)
   const customer=customers.find(c=>c.id===o.customerId)
   if(!existingProject&&(!customer||customer.status==='Arşivlendi')){setToast('Arşivlenmiş veya bulunamayan müşteri için yeni proje oluşturulamaz. Müşteriyi aktifleştirin.');return}
   const existingOrder=orders.find(x=>x.offerId===o.id)
@@ -549,7 +549,7 @@ function AdminOffers(){
   const project={id:projectId,offerId:o.id,orderId,name:o.title,client:customer.name,customerId:o.customerId,status:'Planlandı',progress:0,dueDate:o.validUntil,owner:'Proje ekibi',priority:'Orta',description:'Kabul edilen '+o.number+' teklifinden oluşturuldu.'}
   setProjects(list=>list.some(p=>p.offerId===o.id)?list:[project,...list])
   setCustomers(list=>list.map(c=>c.id===o.customerId?{...c,projects:[...new Set([...(c.projects||[]),o.title])]}:c))
-  setActivity(list=>[{id:'act-ntf-project-'+o.id,title:'Proje oluşturuldu',detail:o.number+' · '+o.title,actor:'Yönetim',createdAt:'Şimdi',category:'Proje',customerId:o.customerId,offerId:o.id,orderId,projectId},...list].slice(0,100))
+  setActivity(list=>list.some(item=>item.id==='act-ntf-project-'+o.id)?list:[{id:'act-ntf-project-'+o.id,title:'Proje oluşturuldu',detail:o.number+' · '+o.title,actor:'Yönetim',createdAt:'Şimdi',category:'Proje',customerId:o.customerId,offerId:o.id,orderId,projectId},...list].slice(0,100))
   addAdminNotification('projectUpdates','Proje','Kabul edilen tekliften proje oluşturuldu',o.number+' · '+o.title,'/admin/projeler','project-'+o.id)
   setToast('Teklif, sipariş ve proje kayıtları birbirine bağlandı.')
  }
@@ -733,6 +733,7 @@ function AdminCustomers(){
 
 function AdminSupport(){
  const [customers]=useSharedAdminData('customers',customerSeed)
+ const [projectsData]=useSharedAdminData('projects',projectSeed)
  const availableCustomers=customers.filter(c=>c.status!=='Arşivlendi')
  const seed=[{id:'TK-1042',title:'SahaLink erişim desteği',status:'Yanıt bekliyor',priority:'Yüksek',created:'20 Ara 2026',assignee:'Deniz Yılmaz',project:'SahaLink Platform',customerId:'studio',messages:[{from:'customer',name:'Müşteri',time:'20 Ara · 10:12',text:'Müşteri portalına giriş yaparken zaman zaman oturum uyarısı alıyorum. Kontrol edebilir misiniz?'},{from:'agent',name:'Deniz Yılmaz · Destek',time:'20 Ara · 11:05',text:'Merhaba, bildiriminiz için teşekkürler. Giriş akışını inceliyoruz. Tarayıcı önbelleğini temizleyip tekrar denemenizi rica ederiz.'}]},{id:'TK-1038',title:'Rapor ekranı hakkında',status:'Kapatıldı',priority:'Normal',created:'18 Ara 2026',assignee:'Mert Kaya',project:'Kurumsal web deneyimi',customerId:'nova',messages:[{from:'customer',name:'Müşteri',time:'18 Ara · 09:10',text:'Rapor ekranındaki tarih aralığını değiştirmek istiyorum.'},{from:'agent',name:'Mert Kaya · Destek',time:'18 Ara · 12:15',text:'Merhaba, tarih aralığı filtresini kullanabilirsiniz. İlgili alanı ekranın sağ üst bölümüne ekledik.'}]}]
  const [tickets,setTickets]=useSharedAdminData('support',seed)
@@ -760,7 +761,7 @@ function AdminSupport(){
   const customer=customers.find(c=>c.id===draft.customerId)
   if(!customer||customer.status==='Arşivlendi'){setError('Arşivlenmiş müşteri için yeni destek talebi açılamaz. Önce müşteriyi yeniden aktifleştirin.');return}
   const id='TK-'+String(Date.now()).slice(-5)
-  const ticket={id,title:draft.title.trim(),customerId:draft.customerId,project:customer?.projects?.[0]||'',priority:draft.priority,status:'Yanıt bekliyor',created:'Bugün',assignee:draft.assignee,messages:[{from:'customer',name:customer?.name||'Müşteri',time:'Şimdi',text:draft.message.trim()}]}
+  const ticket={id,title:draft.title.trim(),customerId:draft.customerId,project:projectsData.find(p=>p.customerId===customer.id&&p.status!=='Arşivlendi')?.name||'',priority:draft.priority,status:'Yanıt bekliyor',created:'Bugün',assignee:draft.assignee,messages:[{from:'customer',name:customer?.name||'Müşteri',time:'Şimdi',text:draft.message.trim()}]}
   setTickets(a=>[ticket,...a]);addAdminNotification('supportTickets','Destek','Yeni destek talebi oluşturuldu',ticket.id+' · '+ticket.title,'/admin/talepler');setActive(id);setCustomerId('all');setStatusFilter('Tümü');setPriorityFilter('Tümü');setQuery('');setCreating(false);setError('');setDraft({title:'',customerId:availableCustomers[0]?.id||'',priority:'Normal',assignee:'Destek ekibi',message:''})
  }
  return <div className="admin-support-page">
