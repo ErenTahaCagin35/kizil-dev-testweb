@@ -37,7 +37,7 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 
 ### Test ve statik analiz
 - [x] Node.js yerleşik test koşucusu eklendi; güvenli tarayıcı depolama adaptörü için 4 birim testi.
-- [x] Playwright + Chromium ile 7 tarayıcı smoke/E2E senaryosu: ana sayfa, 404, admin/müşteri demo girişi, özel rota noindex, mobil navigasyon ve admin/müşteri portal rol izolasyonu.
+- [x] Playwright + Chromium ile 8 tarayıcı smoke/E2E senaryosu: ana sayfa, 404, admin/müşteri demo girişi, özel rota noindex, mobil navigasyon ve admin/müşteri portal rol izolasyonu.
 - [x] ESLint 10.17.0 flat config ve `npm run lint` eklendi. Undefined değişken ve erişilemeyen kod kontrolleri uygulanıyor; yeni yardımcı modüller, testler ve scriptlerde kullanılmayan değişken kontrolü de etkin.
 - [x] Mevcut `quality:check` regresyon betiği korundu ve güvenlik kontrolleriyle genişletildi.
 - [x] Kaynak kodda tehlikeli HTML/dinamik kod kalıpları, doğrudan browser storage erişimi ve statik hosting güvenlik başlıkları için otomatik guard eklendi.
@@ -59,20 +59,21 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 
 ## Son CI doğrulaması
 
-Son tam doğrulanan CI: [run #50863485437](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50863485437)
+Son tam doğrulanan CI: [run #50864450651](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50864450651)
 
 - [x] `npm ci` (esbuild allowlist ile, uyarısız)
 - [x] Vite development server smoke testi (ana sayfa, SPA derin rota fallback'i ve modül MIME türü)
 - [x] Dependency audit: 0 açık
 - [x] Gizli anahtar taraması (`security:scan`): başarılı, yüksek güvenli desen bulunmadı
+- [x] Bağımlılık kullanım kontrolü (`depcheck` / Knip): başarılı
 - [x] ESLint
 - [x] CSS selector raporu: 115 override grubu, 0 birebir aynı grup
 - [x] jscpd: 0 clone
 - [x] 4 birim testi
 - [x] `quality:check`
-- [x] Production build (1.87 saniye)
+- [x] Production build (1.52 saniye)
 - [x] Bundle gzip bütçeleri (142.99 KB JS / 54.75 KB CSS / 79.64 KB ana JS)
-- [x] Chromium E2E: 7/7 başarılı; admin ve müşteri demo oturumlarının birbirinin portal rotalarına erişemediği ayrıca test edildi.
+- [x] Chromium E2E: 8/8 başarılı; admin ve müşteri demo oturumlarının birbirinin portal rotalarına erişemediği, e-posta biçimi ve zorunlu şifre doğrulaması ayrıca test edildi.
 - [x] Müşteri destek sohbeti ve AI demo istemi alanlarına uzunluk sınırları ve boş gönderim koruması eklendi.
 
 Son CI ayrıca ESLint'in yeni dosyalardaki kullanılmayan değişken kontrolünü, tüm önem seviyelerinde sıfır audit bulgusu politikasını, Vite dev-server smoke testini, güvenlik taramasını, kod tekrar analizini ve Cloudflare preview HTTP başlık/cache davranışını doğruladı. npm uyarısı/deprecation uyarısı görülmedi.
@@ -105,5 +106,5 @@ Son CI ayrıca ESLint'in yeni dosyalardaki kullanılmayan değişken kontrolün�
 | 2026-12-21 | Lockfile ve `npm ci` eklendi; güvenli storage adaptörü ve 4 birim testi yazıldı. | npm ci, birim testleri ve build başarılı |
 | 2026-12-21 | Playwright/Chromium ile 5 E2E senaryosu eklendi. | 5/5 başarılı |
 | 2026-12-21 | ESLint 10.17.0, Vite dev smoke, kaynak güvenlik guard'ları ve gzip bundle bütçeleri eklendi; esbuild script allowlist'i tanımlandı. | Sonraki CI #50860170054 başarılı: npm ci, 0 audit bulgusu, lint, 4 birim, 5 E2E, build ve bundle bütçeleri geçti; npm uyarısı yok |
-| 2026-12-21 | Gizli anahtar taraması, jscpd, CSS selector raporu, sohbet alanı sınırları ve admin/müşteri rol izolasyonu E2E testleri eklendi. | CI #50863485437 başarılı: 7/7 E2E, 4 birim, 0 audit bulgusu, 0 kod klonu, bundle bütçeleri ve preview HTTP güvenlik/cache başlıkları geçti |
+| 2026-12-21 | Gizli anahtar taraması, Knip dependency kontrolü, jscpd, CSS selector raporu, sohbet alanı sınırları, admin/müşteri rol izolasyonu ve demo form doğrulama E2E testleri eklendi. | CI #50864450651 başarılı: 8/8 E2E, 4 birim, 0 audit bulgusu, dependency scan, 0 kod klonu, bundle bütçeleri ve preview HTTP güvenlik/cache başlıkları geçti |
 | 2026-12-21 | Gizli anahtar taraması, jscpd, CSS selector raporu, sohbet alanı sınırları ve admin/müşteri rol izolasyonu E2E testleri eklendi. | CI #50863485437 başarılı: 7/7 E2E, 4 birim, 0 audit bulgusu, 0 kod klonu, bundle bütçeleri ve preview HTTP güvenlik/cache başlıkları geçti |
