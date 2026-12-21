@@ -398,3 +398,11 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - `tests/aboutPage.test.js` ile rota bağlantısı, dört ilke ve sayfa içerik sözleşmesi için 2 regresyon testi eklendi; `quality:check` guard'ları güncellendi.
 - App'ten About'a taşınan ikon importları temizlendi.
 - Push CI [run #50902930560](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50902930560) ve PR CI [run #50902940423](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50902940423) başarılı tamamlandı; her iki job 22/22 adımı geçti.
+
+
+## 2026-12-21 — Contact sayfasının ayrıştırılması ve form regresyon kontrolleri
+
+- İletişim sayfası `src/App.jsx` içinden `src/pages/Contact.jsx` modülüne taşındı.
+- Form doğrulaması, zorunlu alanlar ve uzunluk sınırları, KVKK/gizlilik bağlantıları, gönderim sonrası prototip uyarısı ve form sıfırlama davranışı korundu.
+- `tests/contactPage.test.js` ile rota, HTML doğrulama kuralları, gizlilik bağlantıları ve frontend-only gönderim açıklaması için 2 regresyon testi eklendi; `quality:check` form güvenliği guard'larıyla genişletildi.
+- Push CI [run #50903117084](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50903117084) ve PR CI [run #50903125972](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50903125972) başarılı tamamlandı; her iki job 22/22 adımı geçti.
