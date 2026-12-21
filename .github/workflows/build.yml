@@ -24,7 +24,8 @@ jobs:
       - run: npm run lint
       - name: Report legacy App unused bindings
         continue-on-error: true
-        run: npx eslint src/App.jsx --rule 'no-unused-vars: warn'
+        run: |
+          npx eslint src/App.jsx --rule 'no-unused-vars: warn'
       - run: npm run css:audit
       - run: npm run dup:audit
       - run: npm test
