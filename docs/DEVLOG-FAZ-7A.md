@@ -5,7 +5,7 @@
 **Çalışma dalı:** `phase-7a-hardening`  
 **Ana dal başlangıç noktası:** `main` — `df5db9359276add857399450691c013fdc3149a2`  
 **Başlangıç tarihi:** 2026-12-21  
-**Genel durum:** Devam ediyor. Faz 7A kabul kriterleri tamamlanmadan Faz 7B'ye geçilmeyecek. `main` dalına birleştirme için kullanıcı onayı zorunludur.
+**Genel durum:** Devam ediyor. Altyapı/CI güvenlik kontrolleri büyük ölçüde tamamlandı; üretim alan adı doğrulaması ve gerçek cihaz manuel kontrolü açık. Faz 7A kabul kriterleri tamamlanmadan Faz 7B'ye geçilmeyecek. `main` dalına birleştirme için kullanıcı onayı zorunludur.
 
 ## Kapsam sınırı
 
@@ -22,7 +22,7 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 - [x] Kaynak boyutları: `src/App.jsx` yaklaşık 232 KB; `src/styles.css` yaklaşık 200 KB; `src/admin-operations.css` yaklaşık 84 KB.
 - [x] Ana uygulama, müşteri çalışma alanı ve faz modüllerinde hedefli tehlikeli DOM/dinamik kod taraması: `dangerouslySetInnerHTML`, `innerHTML`, `eval(`, `new Function`, `document.write` eşleşmesi bulunmadı.
 - [x] Tarama yapılan UI modüllerinde `target="_blank"` kullanımı bulunmadı.
-- [x] CSS tekrar taraması çok sayıda yinelenen selector gösterdi. Responsive ve kademeli override olasılığı nedeniyle otomatik silme yapılmayacak; her refaktör görsel/işlevsel regresyon kanıtıyla yürütülecek.
+- [x] CSS tekrar taraması çok sayıda yinelenen selector gösterdi. Son ölçüm: 115 tekrar eden selector/context grubu, 0 birebir aynı grup ve 109 `!important` bildirimi. Responsive/kademeli override olasılığı nedeniyle otomatik silme yapılmayacak; her refaktör görsel/işlevsel regresyon kanıtıyla yürütülecek.\n- [x] jscpd ölçümünde 0 kod klonu bulundu (eşik: en az 5 satır / 80 token).
 - [x] İki catch-all rota tanımı bulundu; farklı portal ve genel site route ağaçlarında oldukları için gereksiz tekrar sayılmadı.
 
 ## Uygulanan iyileştirmeler
@@ -38,8 +38,8 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 - [x] Node.js yerleşik test koşucusu eklendi; güvenli tarayıcı depolama adaptörü için 4 birim testi.
 - [x] Playwright 1.66.1 + Chromium ile 5 tarayıcı smoke/E2E senaryosu: ana sayfa, 404, admin demo girişi, müşteri demo girişi/özel rota noindex ve mobil navigasyon.
 - [x] ESLint 10.17.0 flat config ve `npm run lint` eklendi. Undefined değişken ve erişilemeyen kod kontrolleri uygulanıyor; yeni yardımcı modüller, testler ve scriptlerde kullanılmayan değişken kontrolü de etkin.
-- [x] Mevcut `quality:check` regresyon betiği korundu ve güvenlik kontrolleriyle genişletildi.
-- [x] Kaynak kodda tehlikeli HTML/dinamik kod kalıpları, doğrudan browser storage erişimi ve statik hosting güvenlik başlıkları için otomatik guard eklendi.
+- [x] Mevcut `quality:check` regresyon betiği korundu ve güvenlik kontrolleriyle genişletildi.\n- [x] `jscpd` tekrar taraması CI'a eklendi; mevcut eşiklerde JavaScript/JSX/CSS için 0 clone bulundu.
+- [x] Kaynak kodda tehlikeli HTML/dinamik kod kalıpları, doğrudan browser storage erişimi ve statik hosting güvenlik başlıkları için otomatik guard eklendi.\n- [x] `scripts/security-scan.mjs` ile özel anahtar/token benzeri yüksek güvenli desenler taranıyor; `.env`, `.env.*`, `.pem`, `.key` ve `.crt` dosyaları da kapsama alındı.
 
 ### Güvenli depolama ve hosting başlıkları
 - [x] App ve müşteri çalışma alanındaki doğrudan `localStorage` / `sessionStorage` çağrıları merkezi, hata toleranslı adaptöre taşındı.
@@ -55,7 +55,7 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 
 ## Son CI doğrulaması
 
-Son tam doğrulanan CI: [run #50860170054](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50860170054)
+Son tam doğrulanan CI: [run #50863485437](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50863485437)
 
 - [x] `npm ci` (esbuild allowlist ile, uyarısız)
 - [x] Vite development server smoke testi (ana sayfa, SPA derin rota fallback'i ve modül MIME türü)
@@ -65,17 +65,17 @@ Son tam doğrulanan CI: [run #50860170054](https://github.com/ErenTahaCagin35/ki
 - [x] `quality:check`
 - [x] Production build (1.92 saniye)
 - [x] Bundle gzip bütçeleri (142.96 KB JS / 54.76 KB CSS / 79.61 KB ana JS)
-- [x] Chromium E2E: 5/5 başarılı
+- [x] Chromium E2E: 7/7 başarılı; admin ve müşteri demo oturumlarının birbirinin portal rotalarına erişemediği ayrıca test edildi.\n- [x] Müşteri destek sohbeti ve AI demo istemi alanlarına uzunluk sınırları ve boş gönderim koruması eklendi.
 
-Son CI ayrıca ESLint'in yeni dosyalardaki kullanılmayan değişken kontrolünü, tüm önem seviyelerinde sıfır audit bulgusu politikasını ve Vite dev-server smoke testini doğruladı. npm uyarısı/deprecation uyarısı görülmedi.
+Son CI ayrıca ESLint'in yeni dosyalardaki kullanılmayan değişken kontrolünü, tüm önem seviyelerinde sıfır audit bulgusu politikasını, Vite dev-server smoke testini, güvenlik taramasını, kod tekrar analizini ve Cloudflare preview HTTP başlık/cache davranışını doğruladı. npm uyarısı/deprecation uyarısı görülmedi.
 
 ## Devam eden işler
 
 - [x] Son ESLint/audit sıkılaştırma commit'inin tam CI doğrulaması.
-- [ ] Form girdileri, dış bağlantılar, demo rol sınırları ve istemci tarafı depolama için genişletilmiş güvenlik incelemesi.
+- [x] Form girdileri, dış bağlantılar, demo rol sınırları ve istemci tarafı depolama için genişletilmiş statik güvenlik incelemesi; admin/müşteri rol izolasyonu için 2 ek E2E senaryosu.\n- [ ] Kalan form alanlarında alan bazlı uzunluk/biçim doğrulaması ve gerçek cihaz etkileşimleri tamamlanmalı.
 - [ ] CSS/JS tekrarlarını kontrollü refaktör etme; özellikle büyük `App.jsx` ve CSS dosyalarında görsel regresyon riskini gözetme.
-- [ ] Geniş/dar ekranlarda gerçek cihaz manuel kontrolü.
-- [ ] Preview/production ortamında güvenlik başlıklarını HTTP yanıtından doğrulama.
+- [ ] Gerçek iPhone/Android cihazda ve farklı masaüstü çözünürlüklerinde manuel görsel/etkileşim kontrolü.
+- [x] Preview ortamında güvenlik başlıklarını ve asset cache politikasını gerçek HTTP yanıtından doğrulama.\n- [ ] Production alan adında aynı doğrulamayı ayrıca yapma.
 - [ ] Kalan kabul kriterleri, riskler ve kanıtları kapatma.
 
 ## Bilinen sınırlamalar
@@ -94,4 +94,4 @@ Son CI ayrıca ESLint'in yeni dosyalardaki kullanılmayan değişken kontrolün�
 | 2026-12-21 | Statik hosting güvenlik başlıkları sertleştirildi. | Kaynak guard başarılı; production HTTP kontrolü bekliyor |
 | 2026-12-21 | Lockfile ve `npm ci` eklendi; güvenli storage adaptörü ve 4 birim testi yazıldı. | npm ci, birim testleri ve build başarılı |
 | 2026-12-21 | Playwright/Chromium ile 5 E2E senaryosu eklendi. | 5/5 başarılı |
-| 2026-12-21 | ESLint 10.17.0, Vite dev smoke, kaynak güvenlik guard'ları ve gzip bundle bütçeleri eklendi; esbuild script allowlist'i tanımlandı. | Son tam CI #50860170054 başarılı: npm ci, 0 audit bulgusu, lint, 4 birim, 5 E2E, build ve bundle bütçeleri geçti; npm uyarısı yok |
+| 2026-12-21 | ESLint 10.17.0, Vite dev smoke, kaynak güvenlik guard'ları ve gzip bundle bütçeleri eklendi; esbuild script allowlist'i tanımlandı. | Son tam CI #50860170054 başarılı: npm ci, 0 audit bulgusu, lint, 4 birim, 5 E2E, build ve bundle bütçeleri geçti; npm uyarısı yok |\n| 2026-12-21 | Gizli anahtar taraması, jscpd, CSS selector raporu, sohbet alanı sınırları ve admin/müşteri rol izolasyonu E2E testleri eklendi. | CI #50863485437 başarılı: 7/7 E2E, 4 birim, 0 audit bulgusu, 0 kod klonu, bundle bütçeleri ve preview HTTP güvenlik/cache başlıkları geçti |
