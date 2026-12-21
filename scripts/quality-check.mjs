@@ -590,3 +590,13 @@ assert.ok(aboutApp.includes('<Route path="/hakkimizda" element={<About/>}/>'),'A
 assert.ok(!aboutApp.includes('function About('),'About must not remain inline in App.jsx')
 for(const token of ['OUR PRINCIPLES','Önce anlamak','Sade tasarlamak','Sağlam inşa etmek','Birlikte geliştirmek','phase2-model-stack'])assert.ok(aboutModule.includes(token),'About page must preserve '+token)
 console.log('About page extraction and principle guards passed.')
+
+ 
+// Contact page extraction, validation and demo boundary guards.
+const contactApp=read('src/App.jsx')
+const contactModule=read('src/pages/Contact.jsx')
+assert.ok(contactApp.includes("import {Contact} from './pages/Contact.jsx'"),'App must import the extracted Contact page')
+assert.ok(contactApp.includes('<Route path="/iletisim" element={<Contact/>}/>'),'Contact route must render the extracted page')
+assert.ok(!contactApp.includes('function Contact('),'Contact must not remain inline in App.jsx')
+for(const token of ['reportValidity()','minLength="20"','maxLength="2000"','autoComplete="email"','Talebiniz hazır.','frontend prototipidir','KVKK aydınlatma metni'])assert.ok(contactModule.includes(token),'Contact page must preserve '+token)
+console.log('Contact page extraction and form safety guards passed.')

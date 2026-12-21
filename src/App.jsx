@@ -20,26 +20,6 @@ import './admin-operations.css'
 import {Routes,Route,Link,NavLink,Navigate,useNavigate,useLocation} from 'react-router-dom'
 import {ArrowUpRight,ArrowRight,X,ShieldCheck,Layers,Activity,ChevronDown,Check,Plus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Zap,Mail,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,EyeOff,Image as ImageIcon,CheckCircle2,AlertCircle,PanelLeftClose,FolderOpen} from 'lucide-react'
 
-function Contact(){
- const [sent,setSent]=useState(false)
- const [topic,setTopic]=useState("")
- return <PageShell eyebrow="LET'S BUILD SOMETHING / CONTACT" title={<>İyi bir iş,<br/><span className="gradient-text">doğru bir konuşmayla başlar.</span></>} intro="Bize hedefinizi, karşılaştığınız problemi veya hayata geçirmek istediğiniz fikri anlatın. Birlikte en doğru başlangıç noktasını belirleyelim.">
-  <section className="phase2-contact-intro"><div><span className="eyebrow"><i/> START A CONVERSATION</span><h2>Önce sizi<br/><span className="gradient-text">dinleyelim.</span></h2><p>İlk görüşmenin amacı hemen bir ürün satmak değil; ihtiyacı anlamak, olası yaklaşımı belirlemek ve gerçekçi bir sonraki adımı birlikte netleştirmek.</p><div className="phase2-contact-points"><div><CheckCircle2/><span><b>İhtiyaç odaklı</b><small>Önce hedefinizi ve sürecinizi anlarız.</small></span></div><div><CheckCircle2/><span><b>Şeffaf yaklaşım</b><small>Kapsamı ve olası adımları açıkça konuşuruz.</small></span></div><div><CheckCircle2/><span><b>Uçtan uca bakış</b><small>Strateji, tasarım ve mühendisliği birlikte değerlendiririz.</small></span></div></div><div className="phase2-contact-channel"><span className="phase2-contact-channel-icon"><Mail/></span><span><small>DOĞRUDAN İLETİŞİM</small><b>hello@kizil.dev</b></span><span className="phase2-contact-response">1–2 iş günü içinde yanıt hedefi</span></div></div>
-   <form className="form-card phase2-contact-form" onSubmit={e=>{e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;setSent(true)}}>
-    {sent?<div className="success-state"><CheckCircle2 size={42}/><h3>Talebiniz hazır.</h3><p>Bu sürüm bir frontend prototipidir. Form gönderimi sunucuya veya e-postaya iletilmez; gerçek gönderim için backend entegrasyonu gerekir.</p><Button onClick={()=>setSent(false)} variant="outline">Yeni mesaj oluştur</Button></div>:<>
-     <div className="form-head"><div><b>Projenizi anlatın</b><small>Size ulaşabilmemiz için birkaç bilgi yeterli.</small></div><span>* Zorunlu alanlar</span></div>
-     <div className="field-row"><label>Adınız<input required minLength="2" maxLength="80" name="name" autoComplete="name" placeholder="Adınız Soyadınız"/></label><label>İş e-postanız<input required maxLength="120" name="email" type="email" autoComplete="email" placeholder="ornek@firma.com"/></label></div>
-     <label>Şirket / marka <span className="phase2-optional">(İsteğe bağlı)</span><input name="company" maxLength="100" autoComplete="organization" placeholder="Şirketinizin adı"/></label>
-     <label>Hangi konuda görüşelim?<select required value={topic} onChange={e=>setTopic(e.target.value)}><option value="" disabled>Size en yakın alanı seçin</option><option>Özel yazılım</option><option>Yapay zekâ ve otomasyon</option><option>Web sitesi ve e-ticaret</option><option>SahaLink</option><option>Teknik danışmanlık</option><option>Henüz emin değilim</option></select></label>
-     <label>Projeniz veya ihtiyacınız<textarea required minLength="20" maxLength="2000" name="message" rows="5" placeholder="Şu anda nasıl ilerliyorsunuz, neyi iyileştirmek istiyorsunuz?"/></label>
-     <p className="phase2-form-note">Bu önizleme formu herhangi bir veri göndermez. Canlı başvuru kanalı açıldığında veri işleme amaçları ve hukuki sebepler <Link to="/kvkk-aydinlatma">KVKK aydınlatma metninde</Link> açıklanacaktır. Ayrıca <Link to="/gizlilik">Gizlilik Politikası</Link>'nı inceleyebilirsiniz.</p>
-     <button className="btn primary full" type="submit">Talep oluştur <Send size={16}/></button><small className="phase2-form-note">Demo form · Gönderim şu anda yalnızca arayüzde simüle edilir.</small>
-    </>}
-   </form>
-  </section>
-  <section className="phase2-contact-next"><span className="eyebrow"><i/> WHAT HAPPENS NEXT</span><div><article><b>01</b><h3>Talebinizi inceleriz</h3><p>Paylaştığınız ihtiyacı ve hedefi değerlendiririz.</p></article><article><b>02</b><h3>İlk görüşmeyi planlarız</h3><p>Doğru sorularla kapsamı ve öncelikleri netleştiririz.</p></article><article><b>03</b><h3>Yol haritasını çıkarırız</h3><p>Uygun yaklaşımı ve sonraki adımları birlikte belirleriz.</p></article></div></section>
- </PageShell>
-}
 function Auth({admin=false,onAuthorized}){
  const [show,setShow]=useState(false)
  const [err,setErr]=useState(false)
@@ -786,6 +766,7 @@ import {Services} from './pages/Services.jsx'
 import {Solutions} from './pages/Solutions.jsx'
 import {Products} from './pages/Products.jsx'
 import {About} from './pages/About.jsx'
+import {Contact} from './pages/Contact.jsx'
 
 export default function App(){
  const loc=useLocation()
