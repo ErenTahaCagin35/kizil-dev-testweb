@@ -380,3 +380,12 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Dört iş senaryosu (saha operasyonları, yönetim/raporlama, yapay zekâ/otomasyon ve müşteri deneyimi), aktif senaryo seçimi, problem/çözüm anlatımı ve iletişim çağrıları korundu.
 - `tests/solutionsPage.test.js` ile rota bağlantısı, senaryo seçenekleri ve etkileşim için 2 regresyon testi eklendi; `quality:check` guard'ları güncellendi.
 - Push CI [run #50902227764](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50902227764) ve PR CI [run #50902237008](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50902237008) başarılı tamamlandı; her iki job 22/22 adımı geçti.
+
+
+## 2026-12-21 — Products sayfasının ayrıştırılması ve çift CI doğrulaması
+
+- SahaLink ürün sayfası `src/App.jsx` içinden `src/pages/Products.jsx` modülüne taşındı.
+- Ürün hero alanı, ürün görseli/arayüz maketi, operasyon kabiliyetleri, SahaLink Intelligence metni ve iletişim çağrıları korundu.
+- `tests/productsPage.test.js` ile rota bağlantısı, SahaLink sunumu ve kabiliyet içeriği için 2 regresyon testi eklendi; `quality:check` sayfa sözleşmesiyle güncellendi.
+- App'ten taşınan ürün verisi ve ikon importları temizlendi.
+- Push CI [run #50902369763](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50902369763) ve PR CI [run #50902526069](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50902526069) başarılı tamamlandı; her iki job 22/22 adımı geçti.
