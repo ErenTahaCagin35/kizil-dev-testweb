@@ -4,6 +4,11 @@ import {projects} from './siteContent.js'
 export const sideItems=[{t:"Genel bakış",to:"/panel",ic:LayoutDashboard},{t:"Projelerim",to:"/panel/projeler",ic:FolderKanban},{t:"Zaman çizelgesi",to:"/panel/zaman-cizelgesi",ic:CalendarDays},{t:"Görev yönetimi",to:"/panel/gorevler",ic:CheckCircle2},{t:"Dosya merkezi",to:"/panel/dosya-merkezi",ic:FileText},{t:"Destek talepleri",to:"/panel/destek",ic:Ticket},{t:"Aktivite akışı",to:"/panel/aktiviteler",ic:Activity},{t:"Hizmetlerim",to:"/panel/hizmetlerim",ic:Layers},{t:"Takvim",to:"/panel/takvim",ic:CalendarDays},{t:"Faturalar",to:"/panel/faturalar",ic:Receipt},{t:"Profil & ayarlar",to:"/panel/ayarlar",ic:Settings}]
 
 export const customerSeed=[
+ {id:'studio',name:'kızıl.dev Product Studio',contact:'Eren Çağın',email:'hello@kizil.dev',phone:'+90 555 000 00 01',sector:'Teknoloji',segment:'İç ekip',status:'Aktif',createdAt:'2026-12-01',projects:['SahaLink Platform'],notes:'Ürün geliştirme ve operasyon takibi.'},
+ {id:'nova',name:'Nova Teknoloji',contact:'Mert Yılmaz',email:'mert@novateknoloji.example',phone:'+90 555 000 00 02',sector:'Teknoloji',segment:'Kurumsal',status:'Aktif',createdAt:'2026-12-20',projects:['Kurumsal web deneyimi'],notes:'Kurumsal web projesi.'},
+ {id:'atlas',name:'Atlas Servis',contact:'Ada Demir',email:'ada@atlasservis.example',phone:'+90 555 000 00 03',sector:'Servis & bakım',segment:'KOBİ',status:'Aktif',createdAt:'2026-12-18',projects:['Operasyon otomasyonu'],notes:'Operasyon süreçlerinin dijitalleştirilmesi.'},
+ {id:'mavi',name:'Mavi Lojistik',contact:'Can Kaya',email:'can@mavilojistik.example',phone:'+90 555 000 00 04',sector:'Lojistik',segment:'Kurumsal',status:'Teklif aşamasında',createdAt:'2026-12-16',projects:['Lojistik operasyon portalı'],notes:'Lojistik operasyon portalı değerlendirmesi.'}
+]
 
 export const projectCustomer={'SahaLink Platform':'studio','Kurumsal web deneyimi':'nova','Operasyon otomasyonu':'atlas','Lojistik operasyon portalı':'mavi'}
 
