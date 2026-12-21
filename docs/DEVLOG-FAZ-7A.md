@@ -338,3 +338,12 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - `tests/settingsPage.test.js` içinde App bağlantısı, oturum depolama adaptörü ve demo sınırları için 2 regresyon testi eklendi; `quality:check` statik guard'ı eklendi.
 - Doğrulanmış head: `0caee697282993a41ad41dbec32f6b6f28d20251`.
 - Push CI [run #50900132491](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50900132491) ve PR CI [run #50900144587](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50900144587) başarılı tamamlandı; her iki job 22/22 adımı geçti.
+
+
+## 2026-12-21 — Ana sayfa ScrollStory ve ProductCard modülerleştirmesi
+
+- Ana sayfadaki üç aşamalı süreç anlatımı `src/components/ScrollStory.jsx`, ürün kartı `src/components/ProductCard.jsx` modüllerine taşındı.
+- Süreç adımları, başlıklar, etiketler ve ilerleme görseli; ürün durumu, görsel alanı, açıklama, özellik listesi ve ürün rotası korundu.
+- `tests/scrollStory.test.js` ve `tests/productCard.test.js` ile toplam 4 regresyon testi eklendi; `quality:check` App bağlantısı ve içerik sözleşmelerini denetliyor.
+- Doğrulanmış head: `31ecb74f41097bd4c8c42847944806f9267787ec`.
+- Push CI [run #50900395854](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50900395854) ve PR CI [run #50900403995](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50900403995) başarılı tamamlandı; her iki job 22/22 adımı geçti.
