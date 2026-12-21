@@ -105,3 +105,24 @@ test('demo login validates email format and required password', async ({page}) =
   await expect(page).toHaveURL(/\/admin-giris$/)
   expect(await password.evaluate(input=>input.validity.valueMissing)).toBe(true)
 })
+
+test('service detail and private portals expose the correct page metadata', async ({page}) => {
+  await page.goto('/hizmetler/ozel-yazilim')
+  await expect(page).toHaveTitle('Hizmet detayları — kızıl.dev')
+
+  await page.goto('/giris')
+  await waitForLoader(page)
+  await page.locator('input[name="email"]').fill('customer@kizil.dev')
+  await page.locator('input[name="password"]').fill('demo-only')
+  await page.getByRole('button',{name:'Müşteri demosunu aç'}).click()
+  await expect(page).toHaveURL(/\/panel$/)
+  await expect(page).toHaveTitle('Müşteri çalışma alanı — kızıl.dev')
+
+  await page.goto('/admin-giris')
+  await waitForLoader(page)
+  await page.locator('input[name="email"]').fill('admin@kizil.dev')
+  await page.locator('input[name="password"]').fill('demo-only')
+  await page.getByRole('button',{name:'Yönetici demosunu aç'}).click()
+  await expect(page).toHaveURL(/\/admin$/)
+  await expect(page).toHaveTitle('Yönetim merkezi — kızıl.dev')
+})
