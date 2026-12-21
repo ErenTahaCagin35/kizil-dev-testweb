@@ -53,7 +53,7 @@ console.log('iOS portal regression guard passed: safe session storage, in-memory
 const portalApp=read('src/App.jsx')
 assert.ok(portalApp.includes("import CustomerWorkspace from './CustomerWorkspace.jsx'"),'Customer portal must be bundled eagerly')
 assert.ok(!portalApp.includes("lazyNamed('./CustomerWorkspace.jsx'"),'Customer portal must not rely on a separate lazy chunk')
-assert.ok(portalApp.includes('errorMessage'),'Error boundary must expose a concise diagnostic message')
+assert.ok(read('src/components/AppErrorBoundary.jsx').includes('errorMessage'),'Extracted error boundary must expose a concise diagnostic message')
 console.log('Portal loading regression guard passed: eager workspace module and visible diagnostic.')
 
 const appSource=read('src/App.jsx')
