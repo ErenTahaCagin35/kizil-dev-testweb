@@ -233,3 +233,14 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - İlk test taslağı JSX'i Node test ortamında doğrudan render etmeye çalışıyordu; JSX'i derlemeden kullanan bu yaklaşım kaldırıldı ve test kaynak sözleşmesi üzerinden yeniden düzenlendi. Bu ara deneme CI geçmişinde korunuyor.
 - Push CI [run #50894040536](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50894040536) ve PR CI [run #50894045916](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50894045916) başarılı tamamlandı; her ikisinde 22/22 adım geçti.
 - PR #26 taslak ve açık; `main` değişmedi. Faz 7B başlatılmadı.
+
+
+## 2026-12-21 — Ortak dashboard Stat bileşeninin ayrıştırılması
+
+- Yönetim paneli ve müşteri panelinin ortak istatistik kartı `src/components/Stat.jsx` modülüne taşındı; mevcut `stat-card`, `stat-top`, `stat-change` sınıfları, ikon boyutu ve veri alanları korundu.
+- `tests/statComponent.test.js` ile bileşenin veri/ikon/stil sözleşmesi test ediliyor; statik kalite kontrolü App importunu ve modülün temel işaretlemesini denetliyor.
+- Dosyalar GitHub içerik API'siyle ayrı commit'ler halinde yazılırken, bileşen dosyası eklenmeden önce App importunu içeren ara commit CI #461'de `depcheck` tarafından çözümlenemeyen import nedeniyle başarısız oldu. Bu bir ara commit sıralama hatasıydı; başarısız CI kaydı korunuyor. Tam dosya seti branch'e ulaştıktan sonraki son commit doğrulaması başarılıdır.
+- Son commit: `0acfda8e427fd5312a97cc6758fd1a58f678ee1f`.
+- Push CI [run #50894647608](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50894647608) ve PR CI [run #50894656141](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50894656141) başarılı tamamlandı; her ikisinde 22/22 adım geçti.
+- Önceki NotFound değişikliğinin push CI [run #50894546556](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50894546556) de 22/22 adımla başarılıdır.
+- PR #26 taslak ve açık; `main` değişmedi. Faz 7B başlatılmadı.
