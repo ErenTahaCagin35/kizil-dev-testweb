@@ -826,7 +826,7 @@ Dosya: ${filename}
  const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function Modal({title,close,children}){useEffect(()=>{const onKeyDown=e=>{if(e.key==='Escape')close()};window.addEventListener('keydown',onKeyDown);return()=>window.removeEventListener('keydown',onKeyDown)},[close]);return <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><div className="modal" role="dialog" aria-modal="true" aria-labelledby="portal-modal-title"><div className="modal-head"><h3 id="portal-modal-title">{title}</h3><button type="button" autoFocus onClick={close} aria-label="Pencereyi kapat"><X/></button></div>{children}</div></div>}
+
 function SettingsPage(){
  const [profile,setProfile]=useState(()=>{try{return sessionStore.getJSON('kizil_demo_profile',{})}catch{return {}}})
  const [saved,setSaved]=useState(false)
@@ -893,6 +893,7 @@ import {CustomCursor} from './components/CustomCursor.jsx'
 import {MediaLightbox} from './components/MediaLightbox.jsx'
 import {ScrollProgress} from './components/ScrollProgress.jsx'
 import {AppErrorBoundary} from './components/AppErrorBoundary.jsx'
+import {Modal} from './components/Modal.jsx'
 
 export default function App(){
  const loc=useLocation()
