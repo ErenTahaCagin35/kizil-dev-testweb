@@ -34,7 +34,6 @@ for(const file of files){
     const body=rule.nodes
       .filter(node=>node.type==='decl')
       .map(node=>`${node.prop}:${node.value}${node.important?'!important':''}`)
-      .sort()
       .join(';')
     const entries=groups.get(key)||[]
     entries.push({line:rule.source?.start?.line||0,body})
