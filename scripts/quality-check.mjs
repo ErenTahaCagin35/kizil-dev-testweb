@@ -442,3 +442,12 @@ assert.ok(backToTopApp.includes("import {BackToTop} from './components/BackToTop
 assert.ok(!backToTopApp.includes('function BackToTop('),'Back-to-top control must not be duplicated in App.jsx')
 for(const token of ['window.scrollY>650',"addEventListener('scroll',update,{passive:true})","removeEventListener('scroll',update)","window.scrollTo({top:0,behavior:'smooth'})",'aria-label="Yukarı çık"'])assert.ok(backToTopModule.includes(token),'Back-to-top control must preserve '+token)
 console.log('Back-to-top extraction and scroll lifecycle guards passed.')
+
+
+// Custom cursor extraction and accessibility guards.
+const customCursorApp=read('src/App.jsx')
+const customCursorModule=read('src/components/CustomCursor.jsx')
+assert.ok(customCursorApp.includes("import {CustomCursor} from './components/CustomCursor.jsx'"),'App must use the extracted custom cursor')
+assert.ok(!customCursorApp.includes('function CustomCursor('),'CustomCursor must not be duplicated in App.jsx')
+for(const token of ["'(pointer:fine)'","'(prefers-reduced-motion: reduce)'",'window.requestAnimationFrame','window.cancelAnimationFrame','--cursor-x','--cursor-y','aria-hidden="true"'])assert.ok(customCursorModule.includes(token),'CustomCursor must preserve '+token)
+console.log('Custom cursor extraction and preference guards passed.')
