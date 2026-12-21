@@ -75,7 +75,7 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 
 ## Son tam CI doğrulaması
 
-Son tam temiz CI (site content ve route metadata modülleri dahil): [run #50868655572](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50868655572)
+Son tam temiz CI (site content ve route metadata modülleri dahil): [run #50868937597](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50868937597)
 
 - [x] `npm ci` (esbuild allowlist ile)
 - [x] Vite dev-server smoke
@@ -87,7 +87,7 @@ Son tam temiz CI (site content ve route metadata modülleri dahil): [run #508686
 - [x] jscpd: 0 clone
 - [x] 4 birim testi
 - [x] `quality:check`
-- [x] Production build (1.94 saniye)
+- [x] Production build (1.80 saniye)
 - [x] Bundle gzip bütçeleri (142.99 KB JS / 54.75 KB CSS / 79.64 KB ana JS)
 - [x] Chromium E2E: 8/8 başarılı
 - [x] Cloudflare Pages preview HTTP başlıkları ve immutable asset cache
@@ -121,4 +121,4 @@ Son tam temiz CI (site content ve route metadata modülleri dahil): [run #508686
 | 2026-12-21 | Güvenli storage adaptörü ve birim testleri eklendi. | 4/4 birim testi |
 | 2026-12-21 | Playwright, ESLint, Knip, jscpd, CSS audit ve secret scan eklendi. | 8/8 E2E; 0 audit; 0 jscpd clone; kullanılmayan bağımlılık yok |
 | 2026-12-21 | CSP ve Cloudflare Pages header/cache davranışı düzeltildi. | Branch preview HTTP: security headers ve asset cache başarılı |
-| 2026-12-21 | Bundle gzip bütçeleri ve dev-server smoke eklendi. | Son CI #50868655572: tüm adımlar başarılı |
+| 2026-12-21 | Bundle gzip bütçeleri ve dev-server smoke eklendi. | Son CI #50868937597: tüm adımlar başarılı |
