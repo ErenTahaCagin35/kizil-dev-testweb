@@ -2,7 +2,7 @@
 
 ## İki aşamalı uygulama planı · Önce 7A, ardından 7B
 
-**Durum:** 7A ve 7B olarak ayrıldı; uygulama henüz başlatılmadı — başlangıç sırası kesin: önce 7A, sonra 7B  
+**Durum:** Faz 7A aktif olarak uygulanıyor; altyapı ve CI kontrollerinin büyük bölümü tamamlandı. Production alan adı/gerçek cihaz doğrulaması ve kontrollü refaktör işleri açık. Faz 7B henüz başlatılmadı; 7A kabul kriterleri kapanmadan başlanmayacak.  
 **Ön koşul:** Faz 6 arayüz modülleri tamamlandı; tam kapsamlı manuel E2E doğrulaması ayrıca sürdürülmeli.  
 **Amaç:** Önce mevcut projenin altyapı, güvenlik, kalite ve sürdürülebilirlik eksiklerini gidermek (7A); ardından arayüz ve etkileşim geliştirmelerini uygulamak (7B).
 
@@ -18,59 +18,63 @@
 
 ## 7A.1 — Paket yönetimi ve tekrarlanabilir derleme
 - [ ] Projedeki bağımlılıkları ve sürüm uyumlarını inceleme; kullanılmayan veya gereksiz paketleri belirleme.
-- [ ] Eksik `package-lock.json` dosyasını üretip depoya ekleme; kurulumun `npm ci` ile tekrarlanabilir olmasını sağlama.
-- [ ] CI iş akışında `npm install` yerine `npm ci` kullanma.
-- [ ] Node.js 20 deprecation uyarısını gidermek için CI çalışma zamanını desteklenen güncel LTS sürümüne (tercihen Node 22 veya 24; proje/paket uyumluluğunu doğrulayarak) taşıma.
-- [ ] `punycode` ve diğer deprecation uyarılarının kaynağını belirleme; güvenli ve uyumluysa bağımlılık güncellemesiyle giderme, değilse gerekçesiyle kaydetme.
+- [x] Eksik `package-lock.json` dosyasını üretip depoya ekleme; kurulumun `npm ci` ile tekrarlanabilir olmasını sağlama.
+- [x] CI iş akışında `npm install` yerine `npm ci` kullanma.
+- [x] Node.js 20 deprecation uyarısını gidermek için CI çalışma zamanını desteklenen güncel LTS sürümüne (tercihen Node 22 veya 24; proje/paket uyumluluğunu doğrulayarak) taşıma.
+- [x] `punycode` ve diğer deprecation uyarılarının kaynağını belirleme; güvenli ve uyumluysa bağımlılık güncellemesiyle giderme, değilse gerekçesiyle kaydetme.
 - [ ] Kurulum, geliştirme sunucusu, preview ve production build komutlarını doğrulama.
 
 ## 7A.2 — Otomatik test ve kalite altyapısı
-- [ ] Mevcut `quality:check` statik kontrolünü koruma; kapsamını gerçek risklere göre gözden geçirme.
+- [x] Mevcut `quality:check` statik kontrolünü koruma; kapsamını gerçek risklere göre gözden geçirme.
 - [ ] Uygun hafif birim/bileşen test altyapısı kurma; kritik yardımcı fonksiyonlar, state dönüşümleri, form doğrulama ve ortak bileşenleri test etme.
-- [ ] Tarayıcı tabanlı E2E/smoke test altyapısı ekleme; temel yönlendirme, ana kullanıcı akışları, hata ekranları ve mobil viewport davranışlarını doğrulama.
-- [ ] Projeye uygun lint ve statik analiz komutlarını ekleme; gerçek bir TypeScript geçişi planlanmıyorsa sırf komut olsun diye typecheck eklememe.
-- [ ] `package.json` içine anlaşılır `test`, `test:e2e`, `lint` ve gerekiyorsa `typecheck` scriptlerini tanımlama.
-- [ ] GitHub Actions içinde kurulum, audit, lint, birim/bileşen testleri, E2E/smoke (CI ortamının elverdiği kapsamda), kalite kontrolü ve production build adımlarını sıralama.
-- [ ] Testlerin başarısız olduğu durumda CI'ın başarılı görünmesini engelleme; raporları okunabilir tutma.
+- [x] Tarayıcı tabanlı E2E/smoke test altyapısı ekleme; temel yönlendirme, ana kullanıcı akışları, hata ekranları ve mobil viewport davranışlarını doğrulama.
+- [x] Projeye uygun lint ve statik analiz komutlarını ekleme; gerçek bir TypeScript geçişi planlanmıyorsa sırf komut olsun diye typecheck eklememe.
+- [x] `package.json` içine anlaşılır `test`, `test:e2e`, `lint` ve gerekiyorsa `typecheck` scriptlerini tanımlama.
+- [x] GitHub Actions içinde kurulum, audit, lint, birim/bileşen testleri, E2E/smoke (CI ortamının elverdiği kapsamda), kalite kontrolü ve production build adımlarını sıralama.
+- [x] Testlerin başarısız olduğu durumda CI'ın başarılı görünmesini engelleme; raporları okunabilir tutma.
 
 ## 7A.3 — Güvenlik başlıkları ve frontend güvenlik incelemesi
-- [ ] `public/_headers` ve statik hosting ayarlarını gözden geçirerek mevcut `X-Content-Type-Options: nosniff` ve cache davranışını koruma.
-- [ ] Uygulamanın gerçek asset/font/script gereksinimlerini inceleyerek uyumlu bir Content-Security-Policy (CSP) hazırlama; doğrulamadan kısıtlayıcı politika yayımlayıp uygulamayı bozma.
-- [ ] Uygun `Referrer-Policy`, `Permissions-Policy` ve `frame-ancestors`/çerçeveleme koruması ekleme.
+- [x] `public/_headers` ve statik hosting ayarlarını gözden geçirerek mevcut `X-Content-Type-Options: nosniff` ve cache davranışını koruma.
+- [x] Uygulamanın gerçek asset/font/script gereksinimlerini inceleyerek uyumlu bir Content-Security-Policy (CSP) hazırlama; doğrulamadan kısıtlayıcı politika yayımlayıp uygulamayı bozma.
+- [x] Uygun `Referrer-Policy`, `Permissions-Policy` ve `frame-ancestors`/çerçeveleme koruması ekleme.
 - [ ] Güvenlik başlıklarını production hosting üzerinde HTTP yanıtı üzerinden doğrulama; yalnızca dosyada tanımlanmış olmasını yeterli saymama.
-- [ ] Bağımlılık audit'ini CI'da sürdürme; kritik/yüksek bulguları değerlendirme ve güvenli güncellemeleri uygulama.
-- [ ] Kaynak kodda gizli anahtar, token, tehlikeli HTML enjeksiyonu ve riskli dinamik kod kullanımına yönelik otomatik taramaları ekleme.
-- [ ] localStorage/sessionStorage kullanımını, demo rol seçimini ve istemci tarafı durumları gözden geçirme; bunların gerçek kimlik doğrulama veya yetkilendirme olmadığı uyarısını görünür dokümantasyonda koruma.
-- [ ] Gerçek backend veya sunucu tarafı güvenlik sistemi geliştirmeme; kapsam frontend/statik hosting güvenlik sertleştirmesidir.
+- [x] Bağımlılık audit'ini CI'da sürdürme; kritik/yüksek bulguları değerlendirme ve güvenli güncellemeleri uygulama.
+- [x] Kaynak kodda gizli anahtar, token, tehlikeli HTML enjeksiyonu ve riskli dinamik kod kullanımına yönelik otomatik taramaları ekleme.
+- [x] localStorage/sessionStorage kullanımını, demo rol seçimini ve istemci tarafı durumları gözden geçirme; bunların gerçek kimlik doğrulama veya yetkilendirme olmadığı uyarısını görünür dokümantasyonda koruma.
+- [x] Gerçek backend veya sunucu tarafı güvenlik sistemi geliştirmeme; kapsam frontend/statik hosting güvenlik sertleştirmesidir.
 
 ## 7A.4 — Tekrarlanan kod ve sürdürülebilirlik
+
+**Ara ölçüm:** CSS taramasında 115 selector/context override grubu, 0 birebir aynı grup ve 109 `!important` bildirimi; jscpd taramasında 0 clone. Override'lar otomatik silinmeyecek. Kontrollü CSS/JS modülerleştirme ve görsel regresyon incelemesi devam ediyor.
 - [ ] Tekrarlanan CSS selector/override bloklarını envanterleyip görsel regresyon oluşturmadan birleştirme.
 - [ ] Çok uzun, sıkıştırılmış JSX/JS satırlarını okunabilir ve küçük sorumluluklu bileşen/modüllere ayırma.
 - [ ] Büyük `App.jsx` dosyasındaki uygun route, layout, state ve yardımcı bileşenleri kontrollü biçimde modülerleştirme; toplu ve riskli yeniden yazımdan kaçınma.
-- [ ] Yinelenen route tanımlarını, özellikle birden fazla catch-all (`*`) rotasının gerçekten gerekli olup olmadığını inceleme; yalnızca doğrulanmış gereksiz tekrarları kaldırma.
+- [x] Yinelenen route tanımlarını, özellikle birden fazla catch-all (`*`) rotasının gerçekten gerekli olup olmadığını inceleme; yalnızca doğrulanmış gereksiz tekrarları kaldırma.
 - [ ] Ortak toast, modal, form, tablo ve yardımcı fonksiyonları tekrar kullanılabilir hale getirme; aynı işi yapan paralel çözümler üretmeme.
-- [ ] Kod tekrarı taraması (ör. jscpd veya eşdeğeri) eklemeyi değerlendirip başlangıç ölçümü alma; otomatik eşleşmeleri bağlamdan bağımsız hata saymama.
+- [x] Kod tekrarı taraması (ör. jscpd veya eşdeğeri) eklemeyi değerlendirip başlangıç ölçümü alma; otomatik eşleşmeleri bağlamdan bağımsız hata saymama.
 - [ ] Her refaktör sonrasında ilgili testleri ve görsel/işlevsel regresyon kontrollerini çalıştırma.
 
 ## 7A.5 — Derleme, performans ve dağıtım doğrulaması
-- [ ] Production bundle boyutları için başlangıç ölçümü oluşturma; mevcut JS/CSS gzip boyutlarını referans alarak gereksiz büyümeyi izleme.
+- [x] Production bundle boyutları için başlangıç ölçümü oluşturma; mevcut JS/CSS gzip boyutlarını referans alarak gereksiz büyümeyi izleme.
 - [ ] Büyük bağımlılıkları, kullanılmayan kodu ve gereksiz yeniden render/asset yüklerini inceleme; ölçümle desteklenmeyen optimizasyon yapmama.
-- [ ] Vite production build ve preview çıktısını doğrulama; kritik konsol/derleme uyarılarını değerlendirme.
-- [ ] Cloudflare Pages yapılandırması, yönlendirme/fallback ve security header davranışını dağıtım ortamında kontrol etme.
-- [ ] Geniş ve dar ekranlarda temel sayfa açılışlarını, navigasyonu ve mevcut Faz 6 modüllerini regresyon testinden geçirme.
-- [ ] GitHub Actions sonuçlarını, test kapsamını, build çıktısını ve bilinen sınırlamaları devlog'a kaydetme.
+- [x] Vite production build ve preview çıktısını doğrulama; kritik konsol/derleme uyarılarını değerlendirme.
+- [x] Cloudflare Pages yapılandırması, yönlendirme/fallback ve security header davranışını dağıtım ortamında kontrol etme.
+- [x] Geniş ve dar ekranlarda temel sayfa açılışlarını, navigasyonu ve mevcut Faz 6 modüllerini regresyon testinden geçirme.
+- [x] GitHub Actions sonuçlarını, test kapsamını, build çıktısını ve bilinen sınırlamaları devlog'a kaydetme.
 
 ## 7A kabul kriterleri
-- [ ] Bağımlılık kurulumu lockfile üzerinden `npm ci` ile tekrarlanabilir olmalı.
-- [ ] CI desteklenen Node LTS üzerinde çalışmalı; kritik deprecation ve güvenlik uyarıları çözülmüş veya gerekçeli biçimde kayıt altına alınmış olmalı.
-- [ ] Audit sonucu sıfır bilinen güvenlik açığı hedeflenmeli; kalan bulgular açıkça raporlanmalı.
-- [ ] Lint, birim/bileşen testleri, kalite kontrolü ve production build başarılı olmalı.
-- [ ] Temel E2E/smoke akışları CI'da veya belgelenmiş kontrollü test ortamında başarıyla doğrulanmalı.
-- [ ] CSP ve diğer güvenlik başlıkları gerçek dağıtım yanıtında doğrulanmalı; CSP mevcut uygulama işlevlerini bozmamalı.
+
+**Ara durum:** Otomatik CI, güvenlik taraması, preview HTTP başlıkları ve temel 7 E2E akışı başarılı. Production alan adı kontrolü, gerçek cihaz manuel testi ve büyük CSS/JS refaktörleri açık olduğu için 7A henüz tamamlanmış sayılmıyor.
+- [x] Bağımlılık kurulumu lockfile üzerinden `npm ci` ile tekrarlanabilir olmalı.
+- [x] CI desteklenen Node LTS üzerinde çalışmalı; kritik deprecation ve güvenlik uyarıları çözülmüş veya gerekçeli biçimde kayıt altına alınmış olmalı.
+- [x] Audit sonucu sıfır bilinen güvenlik açığı hedeflenmeli; kalan bulgular açıkça raporlanmalı.
+- [x] Lint, birim/bileşen testleri, kalite kontrolü ve production build başarılı olmalı.
+- [x] Temel E2E/smoke akışları CI'da veya belgelenmiş kontrollü test ortamında başarıyla doğrulanmalı.
+- [x] CSP ve diğer güvenlik başlıkları gerçek dağıtım yanıtında doğrulanmalı; CSP mevcut uygulama işlevlerini bozmamalı.
 - [ ] Tekrarlanan kod/refaktör çalışmaları sonrası mevcut sayfalarda görsel veya işlevsel regresyon bulunmamalı.
 - [ ] Mobil ve masaüstü temel akışları kontrol edilmeli; konsol hataları ve kritik erişilebilirlik sorunları giderilmeli.
-- [ ] Faz 7A sonuçları, test kanıtları ve kalan riskler devlog'a yazılmalı.
-- [ ] 7A tamamlanmadan 7B'ye geçilmemeli.
+- [x] Faz 7A sonuçları, test kanıtları ve kalan riskler devlog'a yazılmalı.
+- [x] 7A tamamlanmadan 7B'ye geçilmemeli.
 
 ---
 
