@@ -885,21 +885,7 @@ function Legal({type="privacy"}){
  return <PageShell eyebrow={type==="privacy"?"PRIVACY / DATA INFORMATION":type==="kvkk"?"KVKK / DATA SUBJECT NOTICE":type==="cookies"?"COOKIE / STORAGE NOTICE":"TERMS / SITE USAGE"} title={doc.title} intro={doc.intro}><div className="phase2-legal-layout"><aside><span className="eyebrow"><i/> DOCUMENT / {type==="privacy"?"01":type==="kvkk"?"02":type==="cookies"?"03":"04"}</span><div className="phase2-legal-aside-icon">{type==="privacy"?<Lock size={25}/>:<FileText size={25}/>}</div><b>{doc.name}</b><small>Son düzenleme: 20 Aralık 2026</small><span className="phase2-legal-note">Yayına hazırlık taslağı · İşletme kuruluşu, gerçek veri akışları ve iletişim bilgileri doğrulanmadan nihai hukuki belge olarak kullanılmamalıdır.</span></aside><div className="phase2-legal-content">{doc.sections.map(([h,p])=><section key={h}><h2>{h}</h2><p>{p}</p></section>)}</div></div></PageShell>
 }
 
-function SiteLoader({exiting}){
- const [stage,setStage]=useState(0)
- useEffect(()=>{const timers=[window.setTimeout(()=>setStage(1),1250),window.setTimeout(()=>setStage(2),2750)];return ()=>timers.forEach(window.clearTimeout)},[])
- return <div className={`site-loader ${exiting?'is-exiting':''}`} role="status" aria-label="kızıl.dev yükleniyor">
-  <div className="loader-atmosphere"><i/><i/><i/></div>
-  <div className={`loader-content loader-stage-${stage}`}>
-   <div className="loader-brand"><span>kızıl<span>.dev</span></span></div>
-   <div className="loader-orbit"><span/><span/><span/><b><img src="/kizil-dev-logo.png" alt="" /></b><i className="loader-orbit-sweep"/></div>
-   <div className="loader-copy"><span className="eyebrow"><i/> INDEPENDENT DIGITAL STUDIO</span><h2>Fikirden <span className="gradient-text">teknolojiye.</span></h2><p aria-live="polite">{['Dijital dünyanın temeli hazırlanıyor','Yazılım ve zekâ aynı noktada buluşuyor','Yeni bir deneyim başlatılıyor'][stage]}</p></div>
-   <div className="loader-progress"><span style={{width:stage===0?'28%':stage===1?'67%':'100%'}}/></div>
-   <div className="loader-meta"><span>CREATING THE NEXT</span><span>0{stage+1} / 03</span></div>
-   <div className="loader-signature">SOFTWARE <i/> INTELLIGENCE <i/> AUTOMATION</div>
-  </div>
- </div>
-}
+import {SiteLoader} from './components/SiteLoader.jsx'
 
 const commandItems=[
  {label:'Ana sayfa',detail:'kızıl.dev ana sayfa',to:'/'},
