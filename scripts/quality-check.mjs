@@ -414,3 +414,12 @@ assert.ok(statApp.includes("import {Stat} from './components/Stat.jsx'"),'App mu
 assert.ok(!statApp.includes('function Stat('),'Dashboard stat must not be duplicated in App.jsx')
 for(const token of ['className="stat-card"','className="stat-top"','className="stat-change"','<Icon size={18}/>'])assert.ok(statModule.includes(token),'Dashboard stat must preserve '+token)
 console.log('Dashboard stat component guards passed.')
+
+
+// Animated site loader extraction guards.
+const loaderApp=read('src/App.jsx')
+const loaderModule=read('src/components/SiteLoader.jsx')
+assert.ok(loaderApp.includes("import {SiteLoader} from './components/SiteLoader.jsx'"),'App must use the extracted site loader')
+assert.ok(!loaderApp.includes('function SiteLoader('),'Site loader must not be duplicated in App.jsx')
+for(const token of ['role="status"','aria-label="kızıl.dev yükleniyor"','aria-live="polite"','loader-progress','loader-signature'])assert.ok(loaderModule.includes(token),'Site loader must preserve '+token)
+console.log('Site loader extraction guards passed.')
