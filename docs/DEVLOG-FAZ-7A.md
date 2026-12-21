@@ -190,3 +190,14 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Push CI [run #418](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50887656437) ve PR CI [run #419](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50887669326) başarıyla tamamlandı.
 - Her iki CI kanalında temiz kurulum, smoke, secret/dependency taramaları, lint, CSS/duplication audit, birim testleri, quality check, production build, bundle raporu, Chromium E2E ve Cloudflare Pages preview güvenlik/cache header doğrulaması başarılı.
 - PR #26 açık ve taslak; `main` değişmedi. Faz 7B başlatılmadı.
+
+## 2026-12-21 — Admin bildirim yardımcıları ve çift CI doğrulaması
+
+- Bildirim ve aktivite kayıtlarının oluşturulması, benzersiz kayıt kimliği üretimi ve yinelenen kayıtların sınırlandırılması `src/lib/adminNotifications.js` modülüne ayrıldı.
+- `tests/adminNotifications.test.js` ile bildirim şeması, aktivite şeması, deterministik ID üretimi, yinelenen kayıt engelleme/kayıt limiti ve hatalı koleksiyon davranışı için 5 test eklendi.
+- Modül ayrıştırmasına bağlı regresyon kalite kontrolü `scripts/quality-check.mjs` içinde yeni yardımcı fonksiyonları doğrulayacak şekilde güncellendi. Önceki CI denemesinde eski inline kodu arayan kontrolün başarısız olması tespit edildi ve düzeltildi; başarısız deneme geçmişte korunmuştur.
+- Doğrulanmış head: `d8bd049522ade10e03951bacb0dc7ea1e3ebfad5`.
+- Push CI [run #50889680970](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50889680970) ve PR CI [run #50889692369](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50889692369) başarılı tamamlandı.
+- Her iki CI'da temiz kurulum, dev smoke, secret scan, dependency kontrolleri, ESLint, CSS/duplication audit, birim testleri, quality check, production build, bundle bütçeleri, Chromium E2E ve Cloudflare Pages preview güvenlik/cache header kontrolleri başarılı.
+- Cloudflare Pages branch preview dağıtımı da `d8bd049` commit'i için başarılı olarak raporlandı.
+- PR #26 açık ve taslak; `main` değişmedi. Faz 7B başlatılmadı.
