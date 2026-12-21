@@ -45,12 +45,12 @@
 
 ## 7A.4 — Tekrarlanan kod ve sürdürülebilirlik
 
-**Ara ölçüm:** CSS taramasında 115 selector/context override grubu, 0 birebir aynı grup ve 109 `!important` bildirimi; jscpd taramasında 0 clone. Override'lar otomatik silinmeyecek. Kontrollü CSS/JS modülerleştirme ve görsel regresyon incelemesi devam ediyor.
+**Ara ölçüm:** CSS taramasında 113 selector/context override grubu, 0 birebir aynı grup ve 105 `!important` bildirimi; jscpd taramasında 0 clone. Kullanılmayan hizmet ekosistemi CSS bölümü ve orphan glow-line kuralı kaldırıldı; override'lar otomatik silinmeyecek.
 
 **Tamamlanan envanter:** İki catch-all route'un farklı route ağaçlarında bulunduğu doğrulandı; gereksiz route tekrarına rastlanmadı. Gerçek modülerleştirme ve tüm responsive sayfa regresyonu henüz bitmedi.
-- [~] PostCSS envanteri alındı: 115 selector/context override grubu ve 109 `!important` bildirimi kaldı. Tek birebir aynı kural güvenle kaldırıldı; kalan override'lar responsive/component bağlamı incelenmeden silinmeyecek.
-- [~] Güvenli storage erişimi ayrı modüle çıkarıldı. Büyük `App.jsx` dosyasının route/layout/component bazında daha geniş modülerleştirilmesi açık.
-- [ ] Büyük `App.jsx` dosyasındaki uygun route, layout, state ve yardımcı bileşenleri kontrollü biçimde modülerleştirme; toplu ve riskli yeniden yazımdan kaçınma.
+- [~] PostCSS envanteri güncellendi: 113 selector/context override grubu ve 105 `!important` bildirimi kaldı; birebir aynı grup yok. Kullanılmayan hizmet ekosistemi CSS bölümü kaldırıldı; kalan override'lar responsive/component bağlamı incelenmeden silinmeyecek.
+- [~] Güvenli storage erişimi, ortak site içerik verileri ve route metadata ayrı `src/lib` modüllerine çıkarıldı. `App.jsx` içindeki sayfa bileşenleri, portal ve yönetim alanlarının daha geniş ayrıştırılması açık.
+- [~] `App.jsx` içinden ortak site verileri (`siteContent.js`) ve SEO/route metadata (`routeMetadata.js`) ayrıştırıldı; route/layout/state ve portal bileşenlerinin daha geniş modülerleştirilmesi açık.
 - [x] Yinelenen route tanımlarını, özellikle birden fazla catch-all (`*`) rotasının gerçekten gerekli olup olmadığını inceleme; yalnızca doğrulanmış gereksiz tekrarları kaldırma.
 - [ ] Ortak toast, modal, form, tablo ve yardımcı fonksiyonları tekrar kullanılabilir hale getirme; aynı işi yapan paralel çözümler üretmeme.
 - [x] jscpd eklendi; 13 JS/JSX/CSS dosyasında 68.691 token tarandı, 80 token/5 satır eşiğinde 0 clone bulundu. Otomatik eşleşmeler bağlamdan bağımsız hata sayılmıyor.
