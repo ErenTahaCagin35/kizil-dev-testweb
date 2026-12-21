@@ -3,17 +3,18 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, phase-6-control-center-crm]
+    branches: [main, phase-6-control-center-crm, phase-7a-hardening]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
-      - run: npm install
-      - name: Dependency audit report
+          node-version: 24
+      - name: Install dependencies
+        run: NODE_OPTIONS=--trace-deprecation npm install
+      - name: Dependency audit
         run: |
           npm audit --json > npm-audit.json || true
           node -e "const fs=require('fs');const a=JSON.parse(fs.readFileSync('npm-audit.json','utf8'));console.log('Dependency audit summary:',JSON.stringify(a.metadata?.vulnerabilities||{}));for(const [name,v] of Object.entries(a.vulnerabilities||{})){console.log(name+' ['+v.severity+'] fix='+JSON.stringify(v.fixAvailable));for(const item of v.via||[])if(typeof item==='object')console.log(' - '+item.title+' ('+item.range+')')}if((a.metadata?.vulnerabilities?.high||0)+(a.metadata?.vulnerabilities?.critical||0)>0)process.exit(1)"
