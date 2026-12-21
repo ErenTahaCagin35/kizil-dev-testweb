@@ -266,3 +266,13 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Push CI [run #50896529077](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50896529077) ve PR CI [run #50896544511](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50896544511) başarılı tamamlandı; her iki job'daki 22/22 adım geçti.
 - Her iki koşuda da birim testleri, production build, Chromium E2E, güvenlik/bağımlılık denetimleri ve Cloudflare Pages preview kontrollerinde başarısız adım yok.
 - PR #26 taslak ve açık; `main` değişmedi. Faz 7B başlatılmadı.
+
+
+## 2026-12-21 — BackToTop bileşeninin ayrıştırılması ve CI doğrulaması
+
+- Yukarı çıkma kontrolü `src/App.jsx` içinden `src/components/BackToTop.jsx` modülüne taşındı; App yeni modülü import ediyor ve eski inline tanım kaldırıldı.
+- 650 px görünürlük eşiği, pasif scroll listener, unmount sırasında listener temizliği, smooth scroll davranışı ve erişilebilir Türkçe aria-label korundu.
+- `tests/backToTop.test.js` ile modül bağlantısı ve scroll davranışı için regresyon kontrolleri eklendi; `scripts/quality-check.mjs` aynı mimari sözleşmeyi doğruluyor.
+- Doğrulanan commit: `a280ab0503363732a3108823ae398e1d8f745eae`.
+- Push CI [run #50897187295](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50897187295) ve PR CI [run #50897192567](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50897192567) başarıyla tamamlandı; her iki job 22/22 adımı geçti.
+- PR #26 taslak/açık; `main` değişmedi. Faz 7B başlatılmadı.
