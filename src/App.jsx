@@ -5,7 +5,7 @@ import {createAdminActivity,createAdminNotification,createAdminRecordId,prependU
 import React, {Suspense, useEffect, useState} from 'react'
 import {Header} from './components/SiteHeader.jsx'
 import {Footer} from './components/SiteFooter.jsx'
-import {Brand,Button,PageShell} from './components/SitePrimitives.jsx'
+import {Brand,Button} from './components/SitePrimitives.jsx'
 import {PageSkeleton} from './components/PageSkeleton.js'
 import {NotFound} from './components/NotFound.jsx'
 import {Stat} from './components/Stat.jsx'
@@ -18,7 +18,7 @@ import {ServiceDetail,ServiceCompare,SolutionFinder,ProjectWizard,QuoteConfigura
 import './admin-operations.css'
 
 import {Routes,Route,Link,NavLink,Navigate,useNavigate,useLocation} from 'react-router-dom'
-import {ArrowUpRight,ArrowRight,X,ShieldCheck,Layers,Activity,ChevronDown,Check,Plus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Zap,Mail,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,EyeOff,Image as ImageIcon,CheckCircle2,AlertCircle,PanelLeftClose,FolderOpen} from 'lucide-react'
+import {ArrowUpRight,ArrowRight,X,ShieldCheck,Layers,Activity,ChevronDown,Check,Plus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Zap,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,EyeOff,Image as ImageIcon,CheckCircle2,AlertCircle,PanelLeftClose,FolderOpen} from 'lucide-react'
 
 function Auth({admin=false,onAuthorized}){
  const [show,setShow]=useState(false)
