@@ -18,6 +18,7 @@ jobs:
           node -e "process.stdout.write('LOCKFILE_BEGIN\\n'+require('fs').readFileSync('package-lock.json','utf8')+'\\nLOCKFILE_END\\n')"
       - name: Install dependencies
         run: npm ci --allow-scripts=esbuild
+      - run: npm run smoke:dev
       - name: Dependency audit
         run: |
           npm audit --json > npm-audit.json || true
