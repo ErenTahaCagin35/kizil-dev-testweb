@@ -539,3 +539,13 @@ assert.ok(productPreviewApp.includes('<ProductPreview/>'),'Home must render Prod
 assert.ok(!productPreviewApp.includes('function ProductPreview('),'ProductPreview must not remain inline in App.jsx')
 for(const token of ['SAHALINK / PRODUCT EXPERIENCE','preview-saha','Haftalık performans','Son aktiviteler','INTERACTIVE PRODUCT CONCEPT'])assert.ok(productPreviewModule.includes(token),'ProductPreview must preserve '+token)
 console.log('Homepage ProductPreview extraction guards passed.')
+
+ 
+// Home page extraction and route guards.
+const homeApp=read('src/App.jsx')
+const homeModule=read('src/pages/Home.jsx')
+assert.ok(homeApp.includes("import {Home} from './pages/Home.jsx'"),'App must import the extracted Home page')
+assert.ok(homeApp.includes('<Route path="/" element={<Home/>}/>'),'Root route must render Home')
+assert.ok(!homeApp.includes('function Home('),'Home must not remain inline in App.jsx')
+for(const token of ['INDEPENDENT DIGITAL STUDIO','OUR MANIFESTO','hizmet-ekosistemi','digital-universe','ProductPreview','ProductCard','ScrollStory'])assert.ok(homeModule.includes(token),'Home page must preserve '+token)
+console.log('Home page extraction and route/content guards passed.')
