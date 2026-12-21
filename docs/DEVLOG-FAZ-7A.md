@@ -286,3 +286,29 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Doğrulanan head: `59064bb52decc60ea3a89943cbe11ef417894821`.
 - Push CI [run #50897662832](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50897662832) ve PR CI [run #50897659294](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50897659294) başarılı tamamlandı; her iki job 22/22 adımı geçti.
 - PR #26 taslak/açık; `main` değişmedi. Faz 7B başlatılmadı.
+
+
+## 2026-12-21 — MediaLightbox bileşeninin ayrıştırılması ve çift CI doğrulaması
+
+- Görsel önizleme/lightbox bileşeni `src/App.jsx` içinden `src/components/MediaLightbox.jsx` modülüne taşındı; App yeni modülü import edip render ediyor.
+- Görsel tıklama istisnaları (bağlantı/buton içindeki görseller, marka/footer işaretleri ve site loader), Escape ile kapatma, modal erişilebilirlik işaretlemesi, odak yönetimi, Tab odağı ve body scroll kilidinin temizliği korundu.
+- `tests/mediaLightbox.test.js` içinde modül bağlantısı, tıklama istisnaları, dialog semantiği, klavye/odak ve scroll cleanup için 3 regresyon testi eklendi.
+- Push CI [run #50898232953](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50898232953) ve PR CI [run #50898236635](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50898236635) başarılı tamamlandı; her iki job 22/22 adımı geçti.
+
+## 2026-12-21 — ScrollProgress bileşeninin ayrıştırılması ve çift CI doğrulaması
+
+- Sayfa ilerleme çubuğu ve bölüm göstergesi `src/App.jsx` içinden `src/components/ScrollProgress.jsx` modülüne taşındı; mevcut progress hesaplaması, bölüm keşfi ve aktif bölüm davranışı korundu.
+- Pasif scroll dinleyicileri, resize güncellemesi, dinamik içerik için `MutationObserver`, observer disconnect ve tüm olay dinleyicilerinin unmount temizliği korundu.
+- Progressbar ve bölüm navigasyonu için erişilebilir etiket/değerler doğrulandı.
+- `tests/scrollProgress.test.js` içinde App bağlantısı, progress semantiği, bölüm keşfi ve observer yaşam döngüsü için 3 regresyon testi eklendi; kalite kontrolüne statik mimari/erişilebilirlik guard'ları eklendi.
+- Push CI [run #50898353314](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50898353314) ve PR CI [run #50898358898](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50898358898) başarılı tamamlandı; her iki job 22/22 adımı geçti.
+
+## 2026-12-21 — AppErrorBoundary bileşeninin ayrıştırılması ve hata kurtarma doğrulaması
+
+- Uygulama hata sınırı `src/App.jsx` içinden `src/components/AppErrorBoundary.jsx` modülüne taşındı; rota içeriğini sarmalayan App bağlantısı korundu.
+- React hata yakalama, kısa teknik hata ayrıntısı, erişilebilir alert durumu, sayfayı yenileme ve ana sayfaya dönme seçenekleri korundu.
+- `tests/appErrorBoundary.test.js` ile bileşen bağlantısı, hata yakalama ve kurtarma arayüzü için 2 regresyon testi eklendi; `quality:check` modül sözleşmesini doğruluyor.
+- İlk kalite guard denemeleri başarısız oldu: testler 43/43 geçmesine rağmen eski kalite kontrolü hata ayrıntısını doğrudan `src/App.jsx` içinde arıyordu. Kontrol, çıkarılmış `src/components/AppErrorBoundary.jsx` modülünü okuyacak şekilde düzeltildi; başarısız CI geçmişi korunmuştur.
+- Son doğrulanmış head: `04ba5fcb3ff93222d163d537011baa72525d0269`.
+- Push CI [run #50898670396](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50898670396) ve PR CI [run #50898678422](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50898678422) başarılı tamamlandı; her iki job 22/22 adımı geçti.
+- PR #26 taslak/açık; `main` değişmedi. Faz 7B başlatılmadı.
