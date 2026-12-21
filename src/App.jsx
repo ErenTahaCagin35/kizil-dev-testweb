@@ -8,6 +8,7 @@ import {Footer} from './components/SiteFooter.jsx'
 import {Brand,Button,Orb,PageShell,Process,SectionHead} from './components/SitePrimitives.jsx'
 import {PageSkeleton} from './components/PageSkeleton.js'
 import {NotFound} from './components/NotFound.jsx'
+import {Stat} from './components/Stat.jsx'
 import {useTypewriter} from './hooks/useTypewriter.js'
 import {localStore,sessionStore} from './lib/demoStorage.js'
 import {HERO_PHRASES,services,products,projects} from './lib/siteContent.js'
@@ -727,7 +728,7 @@ function AdminSupport(){
  </div>
 }
 
-function Stat({label,value,change,ic:Icon}){return <div className="stat-card"><div className="stat-top"><span>{label}</span><Icon size={18}/></div><strong>{value}</strong><small className="stat-change">{change}</small></div>}
+
 function AdminDashboard(){
  const [period,setPeriod]=useState('30')
  const [query,setQuery]=useState('')
