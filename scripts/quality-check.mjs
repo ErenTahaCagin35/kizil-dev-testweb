@@ -34,7 +34,7 @@ for(const path of securitySources){
  for(const link of blankLinks)assert.ok(/rel\s*=\s*["'][^"']*(?:noopener|noreferrer)/i.test(link),'External blank link must include noopener/noreferrer in '+path)
 }
 const hostingHeaders=read('public/_headers')
-for(const header of ['X-Content-Type-Options: nosniff','Referrer-Policy: strict-origin-when-cross-origin','Permissions-Policy: camera=(), microphone=(), geolocation=()','X-Frame-Options: DENY',"Content-Security-Policy: frame-ancestors 'none'"])
+for(const header of ['X-Content-Type-Options: nosniff','Referrer-Policy: strict-origin-when-cross-origin','Permissions-Policy: camera=(), microphone=(), geolocation=()','X-Frame-Options: DENY',"Content-Security-Policy: default-src 'self'"])
  assert.ok(hostingHeaders.includes(header),'Missing static hosting security header: '+header)
 assert.ok(hostingHeaders.includes('! Cache-Control'),'Fingerprint assets must detach the global no-store cache policy before applying immutable caching')
 for(const directive of ["default-src 'self'","script-src 'self'","style-src 'self' 'unsafe-inline' https://fonts.googleapis.com","font-src 'self' https://fonts.gstatic.com data:","img-src 'self' data: blob:","connect-src 'self'","frame-src 'none'","object-src 'none'","base-uri 'self'","form-action 'self'","frame-ancestors 'none'"])
