@@ -20,6 +20,7 @@ Bağımlılık kurulumu lockfile üzerinden tekrarlanır:
 ```bash
 npm ci
 npm run smoke:dev
+npm run security:scan
 npm run lint
 npm run css:audit
 npm test
