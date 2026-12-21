@@ -23,7 +23,7 @@ assert.ok(portal.includes('Gerçek dosya yükleme'),'File storage demo limitatio
 console.log('Quality guard passed: portal routes, lazy loading, responsive/reduced-motion, private SEO, eager route loading and demo disclosures.')
 
 const authSource=read('src/App.jsx')
-assert.ok(authSource.includes('try{return sessionStorage.getItem'),'Session storage reads must be guarded')
+assert.ok(authSource.includes("sessionStore.getItem(admin?'kizil_demo_admin':'kizil_demo_client')")&&read('src/lib/demoStorage.js').includes('getStorage()?.getItem(key)'),'Session storage reads must use the guarded storage adapter')
 assert.ok(authSource.includes('onAuthorized?.()'),'Demo access must have an in-memory fallback')
 assert.ok(authSource.includes('AppErrorBoundary'),'Render failures must show a recovery screen')
 console.log('iOS portal regression guard passed: safe session storage, in-memory demo access and render fallback.')
@@ -57,7 +57,7 @@ const updatedApp=read('src/App.jsx');
 assert.ok(updatedApp.includes("import {WorkShowcase,InsightsPage,ProcessPage} from './Phase4.jsx'"),'Phase 4 routes must be statically imported to prevent missing lazy-chunk MIME responses');
 assert.ok(updatedApp.includes('/admin/gorevler')&&updatedApp.includes('/admin/etkinlikler')&&updatedApp.includes('/admin/cizelge'),'Admin task, event and timeline routes must exist');
 assert.ok(updatedApp.includes('function AdminOperations'),'Admin operations UI must be available');
-assert.ok(read('src/CustomerWorkspace.jsx').includes("localStorage.getItem('cw_'+key)"),'Customer workspace records must share demo storage with admin');
+assert.ok(read('src/CustomerWorkspace.jsx').includes("localStore.getJSON('cw_'+key,initial)")&&read('src/App.jsx').includes("localStore.getItem('cw_'+key)"),'Customer workspace records must share guarded demo storage with admin');
 assert.ok(read('src/CustomerWorkspace.jsx').includes("store('timeline',defaults)"),'Customer timeline must read shared admin timeline data');
 assert.ok(updatedApp.includes("useSharedAdminData('tasks'")&&updatedApp.includes("useSharedAdminData('calendar'"),'Admin must update the same task and calendar records as the client portal');
 console.log('Phase 5 admin/client synchronization and Phase 4 route loading guards passed.');
@@ -208,7 +208,7 @@ assert.ok(phase6ActivityApp.includes("useSharedAdminData('notifications',notific
 assert.ok(phase6ActivityApp.includes('const markAll=()=>setNotifications'),'Mark-all-read action must be available')
 assert.ok(phase6ActivityApp.includes("useSharedAdminData('notificationRules'"),'Notification preferences must persist in demo storage')
 assert.ok(phase6ActivityApp.includes('function addAdminNotification')&&phase6ActivityApp.includes('if(rules[ruleKey]!==false)'),'Notification rules must control locally generated events')
-assert.ok(phase6ActivityApp.includes("localStorage.setItem('cw_activity'")&&phase6ActivityApp.includes("ruleKey!=='projectUpdates'"),'Rule-aware notifications must also update the activity feed without duplicating project history')
+assert.ok(phase6ActivityApp.includes("localStore.setJSON('cw_activity'")&&phase6ActivityApp.includes("ruleKey!=='projectUpdates'"),'Rule-aware notifications must also update the activity feed without duplicating project history')
 assert.ok(phase6ActivityApp.includes("addAdminNotification('newCustomer'")&&phase6ActivityApp.includes("addAdminNotification('projectUpdates'")&&phase6ActivityApp.includes("addAdminNotification('offerChanges'")&&phase6ActivityApp.includes("addAdminNotification('supportTickets'"),'Customer, project, offer and support workflows must emit rule-aware notifications')
 assert.ok(phase6ActivityCss.includes('.admin-notification-list')&&phase6ActivityCss.includes('@media(max-width:600px){.admin-activity-stats'),'Activity center must be responsive')
 console.log('Phase 6 notifications and activity center regression guards passed.')
