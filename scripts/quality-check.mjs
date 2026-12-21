@@ -405,3 +405,12 @@ assert.ok(notFoundApp.includes("import {NotFound} from './components/NotFound.js
 assert.ok(!notFoundApp.includes('function NotFound('),'Not-found page must not be duplicated in App.jsx')
 for(const token of ['className="not-found"','PAGE NOT FOUND','Bu sayfayı bulamadık.','Ana sayfaya dön'])assert.ok(notFoundModule.includes(token),'Not-found page must preserve '+token)
 console.log('Not-found page extraction guards passed.')
+
+
+// Shared dashboard stat component guards.
+const statApp=read('src/App.jsx')
+const statModule=read('src/components/Stat.jsx')
+assert.ok(statApp.includes("import {Stat} from './components/Stat.jsx'"),'App must use the extracted dashboard stat component')
+assert.ok(!statApp.includes('function Stat('),'Dashboard stat must not be duplicated in App.jsx')
+for(const token of ['className="stat-card"','className="stat-top"','className="stat-change"','<Icon size={18}/>'])assert.ok(statModule.includes(token),'Dashboard stat must preserve '+token)
+console.log('Dashboard stat component guards passed.')
