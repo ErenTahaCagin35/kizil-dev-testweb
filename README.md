@@ -3,8 +3,8 @@
 React 18 + Vite tabanlı, mobil uyumlu Kızıl.dev web sitesi ve portal arayüzü.
 
 ## Gereksinimler
-- Node.js 18 veya üzeri
-- npm
+- Node.js 24.x
+- npm 11.x (CI ile aynı sürüm ailesi)
 
 ## Yerel çalıştırma
 ```bash
