@@ -35,7 +35,7 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 
 ## Devam eden işler
 
-- [ ] Node.js 24 üzerinde yeni CI çalışmasının sonucunu doğrulama.
+- [x] Node.js 24 üzerinde CI doğrulandı; önceki Node 20 ve `punycode` deprecation uyarıları tekrarlanmadı.
 - [ ] `punycode` deprecation kaynağını stack trace ile belirleme ve uyumlu çözümü değerlendirme.
 - [x] `package-lock.json` üretildi (lockfile v3, 122 paket girdisi); ayrı CI çalışmasında `npm ci`, audit, kalite betiği ve production build başarılı (run #50857707962).
 - [x] Node.js yerleşik test koşucusu eklendi; güvenli tarayıcı depolama adaptörü için 4 birim testi CI'da başarılı (run #50858098439). Playwright 1.66.1/Chromium ile 5 tarayıcı smoke senaryosu başarılı (run #50858396043).
@@ -59,4 +59,4 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 |---|---|---|
 | 2026-12-21 | Faz 7A çalışma dalı açıldı; başlangıç repo/CI/kod taraması yapıldı. | Ana dal CI #222 başarılı; audit 0 açık |
 | 2026-12-21 | CI Node.js 24'e taşındı, Actions sürümleri güncellendi, çalışma dalı CI kapsamına alındı. | Yeni CI çalışması bekleniyor |
-| 2026-12-21 | Statik hosting güvenlik başlıkları sertleştirildi. | Production HTTP yanıtı kontrolü bekleniyor |\n| 2026-12-21 | Lockfile üretildi; CI `npm ci` ile doğrulandı. Node 24 CI başarılı; 0 audit açığı. Güvenli storage adaptörü ve 4 birim testi eklendi. | npm ci, birim testleri ve production build CI başarılı |\n| 2026-12-21 | Kaynak kod güvenlik regresyon kontrolleri ve hosting header varlığı kalite betiğine eklendi. Playwright/Chromium ile beş tarayıcı smoke senaryosu eklendi. | Statik güvenlik guard CI ve Playwright 5/5 başarılı |\n| 2026-12-21 | Playwright 1.66.1 lockfile'a sabitlendi; geçici lockfile üretim adımı kaldırıldı ve CI yeniden `npm ci` kullanacak şekilde temizlendi. | Commit sonrası temiz CI doğrulaması bekleniyor |
+| 2026-12-21 | Statik hosting güvenlik başlıkları sertleştirildi. | Production HTTP yanıtı kontrolü bekleniyor |\n| 2026-12-21 | Lockfile üretildi; CI `npm ci` ile doğrulandı. Node 24 CI başarılı; 0 audit açığı. Güvenli storage adaptörü ve 4 birim testi eklendi. | npm ci, birim testleri ve production build CI başarılı |\n| 2026-12-21 | Kaynak kod güvenlik regresyon kontrolleri ve hosting header varlığı kalite betiğine eklendi. Playwright/Chromium ile beş tarayıcı smoke senaryosu eklendi. | Statik güvenlik guard CI ve Playwright 5/5 başarılı |\n| 2026-12-21 | Playwright 1.66.1 lockfile'a sabitlendi; geçici lockfile üretim adımı kaldırıldı. | Son CI #50858737828: npm ci, audit (0), 4 birim testi, kalite kontrolü, build ve 5/5 Chromium E2E başarılı |
