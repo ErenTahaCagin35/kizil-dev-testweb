@@ -461,3 +461,13 @@ assert.ok(mediaLightboxApp.includes('<MediaLightbox/>'),'App must render MediaLi
 assert.ok(!mediaLightboxApp.includes('function MediaLightbox('),'MediaLightbox must not be duplicated in App.jsx')
 for(const token of ['role="dialog"','aria-modal="true"','previous?.focus?.()','document.body.style.overflow','e.key===\'Escape\''])assert.ok(mediaLightboxModule.includes(token),'MediaLightbox must preserve '+token)
 console.log('MediaLightbox extraction and accessibility guards passed.')
+
+
+// ScrollProgress extraction, scroll lifecycle and accessibility guards.
+const scrollProgressApp=read('src/App.jsx')
+const scrollProgressModule=read('src/components/ScrollProgress.jsx')
+assert.ok(scrollProgressApp.includes("import {ScrollProgress} from './components/ScrollProgress.jsx'"),'App must import ScrollProgress')
+assert.ok(scrollProgressApp.includes('<ScrollProgress/>'),'App must render ScrollProgress')
+assert.ok(!scrollProgressApp.includes('function ScrollProgress('),'ScrollProgress must not be duplicated in App.jsx')
+for(const token of ['role="progressbar"','aria-valuemin={0}','aria-valuemax={100}','new MutationObserver(collect)','observer.disconnect()'])assert.ok(scrollProgressModule.includes(token),'ScrollProgress must preserve '+token)
+console.log('ScrollProgress extraction and lifecycle guards passed.')
