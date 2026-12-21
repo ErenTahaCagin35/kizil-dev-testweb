@@ -396,3 +396,12 @@ assert.ok(pageSkeletonApp.includes("import {PageSkeleton} from './components/Pag
 assert.ok(!pageSkeletonApp.includes('function PageSkeleton('),'Page loading component must not be duplicated in App.jsx')
 for(const token of ["role:'status'","'aria-label':'Sayfa içeriği yükleniyor'",'skeleton-kicker','skeleton-title','skeleton-copy','skeleton-grid','İçerik yükleniyor...'])assert.ok(pageSkeletonModule.includes(token),'Page loading component must preserve '+token)
 console.log('Page loading component extraction and accessibility guards passed.')
+
+
+// Not-found page extraction guards.
+const notFoundApp=read('src/App.jsx')
+const notFoundModule=read('src/components/NotFound.jsx')
+assert.ok(notFoundApp.includes("import {NotFound} from './components/NotFound.jsx'"),'App must use the extracted not-found page')
+assert.ok(!notFoundApp.includes('function NotFound('),'Not-found page must not be duplicated in App.jsx')
+for(const token of ['className:"not-found"','PAGE NOT FOUND','Bu sayfayı bulamadık.','Ana sayfaya dön'])assert.ok(notFoundModule.includes(token),'Not-found page must preserve '+token)
+console.log('Not-found page extraction guards passed.')
