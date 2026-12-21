@@ -131,3 +131,16 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 - [x] Playwright'a hizmet detayları, müşteri portalı ve yönetim merkezi sayfa başlıklarını gerçek tarayıcıda doğrulayan senaryo eklendi; E2E toplamı 9'a çıktı.
 - [x] Son tam CI #50870949141: 9/9 birim testi, 9/9 Chromium E2E, build 1.44 sn, dependency audit 0 açık, secret scan 34 dosyada 0 bulgu, bundle bütçeleri ve Cloudflare preview header/cache kontrolleri başarılı.
+
+
+## 2026-12-21 — PR ve güncel doğrulama kaydı
+
+- Faz 7A değişiklikleri `phase-7a-hardening` dalında korundu; inceleme için [Draft PR #26](https://github.com/ErenTahaCagin35/kizil-dev-testweb/pull/26) açıldı. `main` dalına merge yapılmadı.
+- PR head: `8e21c4513b612d65bdb973b77671d3870cd382ca`.
+- Güncel GitHub Actions doğrulaması: [Build run #369](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50871251367) — başarılı.
+- `npm ci` ve dev-server smoke başarılı; dependency audit `0 vulnerabilities`; secret scan 34 metin dosyasında yüksek güvenilirlikli credential bulgusu üretmedi.
+- ESLint, Knip dependency kontrolü, `quality:check`, CSS audit ve jscpd başarılı; kod tekrarı taramasında 0 clone. CSS envanteri: 113 selector/context grubu, 0 birebir aynı grup, 105 `!important` bildirimi.
+- Node testleri ve Chromium E2E başarılı; E2E `9/9` geçti.
+- Production build `1.36s`; bundle gzip: JS `143.32 KB`, CSS `52.50 KB`, ana JS chunk `79.97 KB`; tanımlı bütçelerin tümü geçti.
+- Cloudflare Pages branch preview HTTP `200` döndürdü. CSP, Referrer-Policy, Permissions-Policy, X-Frame-Options, X-Content-Type-Options, HTML `no-store` ve fingerprinted asset `immutable` cache başlıkları doğrulandı.
+- Bu CI koşusu otomatik doğrulamayı teyit eder; gerçek iPhone/masaüstü manuel testinin, tam sayfa erişilebilirlik incelemesinin ve production ana alan adı kontrolünün yerine geçmez. Bu kabul kriterleri açık kalır.
