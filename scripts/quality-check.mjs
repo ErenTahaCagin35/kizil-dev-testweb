@@ -471,3 +471,13 @@ assert.ok(scrollProgressApp.includes('<ScrollProgress/>'),'App must render Scrol
 assert.ok(!scrollProgressApp.includes('function ScrollProgress('),'ScrollProgress must not be duplicated in App.jsx')
 for(const token of ['role="progressbar"','aria-valuemin={0}','aria-valuemax={100}','new MutationObserver(collect)','observer.disconnect()'])assert.ok(scrollProgressModule.includes(token),'ScrollProgress must preserve '+token)
 console.log('ScrollProgress extraction and lifecycle guards passed.')
+
+
+// AppErrorBoundary extraction and recovery UI guards.
+const errorBoundaryApp=read('src/App.jsx')
+const errorBoundaryModule=read('src/components/AppErrorBoundary.jsx')
+assert.ok(errorBoundaryApp.includes("import {AppErrorBoundary} from './components/AppErrorBoundary.jsx'"),'App must import AppErrorBoundary')
+assert.ok(errorBoundaryApp.includes('<AppErrorBoundary>'),'App must wrap route content in AppErrorBoundary')
+assert.ok(!errorBoundaryApp.includes('class AppErrorBoundary extends React.Component'),'AppErrorBoundary must not remain inline')
+for(const token of ['static getDerivedStateFromError()','componentDidCatch(error)','role="alert"','window.location.reload()'])assert.ok(errorBoundaryModule.includes(token),'AppErrorBoundary must preserve '+token)
+console.log('AppErrorBoundary extraction and recovery guards passed.')
