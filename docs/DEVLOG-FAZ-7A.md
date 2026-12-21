@@ -356,3 +356,19 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - `tests/productPreview.test.js` ile App bağlantısı ve ana görsel/içerik sözleşmesi için 2 regresyon testi eklendi; `quality:check` statik guard'ı güncellendi.
 - Doğrulanmış head: `f067078530613a75b0a7b91752f6861564c50964`.
 - Push CI [run #50900685158](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50900685158) ve PR CI [run #50900696374](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50900696374) başarılı tamamlandı; her iki job 22/22 adımı geçti.
+
+
+## 2026-12-21 — Ana sayfa rotasının bağımsız modüle taşınması
+
+- Ana sayfa bileşeni `src/App.jsx` içinden `src/pages/Home.jsx` modülüne taşındı; kök rota yeni modülü render ediyor.
+- Hero, manifesto, hizmet ekosistemi, ürün vitrini ve daha önce ayrıştırılmış `ScrollStory`, `ProductPreview`, `ProductCard` bileşenleri aynı sayfa akışında korundu.
+- `tests/homePage.test.js` ile kök rota ve ana sayfa içerik sözleşmesi eklendi. Parent sayfa taşındıktan sonra üç eski çocuk testi render çağrısını yanlışlıkla `App.jsx` içinde aradığı için ilk CI denemesi `npm test` aşamasında başarısız oldu; kontroller doğru sahip modül olan `src/pages/Home.jsx` dosyasına taşındı. Başarısız denemeler CI geçmişinde korunmuştur.
+- App'ten Home'a taşınan hook ve içerik importları temizlendi. Bu temizlik sonrası Push CI [run #50901335180](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50901335180) ve PR CI [run #50901343135](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50901343135) başarılı tamamlandı.
+
+## 2026-12-21 — Services sayfasının ayrıştırılması ve React import düzeltmesi
+
+- Hizmetler sayfası `src/App.jsx` içinden `src/pages/Services.jsx` modülüne taşındı; hizmet seçici, detay içerikleri, süreç bölümü ve mevcut rota korundu.
+- `tests/servicesPage.test.js` ile sayfa bağlantısı, aktif hizmet seçimi ve süreç içeriği için 2 regresyon testi eklendi; `quality:check` mimari/etkileşim guard'larıyla güncellendi.
+- İlk lint koşusu yeni modüldeki `React.createElement` kullanımının React import'u olmadan kalmasını yakaladı. Düzeltmede React import'u eklendi ve artık App'te kullanılmayan `services` içeriği import'u temizlendi. Bu ara başarısız CI denemeleri korunmuştur.
+- Son doğrulanmış head: `858b051ca3241640a0b3f787efc42f79c4f0e9cd`.
+- Push CI [run #50901683016](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50901683016) ve PR CI [run #50901691135](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50901691135) başarılı tamamlandı; her iki job 22/22 adımı geçti.
