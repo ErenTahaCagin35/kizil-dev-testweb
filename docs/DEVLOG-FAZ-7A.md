@@ -372,3 +372,11 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - İlk lint koşusu yeni modüldeki `React.createElement` kullanımının React import'u olmadan kalmasını yakaladı. Düzeltmede React import'u eklendi ve artık App'te kullanılmayan `services` içeriği import'u temizlendi. Bu ara başarısız CI denemeleri korunmuştur.
 - Son doğrulanmış head: `858b051ca3241640a0b3f787efc42f79c4f0e9cd`.
 - Push CI [run #50901683016](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50901683016) ve PR CI [run #50901691135](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50901691135) başarılı tamamlandı; her iki job 22/22 adımı geçti.
+
+
+## 2026-12-21 — Solutions sayfasının ayrıştırılması ve çift CI doğrulaması
+
+- Çözüm senaryoları sayfası `src/App.jsx` içinden `src/pages/Solutions.jsx` modülüne taşındı.
+- Dört iş senaryosu (saha operasyonları, yönetim/raporlama, yapay zekâ/otomasyon ve müşteri deneyimi), aktif senaryo seçimi, problem/çözüm anlatımı ve iletişim çağrıları korundu.
+- `tests/solutionsPage.test.js` ile rota bağlantısı, senaryo seçenekleri ve etkileşim için 2 regresyon testi eklendi; `quality:check` guard'ları güncellendi.
+- Push CI [run #50902227764](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50902227764) ve PR CI [run #50902237008](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50902237008) başarılı tamamlandı; her iki job 22/22 adımı geçti.
