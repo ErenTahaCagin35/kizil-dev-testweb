@@ -33,6 +33,9 @@ npm run test:e2e
 ```
 
 - `npm run smoke:dev`: Vite geliştirme sunucusu, SPA derin rota fallback'i ve modül MIME türünü doğrular.
+- `npm run security:scan`: kaynak ve yapılandırma dosyalarında yüksek güvenli gizli anahtar/token desenlerini tarar.
+- `npm run css:audit`: CSS selector tekrarlarını ve override gruplarını raporlar; otomatik silme yapmaz.
+- `npm run dup:audit`: jscpd ile JS/JSX/CSS kod tekrarlarını ölçer.
 - `npm test`: tarayıcı depolama adaptörünün birim testleri.
 - `npm run quality:check`: rota, regresyon, güvenlik ve demo sınırı statik kontrolleri.
 - `npm run test:e2e`: Chromium ile ana sayfa, 404, demo giriş akışları, özel rota indeksleme ve mobil navigasyon smoke testleri.
