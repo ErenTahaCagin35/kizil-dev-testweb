@@ -22,6 +22,20 @@ assert.ok(portal.includes('Gerçek tahsilat'),'Billing demo limitations must be 
 assert.ok(portal.includes('Gerçek dosya yükleme'),'File storage demo limitations must be explicit')
 console.log('Quality guard passed: portal routes, lazy loading, responsive/reduced-motion, private SEO, eager route loading and demo disclosures.')
 
+const securitySources=['src/App.jsx','src/CustomerWorkspace.jsx','src/Phase3.jsx','src/Phase4.jsx','src/Phase4Plus.jsx','src/lib/demoStorage.js']
+for(const path of securitySources){
+ const source=read(path)
+ assert.ok(!/\\b(?:dangerouslySetInnerHTML|innerHTML)\\b/.test(source),'Unsafe HTML injection API found in '+path)
+ assert.ok(!/\\beval\\s*\\(|new\\s+Function\\b|document\\.write\\s*\\(/.test(source),'Dynamic code execution or document.write found in '+path)
+}
+const hostingHeaders=read('public/_headers')
+for(const header of ['X-Content-Type-Options: nosniff','Referrer-Policy: strict-origin-when-cross-origin','Permissions-Policy: camera=(), microphone=(), geolocation=()','X-Frame-Options: DENY',"Content-Security-Policy: frame-ancestors 'none'"])
+ assert.ok(hostingHeaders.includes(header),'Missing static hosting security header: '+header)
+for(const path of ['src/App.jsx','src/CustomerWorkspace.jsx'])
+ assert.ok(!/\\b(?:localStorage|sessionStorage)\\.(?:getItem|setItem|removeItem)\\s*\\(/.test(read(path)),'Direct browser storage access must use the guarded adapter: '+path)
+console.log('Frontend security guard passed: unsafe DOM/dynamic-code patterns, guarded storage and static-hosting headers.')
+
+
 const authSource=read('src/App.jsx')
 assert.ok(authSource.includes("sessionStore.getItem(admin?'kizil_demo_admin':'kizil_demo_client')")&&read('src/lib/demoStorage.js').includes('getStorage()?.getItem(key)'),'Session storage reads must use the guarded storage adapter')
 assert.ok(authSource.includes('onAuthorized?.()'),'Demo access must have an in-memory fallback')
