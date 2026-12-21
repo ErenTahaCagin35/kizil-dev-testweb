@@ -8,10 +8,27 @@ React 18 + Vite tabanlı, mobil uyumlu Kızıl.dev web sitesi ve portal arayüz�
 
 ## Yerel çalıştırma
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 Vite'ın yazdırdığı yerel adresi açın.
+
+## Kalite ve testler
+
+Bağımlılık kurulumu lockfile üzerinden tekrarlanır:
+
+```bash
+npm ci
+npm test
+npm run quality:check
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+- `npm test`: tarayıcı depolama adaptörünün birim testleri.
+- `npm run quality:check`: rota, regresyon, güvenlik ve demo sınırı statik kontrolleri.
+- `npm run test:e2e`: Chromium ile ana sayfa, 404, demo giriş akışları, özel rota indeksleme ve mobil navigasyon smoke testleri.
 
 ## Üretim derlemesi
 ```bash
