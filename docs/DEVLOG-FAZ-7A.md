@@ -244,3 +244,14 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Push CI [run #50894647608](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50894647608) ve PR CI [run #50894656141](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50894656141) başarılı tamamlandı; her ikisinde 22/22 adım geçti.
 - Önceki NotFound değişikliğinin push CI [run #50894546556](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50894546556) de 22/22 adımla başarılıdır.
 - PR #26 taslak ve açık; `main` değişmedi. Faz 7B başlatılmadı.
+
+## 2026-12-21 — SiteLoader bileşeninin ayrıştırılması ve çift CI doğrulaması
+
+- Açılış/yükleme animasyonu `src/App.jsx` içinden `src/components/SiteLoader.jsx` modülüne taşındı; mevcut animasyon aşamaları, gecikmeler, çıkış davranışı ve erişilebilir durum metinleri korundu.
+- `tests/siteLoader.test.js` ile bileşenin export'u, `role="status"`, `aria-label`, `aria-live`, aşama işaretleri, zamanlama ve timeout temizliği kaynak sözleşmesi üzerinden doğrulanıyor.
+- `scripts/quality-check.mjs` App importunu, eski inline tanımın kaldırılmasını ve loader'ın erişilebilirlik/markup sözleşmesini denetliyor.
+- İlk ara CI denemelerinde modülün named export eksikliği yakalandı; export düzeltildi. Ara başarısız denemeler GitHub Actions geçmişinde korunuyor.
+- Doğrulanmış head: `4eb94c6aba5050f57eb148ab9d960d2ff327d4ba`.
+- Push CI [run #50895582008](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50895582008) ve PR CI [run #50895592016](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50895592016) başarılı tamamlandı; her iki job'daki 22/22 adım geçti.
+- Chromium kurulumu, Playwright E2E, production build, güvenlik/bağımlılık denetimleri ve Cloudflare Pages preview header/cache doğrulamasında başarısız adım yok.
+- PR #26 taslak ve açık; `main` değişmedi. Faz 7B başlatılmadı.
