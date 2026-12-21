@@ -1063,7 +1063,6 @@ export default function App(){
  const loc=useLocation()
  useEffect(()=>{
   const meta=getRouteMetadata(loc.pathname)
-  const meta=metadata[loc.pathname]||{title:"Sayfa bulunamadı — kızıl.dev",description:"Aradığınız sayfa bulunamadı. kızıl.dev ana sayfasına dönün."}
   document.title=meta.title
   const description=document.querySelector('meta[name="description"]')
   if(description)description.setAttribute('content',meta.description)
