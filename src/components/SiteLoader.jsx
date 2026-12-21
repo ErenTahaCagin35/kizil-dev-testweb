@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 
-function SiteLoader({exiting}){
+export function SiteLoader({exiting}){
  const [stage,setStage]=useState(0)
  useEffect(()=>{const timers=[window.setTimeout(()=>setStage(1),1250),window.setTimeout(()=>setStage(2),2750)];return ()=>timers.forEach(window.clearTimeout)},[])
  return <div className={`site-loader ${exiting?'is-exiting':''}`} role="status" aria-label="kızıl.dev yükleniyor">
