@@ -26,7 +26,7 @@
 
 ## 7A.2 — Otomatik test ve kalite altyapısı
 - [x] Mevcut `quality:check` statik kontrolünü koruma; kapsamını gerçek risklere göre gözden geçirme.
-- [~] Node.js birim testi (güvenli storage adaptörü) ve Playwright form/portal akışları eklendi: 4 birim + 8 E2E. Ayrı React component/state test kapsamı henüz tamamlanmadı.
+- [~] Node.js birim testleri (güvenli storage adaptörü + route metadata) ve Playwright form/portal akışları eklendi: 9 birim + 8 E2E. Ayrı React component/state test kapsamı henüz tamamlanmadı.
 - [x] Tarayıcı tabanlı E2E/smoke test altyapısı ekleme; temel yönlendirme, ana kullanıcı akışları, hata ekranları ve mobil viewport davranışlarını doğrulama.
 - [x] Projeye uygun lint ve statik analiz komutlarını ekleme; gerçek bir TypeScript geçişi planlanmıyorsa sırf komut olsun diye typecheck eklememe.
 - [x] `package.json` içine anlaşılır `test`, `test:e2e`, `lint` ve gerekiyorsa `typecheck` scriptlerini tanımlama.
@@ -54,7 +54,7 @@
 - [x] Yinelenen route tanımlarını, özellikle birden fazla catch-all (`*`) rotasının gerçekten gerekli olup olmadığını inceleme; yalnızca doğrulanmış gereksiz tekrarları kaldırma.
 - [ ] Ortak toast, modal, form, tablo ve yardımcı fonksiyonları tekrar kullanılabilir hale getirme; aynı işi yapan paralel çözümler üretmeme.
 - [x] jscpd eklendi; 13 JS/JSX/CSS dosyasında 68.691 token tarandı, 80 token/5 satır eşiğinde 0 clone bulundu. Otomatik eşleşmeler bağlamdan bağımsız hata sayılmıyor.
-- [~] Storage refaktörü ve CSS duplicate temizliği sonrası lint, birim, 8 E2E, build ve preview header kontrolleri başarılı. Geniş görsel snapshot/manuel regresyon kapsamı açık.
+- [~] Storage/metadata refaktörleri ve kullanılmayan servis-ekosistemi kodu temizliği sonrası lint, 9 birim, 8 E2E, build ve preview header kontrolleri başarılı. Geniş görsel snapshot/manuel regresyon kapsamı açık.
 
 ## 7A.5 — Derleme, performans ve dağıtım doğrulaması
 - [x] Production bundle boyutları için başlangıç ölçümü oluşturma; mevcut JS/CSS gzip boyutlarını referans alarak gereksiz büyümeyi izleme.
@@ -73,7 +73,7 @@
 - [x] Lint, birim/bileşen testleri, kalite kontrolü ve production build başarılı olmalı.
 - [x] Temel E2E/smoke akışları CI'da veya belgelenmiş kontrollü test ortamında başarıyla doğrulanmalı.
 - [~] Branch preview gerçek HTTP yanıtında doğrulandı ve CSP E2E'de ihlal üretmedi; production ana alan adı main'e merge sonrası doğrulanacak.
-- [~] İlk küçük refaktörler ve 8 E2E başarılı; geniş CSS/JS modülerleştirme ve görsel regresyon çalışmaları sürüyor.
+- [~] Küçük refaktörler, 9 birim ve 8 E2E başarılı; geniş CSS/JS modülerleştirme ve görsel regresyon çalışmaları sürüyor.
 - [~] 8 E2E akışı ve mobil viewport kontrolü başarılı; fiziksel cihaz, tüm sayfalar ve kapsamlı erişilebilirlik kontrolü açık.
 - [x] Faz 7A sonuçları, test kanıtları ve kalan riskler devlog'a yazılmalı.
 - [x] 7A tamamlanmadan 7B'ye geçilmemeli.
