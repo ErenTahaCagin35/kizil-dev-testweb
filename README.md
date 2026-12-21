@@ -30,7 +30,8 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-- `npm run smoke:dev`: Vite geliştirme sunucusu, SPA derin rota fallback'i ve modül MIME türünü doğrular.\n- `npm test`: tarayıcı depolama adaptörünün birim testleri.
+- `npm run smoke:dev`: Vite geliştirme sunucusu, SPA derin rota fallback'i ve modül MIME türünü doğrular.
+- `npm test`: tarayıcı depolama adaptörünün birim testleri.
 - `npm run quality:check`: rota, regresyon, güvenlik ve demo sınırı statik kontrolleri.
 - `npm run test:e2e`: Chromium ile ana sayfa, 404, demo giriş akışları, özel rota indeksleme ve mobil navigasyon smoke testleri.
 
@@ -58,7 +59,9 @@ npm run preview
 - `prefers-reduced-motion` desteği ve klavye odak stilleri
 
 ## Faz ve geliştirme günlüğü
-- [Faz 6 — Yönetim ve Operasyon Merkezi Devlog](docs/DEVLOG-FAZ-6.md): kapsam, alt görevler, kalite kontrol listesi ve ilerleme kayıtları.\n- [Faz 7 — Hazırlık Planı](docs/FAZ-7-HAZIRLIK-PLANI.md): 7A altyapı/güvenlik çalışmaları ve 7B arayüz görevleri.\n- [Faz 7A — Devlog](docs/DEVLOG-FAZ-7A.md): başlangıç ölçümleri, uygulanan düzeltmeler, test sonuçları ve kalan riskler.
+- [Faz 6 — Yönetim ve Operasyon Merkezi Devlog](docs/DEVLOG-FAZ-6.md): kapsam, alt görevler, kalite kontrol listesi ve ilerleme kayıtları.
+- [Faz 7 — Hazırlık Planı](docs/FAZ-7-HAZIRLIK-PLANI.md): 7A altyapı/güvenlik çalışmaları ve 7B arayüz görevleri.
+- [Faz 7A — Devlog](docs/DEVLOG-FAZ-7A.md): başlangıç ölçümleri, uygulanan düzeltmeler, test sonuçları ve kalan riskler.
 
 ## Demo davranışı ve güvenlik notu
 Giriş, `sessionStorage` üzerinde yalnızca arayüz önizlemesi için oturum işareti tutar. Gerçek kimlik doğrulama, yetkilendirme, veri tabanı, e-posta gönderimi, dosya depolama veya ödeme entegrasyonu yoktur. İstemci tarafındaki yönlendirme güvenlik sınırı değildir. Canlı kullanımdan önce sunucu tarafında güvenli kimlik doğrulama ve yetkilendirme uygulanmalıdır.
