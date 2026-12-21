@@ -451,3 +451,13 @@ assert.ok(customCursorApp.includes("import {CustomCursor} from './components/Cus
 assert.ok(!customCursorApp.includes('function CustomCursor('),'CustomCursor must not be duplicated in App.jsx')
 for(const token of ["'(pointer:fine)'","'(prefers-reduced-motion: reduce)'",'window.requestAnimationFrame','window.cancelAnimationFrame','--cursor-x','--cursor-y','aria-hidden="true"'])assert.ok(customCursorModule.includes(token),'CustomCursor must preserve '+token)
 console.log('Custom cursor extraction and preference guards passed.')
+
+
+// MediaLightbox extraction, interaction and focus lifecycle guards.
+const mediaLightboxApp=read('src/App.jsx')
+const mediaLightboxModule=read('src/components/MediaLightbox.jsx')
+assert.ok(mediaLightboxApp.includes("import {MediaLightbox} from './components/MediaLightbox.jsx'"),'App must import MediaLightbox')
+assert.ok(mediaLightboxApp.includes('<MediaLightbox/>'),'App must render MediaLightbox')
+assert.ok(!mediaLightboxApp.includes('function MediaLightbox('),'MediaLightbox must not be duplicated in App.jsx')
+for(const token of ['role="dialog"','aria-modal="true"','previous?.focus?.()','document.body.style.overflow','e.key===\'Escape\''])assert.ok(mediaLightboxModule.includes(token),'MediaLightbox must preserve '+token)
+console.log('MediaLightbox extraction and accessibility guards passed.')
