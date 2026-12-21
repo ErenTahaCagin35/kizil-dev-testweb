@@ -39,3 +39,9 @@ test('private portal routes receive meaningful metadata',()=>{
   assert.match(getRouteMetadata('/panel/destek').title,/Müşteri çalışma alanı/)
   assert.match(getRouteMetadata('/admin/musteriler').title,/Yönetim merkezi/)
 })
+
+test('unknown service slugs receive not-found metadata instead of service metadata',()=>{
+  const metadata=getRouteMetadata('/hizmetler/olmayan-hizmet')
+  assert.equal(metadata.title,'Sayfa bulunamadı — kızıl.dev')
+  assert.match(metadata.description,/Aradığınız sayfa bulunamadı/)
+})
