@@ -156,3 +156,11 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Bu CI koşusunda Playwright E2E ve preview header adımları da dahil olmak üzere tüm job adımları başarılı sonuçlandı.
 - PR #26 taslak ve açık durumda; merge yapılmadı. Faz 7B başlatılmadı.
 
+## 2026-12-21 — Ortak UI ve hook modülerleştirmesi
+
+- `Brand`, `Button`, `Orb` ve `SectionHead` ortak sunum bileşenleri `src/components/SitePrimitives.jsx` dosyasına taşındı.
+- Ana sayfa typewriter animasyonu `src/hooks/useTypewriter.js` modülüne ayrıldı; hareket azaltma tercihi, metin yazma/silme ritmi ve zamanlayıcı temizliği mevcut davranışı korunarak taşındı.
+- `App.jsx` yeni modülleri import ediyor; ilgili JSX tanımları ana dosyadan çıkarıldı.
+- Önceki refaktör head'i `6b7c8c984fb4493aed3871361b3bd3d20d902256` için push CI #382 ve PR CI #383 başarılı tamamlandı. Birim testleri, production build, Chromium E2E ve Cloudflare preview güvenlik/cache başlık doğrulaması dahil tüm job adımları geçti.
+- Bu bölümdeki yeni modülerleştirme commit'leri: `758674ffb61eb73373d52502f0bdc12bf5d63e21` ve `3ad6e6c537206dbbf3a3e1cfc1ad7419c35431af`. Bu yeni head için CI sonuçları bekleniyor; henüz doğrulanmış sayılmıyor.
+
