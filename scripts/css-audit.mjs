@@ -21,6 +21,9 @@ function contextOf(rule){
 let ruleCount=0
 let importantCount=0
 let duplicateGroups=0
+const sourceFiles=fs.readdirSync('src').filter(name=>/\\.(?:js|jsx|mjs)$/.test(name)).map(name=>fs.readFileSync(`src/${name}`,'utf8'))
+const sourceText=sourceFiles.join('\\n')
+const unusedClassCandidates=new Set()
 let identicalGroups=0
 
 for(const file of files){
@@ -31,6 +34,10 @@ for(const file of files){
   root.walkRules(rule=>{
     ruleCount++
     const key=`${contextOf(rule)} :: ${rule.selector}`
+    for(const match of rule.selector.matchAll(/\\.([A-Za-z_][\\w-]*)/g)){
+      const className=match[1]
+      if(!sourceText.includes(className))unusedClassCandidates.add(`${file}: .${className}`)
+    }
     const body=rule.nodes
       .filter(node=>node.type==='decl')
       .map(node=>`${node.prop}:${node.value}${node.important?'!important':''}`)
@@ -55,4 +62,6 @@ for(const file of files){
 }
 
 console.log(`CSS audit summary: ${duplicateGroups} repeated selector/context groups; ${identicalGroups} identical groups; ${importantCount} !important declarations.`)
-console.log('Report-only: selectors are not removed automatically because responsive and component overrides may be intentional.')
+console.log(`CSS class candidates not found in JSX/JS source: ${unusedClassCandidates.size}`)
+for(const candidate of [...unusedClassCandidates].slice(0,30))console.log(`  POSSIBLY UNUSED ${candidate}`)
+console.log('Report-only: selectors are not removed automatically because responsive, stateful and component overrides may be intentional.')
