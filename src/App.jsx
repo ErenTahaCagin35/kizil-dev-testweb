@@ -7,6 +7,7 @@ import {Header} from './components/SiteHeader.jsx'
 import {Footer} from './components/SiteFooter.jsx'
 import {Brand,Button,Orb,PageShell,Process,SectionHead} from './components/SitePrimitives.jsx'
 import {PageSkeleton} from './components/PageSkeleton.js'
+import {NotFound} from './components/NotFound.jsx'
 import {useTypewriter} from './hooks/useTypewriter.js'
 import {localStore,sessionStore} from './lib/demoStorage.js'
 import {HERO_PHRASES,services,products,projects} from './lib/siteContent.js'
@@ -882,7 +883,7 @@ function Legal({type="privacy"}){
  const doc=docs[type]||docs.privacy;
  return <PageShell eyebrow={type==="privacy"?"PRIVACY / DATA INFORMATION":type==="kvkk"?"KVKK / DATA SUBJECT NOTICE":type==="cookies"?"COOKIE / STORAGE NOTICE":"TERMS / SITE USAGE"} title={doc.title} intro={doc.intro}><div className="phase2-legal-layout"><aside><span className="eyebrow"><i/> DOCUMENT / {type==="privacy"?"01":type==="kvkk"?"02":type==="cookies"?"03":"04"}</span><div className="phase2-legal-aside-icon">{type==="privacy"?<Lock size={25}/>:<FileText size={25}/>}</div><b>{doc.name}</b><small>Son düzenleme: 20 Aralık 2026</small><span className="phase2-legal-note">Yayına hazırlık taslağı · İşletme kuruluşu, gerçek veri akışları ve iletişim bilgileri doğrulanmadan nihai hukuki belge olarak kullanılmamalıdır.</span></aside><div className="phase2-legal-content">{doc.sections.map(([h,p])=><section key={h}><h2>{h}</h2><p>{p}</p></section>)}</div></div></PageShell>
 }
-function NotFound(){return <section className="not-found"><span aria-hidden="true">404</span><p className="eyebrow">PAGE NOT FOUND</p><h1>Bu sayfayı bulamadık.</h1><p>Aradığınız sayfa taşınmış veya mevcut olmayabilir. Ana sayfaya dönerek keşfe devam edebilirsiniz.</p><Button to="/">Ana sayfaya dön <ArrowRight/></Button></section>}
+
 function SiteLoader({exiting}){
  const [stage,setStage]=useState(0)
  useEffect(()=>{const timers=[window.setTimeout(()=>setStage(1),1250),window.setTimeout(()=>setStage(2),2750)];return ()=>timers.forEach(window.clearTimeout)},[])
