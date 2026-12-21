@@ -144,3 +144,15 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Production build `1.36s`; bundle gzip: JS `143.32 KB`, CSS `52.50 KB`, ana JS chunk `79.97 KB`; tanımlı bütçelerin tümü geçti.
 - Cloudflare Pages branch preview HTTP `200` döndürdü. CSP, Referrer-Policy, Permissions-Policy, X-Frame-Options, X-Content-Type-Options, HTML `no-store` ve fingerprinted asset `immutable` cache başlıkları doğrulandı.
 - Bu CI koşusu otomatik doğrulamayı teyit eder; gerçek iPhone/masaüstü manuel testinin, tam sayfa erişilebilirlik incelemesinin ve production ana alan adı kontrolünün yerine geçmez. Bu kabul kriterleri açık kalır.
+
+## 2026-12-21 — Hizmet rotası regresyonu ve CI doğrulaması
+
+- Geçersiz `/hizmetler/:slug` rotasının ilk hizmetin detayını göstermesi düzeltildi; bilinmeyen slug artık açık bir bulunamadı durumu gösteriyor.
+- SEO metadata yalnızca kayıtlı altı hizmet slug'ı için hizmet detay metadata'sı üretiyor; bilinmeyen slug genel bulunamadı metadata'sı alıyor.
+- Bu davranış için birim testi ve Playwright Chromium E2E regresyon senaryosu eklendi.
+- Güncel head: `09fc2e02ec8a7804d36d60efd76c5bb430d59810`.
+- Push CI [run #50875679292](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50875679292) ve PR CI [run #50875693982](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50875693982) başarılı tamamlandı.
+- Her iki çalışmada da `npm ci`, dev smoke, secret scan, Knip, dependency audit, ESLint, CSS audit, jscpd, birim testleri, quality check, production build, bundle raporu, Chromium E2E ve Cloudflare Pages preview güvenlik/cache başlık doğrulaması başarılı.
+- Bu CI koşusunda Playwright E2E ve preview header adımları da dahil olmak üzere tüm job adımları başarılı sonuçlandı.
+- PR #26 taslak ve açık durumda; merge yapılmadı. Faz 7B başlatılmadı.
+
