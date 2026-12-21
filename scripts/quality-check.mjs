@@ -46,7 +46,7 @@ console.log('Frontend security guard passed: unsafe DOM/dynamic-code patterns, g
 
 const authSource=read('src/App.jsx')
 assert.ok(authSource.includes("sessionStore.getItem(admin?'kizil_demo_admin':'kizil_demo_client')")&&read('src/lib/demoStorage.js').includes('getStorage()?.getItem(key)'),'Session storage reads must use the guarded storage adapter')
-assert.ok(authSource.includes('onAuthorized?.()'),'Demo access must have an in-memory fallback')
+assert.ok(read('src/pages/Auth.jsx').includes('onAuthorized?.()'),'Demo access must have an in-memory fallback')
 assert.ok(authSource.includes('AppErrorBoundary'),'Render failures must show a recovery screen')
 console.log('iOS portal regression guard passed: safe session storage, in-memory demo access and render fallback.')
 
