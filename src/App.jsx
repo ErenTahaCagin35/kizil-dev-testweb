@@ -890,6 +890,7 @@ import {SiteLoader} from './components/SiteLoader.jsx'
 import {GlobalCommandMenu} from './components/GlobalCommandMenu.jsx'
 import {BackToTop} from './components/BackToTop.jsx'
 import {CustomCursor} from './components/CustomCursor.jsx'
+import {MediaLightbox} from './components/MediaLightbox.jsx'
 
 function ScrollProgress(){
  const [progress,setProgress]=useState(0)
@@ -905,24 +906,6 @@ function ScrollProgress(){
   return()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update);window.removeEventListener('scroll',onSection);observer.disconnect()}
  },[])
  return <><div className="scroll-progress" role="progressbar" aria-label="Sayfa ilerlemesi" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}><span style={{transform:`scaleX(${progress/100})`}}/></div>{sections.length>1&&<nav className="section-indicator" aria-label="Sayfa bölümleri">{sections.map((s,i)=><a key={s.id} href={`#${s.id}`} className={active===i?'is-active':''} aria-label={s.label} aria-current={active===i?'location':undefined} title={s.label}/>)}</nav>}</>
-}
-
-function MediaLightbox(){
- const [media,setMedia]=useState(null)
- useEffect(()=>{
-  const onClick=e=>{
-   const img=e.target?.closest?.('img')
-   if(!img||img.closest('a,button')||img.classList.contains('brand-logo')||img.classList.contains('footer-single-emblem')||img.closest('.site-loader'))return
-   if(!img.currentSrc&&!img.src)return
-   setMedia({src:img.currentSrc||img.src,alt:img.alt||'Görsel önizlemesi'})
-  }
-  const onKey=e=>{if(e.key==='Escape')setMedia(null)}
-  document.addEventListener('click',onClick);window.addEventListener('keydown',onKey)
-  return()=>{document.removeEventListener('click',onClick);window.removeEventListener('keydown',onKey)}
- },[])
- useEffect(()=>{if(!media)return;const previous=document.activeElement;const oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';const dialog=document.querySelector('.media-lightbox');const close=dialog?.querySelector('button');close?.focus();const trap=e=>{if(e.key!=='Tab')return;const items=[...(dialog?.querySelectorAll('button:not([disabled]),a[href]')||[])].filter(el=>el.offsetParent!==null);if(!items.length)return;e.preventDefault();items[0].focus()};window.addEventListener('keydown',trap);return()=>{window.removeEventListener('keydown',trap);document.body.style.overflow=oldOverflow;previous?.focus?.()}},[media])
- if(!media)return null
- return <div className="media-lightbox" role="dialog" aria-modal="true" aria-label="Tam ekran görsel görüntüleyici" onMouseDown={e=>{if(e.target===e.currentTarget)setMedia(null)}}><button className="media-lightbox-close" type="button" onClick={()=>setMedia(null)} aria-label="Görseli kapat"><X size={22}/></button><img src={media.src} alt={media.alt}/><p>{media.alt}</p></div>
 }
 
 class AppErrorBoundary extends React.Component{
