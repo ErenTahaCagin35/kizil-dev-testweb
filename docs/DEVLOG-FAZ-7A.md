@@ -37,7 +37,7 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 ### Test ve statik analiz
 - [x] Node.js yerleşik test koşucusu eklendi; güvenli tarayıcı depolama adaptörü için 4 birim testi.
 - [x] Playwright 1.66.1 + Chromium ile 5 tarayıcı smoke/E2E senaryosu: ana sayfa, 404, admin demo girişi, müşteri demo girişi/özel rota noindex ve mobil navigasyon.
-- [x] ESLint 10.17.0 10.17.0 flat config ve `npm run lint` eklendi. Undefined değişken ve erişilemeyen kod kontrolleri uygulanıyor; yeni yardımcı modüller, testler ve scriptlerde kullanılmayan değişken kontrolü de etkin.
+- [x] ESLint 10.17.0 flat config ve `npm run lint` eklendi. Undefined değişken ve erişilemeyen kod kontrolleri uygulanıyor; yeni yardımcı modüller, testler ve scriptlerde kullanılmayan değişken kontrolü de etkin.
 - [x] Mevcut `quality:check` regresyon betiği korundu ve güvenlik kontrolleriyle genişletildi.
 - [x] Kaynak kodda tehlikeli HTML/dinamik kod kalıpları, doğrudan browser storage erişimi ve statik hosting güvenlik başlıkları için otomatik guard eklendi.
 
@@ -58,6 +58,7 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 Son tam doğrulanan CI: [run #50860170054](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50860170054)
 
 - [x] `npm ci` (esbuild allowlist ile, uyarısız)
+- [x] Vite development server smoke testi (ana sayfa, SPA derin rota fallback'i ve modül MIME türü)
 - [x] Dependency audit: 0 açık
 - [x] ESLint
 - [x] 4 birim testi
