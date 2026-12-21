@@ -276,3 +276,13 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Doğrulanan commit: `a280ab0503363732a3108823ae398e1d8f745eae`.
 - Push CI [run #50897187295](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50897187295) ve PR CI [run #50897192567](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50897192567) başarıyla tamamlandı; her iki job 22/22 adımı geçti.
 - PR #26 taslak/açık; `main` değişmedi. Faz 7B başlatılmadı.
+
+
+## 2026-12-21 — CustomCursor bileşeninin ayrıştırılması ve çift CI doğrulaması
+
+- Özel imleç `src/App.jsx` içinden `src/components/CustomCursor.jsx` modülüne taşındı; App modülü import ediyor ve eski inline fonksiyon kaldırıldı.
+- Fine-pointer ve reduced-motion tercihleri, requestAnimationFrame ile hareket güncellemesi, pointerleave davranışı, frame/listener temizliği ve aria-hidden işaretlemesi korundu.
+- `tests/customCursor.test.js` iki regresyon testi içeriyor; `scripts/quality-check.mjs` modül bağlantısı ve hareket tercihi sözleşmesini denetliyor.
+- Doğrulanan head: `59064bb52decc60ea3a89943cbe11ef417894821`.
+- Push CI [run #50897662832](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50897662832) ve PR CI [run #50897659294](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50897659294) başarılı tamamlandı; her iki job 22/22 adımı geçti.
+- PR #26 taslak/açık; `main` değişmedi. Faz 7B başlatılmadı.
