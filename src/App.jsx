@@ -1,4 +1,4 @@
-import {sideItems,customerSeed,projectSeed,adminSettingsSeed,notificationSeed,activitySeed,mediaSeed,postSeed,catalogSeed,offerSeed} from './lib/adminSeeds.js'
+import {projectCustomer,sideItems,customerSeed,projectSeed,adminSettingsSeed,notificationSeed,activitySeed,mediaSeed,postSeed,catalogSeed,offerSeed} from './lib/adminSeeds.js'
 import React, {Suspense, useEffect, useState} from 'react'
 import {Header} from './components/SiteHeader.jsx'
 import {Footer} from './components/SiteFooter.jsx'
