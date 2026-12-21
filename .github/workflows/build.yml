@@ -21,6 +21,7 @@ jobs:
       - run: npm test
       - run: npm run quality:check
       - run: npm run build
+      - run: npm run bundle:report
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
