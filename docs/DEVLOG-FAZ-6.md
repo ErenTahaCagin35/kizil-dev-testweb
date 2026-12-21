@@ -3,11 +3,25 @@
 
 > Bu dosya Faz 6'nın kapsamını, ilerlemesini ve tamamlanan kalite kontrollerini takip etmek için ana kayıt noktasıdır. Tamamlanan işler `[x]` olarak işaretlenir; yarım kalan işler `[~]` ve engellenen işler `[!]` ile belirtilir.
 
-**Genel durum:** 10/10 modülün frontend arayüzü mevcut. Faz 6.11 ticari çıktı ve sözleşme takibi CI #185 ile başarılı doğrulandı. Faz 6.12 dashboard öncelikli uyarıları ve müşteri ticari geçmişi geliştirildi; dashboard teklif deposu hook kapsamı için ek regresyon guard eklendi, CI doğrulaması bekleniyor. Manuel tarayıcı/cihaz E2E testleri henüz tamamlanmadığı için faz kapatılmıyor.
-**İlerleme özeti:** Arayüz kapsamı 10/10 · Faz 6.11 CI/build başarılı · Faz 6.12 CI/build başarılı (#190) · Manuel E2E: 0/1 tamamlandı · Backend entegrasyonu sonraki faza bağlı.  
+**Genel durum:** Görev 51–60 kapsamındaki 10 yönetim modülünün frontend uygulaması tamamlandı ve kaynak kod/rota/regresyon kontrolleriyle doğrulandı. Son `main` CI çalışması (run #221, commit `1220441`) npm install, dependency audit, quality:check ve production build adımlarını başarıyla tamamladı. Kullanıcı iPhone üzerinden yaptığı kontrollerde görünür bir sorun bildirmedi. Tam kapsamlı tarayıcı E2E senaryoları ayrıca doğrulanmadığından bu sınırlama korunur; backend entegrasyonu sonraki fazın kapsamındadır.
+**İlerleme özeti:** Görev 51–60 frontend modül kapsamı 10/10 tamamlandı · Son main CI #221 başarılı · Kullanıcı iPhone kontrolü: sorun bildirilmedi · Tam kapsamlı manuel E2E: kısmi/doğrulanmadı · Backend entegrasyonu sonraki faza bağlı.  
 **Başlangıç:** 2026-12-20  
 **Kapsam:** 10 ana modül  
 **Çalışma ilkesi:** Önce mevcut mimariyi incele, modülleri birbiriyle tutarlı şekilde uygula, ardından fonksiyonel ve responsive testleri yap.
+
+## Görev 51–60 — Şirket içi yönetim deneyimi (kapanış özeti)
+- [x] **51 — Admin dashboard yenilemesi:** ortak demo kayıtlarından KPI, dönem görünümü, proje/aktivite özeti ve öncelikli uyarılar.
+- [x] **52 — Müşteri yönetimi:** liste, arama/filtreleme, profil, düzenleme, arşivleme ve ilişkili ticari kayıtlar.
+- [x] **53 — Proje yönetimi:** pano/liste, durum ve ilerleme, müşteri bağlantısı, arşivleme, dosya ve aktivite ilişkileri.
+- [x] **54 — Teklif takip ekranı:** teklif kalemleri, katalog/paket bağlantısı, durum, yazdırılabilir çıktı, sipariş/proje dönüşümü ve sözleşme takibi (demo).
+- [x] **55 — Destek talepleri yönetimi:** gelen kutusu, konuşma paneli, müşteri/proje ilişkileri, öncelik ve durum akışı.
+- [x] **56 — Hizmet ve ürün yönetimi:** katalog CRUD, kategori/etiket, fiyat, paket seçenekleri ve yayın durumu.
+- [x] **57 — Blog ve içerik editörü:** içerik düzenleme, SEO/slug, medya seçimi, taslak/yayın/zamanlama ve önizleme.
+- [x] **58 — Medya kütüphanesi:** medya arşivi, arama/filtre, kullanım ilişkileri ve bağlı varlıklar için silme koruması.
+- [x] **59 — Bildirim ve aktivite merkezi:** bildirim tercihleri, okundu durumu, filtre/arama, aktivite akışı ve ilgili kayda geçiş.
+- [x] **60 — Yönetici profil ve sistem tercihleri:** profil, ekip/rol arayüzü, yetki matrisi, sistem tercihleri ve audit kayıtları.
+
+> Bu 10 işaret, frontend modül kapsamının ve mevcut otomatik regresyon kontrollerinin tamamlandığını belirtir; gerçek kimlik doğrulama/yetkilendirme, sunucu taraflı kalıcılık, gerçek dosya depolama, e-posta/push ve canlı CMS senkronizasyonu anlamına gelmez. Ayrıntılı alt maddelerdeki backend/ileri iterasyon notları geçerlidir.
 
 ### Durum anahtarı
 - [ ] Bekliyor
@@ -131,7 +145,7 @@ Bir madde ancak uygulanıp ilgili kontrolleri başarıyla geçtikten sonra `[x]`
 - [ ] Form doğrulama, hata ve başarı bildirimleri test edildi
 - [ ] Boş durum, yükleniyor durumu ve hata durumları uçtan uca kontrol edildi
 - [ ] Modüller arası ilişkiler (müşteri / proje / teklif / destek) senaryolarla doğrulandı
-- [ ] Mobil, tablet ve masaüstü görünümleri gerçek ekranlarda kontrol edildi
+- [~] Mobil görünüm kullanıcı tarafından iPhone üzerinde kontrol edildi; görünür sorun bildirilmedi. Tablet/masaüstü kapsamı ve sistematik tüm kırılımlar ayrıca doğrulanmadı.
 - [ ] Klavye erişilebilirliği, odak yönetimi ve reduced-motion davranışı manuel kontrol edildi
 - [ ] Mümkün olan kritik kullanıcı akışları uçtan uca test edildi
 
@@ -158,6 +172,7 @@ Bu faz mevcut projenin frontend prototip mimarisine göre geliştirilecektir. Ba
 - [~] Müşteri profilinde teklif geçmişi, sipariş ve sözleşme durumları gösteriliyor; kayıtlar ortak demo depolarından okunuyor.
 
 ## İlerleme günlüğü
+| 2026-12-21 | Görev 51–60 yeniden denetlendi. On yönetim modülünün bileşenleri ve yönetim rotaları kaynak kodda mevcut; modül kapsamı kapanış özetiyle 10/10 tamamlandı olarak kaydedildi. | Son main CI run #221 / commit `1220441`: npm install, dependency audit, quality:check ve production build başarılı; kullanıcı iPhone kontrolünde görünür sorun bildirmedi. Tam kapsamlı manuel E2E senaryoları ayrıca doğrulanmadı. |
 | Tarih | Kayıt | Sonuç |
 |---|---|---|
 | 2026-12-20 | Faz 6 kapsamı birleştirildi ve takip listesi oluşturuldu. | Planlandı |
