@@ -1262,7 +1262,7 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .portal-top h2{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;line-height:1.25}
   .portal-top-actions{display:flex;flex:0 0 auto;gap:8px;min-width:0}
   .profile-btn{display:flex;flex:0 0 auto;gap:5px;padding:0}
-  .profile-btn>span:nth-child(2){display:none}
+  
   .portal-content{width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:22px 15px}
   .portal-footer{width:100%;min-width:0;box-sizing:border-box}
 }
