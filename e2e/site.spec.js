@@ -1,0 +1,51 @@
+import {test,expect} from '@playwright/test'
+
+test('homepage renders without uncaught browser errors', async ({page}) => {
+  const errors=[]
+  page.on('pageerror',error=>errors.push(error.message))
+  await page.goto('/')
+  await expect(page.locator('h1').first()).toContainText('İşinizi geleceğe')
+  await expect(page.locator('#main-content')).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('public route and not-found page render', async ({page}) => {
+  await page.goto('/hizmetler')
+  await expect(page.locator('h1').first()).toBeVisible()
+  await page.goto('/phase-7a-e2e-not-found')
+  await expect(page.getByRole('heading',{name:'Bu sayfayı bulamadık.'})).toBeVisible()
+})
+
+test('admin portal requires a demo session and demo login opens it', async ({page}) => {
+  await page.goto('/admin')
+  await expect(page).toHaveURL(/\/admin-giris$/)
+  await expect(page.getByRole('heading',{name:'Yönetici önizlemesi'})).toBeVisible()
+  await page.locator('input[name="email"]').fill('demo@kizil.dev')
+  await page.locator('input[name="password"]').fill('demo-only')
+  await page.getByRole('button',{name:'Yönetici demosunu aç'}).click()
+  await expect(page).toHaveURL(/\/admin$/)
+  await expect(page.getByText('Yönetim merkezi').first()).toBeVisible()
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,nofollow')
+})
+
+test('customer demo login opens the workspace', async ({page}) => {
+  await page.goto('/giris')
+  await page.locator('input[name="email"]').fill('customer@kizil.dev')
+  await page.locator('input[name="password"]').fill('demo-only')
+  await page.getByRole('button',{name:'Müşteri demosunu aç'}).click()
+  await expect(page).toHaveURL(/\/panel$/)
+  await expect(page.getByText('Müşteri Portalı').first()).toBeVisible()
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,nofollow')
+})
+
+test('mobile navigation opens and navigates to a public route', async ({page}) => {
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/')
+  const menu=page.getByRole('button',{name:'Menüyü aç'})
+  await menu.click()
+  const nav=page.locator('#primary-navigation')
+  await expect(nav).toBeVisible()
+  await nav.getByRole('link',{name:'Hizmetler'}).click()
+  await expect(page).toHaveURL(/\/hizmetler$/)
+  await expect(page.locator('#primary-navigation')).not.toHaveClass(/nav-open/)
+})
