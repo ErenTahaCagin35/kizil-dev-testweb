@@ -312,3 +312,20 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Son doğrulanmış head: `04ba5fcb3ff93222d163d537011baa72525d0269`.
 - Push CI [run #50898670396](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50898670396) ve PR CI [run #50898678422](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50898678422) başarılı tamamlandı; her iki job 22/22 adımı geçti.
 - PR #26 taslak/açık; `main` değişmedi. Faz 7B başlatılmadı.
+
+
+## 2026-12-21 — Ortak portal Modal bileşeninin ayrıştırılması ve çift CI doğrulaması
+
+- Yönetim/müşteri çalışma alanlarında kullanılan ortak modal `src/App.jsx` içinden `src/components/Modal.jsx` modülüne taşındı; tüm mevcut çağrı noktaları aynı bileşeni kullanıyor.
+- Escape ile kapatma, arka plan tıklaması, otomatik odaklanan kapatma düğmesi ve dialog erişilebilirlik işaretlemesi korundu.
+- `tests/modal.test.js` içinde modül bağlantısı, dialog semantiği, kapatma davranışları ve listener temizliği için 2 regresyon testi eklendi; `quality:check` statik mimari guard'ı eklendi.
+- Push CI [run #50899517596](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50899517596) ve PR CI [run #50899527367](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50899527367) başarılı tamamlandı; her iki job 22/22 adımı geçti.
+
+## 2026-12-21 — Support ve Legal sayfalarının modülerleştirilmesi
+
+- Destek/SSS sayfası `src/components/Support.jsx`, gizlilik/KVKK/çerezler/kullanım koşulları sayfaları `src/components/Legal.jsx` modüllerine taşındı.
+- Destek SSS aç/kapat etkileşimi, iletişim ve müşteri paneli bağlantıları; dört hukuki belge varyantı, mevcut metinler ve belgelerin yayına hazırlık taslağı olduğu uyarısı korundu.
+- `tests/supportPage.test.js` ve `tests/legalPage.test.js` ile rota bağlantıları, SSS davranışı, belge türleri ve taslak açıklaması için 4 regresyon testi eklendi. `quality:check` modül ve rota guard'larıyla genişletildi.
+- Doğrulanmış head: `e003a333304ca08155b8dccda2e6eb4d20e96d6a`.
+- Push CI [run #50899830259](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50899830259) ve PR CI [run #50899845743](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50899845743) başarılı tamamlandı; her iki job 22/22 adımı geçti.
+- PR #26 taslak/açık; `main` değişmedi. Faz 7B başlatılmadı.
