@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "smoke:dev": "node scripts/dev-smoke.mjs",
     "css:audit": "node scripts/css-audit.mjs",
-    "security:scan": "node scripts/security-scan.mjs"
+    "security:scan": "node scripts/security-scan.mjs",
+    "dup:audit": "jscpd --threshold 100 --reporters console --min-lines 5 --min-tokens 80 --format javascript,jsx,css src"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -29,7 +30,8 @@
     "@eslint/js": "^10.0.0",
     "eslint": "^10.0.0",
     "globals": "^16.0.0",
-    "postcss": "^8.5.35"
+    "postcss": "^8.5.35",
+    "jscpd": "^4.0.5"
   },
   "allowScripts": {
     "esbuild": true
