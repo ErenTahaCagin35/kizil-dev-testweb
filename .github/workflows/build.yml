@@ -22,6 +22,9 @@ jobs:
           npm audit --json > npm-audit.json || true
           node -e "const fs=require('fs');const a=JSON.parse(fs.readFileSync('npm-audit.json','utf8'));console.log('Dependency audit summary:',JSON.stringify(a.metadata?.vulnerabilities||{}));for(const [name,v] of Object.entries(a.vulnerabilities||{})){console.log(name+' ['+v.severity+'] fix='+JSON.stringify(v.fixAvailable));for(const item of v.via||[])if(typeof item==='object')console.log(' - '+item.title+' ('+item.range+')')}const total=Object.values(a.metadata?.vulnerabilities||{}).reduce((sum,count)=>sum+(Number(count)||0),0);if(total>0)process.exit(1)"
       - run: npm run lint
+      - name: Report legacy App unused bindings
+        continue-on-error: true
+        run: npx eslint src/App.jsx --rule 'no-unused-vars: warn'
       - run: npm run css:audit
       - run: npm run dup:audit
       - run: npm test
