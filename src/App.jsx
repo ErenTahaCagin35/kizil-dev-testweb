@@ -9,6 +9,25 @@ import './admin-operations.css'
 import {Routes,Route,Link,NavLink,Navigate,useNavigate,useLocation} from 'react-router-dom'
 import {ArrowUpRight,ArrowRight,ArrowUp,Menu,X,Code2,Sparkles,Workflow,ShieldCheck,Layers,Activity,ChevronDown,Check,Play,Plus,Minus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Command,Globe2,Zap,MonitorSmartphone,Database,Mail,Clock,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,EyeOff,Image as ImageIcon,CheckCircle2,AlertCircle,PanelLeftClose,FolderOpen} from 'lucide-react'
 
+function useTypewriter(phrases){
+ const [text,setText]=useState('')
+ const [phraseIndex,setPhraseIndex]=useState(0)
+ const [deleting,setDeleting]=useState(false)
+ useEffect(()=>{
+  const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  if(reduceMotion){setText(phrases[0]||'');setDeleting(false);return}
+  const phrase=phrases[phraseIndex]
+  const next=deleting?phrase.slice(0,Math.max(0,text.length-1)):phrase.slice(0,text.length+1)
+  const delay=deleting?34:(next===phrase?1450:78)
+  const timer=window.setTimeout(()=>{
+   setText(next)
+   if(!deleting&&next===phrase)setDeleting(true)
+   else if(deleting&&next===''){setDeleting(false);setPhraseIndex(i=>(i+1)%phrases.length)}
+  },delay)
+  return ()=>window.clearTimeout(timer)
+ },[text,deleting,phraseIndex,phrases])
+ return text
+}
 function Brand({light=false}){return <Link to="/" className={'brand '+(light?'brand-light':'')} aria-label="kızıl.dev ana sayfa"><img className="brand-logo" src="/kizil-dev-logo.png" alt="" /><span>kızıl<span className="brand-dot">.dev</span></span></Link>}
 function Button({children,to,onClick,variant='primary',className='',...p}){return to?<Link className={`btn ${variant} ${className}`} to={to} onClick={onClick} {...p}>{children}</Link>:<button className={`btn ${variant} ${className}`} onClick={onClick} {...p}>{children}</button>}
 function Orb({className=''}){return <div className={'orb '+className}/>}
