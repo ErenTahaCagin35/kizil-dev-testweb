@@ -170,3 +170,15 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Push CI [run #50883677756](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50883677756) ve PR CI [run #50883685105](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50883685105) başarıyla tamamlandı.
 - Her iki çalıştırmada da GitHub Actions `build` işi başarılı; `npm test`, production build ve Chromium E2E dahil iş adımları başarılı sonuçlandı.
 - PR #26 açık ve taslak durumda. `main` dalına merge yapılmadı; Faz 7B başlatılmadı.
+
+## 2026-12-21 — Admin seed modülerleştirmesi ve çift CI doğrulaması
+
+- Yönetim merkezi başlangıç verileri `src/lib/adminSeeds.js` modülüne taşındı; `App.jsx` içindeki tanımlar ayrıştırıldı.
+- `tests/adminSeeds.test.js` eklendi: müşteri portalı rotalarının benzersizliği/geçerliliği, seed koleksiyonlarında benzersiz ID'ler, proje-müşteri ilişkileri ve güvenli varsayılan yönetim ayarları doğrulanıyor.
+- İlk CI denemelerinde eksik seed aktarımı ve `projectCustomer` import'u yakalandı; düzeltmeler yapıldı. Ara başarısız denemeler geçmişte korunmuştur.
+- Güncel head: `0bee2449041d6c52eb4aa75fa097115899d36602`.
+- Push CI [run #411](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50886390036) ve PR CI [run #412](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50886396602) başarıyla tamamlandı.
+- Her iki CI koşusunda da temiz `npm ci`, dev smoke, secret scan, Knip, dependency audit, ESLint, CSS audit, jscpd, birim testleri, `quality:check`, production build, bundle raporu, Chromium E2E ve Cloudflare Pages preview güvenlik başlıkları adımları başarılı.
+- Cloudflare Pages, bu head için branch preview dağıtımını da başarılı olarak raporladı.
+- PR #26 açık ve taslak; `main` değişmedi. Faz 7B henüz başlatılmadı.
+- Otomatik CI ve preview doğrulaması başarılı olsa da gerçek iPhone/masaüstü manuel regresyonu, kapsamlı erişilebilirlik incelemesi ve production ana alan adı kontrolü açık kabul kriterleridir.
