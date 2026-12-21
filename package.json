@@ -12,7 +12,8 @@
     "test:e2e": "playwright test",
     "bundle:report": "node scripts/bundle-report.mjs",
     "lint": "eslint .",
-    "smoke:dev": "node scripts/dev-smoke.mjs"
+    "smoke:dev": "node scripts/dev-smoke.mjs",
+    "css:audit": "node scripts/css-audit.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
