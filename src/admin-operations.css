@@ -598,3 +598,12 @@
 .admin-activity-feed-controls input,.admin-activity-feed-controls select{min-width:0;width:100%;border:0;outline:0;background:transparent;color:#e7ebfb;font:inherit;font-size:10px}
 .admin-activity-feed-controls select{border:1px solid rgba(156,166,203,.17);border-radius:8px;padding:8px;background:#171d32}
 @media(max-width:600px){.admin-activity-feed-controls{grid-template-columns:1fr}.admin-activity-feed-controls select{width:100%}}
+
+
+/* Mobile fix · Keep the permission matrix inside its panel and make horizontal navigation explicit. */
+.admin-permission-table{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:thin;scrollbar-color:rgba(169,156,255,.5) rgba(255,255,255,.04)}
+.admin-permission-row{width:max-content;min-width:620px;box-sizing:border-box}
+.admin-permission-row>b{position:sticky;left:0;z-index:2;padding-right:8px;background:#11182b}
+.admin-permission-row.header>b{background:#171d32}
+.admin-permission-scroll-hint{display:none;margin:-5px 0 0;color:#9ba6c1;font-size:10px;line-height:1.5}
+@media(max-width:700px){.admin-permission-scroll-hint{display:block}.admin-settings-content,.admin-settings-layout,.admin-settings-center{min-width:0;max-width:100%}}

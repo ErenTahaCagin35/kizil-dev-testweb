@@ -139,6 +139,8 @@ assert.ok(phase6OfferApp.includes("const [projectsData,setProjects]=useSharedAdm
 assert.ok(phase6OfferApp.includes('p.offerId===o.id')&&phase6OfferApp.includes('offerId:o.id,orderId,name:o.title'),'Project conversion must be idempotent per accepted offer')
 assert.ok(phase6OfferApp.includes("setToast('Teklif sipariş kaydına dönüştürüldü.')\n  setSelected(null)")&&phase6OfferApp.includes("setToast('Teklif, sipariş ve proje kayıtları birbirine bağlandı.')\n  setSelected(null)"),'Successful offer conversions must close the detail modal so the confirmation and created records are visible')
 assert.ok(phase6OfferApp.includes('Dönüştürme işlemlerini açmak için teklif durumunu önce')&&phase6OfferApp.includes('setSelected(null);return}'),'Offer conversion eligibility and completion feedback must be visible to users')
+const phase6AdminCss=readFileSync(new URL('../src/admin-operations.css',import.meta.url),'utf8')
+assert.ok(phase6OfferApp.includes('Rol ve yetki matrisi; yatay kaydırılabilir')&&phase6OfferApp.includes('admin-permission-scroll-hint')&&phase6AdminCss.includes('overscroll-behavior-x:contain')&&phase6AdminCss.includes('position:sticky'),'Mobile permission matrix must stay within its panel, expose horizontal scrolling, and keep role labels visible')
 assert.ok(phase6OfferApp.includes('projectsData.find(p=>p.offerId===o.id)')&&phase6OfferApp.includes('orderId:p.orderId||orderId'),'Project conversion must reuse only the project explicitly linked to the source offer')
 assert.ok(phase6OfferApp.includes('Teklif kalemleri')&&phase6OfferApp.includes('Birim fiyat'),'Offer editor must support line items and pricing')
 assert.ok(phase6OfferApp.includes('aria-label="Teklif ara"'),'Offer search must be accessible')
