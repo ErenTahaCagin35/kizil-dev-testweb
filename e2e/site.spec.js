@@ -126,3 +126,11 @@ test('service detail and private portals expose the correct page metadata', asyn
   await expect(page).toHaveURL(/\/admin$/)
   await expect(page).toHaveTitle('Yönetim merkezi — kızıl.dev')
 })
+
+
+test('unknown service slug renders a not-found state instead of another service', async ({page}) => {
+  await page.goto('/hizmetler/olmayan-hizmet')
+  await expect(page.getByRole('heading',{name:'Hizmet bulunamadı.'})).toBeVisible()
+  await expect(page.getByRole('link',{name:'Tüm hizmetleri görüntüle'})).toHaveAttribute('href','/hizmetler')
+  await expect(page).toHaveTitle('Sayfa bulunamadı — kızıl.dev')
+})
