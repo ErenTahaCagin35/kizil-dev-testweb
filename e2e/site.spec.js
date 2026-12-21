@@ -61,3 +61,27 @@ test('mobile navigation opens and navigates to a public route', async ({page}) =
   await expect(page).toHaveURL(/\/hizmetler$/)
   await expect(page.locator('#primary-navigation')).not.toHaveClass(/nav-open/)
 })
+
+test('customer demo cannot open administrator routes', async ({page}) => {
+  await page.goto('/giris')
+  await waitForLoader(page)
+  await page.locator('input[name="email"]').fill('customer@kizil.dev')
+  await page.locator('input[name="password"]').fill('demo-only')
+  await page.getByRole('button',{name:'Müşteri demosunu aç'}).click()
+  await expect(page).toHaveURL(/\\/panel$/)
+  await page.goto('/admin')
+  await expect(page).toHaveURL(/\\/admin-giris$/)
+  await expect(page.getByRole('heading',{name:'Yönetici önizlemesi'})).toBeVisible()
+})
+
+test('administrator demo cannot open customer routes', async ({page}) => {
+  await page.goto('/admin-giris')
+  await waitForLoader(page)
+  await page.locator('input[name="email"]').fill('admin@kizil.dev')
+  await page.locator('input[name="password"]').fill('demo-only')
+  await page.getByRole('button',{name:'Yönetici demosunu aç'}).click()
+  await expect(page).toHaveURL(/\\/admin$/)
+  await page.goto('/panel')
+  await expect(page).toHaveURL(/\\/giris$/)
+  await expect(page.getByRole('heading',{name:'Müşteri paneli önizlemesi'})).toBeVisible()
+})
