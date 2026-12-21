@@ -29,15 +29,15 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 
 ### Paket yönetimi ve CI
 - [x] CI Node.js 24'e taşındı; `actions/checkout@v5` ve `actions/setup-node@v6` kullanılıyor.
-- [x] `package-lock.json` lockfile v3 ile üretildi ve depoya eklendi; Playwright ve ESLint dahil 209 paket girdisi bulunuyor.
-- [x] CI kurulumu `npm ci` kullanıyor. Temiz kurulum son CI'da başarılı.
+- [x] `package-lock.json` lockfile v3 ile üretildi ve depoya eklendi; Playwright ve ESLint dahil 201 paket girdisi bulunuyor; ESLint 10.17.0 kullanılıyor.
+- [x] CI kurulumu `npm ci` kullanıyor. Temiz kurulum son CI'da başarılı. npm 11 `allowScripts` allowlist'inde yalnızca gerekli `esbuild` postinstall script'i onaylandı.
 - [x] Node.js 24'e geçişten sonra önceki Node 20 ve `punycode` deprecation uyarıları tekrarlanmadı.
 - [x] Dependency audit CI'da sıfır bulgu hedefiyle çalışıyor; herhangi bir önem derecesinde bulgu oluşursa job başarısız olacak.
 
 ### Test ve statik analiz
 - [x] Node.js yerleşik test koşucusu eklendi; güvenli tarayıcı depolama adaptörü için 4 birim testi.
 - [x] Playwright 1.66.1 + Chromium ile 5 tarayıcı smoke/E2E senaryosu: ana sayfa, 404, admin demo girişi, müşteri demo girişi/özel rota noindex ve mobil navigasyon.
-- [x] ESLint 9 flat config ve `npm run lint` eklendi. Undefined değişken ve erişilemeyen kod kontrolleri uygulanıyor; yeni yardımcı modüller, testler ve scriptlerde kullanılmayan değişken kontrolü de etkin.
+- [x] ESLint 10.17.0 10.17.0 flat config ve `npm run lint` eklendi. Undefined değişken ve erişilemeyen kod kontrolleri uygulanıyor; yeni yardımcı modüller, testler ve scriptlerde kullanılmayan değişken kontrolü de etkin.
 - [x] Mevcut `quality:check` regresyon betiği korundu ve güvenlik kontrolleriyle genişletildi.
 - [x] Kaynak kodda tehlikeli HTML/dinamik kod kalıpları, doğrudan browser storage erişimi ve statik hosting güvenlik başlıkları için otomatik guard eklendi.
 
@@ -50,27 +50,27 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 
 ### Performans ve bundle ölçümü
 - [x] Production bundle raporu ve gzip bütçeleri eklendi.
-- [x] Ölçülen başlangıç değerleri: toplam JavaScript 142.97 KB gzip, toplam CSS 54.76 KB gzip, ana JavaScript chunk 79.62 KB gzip.
+- [x] Ölçülen değerler: toplam JavaScript 142.96 KB gzip, toplam CSS 54.76 KB gzip, ana JavaScript chunk 79.61 KB gzip.
 - [x] CI bütçeleri: toplam JS 170 KB, toplam CSS 65 KB, ana JS chunk 95 KB gzip. Son doğrulamada tüm bütçeler geçti.
 
 ## Son CI doğrulaması
 
-Son tam doğrulanan CI: [run #50859415555](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50859415555)
+Son tam doğrulanan CI: [run #50860170054](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50860170054)
 
-- [x] `npm ci`
+- [x] `npm ci` (esbuild allowlist ile, uyarısız)
 - [x] Dependency audit: 0 açık
 - [x] ESLint
 - [x] 4 birim testi
 - [x] `quality:check`
-- [x] Production build
-- [x] Bundle gzip bütçeleri
+- [x] Production build (1.92 saniye)
+- [x] Bundle gzip bütçeleri (142.96 KB JS / 54.76 KB CSS / 79.61 KB ana JS)
 - [x] Chromium E2E: 5/5 başarılı
 
-Daha sonra ESLint'in yeni dosyalardaki kullanılmayan değişken kontrolü ve audit eşiği daha da sıkılaştırıldı. Bu son değişikliklerin CI doğrulaması bekleniyor.
+Son CI ayrıca ESLint'in yeni dosyalardaki kullanılmayan değişken kontrolünü, tüm önem seviyelerinde sıfır audit bulgusu politikasını ve Vite dev-server smoke testini doğruladı. npm uyarısı/deprecation uyarısı görülmedi.
 
 ## Devam eden işler
 
-- [ ] Son ESLint/audit sıkılaştırma commit'inin tam CI doğrulaması.
+- [x] Son ESLint/audit sıkılaştırma commit'inin tam CI doğrulaması.
 - [ ] Form girdileri, dış bağlantılar, demo rol sınırları ve istemci tarafı depolama için genişletilmiş güvenlik incelemesi.
 - [ ] CSS/JS tekrarlarını kontrollü refaktör etme; özellikle büyük `App.jsx` ve CSS dosyalarında görsel regresyon riskini gözetme.
 - [ ] Geniş/dar ekranlarda gerçek cihaz manuel kontrolü.
@@ -93,4 +93,4 @@ Daha sonra ESLint'in yeni dosyalardaki kullanılmayan değişken kontrolü ve au
 | 2026-12-21 | Statik hosting güvenlik başlıkları sertleştirildi. | Kaynak guard başarılı; production HTTP kontrolü bekliyor |
 | 2026-12-21 | Lockfile ve `npm ci` eklendi; güvenli storage adaptörü ve 4 birim testi yazıldı. | npm ci, birim testleri ve build başarılı |
 | 2026-12-21 | Playwright/Chromium ile 5 E2E senaryosu eklendi. | 5/5 başarılı |
-| 2026-12-21 | ESLint, kaynak güvenlik guard'ları ve gzip bundle bütçeleri eklendi. | Son tam CI #50859415555 başarılı; daha yeni lint/audit sıkılaştırma CI'ı bekleniyor |
+| 2026-12-21 | ESLint 10.17.0, Vite dev smoke, kaynak güvenlik guard'ları ve gzip bundle bütçeleri eklendi; esbuild script allowlist'i tanımlandı. | Son tam CI #50860170054 başarılı: npm ci, 0 audit bulgusu, lint, 4 birim, 5 E2E, build ve bundle bütçeleri geçti; npm uyarısı yok |
