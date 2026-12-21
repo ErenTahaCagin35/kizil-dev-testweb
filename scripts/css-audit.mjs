@@ -21,8 +21,8 @@ function contextOf(rule){
 let ruleCount=0
 let importantCount=0
 let duplicateGroups=0
-const sourceFiles=fs.readdirSync('src').filter(name=>/\\.(?:js|jsx|mjs)$/.test(name)).map(name=>fs.readFileSync(`src/${name}`,'utf8'))
-const sourceText=sourceFiles.join('\\n')
+const sourceFiles=fs.readdirSync('src').filter(name=>/\.(?:js|jsx|mjs)$/.test(name)).map(name=>fs.readFileSync(`src/${name}`,'utf8'))
+const sourceText=sourceFiles.join('\n')
 const unusedClassCandidates=new Set()
 let identicalGroups=0
 
@@ -34,7 +34,7 @@ for(const file of files){
   root.walkRules(rule=>{
     ruleCount++
     const key=`${contextOf(rule)} :: ${rule.selector}`
-    for(const match of rule.selector.matchAll(/\\.([A-Za-z_][\\w-]*)/g)){
+    for(const match of rule.selector.matchAll(/\.([A-Za-z_][\w-]*)/g)){
       const className=match[1]
       if(!sourceText.includes(className))unusedClassCandidates.add(`${file}: .${className}`)
     }
