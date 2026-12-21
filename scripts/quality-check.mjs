@@ -600,3 +600,14 @@ assert.ok(contactApp.includes('<Route path="/iletisim" element={<Contact/>}/>'),
 assert.ok(!contactApp.includes('function Contact('),'Contact must not remain inline in App.jsx')
 for(const token of ['reportValidity()','minLength="20"','maxLength="2000"','autoComplete="email"','Talebiniz hazır.','frontend prototipidir','KVKK aydınlatma metni'])assert.ok(contactModule.includes(token),'Contact page must preserve '+token)
 console.log('Contact page extraction and form safety guards passed.')
+
+ 
+// Auth demo page extraction and non-production access guards.
+const authApp=read('src/App.jsx')
+const authModule=read('src/pages/Auth.jsx')
+assert.ok(authApp.includes("import {Auth} from './pages/Auth.jsx'"),'App must import the extracted Auth page')
+assert.ok(!authApp.includes('function Auth('),'Auth must not remain inline in App.jsx')
+assert.ok(authApp.includes("path=\"/giris\" element={<Auth onAuthorized="),'Client demo route must retain its authorization callback')
+assert.ok(authApp.includes("path=\"/admin-giris\" element={<Auth admin onAuthorized="),'Admin demo route must retain its authorization callback')
+for(const token of ['sessionStore.setItem(roleKey,\'1\')','onAuthorized?.()','Sunucu doğrulaması yapılmaz','Girilen e-posta ve şifre doğrulanmaz','useNavigate'])assert.ok(authModule.includes(token),'Auth must preserve '+token)
+console.log('Auth demo page extraction and access boundary guards passed.')

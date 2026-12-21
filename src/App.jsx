@@ -17,41 +17,9 @@ import {WorkShowcase,InsightsPage,ProcessPage} from './Phase4.jsx'
 import {ServiceDetail,ServiceCompare,SolutionFinder,ProjectWizard,QuoteConfigurator,EfficiencyCalculator,CRMSimulator,WorkflowBuilder,ArchitectureMap,AIAssistant,ConversionHub} from './Phase3.jsx'
 import './admin-operations.css'
 
-import {Routes,Route,Link,NavLink,Navigate,useNavigate,useLocation} from 'react-router-dom'
+import {Routes,Route,Link,NavLink,Navigate,useLocation} from 'react-router-dom'
 import {ArrowUpRight,ArrowRight,X,ShieldCheck,Layers,Activity,ChevronDown,Check,Plus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Zap,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,EyeOff,Image as ImageIcon,CheckCircle2,AlertCircle,PanelLeftClose,FolderOpen} from 'lucide-react'
 
-function Auth({admin=false,onAuthorized}){
- const [show,setShow]=useState(false)
- const [err,setErr]=useState(false)
- const nav=useNavigate()
- const roleKey=admin?'kizil_demo_admin':'kizil_demo_client'
- const submitDemo=e=>{
-  e.preventDefault()
-  const form=e.currentTarget
-  if(!form.reportValidity())return
-  try{sessionStore.setItem(roleKey,'1')}catch{}
-  onAuthorized?.()
-  nav(admin?'/admin':'/panel',{replace:true})
- }
- return <div className="auth-page">
-  <div className="auth-art"><Brand/><div className="auth-art-inner"><div className="auth-cube"><div/><div/><div/></div><span className="eyebrow"><i/> KIZIL.DEV PORTAL</span><h2>{admin?'Sistemin kontrolü.':'Projeleriniz, tek merkezde.'}</h2><p>{admin?'Operasyonları, müşterileri ve ürün ekosistemini yönetin.':'Projelerinizi takip edin, ekibimizle iletişimde kalın ve tüm süreçleri yönetin.'}</p><div className="auth-art-foot">DEMO WORKSPACE <span>✳</span></div></div></div>
-  <div className="auth-form-wrap">
-   <Link to="/" className="back-link">← Ana sayfaya dön</Link>
-   <form className="auth-form" onSubmit={submitDemo}>
-    <span className="eyebrow"><i/> {admin?'ADMIN DEMO ACCESS':'CLIENT DEMO PORTAL'}</span>
-    <h1>{admin?'Yönetici önizlemesi':'Müşteri paneli önizlemesi'}</h1>
-    <p>{admin?'Yönetim arayüzünün örnek görünümünü açın.':'Müşteri çalışma alanının örnek görünümünü açın.'}</p>
-    <div className="demo-settings-note"><Info size={16}/> Bu ekran gerçek bir giriş sistemi değildir. Sunucu doğrulaması yapılmaz; yalnızca seçtiğiniz demo paneli açılır.</div>
-    <label>E-posta adresi<input required type="email" name="email" autoComplete="email" placeholder="ornek@kizil.dev"/></label>
-    <label>Şifre<div className="password-input"><input required minLength="1" name="password" autoComplete="current-password" type={show?'text':'password'} placeholder="Demo için herhangi bir şifre"/><button type="button" onClick={()=>setShow(!show)} aria-label={show?'Şifreyi gizle':'Şifreyi göster'}>{show?<EyeOff size={17}/>:<Eye size={17}/>}</button></div></label>
-    {err&&<div className="inline-alert"><AlertCircle size={15}/> Bu tarayıcı oturumunda demo erişimi başlatılamadı. Tarayıcı depolama izinlerini kontrol edin.</div>}
-    <button className="btn primary full" type="submit"> {admin?'Yönetici demosunu aç':'Müşteri demosunu aç'} <ArrowRight size={16}/></button>
-    <p className="auth-foot">{admin?'Müşteri görünümünü mü incelemek istiyorsunuz?':'Yönetim görünümünü mü incelemek istiyorsunuz?'} <Link to={admin?'/giris':'/admin-giris'}>{admin?'Müşteri demosuna geç':'Yönetici demosuna geç'}</Link></p>
-    <small className="demo-note">Girilen e-posta ve şifre doğrulanmaz, sunucuya gönderilmez ve saklanmaz. Demo erişimi yalnızca bu tarayıcı oturumu boyunca sürer.</small>
-   </form>
-  </div>
- </div>
-}
 function PortalLayout({admin=false,children}){const [collapsed,setCollapsed]=useState(false);const [profile,setProfile]=useState(false);const [notifications,setNotifications]=useState(false);const navigate=useNavigate();const logout=()=>{try{sessionStore.removeItem(admin?'kizil_demo_admin':'kizil_demo_client')}catch{}navigate(admin?'/admin-giris':'/giris',{replace:true})};const items=admin?[{t:"Genel bakış",to:"/admin",ic:LayoutDashboard},{t:"Müşteriler",to:"/admin/musteriler",ic:Users},{t:"Projeler",to:"/admin/projeler",ic:FolderKanban},{t:"Teklifler & siparişler",to:"/admin/teklifler",ic:Receipt},{t:"Hizmet & ürünler",to:"/admin/hizmetler",ic:Layers},{t:"Görevler",to:"/admin/gorevler",ic:CheckCircle2},{t:"Etkinlikler",to:"/admin/etkinlikler",ic:CalendarDays},{t:"Proje çizelgesi",to:"/admin/cizelge",ic:Activity},{t:"Talepler",to:"/admin/talepler",ic:Ticket},{t:"Potansiyel müşteriler",to:"/admin/leadler",ic:Activity},{t:"İçerik yönetimi",to:"/admin/icerik",ic:FileText},{t:"Medya kütüphanesi",to:"/admin/medya",ic:ImageIcon},{t:"Bildirim & aktiviteler",to:"/admin/aktivite-merkezi",ic:Bell},{t:"Ayarlar",to:"/admin/ayarlar",ic:Settings}]:sideItems;return <div className="portal-shell"><aside className={`sidebar ${collapsed?'sidebar-small':''}`}><div className="sidebar-brand"><Brand/><button onClick={()=>setCollapsed(!collapsed)} aria-label={collapsed?"Tam menüyü göster":"Menüyü daralt"} aria-expanded={!collapsed}><PanelLeftClose size={17}/></button></div><div className="workspace-label">{admin?'WORKSPACE / ADMIN':'WORKSPACE / CLIENT'}</div><nav className="side-nav" aria-label={admin?"Yönetim menüsü":"Müşteri paneli menüsü"}>{items.map(x=><NavLink end={x.to==='/panel'||x.to==='/admin'} to={x.to} key={x.to} className={({isActive})=>'side-link '+(isActive?'active':'')}><x.ic size={18}/><span>{x.t}</span></NavLink>)}</nav><div className="sidebar-bottom"><div className="help-box"><LifeBuoy size={18}/><b>Yardıma mı ihtiyacınız var?</b><small>Ekibimiz size yardımcı olmaya hazır.</small><Link to={admin?"/admin/talepler":"/panel/destek"}>Destek merkezine git <ArrowUpRight size={13}/></Link></div><button className="side-link logout" onClick={logout}><LogOut size={17}/><span>Oturumu kapat</span></button></div></aside><main className="portal-main"><header className="portal-top"><div><span className="portal-crumb">KIZIL.DEV <span>/</span> {admin?'ADMIN':'CLIENT PORTAL'}</span><h2>{admin?'Yönetim merkezi':'Müşteri Portalı'}</h2></div><div className="portal-top-actions"><button className="icon-btn" title="Bildirimler" aria-label="Bildirimleri aç" aria-expanded={notifications} onClick={()=>{setNotifications(!notifications);setProfile(false)}}><Bell size={18}/><i/></button>{notifications&&<div className="notification-menu" role="region" aria-label="Demo bildirimleri"><div className="notification-menu-head"><b>Bildirimler</b><span>DEMO</span></div><Link to={admin?"/admin/talepler":"/panel/destek"} onClick={()=>setNotifications(false)}><span className="notification-dot"/><span><b>Yeni destek güncellemesi</b><small>Destek taleplerinizi kontrol edin.</small></span></Link><Link to={admin?"/admin/projeler":"/panel/projeler"} onClick={()=>setNotifications(false)}><span className="notification-dot"/><span><b>Proje durumu güncellendi</b><small>Proje ilerlemesini görüntüleyin.</small></span></Link><p>Bu bildirimler önizleme amaçlı örnek içeriktir.</p></div>}<button className="profile-btn" type="button" aria-expanded={profile} aria-haspopup="true" aria-label="Hesap menüsünü aç" onClick={()=>{setProfile(!profile);setNotifications(false)}}><span className="avatar">{admin?'K':'E'}</span><span><b>{admin?'Kızıl Admin':'Demo Müşteri'}</b><small>{admin?'Administrator':'Müşteri hesabı'}</small></span><ChevronDown size={15}/></button>{profile&&<div className="profile-menu" role="group" aria-label="Hesap işlemleri"><Link to={admin?'/admin/ayarlar':'/panel/ayarlar'}>Hesap ayarları</Link><button type="button" onClick={logout}>Oturumu kapat</button></div>}</div></header><div className="portal-content"><div className="demo-workspace-notice"><Info size={15}/><span>Önizleme modu · Paneldeki kayıtlar, kullanıcılar ve istatistikler örnek veridir; gerçek sisteme bağlı değildir.</span></div>{children}</div><footer className="portal-footer">© 2026 kızıl.dev <span>Secure workspace · v1.0.0</span></footer></main></div>}
 
 function addAdminNotification(ruleKey,category,title,detail,link,eventId){
@@ -767,6 +735,7 @@ import {Solutions} from './pages/Solutions.jsx'
 import {Products} from './pages/Products.jsx'
 import {About} from './pages/About.jsx'
 import {Contact} from './pages/Contact.jsx'
+import {Auth} from './pages/Auth.jsx'
 
 export default function App(){
  const loc=useLocation()
