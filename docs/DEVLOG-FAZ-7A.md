@@ -223,3 +223,13 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Push CI [run #50893517755](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50893517755) ve PR CI [run #50893527980](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50893527980) başarılı tamamlandı; her ikisinde 22/22 adım geçti.
 - Birim testleri 25/25; lint, kalite kontrolü, production build, güvenlik/bağımlılık denetimleri ve Playwright E2E başarılı.
 - PR #26 taslak ve açık; `main` değişmedi. Faz 7B başlatılmadı.
+
+
+## 2026-12-21 — NotFound bileşeninin ayrıştırılması
+
+- 404 sayfası `src/App.jsx` içinden `src/components/NotFound.jsx` modülüne taşındı.
+- Mevcut 404 metni, semantik bölüm yapısı, dekoratif 404 işaretlemesi, ana sayfa bağlantısı ve ok ikonu korundu.
+- `tests/notFound.test.js` ile bileşenin metinsel/semantik kaynak sözleşmesi doğrulanıyor; `scripts/quality-check.mjs` App importunu ve bileşenin temel işaretlemesini denetliyor.
+- İlk test taslağı JSX'i Node test ortamında doğrudan render etmeye çalışıyordu; JSX'i derlemeden kullanan bu yaklaşım kaldırıldı ve test kaynak sözleşmesi üzerinden yeniden düzenlendi. Bu ara deneme CI geçmişinde korunuyor.
+- Push CI [run #50894040536](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50894040536) ve PR CI [run #50894045916](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50894045916) başarılı tamamlandı; her ikisinde 22/22 adım geçti.
+- PR #26 taslak ve açık; `main` değişmedi. Faz 7B başlatılmadı.
