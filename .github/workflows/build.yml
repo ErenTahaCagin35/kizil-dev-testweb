@@ -15,6 +15,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - run: npm run smoke:dev
+      - run: npm run security:scan
       - name: Dependency audit
         run: |
           npm audit --json > npm-audit.json || true
