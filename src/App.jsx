@@ -834,57 +834,6 @@ function SettingsPage(){
  const save=()=>setSaved(sessionStore.setJSON('kizil_demo_profile',profile))
  return <><div className="demo-settings-note"><Info size={15}/> Profil değişiklikleri yalnızca bu tarayıcı oturumundaki demo verisine kaydedilir. Gerçek hesap ve şifre yönetimi backend gerektirir.</div><div className="settings-grid"><section className="panel-card"><h3>Profil bilgileri</h3><p className="muted">Demo profil bilgilerinizi düzenleyin.</p><label>Ad soyad<input value={profile.name||''} onChange={e=>update('name',e.target.value)} placeholder="Adınız Soyadınız"/></label><label>E-posta<input type="email" value={profile.email||''} onChange={e=>update('email',e.target.value)} placeholder="ornek@firma.com"/></label><label>Telefon<input value={profile.phone||''} onChange={e=>update('phone',e.target.value)} placeholder="+90 5XX XXX XX XX"/></label><button className="btn primary" onClick={save}>Değişiklikleri kaydet</button>{saved&&<div className="inline-alert"><CheckCircle2 size={15}/> Demo profiliniz bu oturum için kaydedildi.</div>}</section><section className="panel-card"><h3>Güvenlik</h3><p className="muted">Güvenlik işlemleri canlı sistem bağlantısı gerektirir.</p><label>Mevcut şifre<input type="password" placeholder="Backend entegrasyonu gerekli" disabled/></label><label>Yeni şifre<input type="password" placeholder="Backend entegrasyonu gerekli" disabled/></label><button className="btn outline" disabled>Şifre güncelleme kullanılamıyor</button><div className="security-note"><Lock size={17}/> İki faktörlü doğrulama canlı sistemde etkinleştirilebilir.</div></section></div></>
 }
-function Support(){
- const faqs=[
-  {q:"Proje sürecimi nereden takip edebilirim?",a:"Müşteri panelinizde Projelerim alanından aşamaları, paylaşılan güncellemeleri ve planlanan teslimatları takip edebilirsiniz."},
-  {q:"Yeni bir destek talebi nasıl oluşturabilirim?",a:"Müşteri çalışma alanınızdaki Destek bölümünden konu ve açıklama ekleyerek talep oluşturabilirsiniz. Bu prototipte kayıt işlemi örnek olarak simüle edilir."},
-  {q:"Teslimat sonrasında destek veriyor musunuz?",a:"Evet. Projenin kapsamına göre bakım, güncelleme, izleme ve teknik destek modeli ayrıca planlanabilir."},
-  {q:"Proje kapsamını geliştirme sırasında değiştirebilir miyim?",a:"Yeni ihtiyaçları birlikte değerlendiririz. Etkisini, önceliğini ve takvime yansımasını netleştirerek kapsamı güncelleriz."},
-  {q:"Bir projeye başlamak için neler gerekli?",a:"İlk görüşme için fikrinizi, çözmek istediğiniz problemi ve varsa mevcut sürecinizi paylaşmanız yeterli. Teknik ayrıntıları birlikte netleştiririz."},
-  {q:"Hangi teknolojileri kullanıyorsunuz?",a:"Teknoloji seçimini ihtiyaca göre yaparız. Web uygulamaları, özel yazılım, API entegrasyonları, veri altyapıları ve yapay zekâ çözümleri geliştiririz."}
- ]
- const [open,setOpen]=useState(0)
- return <PageShell eyebrow="SUPPORT / KNOWLEDGE BASE" title={<>İhtiyacınız olduğunda<br/><span className="gradient-text">yanınızdayız.</span></>} intro="Proje süreci, destek modeli ve çalışma yaklaşımımızla ilgili yanıtları burada bulabilirsiniz. Aradığınız yanıt yoksa doğrudan bize ulaşın.">
-  <section className="phase2-support-layout"><div className="phase2-support-aside"><span className="eyebrow"><i/> SUPPORT DESK</span><div className="phase2-support-orb"><LifeBuoy size={38}/><i/><i/></div><h2>Doğru bilgi,<br/><span className="gradient-text">doğru zamanda.</span></h2><p>Projenizin her aşamasında açık iletişim ve anlaşılır ilerleme sunmayı hedefliyoruz.</p><div className="phase2-support-links"><Link to="/iletisim"><Mail size={17}/> İletişime geçin <ArrowUpRight size={15}/></Link><Link to="/giris"><LayoutDashboard size={17}/> Müşteri paneli <ArrowUpRight size={15}/></Link></div></div><div className="phase2-faq"><div className="phase2-faq-head"><span className="eyebrow"><i/> FREQUENTLY ASKED QUESTIONS</span><span>0{faqs.length} ANSWERS</span></div>{faqs.map((f,i)=><article className={'phase2-faq-item '+(open===i?'is-open':'')} key={f.q}><button aria-expanded={open===i} onClick={()=>setOpen(open===i?-1:i)}><span><small>0{i+1}</small>{f.q}</span>{open===i?<Minus size={18}/>:<Plus size={18}/>}</button>{open===i&&<p>{f.a}</p>}</article>)}</div></section>
-  <div className="phase2-bottom-cta"><div><span className="eyebrow"><i/> STILL HAVE A QUESTION?</span><h2>Projenize özel bir yanıt için bizimle konuşun.</h2></div><Button to="/iletisim">Bize ulaşın <ArrowUpRight/></Button></div>
- </PageShell>
-}
-function Legal({type="privacy"}){
- const docs={
- privacy:{name:"Gizlilik politikası",intro:"kızıl.dev web sitesi ve iletişim kanalları kapsamında kişisel verilerin işlenmesine ilişkin bilgilendirme.",title:<>Gizliliğe önem<br/><span className="gradient-text">veren bir yaklaşım.</span></>,sections:[
- ["1. Veri sorumlusu","Planlanan işletme modeli Eren Taha Çağın adına şahıs işletmesidir. İşletme henüz kurulmadığından kesin ticari unvan, tebligat adresi ve resmî iletişim bilgileri doğrulanmış değildir. Kuruluş tamamlandığında veri sorumlusunun kimliği ve iletişim bilgileri eklenecektir."],
- ["2. Mevcut prototip","Mevcut iletişim formu yalnızca tarayıcıda doğrulama ve gönderim simülasyonu yapar; form verilerini sunucuya veya e-postaya iletmez. Yönetici ve müşteri panelleri demo amaçlıdır. Demo profil bilgileri tarayıcının oturum depolamasında tutulabilir."],
- ["3. Gerçek hizmette işlenebilecek veriler","İletişim kanalı etkinleştirilirse ad-soyad, e-posta, isteğe bağlı telefon/şirket bilgisi ve mesaj içeriği; talebi yanıtlamak, ön görüşme yapmak ve teklif sürecini yürütmek için işlenebilir. Yalnızca gerekli veriler toplanmalı, özel nitelikli kişisel veriler talep edilmemelidir."],
- ["4. Amaç ve hukuki sebepler","Gerçek veri işleme başladığında her veri kategorisi ve amaç için 6698 sayılı Kanun'un 5. maddesindeki uygun işleme şartı somut olarak belirlenmelidir. Sözleşme öncesi talebin değerlendirilmesi veya hukuki yükümlülük gibi şartlar ancak gerçekten mevcutsa kullanılmalıdır."],
- ["5. Aktarım, saklama ve güvenlik","Barındırma, e-posta, analiz veya müşteri yönetimi sağlayıcıları kullanılmaya başlanırsa sağlayıcılar, veri işleme rolleri, aktarım ülkeleri ve hukuki güvenceler belirlenerek açıklanmalıdır. Saklama süreleri amaçla sınırlı belirlenmeli; güvenlik tedbirleri fiilen uygulanmalıdır."],
- ["6. Haklar ve başvuru","İlgili kişiler Kanun'un 11. maddesindeki hakları kapsamında veri sorumlusuna başvurabilir. Başvuru adresi, e-posta kanalı ve yöntem, işletme kuruluşu ve iletişim bilgileri doğrulandıktan sonra yayımlanacaktır."],
- ["7. Taslak niteliği","Bu metin hazırlık taslağıdır. Gerçek veri akışları, kullanılan hizmetler ve işletme bilgileri doğrulanmadan nihai gizlilik politikası veya aydınlatma metni olarak kullanılmamalıdır."]]},
- kvkk:{name:"KVKK aydınlatma metni",intro:"6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında işlem bazlı aydınlatma metni taslağı.",title:<>Kişisel verileriniz<br/><span className="gradient-text">hakkında bilgilendirme.</span></>,sections:[
- ["1. Veri sorumlusunun kimliği","Planlanan işletme modeli Eren Taha Çağın adına şahıs işletmesidir. İşletme henüz kurulmadığından kesin ticari unvan, adres ve başvuru kanalı doğrulanmış değildir. Kuruluş tamamlandığında gerçek kişi veri sorumlusunun kimliği ve iletişim bilgileri açıkça yazılacaktır."],
- ["2. Mevcut prototip","Şu anki iletişim formu gönderim yapmaz; girilen bilgiler sunucuya aktarılmaz veya e-posta ile iletilmez. Panel girişleri demo simülasyonudur. Gerçek müşteri hesabı veya canlı hizmet başvurusu oluşturulmaz."],
- ["3. Gerçek hizmette işlenebilecek veriler","İletişim talebi alınırsa ad-soyad, iletişim bilgileri, işletme bilgisi ve mesaj içeriği; talebin değerlendirilmesi ve sözleşme öncesi iletişim amaçlarıyla işlenebilir. Her amaç için veri kategorileri, hukuki sebep, saklama süresi ve alıcı grupları belirlenmelidir."],
- ["4. Aktarım ve toplama yöntemi","Veriler gerçek sistem devreye alındığında web formu, e-posta veya doğrudan iletişim yoluyla elde edilebilir. Hizmet sağlayıcılarına veya yetkili kurumlara aktarım ancak Kanun'daki şartlar sağlandığında yapılabilir. Yurt dışına aktarım ayrıca değerlendirilmelidir."],
- ["5. İlgili kişi hakları","İlgili kişiler Kanun'un 11. maddesindeki haklarını kullanabilir. Başvuru adresi ve e-posta bilgisi işletme kuruluşundan sonra eklenecektir."],
- ["6. Önemli not","Aydınlatma metni işleme faaliyeti, amaç, veri kategorisi, hukuki sebep ve alıcı grubu bazında somutlaştırılmalıdır. Genel gizlilik politikası, işlem bazlı aydınlatmanın yerine geçmez."]]},
- cookies:{name:"Çerez politikası",intro:"Web sitesi çerezleri ve tarayıcı depolama teknolojileri hakkında bilgilendirme.",title:<>Tercihler ve<br/><span className="gradient-text">çerez kullanımı.</span></>,sections:[
- ["1. Çerezler","Çerezler, internet sitelerinin tarayıcıda saklayabildiği küçük metin dosyalarıdır. Yerel depolama ve oturum depolama gibi tarayıcı teknolojileri de benzer amaçlarla kullanılabilir."],
- ["2. Mevcut prototip","Mevcut arayüzde analitik, reklam veya pazarlama çerezi kurulduğu varsayılmamaktadır. Demo panel oturumu ve demo profil tercihleri için sessionStorage kullanılabilir; bu çerez değildir ve tarayıcı oturumu sona erdiğinde temizlenir. Canlı ortam ayrıca teknik olarak kontrol edilmelidir."],
- ["3. Zorunlu ve isteğe bağlı teknolojiler","Gelecekte temel site işlevleri için zorunlu teknolojiler kullanılırsa amaçları açıklanacaktır. Analitik, kişiselleştirme veya reklam gibi zorunlu olmayan teknolojiler eklenirse amaçları tanımlanmalı ve gerekli olduğu durumlarda önceden tercih/izin mekanizması sunulmalıdır."],
- ["4. Üçüncü taraflar","Harici analiz, video, harita veya reklam servisleri eklenirse sağlayıcı, amaç, saklama süresi ve olası yurt dışı aktarım etkileri incelenerek politika güncellenecektir."],
- ["5. Tercihleri yönetme","Tarayıcı ayarlarından çerezler ve site verileri görüntülenebilir veya silinebilir. Üretim sürümünde isteğe bağlı çerezler kullanılırsa tercihleri değiştirmek için erişilebilir bir kontrol sunulmalıdır."],
- ["6. Taslak notu","Bu metin bilinen prototip davranışını açıklar; canlı ortamın teknik taraması yapılmadan kesin çerez envanteri sayılmaz."]]},
- terms:{name:"Kullanım koşulları",intro:"kızıl.dev web sitesinin ve önizleme alanlarının kullanımına ilişkin genel koşullar.",title:<>Açık ve anlaşılır<br/><span className="gradient-text">kullanım koşulları.</span></>,sections:[
- ["1. Taraf ve kapsam","Bu web sitesi, Eren Taha Çağın tarafından kurulması planlanan şahıs işletmesinin kızıl.dev markası altında sunacağı hizmetleri tanıtmak amacıyla hazırlanmaktadır. İşletme kuruluşu tamamlanıp resmî bilgiler doğrulandığında sözleşme tarafı ve iletişim bilgileri eklenecektir. Bu koşullar müşteri sözleşmelerinin yerine geçmez."],
- ["2. Demo alanları","Yönetici ve müşteri panelleri, kayıtlar, bildirimler ve istatistikler prototip amaçlıdır. Gerçek müşteri verisi, canlı işlem veya çalışan SaaS hizmeti olarak değerlendirilmemelidir. Demo alanlarına gerçek, gizli veya hassas bilgi girmeyin."],
- ["3. Hizmet ve tekliflerin niteliği","Hizmet açıklamaları genel bilgilendirme niteliğindedir. Proje kapsamı, ücret, ödeme, teslimat, bakım, destek ve fikrî haklar ayrıca yazılı teklif veya sözleşmeyle belirlenir."],
- ["4. Fikrî mülkiyet","Sitedeki marka unsurları, tasarımlar, metinler, görseller ve yazılım bileşenleri ilgili hak sahiplerine aittir veya izinli kullanılır. Yazılı izin olmadan çoğaltılamaz veya ticari amaçla kullanılamaz."],
- ["5. Kullanıcı yükümlülükleri","Kullanıcılar siteyi hukuka uygun kullanmalı; güvenliği veya işleyişi bozacak girişimlerde bulunmamalı ve üçüncü kişilerin haklarını ihlal etmemelidir."],
- ["6. Güncellemeler","Bu metin yayına hazırlık taslağıdır. İşletme bilgileri, hizmet modeli ve müşteri sözleşmeleri kesinleştiğinde gözden geçirilmelidir. Kullanıcıların emredici yasal hakları saklıdır."]]}
- };
- const doc=docs[type]||docs.privacy;
- return <PageShell eyebrow={type==="privacy"?"PRIVACY / DATA INFORMATION":type==="kvkk"?"KVKK / DATA SUBJECT NOTICE":type==="cookies"?"COOKIE / STORAGE NOTICE":"TERMS / SITE USAGE"} title={doc.title} intro={doc.intro}><div className="phase2-legal-layout"><aside><span className="eyebrow"><i/> DOCUMENT / {type==="privacy"?"01":type==="kvkk"?"02":type==="cookies"?"03":"04"}</span><div className="phase2-legal-aside-icon">{type==="privacy"?<Lock size={25}/>:<FileText size={25}/>}</div><b>{doc.name}</b><small>Son düzenleme: 20 Aralık 2026</small><span className="phase2-legal-note">Yayına hazırlık taslağı · İşletme kuruluşu, gerçek veri akışları ve iletişim bilgileri doğrulanmadan nihai hukuki belge olarak kullanılmamalıdır.</span></aside><div className="phase2-legal-content">{doc.sections.map(([h,p])=><section key={h}><h2>{h}</h2><p>{p}</p></section>)}</div></div></PageShell>
-}
-
 import {SiteLoader} from './components/SiteLoader.jsx'
 
 import {GlobalCommandMenu} from './components/GlobalCommandMenu.jsx'
@@ -894,6 +843,8 @@ import {MediaLightbox} from './components/MediaLightbox.jsx'
 import {ScrollProgress} from './components/ScrollProgress.jsx'
 import {AppErrorBoundary} from './components/AppErrorBoundary.jsx'
 import {Modal} from './components/Modal.jsx'
+import {Support} from './components/Support.jsx'
+import {Legal} from './components/Legal.jsx'
 
 export default function App(){
  const loc=useLocation()

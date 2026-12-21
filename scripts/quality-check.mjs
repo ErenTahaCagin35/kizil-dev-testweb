@@ -490,3 +490,18 @@ assert.ok(errorBoundaryApp.includes('<AppErrorBoundary>'),'App must wrap route c
 assert.ok(!errorBoundaryApp.includes('class AppErrorBoundary extends React.Component'),'AppErrorBoundary must not remain inline')
 for(const token of ['static getDerivedStateFromError()','componentDidCatch(error)','role="alert"','window.location.reload()'])assert.ok(errorBoundaryModule.includes(token),'AppErrorBoundary must preserve '+token)
 console.log('AppErrorBoundary extraction and recovery guards passed.')
+
+ 
+// Public Support and Legal page extraction guards.
+const supportApp=read('src/App.jsx')
+const supportModule=read('src/components/Support.jsx')
+assert.ok(supportApp.includes("import {Support} from './components/Support.jsx'"),'App must import the extracted Support page')
+assert.ok(supportApp.includes('<Route path="/destek" element={<Support/>}/>'),'Support route must render the extracted page')
+assert.ok(!supportApp.includes('function Support('),'Support page must not remain inline in App.jsx')
+for(const token of ['SUPPORT / KNOWLEDGE BASE','FREQUENTLY ASKED QUESTIONS','aria-expanded={open===i}','/iletisim','/giris'])assert.ok(supportModule.includes(token),'Support page must preserve '+token)
+const legalApp=read('src/App.jsx')
+const legalModule=read('src/components/Legal.jsx')
+assert.ok(legalApp.includes("import {Legal} from './components/Legal.jsx'"),'App must import the extracted Legal page')
+assert.ok(!legalApp.includes('function Legal('),'Legal page must not remain inline in App.jsx')
+for(const token of ['privacy:','kvkk:','cookies:','terms:','phase2-legal-content','Yayına hazırlık taslağı'])assert.ok(legalModule.includes(token),'Legal page must preserve '+token)
+console.log('Public Support and Legal page extraction guards passed.')
