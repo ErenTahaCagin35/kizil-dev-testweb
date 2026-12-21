@@ -23,6 +23,7 @@ npm run smoke:dev
 npm run security:scan
 npm run lint
 npm run css:audit
+npm run dup:audit
 npm test
 npm run quality:check
 npm run build
