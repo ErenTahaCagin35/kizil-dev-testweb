@@ -32,7 +32,7 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 ### Modülerleştirme
 - [x] Ortak ana sayfa içerikleri, hizmet tanımları, ürünler ve başlangıç proje verileri `src/lib/siteContent.js` modülüne çıkarıldı.
 - [x] React `useTypewriter` hook'u React uygulama modülünde bırakıldı; veri modülüne hook taşınmasından kaynaklanan lint hatası tespit edilip düzeltildi.
-- [x] Route bazlı SEO başlık/açıklama haritası `src/lib/routeMetadata.js` modülüne çıkarıldı; bilinmeyen sayfa fallback'i `getRouteMetadata()` içinde merkezileştirildi. Son doğrulama run'ı devam ediyor.
+- [x] Route bazlı SEO başlık/açıklama haritası `src/lib/routeMetadata.js` modülüne çıkarıldı; bilinmeyen sayfa fallback'i `getRouteMetadata()` içinde merkezileştirildi. CI lint, build ve 8/8 E2E doğrulamasından geçti.
 - [ ] `App.jsx` içindeki portal, yönetim ve sayfa bileşenlerinin daha geniş ayrıştırılması.
 
 ### Paket yönetimi ve CI
@@ -75,7 +75,7 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 
 ## Son tam CI doğrulaması
 
-Son tam temiz CI (modüler site content refaktörü dahil): [run #50868334313](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50868334313)
+Son tam temiz CI (site content ve route metadata modülleri dahil): [run #50868655572](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50868655572)
 
 - [x] `npm ci` (esbuild allowlist ile)
 - [x] Vite dev-server smoke
@@ -87,7 +87,7 @@ Son tam temiz CI (modüler site content refaktörü dahil): [run #50868334313](h
 - [x] jscpd: 0 clone
 - [x] 4 birim testi
 - [x] `quality:check`
-- [x] Production build (1.76 saniye)
+- [x] Production build (1.94 saniye)
 - [x] Bundle gzip bütçeleri (142.99 KB JS / 54.75 KB CSS / 79.64 KB ana JS)
 - [x] Chromium E2E: 8/8 başarılı
 - [x] Cloudflare Pages preview HTTP başlıkları ve immutable asset cache
@@ -121,4 +121,4 @@ Son tam temiz CI (modüler site content refaktörü dahil): [run #50868334313](h
 | 2026-12-21 | Güvenli storage adaptörü ve birim testleri eklendi. | 4/4 birim testi |
 | 2026-12-21 | Playwright, ESLint, Knip, jscpd, CSS audit ve secret scan eklendi. | 8/8 E2E; 0 audit; 0 jscpd clone; kullanılmayan bağımlılık yok |
 | 2026-12-21 | CSP ve Cloudflare Pages header/cache davranışı düzeltildi. | Branch preview HTTP: security headers ve asset cache başarılı |
-| 2026-12-21 | Bundle gzip bütçeleri ve dev-server smoke eklendi. | Son CI #50868334313: tüm adımlar başarılı |
+| 2026-12-21 | Bundle gzip bütçeleri ve dev-server smoke eklendi. | Son CI #50868655572: tüm adımlar başarılı |
