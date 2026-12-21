@@ -27,6 +27,11 @@ for(const path of securitySources){
  const source=read(path)
  assert.ok(!/\b(?:dangerouslySetInnerHTML|innerHTML)\b/.test(source),'Unsafe HTML injection API found in '+path)
  assert.ok(!/\beval\s*\(|new\s+Function\b|document\.write\s*\(/.test(source),'Dynamic code execution or document.write found in '+path)
+ assert.ok(!/\bwindow\.open\s*\(|document\.cookie|\.postMessage\s*\(/.test(source),'Unreviewed popup, cookie or cross-window messaging API found in '+path)
+ assert.ok(!/href\s*=\s*["']javascript:/i.test(source),'javascript: URL found in '+path)
+ assert.ok(!/\b(?:localStorage|sessionStorage)\.(?:getItem|setItem|removeItem)\s*\(/.test(source),'Direct browser storage access found in '+path)
+ const blankLinks=source.match(/<a\b[^>]*target\s*=\s*["']_blank["'][^>]*>/g)||[]
+ for(const link of blankLinks)assert.ok(/rel\s*=\s*["'][^"']*(?:noopener|noreferrer)/i.test(link),'External blank link must include noopener/noreferrer in '+path)
 }
 const hostingHeaders=read('public/_headers')
 for(const header of ['X-Content-Type-Options: nosniff','Referrer-Policy: strict-origin-when-cross-origin','Permissions-Policy: camera=(), microphone=(), geolocation=()','X-Frame-Options: DENY',"Content-Security-Policy: frame-ancestors 'none'"])
