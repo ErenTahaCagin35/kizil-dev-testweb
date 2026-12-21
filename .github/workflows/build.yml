@@ -14,6 +14,9 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: NODE_OPTIONS=--trace-deprecation npm install
+      - name: Export generated lockfile for bootstrap
+        run: |
+          node -e "process.stdout.write('LOCKFILE_BEGIN\\n'+require('fs').readFileSync('package-lock.json','utf8')+'\\nLOCKFILE_END\\n')"
       - name: Dependency audit
         run: |
           npm audit --json > npm-audit.json || true
