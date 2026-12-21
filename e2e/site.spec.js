@@ -4,13 +4,18 @@ async function waitForLoader(page) {
   await expect(page.locator('.site-loader')).toHaveCount(0,{timeout:10000})
 }
 
-test('homepage renders without uncaught browser errors', async ({page}) => {
+test('homepage renders without uncaught errors or CSP violations', async ({page}) => {
   const errors=[]
+  const cspViolations=[]
   page.on('pageerror',error=>errors.push(error.message))
+  page.on('console',message=>{
+    if(message.type()==='error'&&/content security policy|refused to/i.test(message.text()))cspViolations.push(message.text())
+  })
   await page.goto('/')
   await expect(page.locator('h1').first()).toContainText('İşinizi geleceğe')
   await expect(page.locator('#main-content')).toBeVisible()
   expect(errors).toEqual([])
+  expect(cspViolations).toEqual([])
 })
 
 test('public route and not-found page render', async ({page}) => {
