@@ -79,7 +79,7 @@ const updatedApp=read('src/App.jsx');
 assert.ok(updatedApp.includes("import {WorkShowcase,InsightsPage,ProcessPage} from './Phase4.jsx'"),'Phase 4 routes must be statically imported to prevent missing lazy-chunk MIME responses');
 assert.ok(updatedApp.includes('/admin/gorevler')&&updatedApp.includes('/admin/etkinlikler')&&updatedApp.includes('/admin/cizelge'),'Admin task, event and timeline routes must exist');
 assert.ok(updatedApp.includes('function AdminOperations'),'Admin operations UI must be available');
-assert.ok(read('src/CustomerWorkspace.jsx').includes("localStore.getJSON('cw_'+key,initial)")&&read('src/App.jsx').includes("localStore.getItem('cw_'+key)"),'Customer workspace records must share guarded demo storage with admin');
+assert.ok(read('src/CustomerWorkspace.jsx').includes("localStore.getJSON('cw_'+key,initial)")&&read('src/hooks/useSharedAdminData.js').includes("localStore.getItem('cw_'+key)"),'Customer workspace records must share guarded demo storage with admin');
 assert.ok(read('src/CustomerWorkspace.jsx').includes("store('timeline',defaults)"),'Customer timeline must read shared admin timeline data');
 assert.ok(updatedApp.includes("useSharedAdminData('tasks'")&&updatedApp.includes("useSharedAdminData('calendar'"),'Admin must update the same task and calendar records as the client portal');
 console.log('Phase 5 admin/client synchronization and Phase 4 route loading guards passed.');
