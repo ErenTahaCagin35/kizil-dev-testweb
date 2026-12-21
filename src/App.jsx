@@ -1,6 +1,7 @@
 import {projectCustomer,sideItems,customerSeed,projectSeed,adminSettingsSeed,notificationSeed,activitySeed,mediaSeed,postSeed,catalogSeed,offerSeed} from './lib/adminSeeds.js'
 import {tasksSeed,eventsSeed,planSeed} from './lib/adminOperationSeeds.js'
 import {useSharedAdminData} from './hooks/useSharedAdminData.js'
+import {createAdminActivity,createAdminNotification,createAdminRecordId,prependUniqueRecord} from './lib/adminNotifications.js'
 import React, {Suspense, useEffect, useState} from 'react'
 import {Header} from './components/SiteHeader.jsx'
 import {Footer} from './components/SiteFooter.jsx'
@@ -139,14 +140,14 @@ function addAdminNotification(ruleKey,category,title,detail,link,eventId){
   if(rules[ruleKey]!==false){
    const stored=localStore.getJSON('cw_notifications',null)
    const notifications=Array.isArray(stored)?stored:notificationSeed
-   const record={id:eventId?'ntf-'+eventId:'ntf-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,detail,category,createdAt:'Şimdi',read:false,link}
-   if(!notifications.some(item=>item.id===record.id))localStore.setJSON('cw_notifications',[record,...notifications].slice(0,100))
+   const record=createAdminNotification({eventId,id:createAdminRecordId('ntf'),title,detail,category,link})
+   localStore.setJSON('cw_notifications',prependUniqueRecord(notifications,record))
   }
   if(ruleKey!=='projectUpdates'){
    const storedActivity=localStore.getJSON('cw_activity',null)
    const activities=Array.isArray(storedActivity)?storedActivity:activitySeed
-   const event={id:eventId?'act-ntf-'+eventId:'act-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,detail,actor:'Yönetim',createdAt:'Şimdi',category}
-   if(!activities.some(item=>item.id===event.id))localStore.setJSON('cw_activity',[event,...activities].slice(0,100))
+   const event=createAdminActivity({eventId,id:createAdminRecordId('act-ntf'),title,detail,category})
+   localStore.setJSON('cw_activity',prependUniqueRecord(activities,event))
   }
  }catch{}
 }
