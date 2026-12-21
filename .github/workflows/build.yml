@@ -28,3 +28,19 @@ jobs:
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Probe Cloudflare Pages preview security headers
+        continue-on-error: true
+        run: |
+          url="https://phase-7a-hardening.kizil-dev-testweb.pages.dev/"
+          if curl -fsSI --max-time 20 "$url" -o /tmp/pages-headers; then
+            cat /tmp/pages-headers
+            for header in "Referrer-Policy" "Permissions-Policy" "X-Frame-Options" "Content-Security-Policy" "X-Content-Type-Options"; do
+              if grep -qi "^$header:" /tmp/pages-headers; then
+                echo "HEADER PRESENT: $header"
+              else
+                echo "HEADER NOT VERIFIED: $header"
+              fi
+            done
+          else
+            echo "Cloudflare Pages branch preview is not reachable yet: $url"
+          fi
