@@ -46,6 +46,8 @@
 ## 7A.4 — Tekrarlanan kod ve sürdürülebilirlik
 
 **Ara ölçüm:** CSS taramasında 115 selector/context override grubu, 0 birebir aynı grup ve 109 `!important` bildirimi; jscpd taramasında 0 clone. Override'lar otomatik silinmeyecek. Kontrollü CSS/JS modülerleştirme ve görsel regresyon incelemesi devam ediyor.
+
+**Tamamlanan envanter:** İki catch-all route'un farklı route ağaçlarında bulunduğu doğrulandı; gereksiz route tekrarına rastlanmadı. Gerçek modülerleştirme ve tüm responsive sayfa regresyonu henüz bitmedi.
 - [ ] Tekrarlanan CSS selector/override bloklarını envanterleyip görsel regresyon oluşturmadan birleştirme.
 - [ ] Çok uzun, sıkıştırılmış JSX/JS satırlarını okunabilir ve küçük sorumluluklu bileşen/modüllere ayırma.
 - [ ] Büyük `App.jsx` dosyasındaki uygun route, layout, state ve yardımcı bileşenleri kontrollü biçimde modülerleştirme; toplu ve riskli yeniden yazımdan kaçınma.
@@ -58,8 +60,8 @@
 - [x] Production bundle boyutları için başlangıç ölçümü oluşturma; mevcut JS/CSS gzip boyutlarını referans alarak gereksiz büyümeyi izleme.
 - [ ] Büyük bağımlılıkları, kullanılmayan kodu ve gereksiz yeniden render/asset yüklerini inceleme; ölçümle desteklenmeyen optimizasyon yapmama.
 - [x] Vite production build ve preview çıktısını doğrulama; kritik konsol/derleme uyarılarını değerlendirme.
-- [x] Cloudflare Pages yapılandırması, yönlendirme/fallback ve security header davranışını dağıtım ortamında kontrol etme.
-- [x] Geniş ve dar ekranlarda temel sayfa açılışlarını, navigasyonu ve mevcut Faz 6 modüllerini regresyon testinden geçirme.
+- [ ] Cloudflare Pages yapılandırması, yönlendirme/fallback ve security header davranışını dağıtım ortamında kontrol etme.
+- [ ] Geniş ve dar ekranlarda temel sayfa açılışlarını, navigasyonu ve mevcut Faz 6 modüllerini regresyon testinden geçirme.
 - [x] GitHub Actions sonuçlarını, test kapsamını, build çıktısını ve bilinen sınırlamaları devlog'a kaydetme.
 
 ## 7A kabul kriterleri
