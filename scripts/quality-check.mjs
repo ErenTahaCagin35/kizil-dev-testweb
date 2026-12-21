@@ -550,3 +550,13 @@ assert.ok(homeApp.includes('<Route path="/" element={<Home/>}/>'),'Root route mu
 assert.ok(!homeApp.includes('function Home('),'Home must not remain inline in App.jsx')
 for(const token of ['INDEPENDENT DIGITAL STUDIO','OUR MANIFESTO','hizmet-ekosistemi','digital-universe','ProductPreview','ProductCard','ScrollStory'])assert.ok(homeModule.includes(token),'Home page must preserve '+token)
 console.log('Home page extraction and route/content guards passed.')
+
+ 
+// Services page extraction and interaction guards.
+const servicesApp=read('src/App.jsx')
+const servicesModule=read('src/pages/Services.jsx')
+assert.ok(servicesApp.includes("import {Services} from './pages/Services.jsx'"),'App must import the extracted Services page')
+assert.ok(servicesApp.includes('<Route path="/hizmetler" element={<Services/>}/>'),'Services route must render the extracted page')
+assert.ok(!servicesApp.includes('function Services('),'Services must not remain inline in App.jsx')
+for(const token of ['serviceDetails','setActive','active===i','PageShell','Process','ArrowUpRight'])assert.ok(servicesModule.includes(token),'Services page must preserve '+token)
+console.log('Services page extraction and interaction guards passed.')
