@@ -85,3 +85,23 @@ test('administrator demo cannot open customer routes', async ({page}) => {
   await expect(page).toHaveURL(/\/giris$/)
   await expect(page.getByRole('heading',{name:'Müşteri paneli önizlemesi'})).toBeVisible()
 })
+
+test('demo login validates email format and required password', async ({page}) => {
+  await page.goto('/admin-giris')
+  await waitForLoader(page)
+  const email=page.locator('input[name="email"]')
+  const password=page.locator('input[name="password"]')
+  const submit=page.getByRole('button',{name:'Yönetici demosunu aç'})
+
+  await email.fill('not-an-email')
+  await password.fill('demo-only')
+  await submit.click()
+  await expect(page).toHaveURL(/\/admin-giris$/)
+  expect(await email.evaluate(input=>input.validity.typeMismatch)).toBe(true)
+
+  await email.fill('demo@kizil.dev')
+  await password.fill('')
+  await submit.click()
+  await expect(page).toHaveURL(/\/admin-giris$/)
+  expect(await password.evaluate(input=>input.validity.valueMissing)).toBe(true)
+})
