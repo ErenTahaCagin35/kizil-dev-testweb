@@ -529,3 +529,13 @@ assert.ok(productCardApp.includes("import {ProductCard} from './components/Produ
 assert.ok(!productCardApp.includes('function ProductCard('),'ProductCard must not remain inline in App.jsx')
 for(const token of ['premium-product-card','product-art','p.features.map','to="/urunler"','FIELD OPERATIONS'])assert.ok(productCardModule.includes(token),'ProductCard must preserve '+token)
 console.log('Homepage ScrollStory and ProductCard extraction guards passed.')
+
+ 
+// Homepage ProductPreview extraction guards.
+const productPreviewApp=read('src/App.jsx')
+const productPreviewModule=read('src/components/ProductPreview.jsx')
+assert.ok(productPreviewApp.includes("import {ProductPreview} from './components/ProductPreview.jsx'"),'App must import ProductPreview')
+assert.ok(productPreviewApp.includes('<ProductPreview/>'),'Home must render ProductPreview')
+assert.ok(!productPreviewApp.includes('function ProductPreview('),'ProductPreview must not remain inline in App.jsx')
+for(const token of ['SAHALINK / PRODUCT EXPERIENCE','preview-saha','Haftalık performans','Son aktiviteler','INTERACTIVE PRODUCT CONCEPT'])assert.ok(productPreviewModule.includes(token),'ProductPreview must preserve '+token)
+console.log('Homepage ProductPreview extraction guards passed.')
