@@ -19,6 +19,7 @@ Bağımlılık kurulumu lockfile üzerinden tekrarlanır:
 
 ```bash
 npm ci
+npm run smoke:dev
 npm run lint
 npm test
 npm run quality:check
@@ -28,7 +29,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-- `npm test`: tarayıcı depolama adaptörünün birim testleri.
+- `npm run smoke:dev`: Vite geliştirme sunucusu, SPA derin rota fallback'i ve modül MIME türünü doğrular.\n- `npm test`: tarayıcı depolama adaptörünün birim testleri.
 - `npm run quality:check`: rota, regresyon, güvenlik ve demo sınırı statik kontrolleri.
 - `npm run test:e2e`: Chromium ile ana sayfa, 404, demo giriş akışları, özel rota indeksleme ve mobil navigasyon smoke testleri.
 
