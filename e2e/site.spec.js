@@ -1,5 +1,9 @@
 import {test,expect} from '@playwright/test'
 
+async function waitForLoader(page) {
+  await expect(page.locator('.site-loader')).toHaveCount(0,{timeout:10000})
+}
+
 test('homepage renders without uncaught browser errors', async ({page}) => {
   const errors=[]
   page.on('pageerror',error=>errors.push(error.message))
@@ -18,6 +22,7 @@ test('public route and not-found page render', async ({page}) => {
 
 test('admin portal requires a demo session and demo login opens it', async ({page}) => {
   await page.goto('/admin')
+  await waitForLoader(page)
   await expect(page).toHaveURL(/\/admin-giris$/)
   await expect(page.getByRole('heading',{name:'Yönetici önizlemesi'})).toBeVisible()
   await page.locator('input[name="email"]').fill('demo@kizil.dev')
@@ -30,6 +35,7 @@ test('admin portal requires a demo session and demo login opens it', async ({pag
 
 test('customer demo login opens the workspace', async ({page}) => {
   await page.goto('/giris')
+  await waitForLoader(page)
   await page.locator('input[name="email"]').fill('customer@kizil.dev')
   await page.locator('input[name="password"]').fill('demo-only')
   await page.getByRole('button',{name:'Müşteri demosunu aç'}).click()
@@ -41,6 +47,7 @@ test('customer demo login opens the workspace', async ({page}) => {
 test('mobile navigation opens and navigates to a public route', async ({page}) => {
   await page.setViewportSize({width:390,height:844})
   await page.goto('/')
+  await waitForLoader(page)
   const menu=page.getByRole('button',{name:'Menüyü aç'})
   await menu.click()
   const nav=page.locator('#primary-navigation')
