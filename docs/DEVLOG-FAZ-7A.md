@@ -389,3 +389,12 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - `tests/productsPage.test.js` ile rota bağlantısı, SahaLink sunumu ve kabiliyet içeriği için 2 regresyon testi eklendi; `quality:check` sayfa sözleşmesiyle güncellendi.
 - App'ten taşınan ürün verisi ve ikon importları temizlendi.
 - Push CI [run #50902369763](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50902369763) ve PR CI [run #50902526069](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50902526069) başarılı tamamlandı; her iki job 22/22 adımı geçti.
+
+
+## 2026-12-21 — About sayfasının ayrıştırılması ve çift CI doğrulaması
+
+- Hakkımızda/yaklaşım sayfası `src/App.jsx` içinden `src/pages/About.jsx` modülüne taşındı.
+- Stüdyo manifestosu, dört çalışma ilkesi, küçük/odaklı çalışma modeli ve strateji-tasarım-mühendislik anlatımı korundu.
+- `tests/aboutPage.test.js` ile rota bağlantısı, dört ilke ve sayfa içerik sözleşmesi için 2 regresyon testi eklendi; `quality:check` guard'ları güncellendi.
+- App'ten About'a taşınan ikon importları temizlendi.
+- Push CI [run #50902930560](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50902930560) ve PR CI [run #50902940423](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50902940423) başarılı tamamlandı; her iki job 22/22 adımı geçti.
