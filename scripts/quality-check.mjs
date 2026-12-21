@@ -423,3 +423,13 @@ assert.ok(loaderApp.includes("import {SiteLoader} from './components/SiteLoader.
 assert.ok(!loaderApp.includes('function SiteLoader('),'Site loader must not be duplicated in App.jsx')
 for(const token of ['role="status"','aria-label="kızıl.dev yükleniyor"','aria-live="polite"','loader-progress','loader-signature'])assert.ok(loaderModule.includes(token),'Site loader must preserve '+token)
 console.log('Site loader extraction guards passed.')
+
+
+// Global command menu extraction guards.
+const commandMenuApp=read('src/App.jsx')
+const commandMenuModule=read('src/components/GlobalCommandMenu.jsx')
+assert.ok(commandMenuApp.includes("import {GlobalCommandMenu} from './components/GlobalCommandMenu.jsx'"),'App must use the extracted global command menu')
+assert.ok(!commandMenuApp.includes('function GlobalCommandMenu('),'Global command menu must not be duplicated in App.jsx')
+for(const token of ['export function GlobalCommandMenu(','role="dialog"','aria-modal="true"','aria-labelledby="command-title"','role="listbox"','role="option"',"e.key.toLowerCase()==='k'","'kizil:open-search'",'previous?.focus?.()'])assert.ok(commandMenuModule.includes(token),'Global command menu must preserve '+token)
+for(const route of ["to:'/'","to:'/hizmetler'","to:'/cozumler'","to:'/urunler'","to:'/hakkimizda'","to:'/iletisim'","to:'/destek'","to:'/giris'","to:'/admin-giris'"])assert.ok(commandMenuModule.includes(route),'Command navigation must preserve '+route)
+console.log('Global command menu extraction, navigation and accessibility guards passed.')
