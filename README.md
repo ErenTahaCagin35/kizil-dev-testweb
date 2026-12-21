@@ -19,9 +19,11 @@ Bağımlılık kurulumu lockfile üzerinden tekrarlanır:
 
 ```bash
 npm ci
+npm run lint
 npm test
 npm run quality:check
 npm run build
+npm run bundle:report
 npx playwright install chromium
 npm run test:e2e
 ```
