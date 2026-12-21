@@ -182,3 +182,11 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Cloudflare Pages, bu head için branch preview dağıtımını da başarılı olarak raporladı.
 - PR #26 açık ve taslak; `main` değişmedi. Faz 7B henüz başlatılmadı.
 - Otomatik CI ve preview doğrulaması başarılı olsa da gerçek iPhone/masaüstü manuel regresyonu, kapsamlı erişilebilirlik incelemesi ve production ana alan adı kontrolü açık kabul kriterleridir.
+## 2026-12-21 — Admin operasyon seed modülerleştirmesi
+
+- `AdminOperations` içindeki görev, takvim etkinliği ve proje çizelgesi başlangıç verileri `src/lib/adminOperationSeeds.js` modülüne taşındı; bileşen bu verileri import ederek kullanıyor.
+- `tests/adminSeeds.test.js` genişletildi: görev ve etkinlik kimliklerinin benzersizliği, görevlerin müşteri/proje kapsamı, etkinliklerin müşteri referansları ve çizelge/aşama ilerleme değerleri doğrulanıyor.
+- Güncel head: `19db4ba7b79fe34a0e36899e49c517956f2b2a66`.
+- Push CI [run #418](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50887656437) ve PR CI [run #419](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50887669326) başarıyla tamamlandı.
+- Her iki CI kanalında temiz kurulum, smoke, secret/dependency taramaları, lint, CSS/duplication audit, birim testleri, quality check, production build, bundle raporu, Chromium E2E ve Cloudflare Pages preview güvenlik/cache header doğrulaması başarılı.
+- PR #26 açık ve taslak; `main` değişmedi. Faz 7B başlatılmadı.
