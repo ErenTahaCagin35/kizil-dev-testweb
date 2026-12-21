@@ -889,6 +889,7 @@ import {SiteLoader} from './components/SiteLoader.jsx'
 
 import {GlobalCommandMenu} from './components/GlobalCommandMenu.jsx'
 import {BackToTop} from './components/BackToTop.jsx'
+import {CustomCursor} from './components/CustomCursor.jsx'
 
 function ScrollProgress(){
  const [progress,setProgress]=useState(0)
@@ -922,18 +923,6 @@ function MediaLightbox(){
  useEffect(()=>{if(!media)return;const previous=document.activeElement;const oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';const dialog=document.querySelector('.media-lightbox');const close=dialog?.querySelector('button');close?.focus();const trap=e=>{if(e.key!=='Tab')return;const items=[...(dialog?.querySelectorAll('button:not([disabled]),a[href]')||[])].filter(el=>el.offsetParent!==null);if(!items.length)return;e.preventDefault();items[0].focus()};window.addEventListener('keydown',trap);return()=>{window.removeEventListener('keydown',trap);document.body.style.overflow=oldOverflow;previous?.focus?.()}},[media])
  if(!media)return null
  return <div className="media-lightbox" role="dialog" aria-modal="true" aria-label="Tam ekran görsel görüntüleyici" onMouseDown={e=>{if(e.target===e.currentTarget)setMedia(null)}}><button className="media-lightbox-close" type="button" onClick={()=>setMedia(null)} aria-label="Görseli kapat"><X size={22}/></button><img src={media.src} alt={media.alt}/><p>{media.alt}</p></div>
-}
-function CustomCursor(){
- useEffect(()=>{
-  if(!window.matchMedia?.('(pointer:fine)').matches||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
-  const root=document.documentElement
-  let raf=0
-  const move=e=>{if(raf)return;raf=window.requestAnimationFrame(()=>{root.style.setProperty('--cursor-x',e.clientX+'px');root.style.setProperty('--cursor-y',e.clientY+'px');root.classList.add('has-custom-cursor');raf=0})}
-  const leave=()=>root.classList.remove('has-custom-cursor')
-  window.addEventListener('pointermove',move,{passive:true});document.addEventListener('pointerleave',leave)
-  return()=>{window.removeEventListener('pointermove',move);document.removeEventListener('pointerleave',leave);if(raf)window.cancelAnimationFrame(raf);root.classList.remove('has-custom-cursor')}
- },[])
- return <div className="custom-cursor" aria-hidden="true"><i/></div>
 }
 
 class AppErrorBoundary extends React.Component{
