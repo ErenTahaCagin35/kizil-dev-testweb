@@ -888,6 +888,7 @@ function Legal({type="privacy"}){
 import {SiteLoader} from './components/SiteLoader.jsx'
 
 import {GlobalCommandMenu} from './components/GlobalCommandMenu.jsx'
+import {BackToTop} from './components/BackToTop.jsx'
 
 function ScrollProgress(){
  const [progress,setProgress]=useState(0)
@@ -935,11 +936,6 @@ function CustomCursor(){
  return <div className="custom-cursor" aria-hidden="true"><i/></div>
 }
 
-function BackToTop(){
- const [visible,setVisible]=useState(false)
- useEffect(()=>{const update=()=>setVisible(window.scrollY>650);window.addEventListener('scroll',update,{passive:true});update();return ()=>window.removeEventListener('scroll',update)},[])
- return <button className={`back-to-top ${visible?'is-visible':''}`} onClick={()=>window.scrollTo({top:0,behavior:'smooth'})} aria-label="Yukarı çık"><ArrowUp size={17}/></button>
-}
 class AppErrorBoundary extends React.Component{
  constructor(props){super(props);this.state={failed:false}}
  static getDerivedStateFromError(){return {failed:true}}
