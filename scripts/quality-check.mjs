@@ -433,3 +433,12 @@ assert.ok(!commandMenuApp.includes('function GlobalCommandMenu('),'Global comman
 for(const token of ['export function GlobalCommandMenu(','role="dialog"','aria-modal="true"','aria-labelledby="command-title"','role="listbox"','role="option"',"e.key.toLowerCase()==='k'","'kizil:open-search'",'previous?.focus?.()'])assert.ok(commandMenuModule.includes(token),'Global command menu must preserve '+token)
 for(const route of ["to:'/'","to:'/hizmetler'","to:'/cozumler'","to:'/urunler'","to:'/hakkimizda'","to:'/iletisim'","to:'/destek'","to:'/giris'","to:'/admin-giris'"])assert.ok(commandMenuModule.includes(route),'Command navigation must preserve '+route)
 console.log('Global command menu extraction, navigation and accessibility guards passed.')
+
+
+// Back-to-top control extraction guards.
+const backToTopApp=read('src/App.jsx')
+const backToTopModule=read('src/components/BackToTop.jsx')
+assert.ok(backToTopApp.includes("import {BackToTop} from './components/BackToTop.jsx'"),'App must use the extracted back-to-top control')
+assert.ok(!backToTopApp.includes('function BackToTop('),'Back-to-top control must not be duplicated in App.jsx')
+for(const token of ['window.scrollY>650',"addEventListener('scroll',update,{passive:true})","removeEventListener('scroll',update)","window.scrollTo({top:0,behavior:'smooth'})",'aria-label="Yukarı çık"'])assert.ok(backToTopModule.includes(token),'Back-to-top control must preserve '+token)
+console.log('Back-to-top extraction and scroll lifecycle guards passed.')
