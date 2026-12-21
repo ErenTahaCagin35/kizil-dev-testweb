@@ -36,6 +36,7 @@ for(const path of securitySources){
 const hostingHeaders=read('public/_headers')
 for(const header of ['X-Content-Type-Options: nosniff','Referrer-Policy: strict-origin-when-cross-origin','Permissions-Policy: camera=(), microphone=(), geolocation=()','X-Frame-Options: DENY',"Content-Security-Policy: frame-ancestors 'none'"])
  assert.ok(hostingHeaders.includes(header),'Missing static hosting security header: '+header)
+assert.ok(hostingHeaders.includes('! Cache-Control'),'Fingerprint assets must detach the global no-store cache policy before applying immutable caching')
 for(const path of ['src/App.jsx','src/CustomerWorkspace.jsx'])
  assert.ok(!/\b(?:localStorage|sessionStorage)\.(?:getItem|setItem|removeItem)\s*\(/.test(read(path)),'Direct browser storage access must use the guarded adapter: '+path)
 console.log('Frontend security guard passed: unsafe DOM/dynamic-code patterns, guarded storage and static-hosting headers.')
