@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 
-function useTypewriter(phrases){
+export function useTypewriter(phrases){
  const [text,setText]=useState('')
  const [phraseIndex,setPhraseIndex]=useState(0)
  const [deleting,setDeleting]=useState(false)
