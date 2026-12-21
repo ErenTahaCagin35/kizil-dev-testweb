@@ -5,7 +5,7 @@ import {createAdminActivity,createAdminNotification,createAdminRecordId,prependU
 import React, {Suspense, useEffect, useState} from 'react'
 import {Header} from './components/SiteHeader.jsx'
 import {Footer} from './components/SiteFooter.jsx'
-import {Brand,Button,Orb,SectionHead} from './components/SitePrimitives.jsx'
+import {Brand,Button,Orb,PageShell,Process,SectionHead} from './components/SitePrimitives.jsx'
 import {useTypewriter} from './hooks/useTypewriter.js'
 import {localStore,sessionStore} from './lib/demoStorage.js'
 import {HERO_PHRASES,services,products,projects} from './lib/siteContent.js'
@@ -40,8 +40,8 @@ function Services(){
   <div className="phase2-bottom-cta"><div><span className="eyebrow"><i/> START WITH A CONVERSATION</span><h2>İhtiyacınızın nereden başlayacağını birlikte bulalım.</h2></div><Button to="/baslangic-merkezi">İnteraktif araçları keşfedin <ArrowUpRight/></Button></div>
  </PageShell>
 }
-function Process(){return <section className="process-block"><SectionHead eyebrow="NASIL ÇALIŞIYORUZ?" title="Net bir süreç. Sağlam sonuçlar."/><div className="process-grid">{[{n:"01",t:"Keşif & strateji",d:"İhtiyacı, hedefleri ve mevcut süreci birlikte analiz ederiz."},{n:"02",t:"Tasarım & mimari",d:"Kullanıcı deneyimini ve teknik altyapıyı birlikte kurgularız."},{n:"03",t:"Geliştirme",d:"Şeffaf ilerleme ve düzenli geri bildirimle ürünü inşa ederiz."},{n:"04",t:"Yayın & büyüme",d:"Test eder, yayına alır ve ürününüzü birlikte geliştiririz."}].map(x=><div className="process-item" key={x.n}><span>{x.n}</span><h3>{x.t}</h3><p>{x.d}</p></div>)}</div></section>}
-function PageShell({eyebrow,title,intro,children}){return <><section className="page-hero"><div className="container"><span className="eyebrow"><i/> {eyebrow}</span><h1>{title}</h1><p>{intro}</p></div><Orb className="page-orb"/></section><div className="container page-content">{children}</div></>}
+
+
 function Solutions(){
  const [active,setActive]=useState(0)
  const cases=[
