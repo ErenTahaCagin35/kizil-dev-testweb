@@ -19,5 +19,7 @@ export const routeMetadata ={
   }
 
 export function getRouteMetadata(pathname){
- return routeMetadata[pathname]||{title:'Sayfa bulunamadı — kızıl.dev',description:'Aradığınız sayfa bulunamadı. kızıl.dev ana sayfasına dönün.'}
+ if(routeMetadata[pathname])return routeMetadata[pathname]
+ if(/^\/hizmetler\/[a-z0-9-]+$/i.test(pathname))return {title:'Hizmet detayları — kızıl.dev',description:'kızıl.dev özel yazılım, yapay zekâ, otomasyon ve dijital ürün hizmetlerinin kapsamını keşfedin.'}
+ return {title:'Sayfa bulunamadı — kızıl.dev',description:'Aradığınız sayfa bulunamadı. kızıl.dev ana sayfasına dönün.'}
 }
