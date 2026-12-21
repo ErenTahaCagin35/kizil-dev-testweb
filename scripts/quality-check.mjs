@@ -472,6 +472,15 @@ assert.ok(!scrollProgressApp.includes('function ScrollProgress('),'ScrollProgres
 for(const token of ['role="progressbar"','aria-valuemin={0}','aria-valuemax={100}','new MutationObserver(collect)','observer.disconnect()'])assert.ok(scrollProgressModule.includes(token),'ScrollProgress must preserve '+token)
 console.log('ScrollProgress extraction and lifecycle guards passed.')
 
+ 
+// Shared portal Modal extraction and interaction guards.
+const modalApp=read('src/App.jsx')
+const modalModule=read('src/components/Modal.jsx')
+assert.ok(modalApp.includes("import {Modal} from './components/Modal.jsx'"),'App must import the shared portal Modal')
+assert.ok(!modalApp.includes('function Modal('),'Modal must not remain inline in App.jsx')
+for(const token of ['role="dialog"','aria-modal="true"','aria-labelledby="portal-modal-title"',"e.key==='Escape'","e.target===e.currentTarget","removeEventListener('keydown',onKeyDown)"])assert.ok(modalModule.includes(token),'Modal must preserve '+token)
+console.log('Shared portal Modal extraction and interaction guards passed.')
+
 
 // AppErrorBoundary extraction and recovery UI guards.
 const errorBoundaryApp=read('src/App.jsx')
