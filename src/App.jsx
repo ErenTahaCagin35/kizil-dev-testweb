@@ -6,7 +6,7 @@ import {ServiceDetail,ServiceCompare,SolutionFinder,ProjectWizard,QuoteConfigura
 import './admin-operations.css'
 
 import {Routes,Route,Link,NavLink,Navigate,useNavigate,useLocation} from 'react-router-dom'
-import {ArrowUpRight,ArrowRight,ArrowUp,Menu,X,Code2,Sparkles,Workflow,ShieldCheck,Layers,Activity,ChevronDown,Check,Play,Plus,Minus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Command,Globe2,Zap,MonitorSmartphone,Database,Mail,Phone,MapPin,Clock,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,EyeOff,Image as ImageIcon,ExternalLink,CheckCircle2,AlertCircle,PanelLeftClose,FolderOpen} from 'lucide-react'
+import {ArrowUpRight,ArrowRight,ArrowUp,Menu,X,Code2,Sparkles,Workflow,ShieldCheck,Layers,Activity,ChevronDown,Check,Play,Plus,Minus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Command,Globe2,Zap,MonitorSmartphone,Database,Mail,Clock,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,EyeOff,Image as ImageIcon,CheckCircle2,AlertCircle,PanelLeftClose,FolderOpen} from 'lucide-react'
 
 const HERO_PHRASES=['dijital sistemler.','akıllı deneyimler.','güçlü ürünler.']
 function useTypewriter(phrases){
@@ -39,7 +39,6 @@ const services=[
 ]
 const products=[{name:"SahaLink",type:"Field operations platform",desc:"Saha ekipleri, servis operasyonları ve yönetim süreçleri tek merkezde.",status:"Ürün ailesi",color:"blue",features:["Canlı görev takibi","Ekip & müşteri yönetimi","Servis ve iş emirleri","SahaLink Intelligence"]},]
 const projects=[{name:"SahaLink Platform",client:"kızıl.dev Product Studio",status:"Devam ediyor",progress:78,date:"24 Ara 2026"},{name:"Kurumsal web deneyimi",client:"Nova Teknoloji",status:"İncelemede",progress:92,date:"28 Ara 2026"},{name:"Operasyon otomasyonu",client:"Atlas Servis",status:"Planlandı",progress:18,date:"12 Oca 2027"}]
-const money=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0}).format(n)
 function Brand({light=false}){return <Link to="/" className={'brand '+(light?'brand-light':'')} aria-label="kızıl.dev ana sayfa"><img className="brand-logo" src="/kizil-dev-logo.png" alt="" /><span>kızıl<span className="brand-dot">.dev</span></span></Link>}
 function Button({children,to,onClick,variant='primary',className='',...p}){return to?<Link className={`btn ${variant} ${className}`} to={to} onClick={onClick} {...p}>{children}</Link>:<button className={`btn ${variant} ${className}`} onClick={onClick} {...p}>{children}</button>}
 function Orb({className=''}){return <div className={'orb '+className}/>}
@@ -182,13 +181,6 @@ function useSharedAdminData(key,initial){
  const save=next=>setValue(old=>{const value=typeof next==='function'?next(old):next;try{localStore.setJSON('cw_'+key,value)}catch{}return value})
  return [value,save]
 }
-const demoCustomers=[
- {id:'studio',name:'kızıl.dev Product Studio',projects:['SahaLink Platform']},
- {id:'nova',name:'Nova Teknoloji',projects:['Kurumsal web deneyimi']},
- {id:'atlas',name:'Atlas Servis',projects:['Operasyon otomasyonu']},
- {id:'mavi',name:'Mavi Lojistik',projects:['Lojistik operasyon portalı']}
-]
-
 const customerSeed=[
  {id:'studio',name:'kızıl.dev Product Studio',contact:'Eren Çağın',email:'hello@kizil.dev',phone:'+90 555 000 00 01',sector:'Teknoloji',segment:'İç ekip',status:'Aktif',createdAt:'2026-12-01',projects:['SahaLink Platform'],notes:'Ürün geliştirme ve operasyon takibi.'},
  {id:'nova',name:'Nova Teknoloji',contact:'Mert Yılmaz',email:'mert@novateknoloji.example',phone:'+90 555 000 00 02',sector:'Teknoloji',segment:'Kurumsal',status:'Aktif',createdAt:'2026-12-20',projects:['Kurumsal web deneyimi'],notes:'Kurumsal web projesi.'},
@@ -263,8 +255,7 @@ function AdminOperations({type}){
  const customerProjects=selectedCustomer.projects
  const scopedTasks=tasks.filter(t=>(t.customerId||projectCustomer[t.project]||'studio')===customerId)
  const scopedEvents=events.filter(e=>(e.customerId||'studio')===customerId)
- const scopedPlanNames=Object.keys(plans).filter(name=>(plans[name].customerId||projectCustomer[name]||'studio')===customerId)
- useEffect(()=>{if(!customerProjects.includes(project))setProject(customerProjects[0]||'')},[customerId])
+  useEffect(()=>{if(!customerProjects.includes(project))setProject(customerProjects[0]||'')},[customerId])
  useEffect(()=>{if(type==='timeline'&&project&&!plans[project])setPlans(current=>({...current,[project]:{customerId,progress:0,steps:[['Keşif ve analiz','Planlandı','','Kapsam ve gereksinimler netleştirilecek.',0],['Tasarım','Planlandı','','Arayüz ve deneyim tasarlanacak.',0],['Geliştirme','Planlandı','','Proje kapsamındaki geliştirmeler yapılacak.',0],['Test ve teslim','Planlandı','','Kontroller tamamlanıp teslim edilecek.',0]]}}))},[type,project,customerId,plans,setPlans])
  const changeCustomer=e=>{const next=e.target.value;setCustomerId(next);try{localStore.setItem('cw_customer_id',next)}catch{}setToast('')}
  const submit=e=>{e.preventDefault();if(!title.trim()||!customerId)return
