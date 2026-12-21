@@ -148,11 +148,6 @@ function useSharedAdminData(key,initial){
  const save=next=>setValue(old=>{const value=typeof next==='function'?next(old):next;try{localStore.setJSON('cw_'+key,value)}catch{}return value})
  return [value,save]
 }
- {id:'studio',name:'kızıl.dev Product Studio',contact:'Eren Çağın',email:'hello@kizil.dev',phone:'+90 555 000 00 01',sector:'Teknoloji',segment:'İç ekip',status:'Aktif',createdAt:'2026-12-01',projects:['SahaLink Platform'],notes:'Ürün geliştirme ve operasyon takibi.'},
- {id:'nova',name:'Nova Teknoloji',contact:'Mert Yılmaz',email:'mert@novateknoloji.example',phone:'+90 555 000 00 02',sector:'Teknoloji',segment:'Kurumsal',status:'Aktif',createdAt:'2026-12-20',projects:['Kurumsal web deneyimi'],notes:'Kurumsal web projesi.'},
- {id:'atlas',name:'Atlas Servis',contact:'Ada Demir',email:'ada@atlasservis.example',phone:'+90 555 000 00 03',sector:'Servis & bakım',segment:'KOBİ',status:'Aktif',createdAt:'2026-12-18',projects:['Operasyon otomasyonu'],notes:'Operasyon süreçlerinin dijitalleştirilmesi.'},
- {id:'mavi',name:'Mavi Lojistik',contact:'Can Kaya',email:'can@mavilojistik.example',phone:'+90 555 000 00 04',sector:'Lojistik',segment:'Kurumsal',status:'Teklif aşamasında',createdAt:'2026-12-16',projects:['Lojistik operasyon portalı'],notes:'Lojistik operasyon portalı değerlendirmesi.'}
-]
 function addAdminNotification(ruleKey,category,title,detail,link,eventId){
  try{
   const defaults={newCustomer:true,projectUpdates:true,supportTickets:true,offerChanges:true}
