@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const ignored=new Set(['.git','node_modules','dist','coverage','test-results','playwright-report','.cache'])
-const textExtensions=new Set(['.js','.jsx','.mjs','.cjs','.json','.css','.html','.md','.yml','.yaml','.txt','.env','.toml','.ini','.sh','.conf'])
+const textExtensions=new Set(['.js','.jsx','.mjs','.cjs','.json','.css','.html','.md','.yml','.yaml','.txt','.toml','.ini','.sh','.conf','.pem','.key','.crt'])
 const patterns=[
   ['private key',/-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/],
   ['AWS access key',/\bAKIA[0-9A-Z]{16}\b/],
@@ -22,7 +22,7 @@ function walk(directory){
       continue
     }
     const file=path.join(directory,entry.name)
-    if(textExtensions.has(path.extname(entry.name))||entry.name==='.npmrc'||entry.name==='.nvmrc')files.push(file)
+    if(textExtensions.has(path.extname(entry.name))||entry.name==='.npmrc'||entry.name==='.nvmrc'||entry.name==='.env'||entry.name.startsWith('.env.'))files.push(file)
   }
 }
 walk('.')
