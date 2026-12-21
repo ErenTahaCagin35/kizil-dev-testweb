@@ -387,3 +387,12 @@ assert.ok(linkedOfferEditor.includes('draft.customerId!==selected.customerId')&&
 assert.ok(linkedOfferEditor.includes('title:record.title,total:total(record)')&&linkedOfferEditor.includes('name:record.title,client:linkedCustomer.name'),'Offer title and total changes must synchronize linked order and project records')
 assert.ok(linkedOfferEditor.includes('customer.projects')&&linkedOfferEditor.includes('Teklif bağlantıları eşitlendi'),'Linked project names must update the customer relationship list and audit feed')
 console.log('Phase 6.18 commercial relationship integrity regression guards passed.')
+
+
+// Shared page loading component extraction guards.
+const pageSkeletonApp=read('src/App.jsx')
+const pageSkeletonModule=read('src/components/PageSkeleton.js')
+assert.ok(pageSkeletonApp.includes("import {PageSkeleton} from './components/PageSkeleton.js'"),'App must use the shared page loading component')
+assert.ok(!pageSkeletonApp.includes('function PageSkeleton('),'Page loading component must not be duplicated in App.jsx')
+for(const token of ["role:'status'","aria-label:'Sayfa içeriği yükleniyor'",'skeleton-kicker','skeleton-title','skeleton-copy','skeleton-grid','İçerik yükleniyor...'])assert.ok(pageSkeletonModule.includes(token),'Page loading component must preserve '+token)
+console.log('Page loading component extraction and accessibility guards passed.')
