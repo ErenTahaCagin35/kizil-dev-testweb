@@ -29,6 +29,12 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 
 ## Uygulanan iyileştirmeler
 
+### Modülerleştirme
+- [x] Ortak ana sayfa içerikleri, hizmet tanımları, ürünler ve başlangıç proje verileri `src/lib/siteContent.js` modülüne çıkarıldı.
+- [x] React `useTypewriter` hook'u React uygulama modülünde bırakıldı; veri modülüne hook taşınmasından kaynaklanan lint hatası tespit edilip düzeltildi.
+- [x] Route bazlı SEO başlık/açıklama haritası `src/lib/routeMetadata.js` modülüne çıkarıldı; bilinmeyen sayfa fallback'i `getRouteMetadata()` içinde merkezileştirildi. Son doğrulama run'ı devam ediyor.
+- [ ] `App.jsx` içindeki portal, yönetim ve sayfa bileşenlerinin daha geniş ayrıştırılması.
+
 ### Paket yönetimi ve CI
 - [x] CI Node.js 24'e taşındı; `actions/checkout@v5` ve `actions/setup-node@v6` kullanılıyor.
 - [x] `.nvmrc` ile yerel Node ana sürümü 24 olarak sabitlendi.
@@ -69,7 +75,7 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 
 ## Son tam CI doğrulaması
 
-Son tam temiz CI: [run #50864874804](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50864874804)
+Son tam temiz CI (modüler site content refaktörü dahil): [run #50868334313](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50868334313)
 
 - [x] `npm ci` (esbuild allowlist ile)
 - [x] Vite dev-server smoke
@@ -77,7 +83,7 @@ Son tam temiz CI: [run #50864874804](https://github.com/ErenTahaCagin35/kizil-de
 - [x] Knip dependency audit: kullanılmayan paket raporlanmadı
 - [x] npm audit: info/low/moderate/high/critical toplam 0
 - [x] ESLint 10.17.0
-- [x] CSS audit: 115 override grubu, 0 birebir duplicate, 109 `!important`
+- [x] CSS audit: 113 override grubu, 0 birebir duplicate, 105 `!important`
 - [x] jscpd: 0 clone
 - [x] 4 birim testi
 - [x] `quality:check`
@@ -115,4 +121,4 @@ Son tam temiz CI: [run #50864874804](https://github.com/ErenTahaCagin35/kizil-de
 | 2026-12-21 | Güvenli storage adaptörü ve birim testleri eklendi. | 4/4 birim testi |
 | 2026-12-21 | Playwright, ESLint, Knip, jscpd, CSS audit ve secret scan eklendi. | 8/8 E2E; 0 audit; 0 jscpd clone; kullanılmayan bağımlılık yok |
 | 2026-12-21 | CSP ve Cloudflare Pages header/cache davranışı düzeltildi. | Branch preview HTTP: security headers ve asset cache başarılı |
-| 2026-12-21 | Bundle gzip bütçeleri ve dev-server smoke eklendi. | Son CI #50864874804: tüm adımlar başarılı |
+| 2026-12-21 | Bundle gzip bütçeleri ve dev-server smoke eklendi. | Son CI #50868334313: tüm adımlar başarılı |
