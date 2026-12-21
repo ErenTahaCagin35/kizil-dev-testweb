@@ -46,7 +46,7 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 - [x] Dependency audit CI'da sıfır bulgu hedefiyle çalışıyor; herhangi bir önem derecesinde bulgu oluşursa job başarısız olacak.
 
 ### Test ve statik analiz
-- [x] Node.js yerleşik test koşucusu eklendi; güvenli tarayıcı depolama adaptörü için 4 birim testi.
+- [x] Node.js yerleşik test koşucusu eklendi; güvenli tarayıcı depolama adaptörü için 4, route metadata için 5 olmak üzere toplam 9 birim testi.
 - [x] Playwright 1.66.1 + Chromium ile 8 tarayıcı E2E/smoke senaryosu: ana sayfa/CSP ihlali, 404, admin ve müşteri demo girişleri, rol izolasyonu, form doğrulama ve mobil navigasyon.
 - [x] ESLint 10.17.0 flat config ve `npm run lint` eklendi. Undefined değişken ve erişilemeyen kod kontrolleri uygulanıyor; yeni yardımcı modüller, testler ve scriptlerde kullanılmayan değişken kontrolü etkin.
 - [x] `quality:check` regresyon betiği korundu; unsafe HTML/dynamic code, popup/cookie/postMessage, javascript URL, target blank rel, doğrudan storage ve CSP/header kontrolleri eklendi.
@@ -68,14 +68,14 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 
 ### Performans ve bundle ölçümü
 - [x] Production bundle raporu ve gzip bütçeleri eklendi.
-- [x] Son ölçüm: toplam JavaScript 142.99 KB gzip, toplam CSS 54.75 KB gzip, ana JavaScript chunk 79.64 KB gzip.
+- [x] Son temiz doğrulama ölçümü: toplam JavaScript 143.32 KB gzip, toplam CSS 52.50 KB gzip, ana JavaScript chunk 79.97 KB gzip.
 - [x] CI bütçeleri: toplam JS 170 KB, toplam CSS 65 KB, ana JS chunk 95 KB gzip. Son doğrulamada tüm bütçeler geçti.
-- [x] Son production build süresi 1.76 saniye.
+- [x] Son production build süresi 2.36 saniye.
 - [x] Vite geliştirme sunucusu smoke testi: ana sayfa, SPA derin rota fallback'i ve dönüştürülmüş entry modülünün MIME türü doğrulandı.
 
 ## Son tam CI doğrulaması
 
-Son tam temiz CI (site content ve route metadata modülleri dahil): [run #50868937597](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50868937597)
+Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #50869571661](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50869571661)
 
 - [x] `npm ci` (esbuild allowlist ile)
 - [x] Vite dev-server smoke
@@ -85,7 +85,7 @@ Son tam temiz CI (site content ve route metadata modülleri dahil): [run #508689
 - [x] ESLint 10.17.0
 - [x] CSS audit: 113 override grubu, 0 birebir duplicate, 105 `!important`
 - [x] jscpd: 0 clone
-- [x] 4 birim testi
+- [x] 9 birim testi
 - [x] `quality:check`
 - [x] Production build (1.80 saniye)
 - [x] Bundle gzip bütçeleri (142.99 KB JS / 54.75 KB CSS / 79.64 KB ana JS)
@@ -104,6 +104,12 @@ Son tam temiz CI (site content ve route metadata modülleri dahil): [run #508689
 - [ ] Erişilebilirlik (klavye, odak, kontrast, reduced-motion) için kapsamlı manuel kontrol.
 - [ ] Kalan kabul kriterleri, riskler ve kanıtları kapatma.
 
+
+- [x] Route metadata kapsamı genişletildi: hizmet detayları, müşteri portalı ve admin alt rotaları artık yanlış 404 metadata'sı almıyor.
+- [x] Route metadata için 5 birim testi eklendi; toplam birim test sayısı 9 oldu.
+- [x] Kullanılmayan ServiceEcosystem/GlowLine React bileşenleri ve ilişkili CSS bölümü, kullanım araması sonrası kaldırıldı.
+- [x] Son CI #50869571661: 9/9 birim testi, 8/8 Chromium E2E, dependency audit 0 açık, secret scan 34 dosyada 0 bulgu, bundle bütçeleri ve Cloudflare preview header kontrolleri başarılı.
+
 ## Bilinen sınırlamalar
 
 - Çalışma ortamında GitHub'a doğrudan ağ bağlantısı bulunmadığından yerel clone ve yerel npm komutları çalıştırılamadı; derleme/test doğrulamaları GitHub Actions üzerinden yapılıyor.
@@ -121,4 +127,4 @@ Son tam temiz CI (site content ve route metadata modülleri dahil): [run #508689
 | 2026-12-21 | Güvenli storage adaptörü ve birim testleri eklendi. | 4/4 birim testi |
 | 2026-12-21 | Playwright, ESLint, Knip, jscpd, CSS audit ve secret scan eklendi. | 8/8 E2E; 0 audit; 0 jscpd clone; kullanılmayan bağımlılık yok |
 | 2026-12-21 | CSP ve Cloudflare Pages header/cache davranışı düzeltildi. | Branch preview HTTP: security headers ve asset cache başarılı |
-| 2026-12-21 | Bundle gzip bütçeleri ve dev-server smoke eklendi. | Son CI #50868937597: tüm adımlar başarılı |
+| 2026-12-21 | Bundle gzip bütçeleri ve dev-server smoke eklendi. | Son CI #50869571661: tüm adımlar başarılı |
