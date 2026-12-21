@@ -66,7 +66,7 @@
 
 ## 7A kabul kriterleri
 
-**Ara durum:** Otomatik CI, güvenlik taraması, preview HTTP başlıkları ve temel 7 E2E akışı başarılı. Production alan adı kontrolü, gerçek cihaz manuel testi ve büyük CSS/JS refaktörleri açık olduğu için 7A henüz tamamlanmış sayılmıyor.
+**Ara durum:** Otomatik CI, güvenlik taraması, preview HTTP başlıkları ve temel 8 E2E akışı başarılı. Production alan adı kontrolü, gerçek cihaz manuel testi ve büyük CSS/JS refaktörleri açık olduğu için 7A henüz tamamlanmış sayılmıyor.
 - [x] Bağımlılık kurulumu lockfile üzerinden `npm ci` ile tekrarlanabilir olmalı.
 - [x] CI desteklenen Node LTS üzerinde çalışmalı; kritik deprecation ve güvenlik uyarıları çözülmüş veya gerekçeli biçimde kayıt altına alınmış olmalı.
 - [x] Audit sonucu sıfır bilinen güvenlik açığı hedeflenmeli; kalan bulgular açıkça raporlanmalı.
