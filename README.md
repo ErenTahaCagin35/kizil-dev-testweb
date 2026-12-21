@@ -21,6 +21,7 @@ Bağımlılık kurulumu lockfile üzerinden tekrarlanır:
 npm ci
 npm run smoke:dev
 npm run lint
+npm run css:audit
 npm test
 npm run quality:check
 npm run build
