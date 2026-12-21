@@ -611,3 +611,12 @@ assert.ok(authApp.includes("path=\"/giris\" element={<Auth onAuthorized="),'Clie
 assert.ok(authApp.includes("path=\"/admin-giris\" element={<Auth admin onAuthorized="),'Admin demo route must retain its authorization callback')
 for(const token of ['sessionStore.setItem(roleKey,\'1\')','onAuthorized?.()','Sunucu doğrulaması yapılmaz','Girilen e-posta ve şifre doğrulanmaz','useNavigate'])assert.ok(authModule.includes(token),'Auth must preserve '+token)
 console.log('Auth demo page extraction and access boundary guards passed.')
+
+ 
+// Demo ContentManager extraction and local-only editing guards.
+const contentManagerApp=read('src/App.jsx')
+const contentManagerModule=read('src/components/ContentManager.jsx')
+assert.ok(contentManagerApp.includes("import {ContentManager} from './components/ContentManager.jsx'"),'App must import ContentManager')
+assert.ok(!contentManagerApp.includes('function ContentManager('),'ContentManager must not remain inline in App.jsx')
+for(const token of ['Bu liste yalnızca demo oturumunda tutulur','setItems','draft.title.trim()','draft.description.trim()','<Modal title="İçerik düzenle"'])assert.ok(contentManagerModule.includes(token),'ContentManager must preserve '+token)
+console.log('ContentManager extraction and demo-local editing guards passed.')
