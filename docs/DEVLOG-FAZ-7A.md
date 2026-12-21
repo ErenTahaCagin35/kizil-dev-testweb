@@ -32,7 +32,7 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 ### Modülerleştirme
 - [x] Ortak ana sayfa içerikleri, hizmet tanımları, ürünler ve başlangıç proje verileri `src/lib/siteContent.js` modülüne çıkarıldı.
 - [x] React `useTypewriter` hook'u React uygulama modülünde bırakıldı; veri modülüne hook taşınmasından kaynaklanan lint hatası tespit edilip düzeltildi.
-- [x] Route bazlı SEO başlık/açıklama haritası `src/lib/routeMetadata.js` modülüne çıkarıldı; bilinmeyen sayfa fallback'i `getRouteMetadata()` içinde merkezileştirildi. CI lint, build ve 8/8 E2E doğrulamasından geçti.
+- [x] Route bazlı SEO başlık/açıklama haritası `src/lib/routeMetadata.js` modülüne çıkarıldı; bilinmeyen sayfa fallback'i `getRouteMetadata()` içinde merkezileştirildi. CI lint, build ve 9/9 E2E doğrulamasından geçti.
 - [ ] `App.jsx` içindeki portal, yönetim ve sayfa bileşenlerinin daha geniş ayrıştırılması.
 
 ### Paket yönetimi ve CI
@@ -70,12 +70,12 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 - [x] Production bundle raporu ve gzip bütçeleri eklendi.
 - [x] Son temiz doğrulama ölçümü: toplam JavaScript 143.32 KB gzip, toplam CSS 52.50 KB gzip, ana JavaScript chunk 79.97 KB gzip.
 - [x] CI bütçeleri: toplam JS 170 KB, toplam CSS 65 KB, ana JS chunk 95 KB gzip. Son doğrulamada tüm bütçeler geçti.
-- [x] Son production build süresi 2.36 saniye.
+- [x] Son production build süresi 1.51 saniye.
 - [x] Vite geliştirme sunucusu smoke testi: ana sayfa, SPA derin rota fallback'i ve dönüştürülmüş entry modülünün MIME türü doğrulandı.
 
 ## Son tam CI doğrulaması
 
-Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #50869571661](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50869571661)
+Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #50870220943](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50870220943)
 
 - [x] `npm ci` (esbuild allowlist ile)
 - [x] Vite dev-server smoke
@@ -89,7 +89,7 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] `quality:check`
 - [x] Production build (1.80 saniye)
 - [x] Bundle gzip bütçeleri (142.99 KB JS / 54.75 KB CSS / 79.64 KB ana JS)
-- [x] Chromium E2E: 8/8 başarılı
+- [x] Chromium E2E: 9/9 başarılı
 - [x] Cloudflare Pages preview HTTP başlıkları ve immutable asset cache
 
 ## Devam eden işler
@@ -108,7 +108,7 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] Route metadata kapsamı genişletildi: hizmet detayları, müşteri portalı ve admin alt rotaları artık yanlış 404 metadata'sı almıyor.
 - [x] Route metadata için 5 birim testi eklendi; toplam birim test sayısı 9 oldu.
 - [x] Kullanılmayan ServiceEcosystem/GlowLine React bileşenleri ve ilişkili CSS bölümü, kullanım araması sonrası kaldırıldı.
-- [x] Son CI #50869571661: 9/9 birim testi, 8/8 Chromium E2E, dependency audit 0 açık, secret scan 34 dosyada 0 bulgu, bundle bütçeleri ve Cloudflare preview header kontrolleri başarılı.
+- [x] Son CI #50870220943: 9/9 birim testi, 9/9 Chromium E2E, dependency audit 0 açık, secret scan 34 dosyada 0 bulgu, bundle bütçeleri ve Cloudflare preview header kontrolleri başarılı.
 
 ## Bilinen sınırlamalar
 
@@ -125,6 +125,9 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 | 2026-12-21 | Faz 7A çalışma dalı açıldı; başlangıç repo/CI/kod taraması yapıldı. | Ana dal CI #222 başarılı; audit 0 açık |
 | 2026-12-21 | CI Node.js 24'e taşındı; lockfile ve `npm ci` eklendi. | Temiz kurulum başarılı |
 | 2026-12-21 | Güvenli storage adaptörü ve birim testleri eklendi. | 4/4 birim testi |
-| 2026-12-21 | Playwright, ESLint, Knip, jscpd, CSS audit ve secret scan eklendi. | 8/8 E2E; 0 audit; 0 jscpd clone; kullanılmayan bağımlılık yok |
+| 2026-12-21 | Playwright, ESLint, Knip, jscpd, CSS audit ve secret scan eklendi. | 9/9 E2E; 0 audit; 0 jscpd clone; kullanılmayan bağımlılık yok |
 | 2026-12-21 | CSP ve Cloudflare Pages header/cache davranışı düzeltildi. | Branch preview HTTP: security headers ve asset cache başarılı |
-| 2026-12-21 | Bundle gzip bütçeleri ve dev-server smoke eklendi. | Son CI #50869571661: tüm adımlar başarılı |
+| 2026-12-21 | Bundle gzip bütçeleri ve dev-server smoke eklendi. | Son CI #50870220943: tüm adımlar başarılı |
+
+- [x] Playwright'a hizmet detayları, müşteri portalı ve yönetim merkezi sayfa başlıklarını gerçek tarayıcıda doğrulayan senaryo eklendi; E2E toplamı 9'a çıktı.
+- [x] Son tam CI #50870220943: 9/9 birim testi, 9/9 Chromium E2E, build 1.51 sn, dependency audit 0 açık, secret scan 34 dosyada 0 bulgu, bundle bütçeleri ve Cloudflare preview header/cache kontrolleri başarılı.
