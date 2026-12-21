@@ -211,3 +211,15 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Push CI [run #50891388465](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50891388465) ve PR CI [run #50891395460](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50891395460) başarılı tamamlandı; her iki job'daki 22/22 adım geçti.
 - E2E dahil testler, production build, güvenlik/bağımlılık taramaları ve preview kontrollerinde başarısız adım yok.
 - PR #26 taslak ve açık; `main` değişmedi. Faz 7B başlatılmadı.
+
+
+## 2026-12-21 — PageSkeleton bileşeninin ayrıştırılması
+
+- Sayfa yükleme iskeleti `src/App.jsx` içinden `src/components/PageSkeleton.js` modülüne taşındı; mevcut CSS sınıfları, erişilebilir durum rolü ve Türkçe ekran okuyucu metni korundu.
+- `tests/pageSkeleton.test.js` ile sunucu tarafı HTML çıktısı, erişilebilir durum etiketi ve placeholder yapısı için iki test eklendi.
+- `scripts/quality-check.mjs` içine modülün App tarafından kullanıldığını ve erişilebilirlik/markup sözleşmesini doğrulayan kontroller eklendi.
+- İlk kalite kontrol denemesinde yeni statik kontrolün aria-label yazımı yanlış eşleşti; kontrol düzeltilerek yeniden doğrulandı. İlk başarısız deneme CI geçmişinde korunuyor.
+- Düzeltme commit'i: `12c37164786261ff560edefb191e657dae0385e3`.
+- Push CI [run #50893517755](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50893517755) ve PR CI [run #50893527980](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50893527980) başarılı tamamlandı; her ikisinde 22/22 adım geçti.
+- Birim testleri 25/25; lint, kalite kontrolü, production build, güvenlik/bağımlılık denetimleri ve Playwright E2E başarılı.
+- PR #26 taslak ve açık; `main` değişmedi. Faz 7B başlatılmadı.
