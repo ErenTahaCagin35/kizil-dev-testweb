@@ -17,16 +17,16 @@
 **Amaç:** Mevcut frontend projesini daha güvenilir, test edilebilir, güvenli varsayılanlara sahip, bakımı kolay ve tekrarlanabilir biçimde derlenebilir hale getirmek. Bu aşama yeni ürün arayüzü özellikleri eklemek yerine mevcut altyapıyı düzeltir ve güçlendirir.
 
 ## 7A.1 — Paket yönetimi ve tekrarlanabilir derleme
-- [ ] Projedeki bağımlılıkları ve sürüm uyumlarını inceleme; kullanılmayan veya gereksiz paketleri belirleme.
+- [x] Projedeki bağımlılıkları ve sürüm uyumlarını Knip ile inceleme; kullanılmayan bağımlılık raporlanmadı.
 - [x] Eksik `package-lock.json` dosyasını üretip depoya ekleme; kurulumun `npm ci` ile tekrarlanabilir olmasını sağlama.
 - [x] CI iş akışında `npm install` yerine `npm ci` kullanma.
 - [x] Node.js 20 deprecation uyarısını gidermek için CI çalışma zamanını desteklenen güncel LTS sürümüne (tercihen Node 22 veya 24; proje/paket uyumluluğunu doğrulayarak) taşıma.
 - [x] `punycode` ve diğer deprecation uyarılarının kaynağını belirleme; güvenli ve uyumluysa bağımlılık güncellemesiyle giderme, değilse gerekçesiyle kaydetme.
-- [ ] Kurulum, geliştirme sunucusu, preview ve production build komutlarını doğrulama.
+- [x] Kurulum (`npm ci`), Vite geliştirme sunucusu smoke testi, preview/E2E ve production build komutlarını CI'da doğrulama.
 
 ## 7A.2 — Otomatik test ve kalite altyapısı
 - [x] Mevcut `quality:check` statik kontrolünü koruma; kapsamını gerçek risklere göre gözden geçirme.
-- [ ] Uygun hafif birim/bileşen test altyapısı kurma; kritik yardımcı fonksiyonlar, state dönüşümleri, form doğrulama ve ortak bileşenleri test etme.
+- [~] Node.js birim testi (güvenli storage adaptörü) ve Playwright form/portal akışları eklendi: 4 birim + 8 E2E. Ayrı React component/state test kapsamı henüz tamamlanmadı.
 - [x] Tarayıcı tabanlı E2E/smoke test altyapısı ekleme; temel yönlendirme, ana kullanıcı akışları, hata ekranları ve mobil viewport davranışlarını doğrulama.
 - [x] Projeye uygun lint ve statik analiz komutlarını ekleme; gerçek bir TypeScript geçişi planlanmıyorsa sırf komut olsun diye typecheck eklememe.
 - [x] `package.json` içine anlaşılır `test`, `test:e2e`, `lint` ve gerekiyorsa `typecheck` scriptlerini tanımlama.
@@ -37,7 +37,7 @@
 - [x] `public/_headers` ve statik hosting ayarlarını gözden geçirerek mevcut `X-Content-Type-Options: nosniff` ve cache davranışını koruma.
 - [x] Uygulamanın gerçek asset/font/script gereksinimlerini inceleyerek uyumlu bir Content-Security-Policy (CSP) hazırlama; doğrulamadan kısıtlayıcı politika yayımlayıp uygulamayı bozma.
 - [x] Uygun `Referrer-Policy`, `Permissions-Policy` ve `frame-ancestors`/çerçeveleme koruması ekleme.
-- [ ] Güvenlik başlıklarını production hosting üzerinde HTTP yanıtı üzerinden doğrulama; yalnızca dosyada tanımlanmış olmasını yeterli saymama.
+- [~] Cloudflare Pages branch preview HTTP yanıtında CSP, Referrer-Policy, Permissions-Policy, X-Frame-Options, nosniff ve HTML/asset cache başlıkları doğrulandı. Production ana alan adı, main'e merge sonrası ayrıca doğrulanacak.
 - [x] Bağımlılık audit'ini CI'da sürdürme; kritik/yüksek bulguları değerlendirme ve güvenli güncellemeleri uygulama.
 - [x] Kaynak kodda gizli anahtar, token, tehlikeli HTML enjeksiyonu ve riskli dinamik kod kullanımına yönelik otomatik taramaları ekleme.
 - [x] localStorage/sessionStorage kullanımını, demo rol seçimini ve istemci tarafı durumları gözden geçirme; bunların gerçek kimlik doğrulama veya yetkilendirme olmadığı uyarısını görünür dokümantasyonda koruma.
@@ -48,20 +48,20 @@
 **Ara ölçüm:** CSS taramasında 115 selector/context override grubu, 0 birebir aynı grup ve 109 `!important` bildirimi; jscpd taramasında 0 clone. Override'lar otomatik silinmeyecek. Kontrollü CSS/JS modülerleştirme ve görsel regresyon incelemesi devam ediyor.
 
 **Tamamlanan envanter:** İki catch-all route'un farklı route ağaçlarında bulunduğu doğrulandı; gereksiz route tekrarına rastlanmadı. Gerçek modülerleştirme ve tüm responsive sayfa regresyonu henüz bitmedi.
-- [ ] Tekrarlanan CSS selector/override bloklarını envanterleyip görsel regresyon oluşturmadan birleştirme.
-- [ ] Çok uzun, sıkıştırılmış JSX/JS satırlarını okunabilir ve küçük sorumluluklu bileşen/modüllere ayırma.
+- [~] PostCSS envanteri alındı: 115 selector/context override grubu ve 109 `!important` bildirimi kaldı. Tek birebir aynı kural güvenle kaldırıldı; kalan override'lar responsive/component bağlamı incelenmeden silinmeyecek.
+- [~] Güvenli storage erişimi ayrı modüle çıkarıldı. Büyük `App.jsx` dosyasının route/layout/component bazında daha geniş modülerleştirilmesi açık.
 - [ ] Büyük `App.jsx` dosyasındaki uygun route, layout, state ve yardımcı bileşenleri kontrollü biçimde modülerleştirme; toplu ve riskli yeniden yazımdan kaçınma.
 - [x] Yinelenen route tanımlarını, özellikle birden fazla catch-all (`*`) rotasının gerçekten gerekli olup olmadığını inceleme; yalnızca doğrulanmış gereksiz tekrarları kaldırma.
 - [ ] Ortak toast, modal, form, tablo ve yardımcı fonksiyonları tekrar kullanılabilir hale getirme; aynı işi yapan paralel çözümler üretmeme.
-- [x] Kod tekrarı taraması (ör. jscpd veya eşdeğeri) eklemeyi değerlendirip başlangıç ölçümü alma; otomatik eşleşmeleri bağlamdan bağımsız hata saymama.
-- [ ] Her refaktör sonrasında ilgili testleri ve görsel/işlevsel regresyon kontrollerini çalıştırma.
+- [x] jscpd eklendi; 13 JS/JSX/CSS dosyasında 68.691 token tarandı, 80 token/5 satır eşiğinde 0 clone bulundu. Otomatik eşleşmeler bağlamdan bağımsız hata sayılmıyor.
+- [~] Storage refaktörü ve CSS duplicate temizliği sonrası lint, birim, 8 E2E, build ve preview header kontrolleri başarılı. Geniş görsel snapshot/manuel regresyon kapsamı açık.
 
 ## 7A.5 — Derleme, performans ve dağıtım doğrulaması
 - [x] Production bundle boyutları için başlangıç ölçümü oluşturma; mevcut JS/CSS gzip boyutlarını referans alarak gereksiz büyümeyi izleme.
-- [ ] Büyük bağımlılıkları, kullanılmayan kodu ve gereksiz yeniden render/asset yüklerini inceleme; ölçümle desteklenmeyen optimizasyon yapmama.
+- [~] Knip kullanılmayan bağımlılık raporlamadı; bundle gzip bütçeleri tanımlandı. Büyük component re-render profili ve ayrıntılı runtime performans ölçümü açık.
 - [x] Vite production build ve preview çıktısını doğrulama; kritik konsol/derleme uyarılarını değerlendirme.
-- [ ] Cloudflare Pages yapılandırması, yönlendirme/fallback ve security header davranışını dağıtım ortamında kontrol etme.
-- [ ] Geniş ve dar ekranlarda temel sayfa açılışlarını, navigasyonu ve mevcut Faz 6 modüllerini regresyon testinden geçirme.
+- [x] Cloudflare Pages branch preview'da SPA fallback, CSP/security headers ve immutable asset cache HTTP üzerinden doğrulandı.
+- [~] Playwright mobil 390×844 viewport ve temel navigasyonu doğruladı; gerçek iPhone/masaüstü manuel kontrolü ve tüm Faz 6 ekranlarının kapsamlı regresyonu açık.
 - [x] GitHub Actions sonuçlarını, test kapsamını, build çıktısını ve bilinen sınırlamaları devlog'a kaydetme.
 
 ## 7A kabul kriterleri
@@ -72,9 +72,9 @@
 - [x] Audit sonucu sıfır bilinen güvenlik açığı hedeflenmeli; kalan bulgular açıkça raporlanmalı.
 - [x] Lint, birim/bileşen testleri, kalite kontrolü ve production build başarılı olmalı.
 - [x] Temel E2E/smoke akışları CI'da veya belgelenmiş kontrollü test ortamında başarıyla doğrulanmalı.
-- [x] CSP ve diğer güvenlik başlıkları gerçek dağıtım yanıtında doğrulanmalı; CSP mevcut uygulama işlevlerini bozmamalı.
-- [ ] Tekrarlanan kod/refaktör çalışmaları sonrası mevcut sayfalarda görsel veya işlevsel regresyon bulunmamalı.
-- [ ] Mobil ve masaüstü temel akışları kontrol edilmeli; konsol hataları ve kritik erişilebilirlik sorunları giderilmeli.
+- [~] Branch preview gerçek HTTP yanıtında doğrulandı ve CSP E2E'de ihlal üretmedi; production ana alan adı main'e merge sonrası doğrulanacak.
+- [~] İlk küçük refaktörler ve 8 E2E başarılı; geniş CSS/JS modülerleştirme ve görsel regresyon çalışmaları sürüyor.
+- [~] 8 E2E akışı ve mobil viewport kontrolü başarılı; fiziksel cihaz, tüm sayfalar ve kapsamlı erişilebilirlik kontrolü açık.
 - [x] Faz 7A sonuçları, test kanıtları ve kalan riskler devlog'a yazılmalı.
 - [x] 7A tamamlanmadan 7B'ye geçilmemeli.
 
