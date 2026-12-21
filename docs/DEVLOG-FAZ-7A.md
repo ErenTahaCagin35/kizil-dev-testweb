@@ -201,3 +201,13 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Her iki CI'da temiz kurulum, dev smoke, secret scan, dependency kontrolleri, ESLint, CSS/duplication audit, birim testleri, quality check, production build, bundle bütçeleri, Chromium E2E ve Cloudflare Pages preview güvenlik/cache header kontrolleri başarılı.
 - Cloudflare Pages branch preview dağıtımı da `d8bd049` commit'i için başarılı olarak raporlandı.
 - PR #26 açık ve taslak; `main` değişmedi. Faz 7B başlatılmadı.
+
+
+## 2026-12-21 — Ortak sayfa kabuğu ve süreç bileşenleri
+
+- `PageShell` ve `Process` ortak sunum bileşenleri `src/components/SitePrimitives.jsx` modülüne taşındı; `App.jsx` bu modülden import ediyor.
+- JSX yapısı, sınıf adları ve içerik korunarak yalnızca bileşen konumu değiştirildi; görsel/işlevsel değişiklik hedeflenmedi.
+- Güncel head: `a85193d000814cd421985b531c7f62a22dbf70cb`.
+- Push CI [run #50891388465](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50891388465) ve PR CI [run #50891395460](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50891395460) başarılı tamamlandı; her iki job'daki 22/22 adım geçti.
+- E2E dahil testler, production build, güvenlik/bağımlılık taramaları ve preview kontrollerinde başarısız adım yok.
+- PR #26 taslak ve açık; `main` değişmedi. Faz 7B başlatılmadı.
