@@ -255,3 +255,14 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Push CI [run #50895582008](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50895582008) ve PR CI [run #50895592016](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50895592016) başarılı tamamlandı; her iki job'daki 22/22 adım geçti.
 - Chromium kurulumu, Playwright E2E, production build, güvenlik/bağımlılık denetimleri ve Cloudflare Pages preview header/cache doğrulamasında başarısız adım yok.
 - PR #26 taslak ve açık; `main` değişmedi. Faz 7B başlatılmadı.
+
+
+## 2026-12-21 — GlobalCommandMenu bileşeninin ayrıştırılması ve çift CI doğrulaması
+
+- Global komut/arama menüsü ve komut rota kataloğu `src/App.jsx` içinden `src/components/GlobalCommandMenu.jsx` modülüne taşındı.
+- `App.jsx` yeni bileşeni import ediyor; inline `commandItems` ve `GlobalCommandMenu` tanımları kaldırıldı. Menü rotaları, Ctrl/Meta+K kısayolu, `kizil:open-search` olayı, Escape ile kapatma, odak yönetimi ve dialog/listbox erişilebilirlik işaretlemesi korundu.
+- `tests/globalCommandMenu.test.js` ile dokuz navigasyon hedefi, klavye/özel olay davranışları ve erişilebilirlik/odak sözleşmesi denetleniyor. `scripts/quality-check.mjs` App importunu ve modül sözleşmesini de kontrol ediyor.
+- Doğrulanmış head: `e840f7e43a8b9cb6106ef0455ce9eae656e28a00`.
+- Push CI [run #50896529077](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50896529077) ve PR CI [run #50896544511](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50896544511) başarılı tamamlandı; her iki job'daki 22/22 adım geçti.
+- Her iki koşuda da birim testleri, production build, Chromium E2E, güvenlik/bağımlılık denetimleri ve Cloudflare Pages preview kontrollerinde başarısız adım yok.
+- PR #26 taslak ve açık; `main` değişmedi. Faz 7B başlatılmadı.
