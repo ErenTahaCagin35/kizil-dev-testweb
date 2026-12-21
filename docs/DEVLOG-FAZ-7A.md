@@ -347,3 +347,12 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - `tests/scrollStory.test.js` ve `tests/productCard.test.js` ile toplam 4 regresyon testi eklendi; `quality:check` App bağlantısı ve içerik sözleşmelerini denetliyor.
 - Doğrulanmış head: `31ecb74f41097bd4c8c42847944806f9267787ec`.
 - Push CI [run #50900395854](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50900395854) ve PR CI [run #50900403995](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50900403995) başarılı tamamlandı; her iki job 22/22 adımı geçti.
+
+
+## 2026-12-21 — Ana sayfa ProductPreview bileşeninin ayrıştırılması ve çift CI doğrulaması
+
+- SahaLink ürün deneyimi önizlemesi `src/App.jsx` içinden `src/components/ProductPreview.jsx` modülüne taşındı.
+- Dashboard maketi, operasyon metrikleri, haftalık performans grafiği, son aktiviteler ve ürün önizleme etiketleri korundu.
+- `tests/productPreview.test.js` ile App bağlantısı ve ana görsel/içerik sözleşmesi için 2 regresyon testi eklendi; `quality:check` statik guard'ı güncellendi.
+- Doğrulanmış head: `f067078530613a75b0a7b91752f6861564c50964`.
+- Push CI [run #50900685158](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50900685158) ve PR CI [run #50900696374](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50900696374) başarılı tamamlandı; her iki job 22/22 adımı geçti.
