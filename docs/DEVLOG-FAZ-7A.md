@@ -40,11 +40,9 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 - [x] Playwright + Chromium ile 7 tarayıcı smoke/E2E senaryosu: ana sayfa, 404, admin/müşteri demo girişi, özel rota noindex, mobil navigasyon ve admin/müşteri portal rol izolasyonu.
 - [x] ESLint 10.17.0 flat config ve `npm run lint` eklendi. Undefined değişken ve erişilemeyen kod kontrolleri uygulanıyor; yeni yardımcı modüller, testler ve scriptlerde kullanılmayan değişken kontrolü de etkin.
 - [x] Mevcut `quality:check` regresyon betiği korundu ve güvenlik kontrolleriyle genişletildi.
-- [x] `jscpd` tekrar taraması CI'a eklendi; mevcut eşiklerde JavaScript/JSX/CSS için 0 clone bulundu.
 - [x] Kaynak kodda tehlikeli HTML/dinamik kod kalıpları, doğrudan browser storage erişimi ve statik hosting güvenlik başlıkları için otomatik guard eklendi.
 - [x] `scripts/security-scan.mjs` ile yüksek güvenli özel anahtar/token desenleri taranıyor; `.env`, `.env.*`, `.pem`, `.key` ve `.crt` dosyaları da kapsama alındı.
 - [x] `jscpd` tekrar taraması CI'a eklendi; eşiklerde JavaScript/JSX/CSS için 0 clone bulundu.
-- [x] `scripts/security-scan.mjs` ile özel anahtar/token benzeri yüksek güvenli desenler taranıyor; `.env`, `.env.*`, `.pem`, `.key` ve `.crt` dosyaları da kapsama alındı.
 
 ### Güvenli depolama ve hosting başlıkları
 - [x] App ve müşteri çalışma alanındaki doğrudan `localStorage` / `sessionStorage` çağrıları merkezi, hata toleranslı adaptöre taşındı.
@@ -66,13 +64,13 @@ Son tam doğrulanan CI: [run #50863485437](https://github.com/ErenTahaCagin35/ki
 - [x] `npm ci` (esbuild allowlist ile, uyarısız)
 - [x] Vite development server smoke testi (ana sayfa, SPA derin rota fallback'i ve modül MIME türü)
 - [x] Dependency audit: 0 açık
-- [x] Gizli anahtar taraması (`security:scan`) ve dependency audit: 0 açık
+- [x] Gizli anahtar taraması (`security:scan`): başarılı, yüksek güvenli desen bulunmadı
 - [x] ESLint
 - [x] CSS selector raporu: 115 override grubu, 0 birebir aynı grup
 - [x] jscpd: 0 clone
 - [x] 4 birim testi
 - [x] `quality:check`
-- [x] Production build (1.92 saniye)
+- [x] Production build (1.87 saniye)
 - [x] Bundle gzip bütçeleri (142.99 KB JS / 54.75 KB CSS / 79.64 KB ana JS)
 - [x] Chromium E2E: 7/7 başarılı; admin ve müşteri demo oturumlarının birbirinin portal rotalarına erişemediği ayrıca test edildi.
 - [x] Müşteri destek sohbeti ve AI demo istemi alanlarına uzunluk sınırları ve boş gönderim koruması eklendi.
