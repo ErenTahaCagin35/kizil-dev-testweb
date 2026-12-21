@@ -64,7 +64,7 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 - [x] Production bundle raporu ve gzip bütçeleri eklendi.
 - [x] Son ölçüm: toplam JavaScript 142.99 KB gzip, toplam CSS 54.75 KB gzip, ana JavaScript chunk 79.64 KB gzip.
 - [x] CI bütçeleri: toplam JS 170 KB, toplam CSS 65 KB, ana JS chunk 95 KB gzip. Son doğrulamada tüm bütçeler geçti.
-- [x] Son production build süresi 1.52 saniye.
+- [x] Son production build süresi 1.76 saniye.
 - [x] Vite geliştirme sunucusu smoke testi: ana sayfa, SPA derin rota fallback'i ve dönüştürülmüş entry modülünün MIME türü doğrulandı.
 
 ## Son tam CI doğrulaması
@@ -81,7 +81,7 @@ Son tam temiz CI: [run #50864874804](https://github.com/ErenTahaCagin35/kizil-de
 - [x] jscpd: 0 clone
 - [x] 4 birim testi
 - [x] `quality:check`
-- [x] Production build (1.52 saniye)
+- [x] Production build (1.76 saniye)
 - [x] Bundle gzip bütçeleri (142.99 KB JS / 54.75 KB CSS / 79.64 KB ana JS)
 - [x] Chromium E2E: 8/8 başarılı
 - [x] Cloudflare Pages preview HTTP başlıkları ve immutable asset cache
