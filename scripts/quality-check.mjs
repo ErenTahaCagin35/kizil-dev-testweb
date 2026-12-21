@@ -580,3 +580,13 @@ assert.ok(productsApp.includes('<Route path="/urunler" element={<Products/>}/>')
 assert.ok(!productsApp.includes('function Products('),'Products must not remain inline in App.jsx')
 for(const token of ['SahaLink','phase2-product-hero','phase2-product-feature-grid','SahaLink Intelligence','products[0]'])assert.ok(productsModule.includes(token),'Products page must preserve '+token)
 console.log('Products page extraction and SahaLink presentation guards passed.')
+
+ 
+// About page extraction and principle content guards.
+const aboutApp=read('src/App.jsx')
+const aboutModule=read('src/pages/About.jsx')
+assert.ok(aboutApp.includes("import {About} from './pages/About.jsx'"),'App must import the extracted About page')
+assert.ok(aboutApp.includes('<Route path="/hakkimizda" element={<About/>}/>'),'About route must render the extracted page')
+assert.ok(!aboutApp.includes('function About('),'About must not remain inline in App.jsx')
+for(const token of ['OUR PRINCIPLES','Önce anlamak','Sade tasarlamak','Sağlam inşa etmek','Birlikte geliştirmek','phase2-model-stack'])assert.ok(aboutModule.includes(token),'About page must preserve '+token)
+console.log('About page extraction and principle guards passed.')
