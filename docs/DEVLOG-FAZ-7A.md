@@ -406,3 +406,13 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Form doğrulaması, zorunlu alanlar ve uzunluk sınırları, KVKK/gizlilik bağlantıları, gönderim sonrası prototip uyarısı ve form sıfırlama davranışı korundu.
 - `tests/contactPage.test.js` ile rota, HTML doğrulama kuralları, gizlilik bağlantıları ve frontend-only gönderim açıklaması için 2 regresyon testi eklendi; `quality:check` form güvenliği guard'larıyla genişletildi.
 - Push CI [run #50903117084](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50903117084) ve PR CI [run #50903125972](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50903125972) başarılı tamamlandı; her iki job 22/22 adımı geçti.
+
+
+## 2026-12-21 — Auth demo sayfalarının ayrıştırılması ve kalite guard düzeltmesi
+
+- Müşteri ve yönetici demo giriş ekranları `src/App.jsx` içinden `src/pages/Auth.jsx` modülüne taşındı; her iki rota ve `onAuthorized` geri çağrısı korundu.
+- Oturum tabanlı demo işareti, App içindeki bellek yedeği, parola görünürlüğü, form doğrulaması ve gerçek kimlik doğrulaması olmadığına ilişkin açıklamalar korundu.
+- `tests/authPage.test.js` ile iki demo rotası, güvenli oturum saklama ve kullanıcı bilgilendirmeleri için 2 regresyon testi eklendi.
+- İlk CI denemesinde App'ten `useNavigate` import'u kaldırılmıştı; PortalLayout bu hook'u hâlâ kullandığı için import geri eklendi. Sonraki kalite kontrol denemesi `onAuthorized` geri çağrısını eski konum olan App içinde arıyordu; guard yeni `Auth.jsx` modülünü denetleyecek şekilde düzeltildi. Ara başarısız CI kayıtları korunmuştur.
+- Doğrulanmış head: `54d46707d3a75d9b9191ce6c7790ca778b056bc8`.
+- Push CI [run #50903749324](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50903749324) ve PR CI [run #50903761326](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50903761326) başarılı tamamlandı; her iki job 22/22 adımı geçti.
