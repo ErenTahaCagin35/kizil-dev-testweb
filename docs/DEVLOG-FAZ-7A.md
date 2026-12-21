@@ -416,3 +416,11 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - İlk CI denemesinde App'ten `useNavigate` import'u kaldırılmıştı; PortalLayout bu hook'u hâlâ kullandığı için import geri eklendi. Sonraki kalite kontrol denemesi `onAuthorized` geri çağrısını eski konum olan App içinde arıyordu; guard yeni `Auth.jsx` modülünü denetleyecek şekilde düzeltildi. Ara başarısız CI kayıtları korunmuştur.
 - Doğrulanmış head: `54d46707d3a75d9b9191ce6c7790ca778b056bc8`.
 - Push CI [run #50903749324](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50903749324) ve PR CI [run #50903761326](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50903761326) başarılı tamamlandı; her iki job 22/22 adımı geçti.
+
+
+## 2026-12-21 — Demo ContentManager bileşeninin ayrıştırılması ve çift CI doğrulaması
+
+- Yönetim panelindeki örnek site içerik listesi ve ekle/düzenle modalı `src/App.jsx` içinden `src/components/ContentManager.jsx` modülüne taşındı.
+- İçeriklerin yalnızca demo oturumunda tutulduğu uyarısı, başlık/açıklama zorunlu alan doğrulaması, taslak/yayında durumu ve mevcut ortak Modal bileşeni korundu.
+- `tests/contentManager.test.js` ile App bağlantısı, demo sınırı ve form doğrulaması için 2 regresyon testi eklendi; `quality:check` guard'ı güncellendi.
+- Push CI [run #50904261458](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50904261458) ve PR CI [run #50904273697](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50904273697) başarılı tamamlandı; her iki job 22/22 adımı geçti.
