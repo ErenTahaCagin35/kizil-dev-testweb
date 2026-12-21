@@ -290,8 +290,10 @@ assert.ok(conversionApp.includes("projectsData.find(p=>p.offerId===o.id)"),'Offe
 assert.ok(conversionApp.includes("list.some(item=>item.id==='act-ntf-project-'+o.id)?list:"),'Offer conversion activity must be deduplicated by stable event ID')
 assert.ok(conversionApp.includes("projectsData.find(p=>p.customerId===customer.id&&p.status!=='Arşivlendi')?.name||''"),'New support tickets must link to an active customer project only')
 assert.ok(conversionApp.includes("if(!existingProject&&(!customer||customer.status==='Arşivlendi'))"),'Archived customers must not produce partial new project conversions')
-assert.ok(conversionApp.includes("function addAdminNotification(ruleKey,category,title,detail,link,eventId)")&&conversionApp.includes("if(!notifications.some(item=>item.id===record.id))"),'Stable notification IDs must prevent duplicate notifications')
-assert.ok(conversionApp.includes("if(!activities.some(item=>item.id===event.id))"),'Stable activity IDs must prevent duplicate activity events')
+assert.ok(conversionApp.includes("function addAdminNotification(ruleKey,category,title,detail,link,eventId)")&&conversionApp.includes("prependUniqueRecord(notifications,record)"),'Stable notification IDs must prevent duplicate notifications')
+assert.ok(conversionApp.includes("prependUniqueRecord(activities,event)"),'Stable activity IDs must prevent duplicate activity events')
+const notificationHelpers=read('src/lib/adminNotifications.js')
+assert.ok(notificationHelpers.includes('export function createAdminNotification')&&notificationHelpers.includes('export function createAdminActivity')&&notificationHelpers.includes('export function prependUniqueRecord'),'Admin notification and activity record helpers must remain independently testable')
 assert.ok(conversionApp.includes("...new Set([...(c.projects||[]),o.title])"),'Customer project references must not duplicate on offer conversion')
 console.log('Phase 6 offer/order/project conversion regression guards passed.')
 
