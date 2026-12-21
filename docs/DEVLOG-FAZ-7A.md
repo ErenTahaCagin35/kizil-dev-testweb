@@ -329,3 +329,12 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Doğrulanmış head: `e003a333304ca08155b8dccda2e6eb4d20e96d6a`.
 - Push CI [run #50899830259](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50899830259) ve PR CI [run #50899845743](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50899845743) başarılı tamamlandı; her iki job 22/22 adımı geçti.
 - PR #26 taslak/açık; `main` değişmedi. Faz 7B başlatılmadı.
+
+
+## 2026-12-21 — Müşteri SettingsPage bileşeninin ayrıştırılması ve çift CI doğrulaması
+
+- Müşteri çalışma alanındaki profil/güvenlik ayarları `src/App.jsx` içinden `src/components/SettingsPage.jsx` modülüne taşındı.
+- Demo profilinin yalnızca güvenli `sessionStore` adaptörü üzerinden okunup yazılması, kaydetme geri bildirimi ve backend gerektiren şifre işlemlerinin devre dışı olduğu açıklaması korundu.
+- `tests/settingsPage.test.js` içinde App bağlantısı, oturum depolama adaptörü ve demo sınırları için 2 regresyon testi eklendi; `quality:check` statik guard'ı eklendi.
+- Doğrulanmış head: `0caee697282993a41ad41dbec32f6b6f28d20251`.
+- Push CI [run #50900132491](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50900132491) ve PR CI [run #50900144587](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50900144587) başarılı tamamlandı; her iki job 22/22 adımı geçti.
