@@ -20,20 +20,6 @@ import './admin-operations.css'
 import {Routes,Route,Link,NavLink,Navigate,useNavigate,useLocation} from 'react-router-dom'
 import {ArrowUpRight,ArrowRight,X,Code2,Sparkles,Workflow,ShieldCheck,Layers,Activity,ChevronDown,Check,Plus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Globe2,Zap,Mail,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,EyeOff,Image as ImageIcon,CheckCircle2,AlertCircle,PanelLeftClose,FolderOpen} from 'lucide-react'
 
-function Solutions(){
- const [active,setActive]=useState(0)
- const cases=[
-  {name:"Saha operasyonları",tag:"FIELD OPERATIONS",icon:Workflow,problem:"Dağınık ekipler, takip edilmesi zor işler ve geciken bilgi akışı.",answer:"Görev, servis, ekip ve müşteri süreçlerini tek bir operasyon merkezinde birleştirin.",steps:["İş emri ve görev akışı","Ekip ve müşteri görünürlüğü","Performans ve servis raporları"],product:"SahaLink ile operasyonlarınızı tek merkezden yönetin."},
-  {name:"Yönetim ve raporlama",tag:"BUSINESS INTELLIGENCE",icon:BarChart3,problem:"Farklı kaynaklardaki veriler karar almayı yavaşlatıyor.",answer:"İşletmenizin kritik verilerini anlaşılır paneller ve düzenli raporlarla bir araya getirin.",steps:["Canlı yönetim panelleri","Rol bazlı raporlama","Veri odaklı karar desteği"],product:"İhtiyacınıza göre tasarlanmış özel yönetim paneli."},
-  {name:"Yapay zekâ ve otomasyon",tag:"INTELLIGENT WORKFLOWS",icon:Sparkles,problem:"Tekrarlayan işler ve bilgiye ulaşmak için harcanan zaman.",answer:"Yapay zekâyı gerçek iş akışlarına bağlayarak ekiplerin işini kolaylaştırın.",steps:["Kuruma özel AI asistanı","Otomatik görev ve bildirimler","Doküman ve veri analizi"],product:"Süreçlerinize entegre akıllı otomasyon katmanı."},
-  {name:"Müşteri deneyimi",tag:"CUSTOMER EXPERIENCE",icon:Globe2,problem:"Müşteriler bilgiye ve hizmetlere farklı kanallardan ulaşmaya çalışıyor.",answer:"Müşterilerinize tek ve tutarlı bir dijital deneyim sunan portal ve platformlar geliştirin.",steps:["Müşteri portalı","Talep ve destek yönetimi","Bildirim ve iletişim akışları"],product:"Markanıza özel müşteri deneyimi platformu."}
- ]
- const current=cases[active],Icon=current.icon
- return <PageShell eyebrow="SOLUTION ARCHITECTURE" title={<>Teknoloji değil,<br/><span className="gradient-text">işiniz için doğru çözüm.</span></>} intro="İşletmenizin karşılaştığı gerçek sorunlardan yola çıkıyoruz. Her çözüm; süreçlerinize, ekibinize ve büyüme hedefinize göre şekilleniyor.">
-  <section className="phase2-solution-stage"><div className="phase2-solution-heading"><span className="eyebrow"><i/> EXPLORE USE CASES</span><h2>Bir ihtiyaç seçin.<br/><span className="gradient-text">Çözümün nasıl şekillendiğini görün.</span></h2></div><div className="phase2-solution-tabs">{cases.map((item,i)=><button key={item.name} className={active===i?'active':''} onClick={()=>setActive(i)}><span>0{i+1}</span><item.icon size={19}/><b>{item.name}</b><ArrowUpRight size={16}/></button>)}</div><article className="phase2-solution-detail"><div className="phase2-solution-visual"><div className="phase2-solution-orbit orbit-a"/><div className="phase2-solution-orbit orbit-b"/><div className="phase2-solution-core"><Icon size={38}/></div><span className="phase2-solution-code">{current.tag}</span><span className="phase2-solution-index">0{active+1}</span></div><div className="phase2-solution-copy"><span className="eyebrow"><i/> THE BUSINESS CHALLENGE</span><h3>{current.name}</h3><p>{current.problem}</p><div className="phase2-solution-answer"><small>OUR APPROACH</small><p>{current.answer}</p></div><ul>{current.steps.map(step=><li key={step}><Check size={15}/>{step}</li>)}</ul><div className="phase2-solution-product">{current.product}</div><Button to="/iletisim">Bu çözümü konuşalım <ArrowUpRight size={17}/></Button></div></article></section>
-  <div className="phase2-bottom-cta"><div><span className="eyebrow"><i/> BUILT AROUND YOUR BUSINESS</span><h2>İşinizin ihtiyacı bir kategoriye sığmıyorsa, çözümü birlikte tasarlayalım.</h2></div><Button to="/iletisim">Bize ulaşın <ArrowUpRight/></Button></div>
- </PageShell>
-}
 function Products(){
  const p=products[0]
  return <PageShell eyebrow="KIZIL.DEV PRODUCT STUDIO" title={<>Fikirlerimizi ürüne,<br/><span className="gradient-text">ürünleri etkiye dönüştürüyoruz.</span></>} intro="kızıl.dev bünyesinde geliştirdiğimiz ürünler, gerçek iş ihtiyaçlarından doğar. İlk ürünümüz SahaLink ile saha operasyonlarını daha görünür, bağlantılı ve yönetilebilir hale getiriyoruz.">
@@ -819,6 +805,7 @@ import {ProductCard} from './components/ProductCard.jsx'
 import {ProductPreview} from './components/ProductPreview.jsx'
 import {Home} from './pages/Home.jsx'
 import {Services} from './pages/Services.jsx'
+import {Solutions} from './pages/Solutions.jsx'
 
 export default function App(){
  const loc=useLocation()

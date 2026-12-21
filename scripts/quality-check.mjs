@@ -560,3 +560,13 @@ assert.ok(servicesApp.includes('<Route path="/hizmetler" element={<Services/>}/>
 assert.ok(!servicesApp.includes('function Services('),'Services must not remain inline in App.jsx')
 for(const token of ['serviceDetails','setActive','active===i','PageShell','Process','ArrowUpRight'])assert.ok(servicesModule.includes(token),'Services page must preserve '+token)
 console.log('Services page extraction and interaction guards passed.')
+
+ 
+// Solutions page extraction and use-case interaction guards.
+const solutionsApp=read('src/App.jsx')
+const solutionsModule=read('src/pages/Solutions.jsx')
+assert.ok(solutionsApp.includes("import {Solutions} from './pages/Solutions.jsx'"),'App must import the extracted Solutions page')
+assert.ok(solutionsApp.includes('<Route path="/cozumler" element={<Solutions/>}/>'),'Solutions route must render the extracted page')
+assert.ok(!solutionsApp.includes('function Solutions('),'Solutions must not remain inline in App.jsx')
+for(const token of ['const cases=','setActive','active===i','THE BUSINESS CHALLENGE','OUR APPROACH','current.steps.map'])assert.ok(solutionsModule.includes(token),'Solutions page must preserve '+token)
+console.log('Solutions page extraction and interaction guards passed.')
