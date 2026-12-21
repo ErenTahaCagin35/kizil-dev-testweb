@@ -44,9 +44,12 @@ for(const file of files){
   duplicateGroups+=duplicates.length
   identicalGroups+=duplicates.filter(([,entries])=>new Set(entries.map(entry=>entry.body)).size===1).length
   console.log(`CSS audit — ${file}: ${ruleCount} rules parsed, ${duplicates.length} repeated selector/context groups.`)
-  for(const [selector,entries] of duplicates.slice(0,12)){
-    const same=new Set(entries.map(entry=>entry.body)).size===1
-    console.log(`  ${same?'IDENTICAL':'OVERRIDE'} ${selector} [lines ${entries.map(entry=>entry.line).join(', ')}]`)
+  const identical=duplicates.filter(([,entries])=>new Set(entries.map(entry=>entry.body)).size===1)
+  for(const [selector,entries] of identical){
+    console.log(`  IDENTICAL ${selector} [lines ${entries.map(entry=>entry.line).join(', ')}]`)
+  }
+  for(const [selector,entries] of duplicates.filter(([,entries])=>new Set(entries.map(entry=>entry.body)).size>1).slice(0,12)){
+    console.log(`  OVERRIDE ${selector} [lines ${entries.map(entry=>entry.line).join(', ')}]`)
   }
   ruleCount=0
 }
