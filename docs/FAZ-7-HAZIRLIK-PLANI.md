@@ -1,14 +1,84 @@
-# kızıl.dev — Faz 7: Akıllı Etkileşim ve Otomasyon
+# kızıl.dev — Faz 7: Altyapı ve Arayüz Geliştirmeleri
 
-## Uygulama içi davranışlar · Görev 61–70
+## İki aşamalı uygulama planı · Önce 7A, ardından 7B
 
-**Durum:** Kapsam ve uygulama standartları netleştirildi — frontend geliştirme planı  
+**Durum:** 7A ve 7B olarak ayrıldı; uygulama henüz başlatılmadı — başlangıç sırası kesin: önce 7A, sonra 7B  
 **Ön koşul:** Faz 6 arayüz modülleri tamamlandı; tam kapsamlı manuel E2E doğrulaması ayrıca sürdürülmeli.  
-**Amaç:** Mevcut React/Vite uygulamasını daha etkileşimli, verimli, tutarlı ve gerçekçi bir demo deneyimine dönüştürmek.
+**Amaç:** Önce mevcut projenin altyapı, güvenlik, kalite ve sürdürülebilirlik eksiklerini gidermek (7A); ardından arayüz ve etkileşim geliştirmelerini uygulamak (7B).
 
 > **Kesin kapsam kararı:** Faz 7 tamamen frontend kapsamındadır. Backend, API, SQL/veritabanı, sunucu, gerçek kimlik doğrulama, sunucu tarafı yetkilendirme veya harici servis entegrasyonu bu fazda yapılmayacaktır.
 
+
 ---
+
+# Faz 7A — Altyapı, Güvenlik ve Kod Kalitesi
+
+**Öncelik:** İlk uygulanacak aşama. 7A tamamlanıp tüm kontrolleri geçmeden 7B çalışmalarına başlanmaz.  
+**Amaç:** Mevcut frontend projesini daha güvenilir, test edilebilir, güvenli varsayılanlara sahip, bakımı kolay ve tekrarlanabilir biçimde derlenebilir hale getirmek. Bu aşama yeni ürün arayüzü özellikleri eklemek yerine mevcut altyapıyı düzeltir ve güçlendirir.
+
+## 7A.1 — Paket yönetimi ve tekrarlanabilir derleme
+- [ ] Projedeki bağımlılıkları ve sürüm uyumlarını inceleme; kullanılmayan veya gereksiz paketleri belirleme.
+- [ ] Eksik `package-lock.json` dosyasını üretip depoya ekleme; kurulumun `npm ci` ile tekrarlanabilir olmasını sağlama.
+- [ ] CI iş akışında `npm install` yerine `npm ci` kullanma.
+- [ ] Node.js 20 deprecation uyarısını gidermek için CI çalışma zamanını desteklenen güncel LTS sürümüne (tercihen Node 22 veya 24; proje/paket uyumluluğunu doğrulayarak) taşıma.
+- [ ] `punycode` ve diğer deprecation uyarılarının kaynağını belirleme; güvenli ve uyumluysa bağımlılık güncellemesiyle giderme, değilse gerekçesiyle kaydetme.
+- [ ] Kurulum, geliştirme sunucusu, preview ve production build komutlarını doğrulama.
+
+## 7A.2 — Otomatik test ve kalite altyapısı
+- [ ] Mevcut `quality:check` statik kontrolünü koruma; kapsamını gerçek risklere göre gözden geçirme.
+- [ ] Uygun hafif birim/bileşen test altyapısı kurma; kritik yardımcı fonksiyonlar, state dönüşümleri, form doğrulama ve ortak bileşenleri test etme.
+- [ ] Tarayıcı tabanlı E2E/smoke test altyapısı ekleme; temel yönlendirme, ana kullanıcı akışları, hata ekranları ve mobil viewport davranışlarını doğrulama.
+- [ ] Projeye uygun lint ve statik analiz komutlarını ekleme; gerçek bir TypeScript geçişi planlanmıyorsa sırf komut olsun diye typecheck eklememe.
+- [ ] `package.json` içine anlaşılır `test`, `test:e2e`, `lint` ve gerekiyorsa `typecheck` scriptlerini tanımlama.
+- [ ] GitHub Actions içinde kurulum, audit, lint, birim/bileşen testleri, E2E/smoke (CI ortamının elverdiği kapsamda), kalite kontrolü ve production build adımlarını sıralama.
+- [ ] Testlerin başarısız olduğu durumda CI'ın başarılı görünmesini engelleme; raporları okunabilir tutma.
+
+## 7A.3 — Güvenlik başlıkları ve frontend güvenlik incelemesi
+- [ ] `public/_headers` ve statik hosting ayarlarını gözden geçirerek mevcut `X-Content-Type-Options: nosniff` ve cache davranışını koruma.
+- [ ] Uygulamanın gerçek asset/font/script gereksinimlerini inceleyerek uyumlu bir Content-Security-Policy (CSP) hazırlama; doğrulamadan kısıtlayıcı politika yayımlayıp uygulamayı bozma.
+- [ ] Uygun `Referrer-Policy`, `Permissions-Policy` ve `frame-ancestors`/çerçeveleme koruması ekleme.
+- [ ] Güvenlik başlıklarını production hosting üzerinde HTTP yanıtı üzerinden doğrulama; yalnızca dosyada tanımlanmış olmasını yeterli saymama.
+- [ ] Bağımlılık audit'ini CI'da sürdürme; kritik/yüksek bulguları değerlendirme ve güvenli güncellemeleri uygulama.
+- [ ] Kaynak kodda gizli anahtar, token, tehlikeli HTML enjeksiyonu ve riskli dinamik kod kullanımına yönelik otomatik taramaları ekleme.
+- [ ] localStorage/sessionStorage kullanımını, demo rol seçimini ve istemci tarafı durumları gözden geçirme; bunların gerçek kimlik doğrulama veya yetkilendirme olmadığı uyarısını görünür dokümantasyonda koruma.
+- [ ] Gerçek backend veya sunucu tarafı güvenlik sistemi geliştirmeme; kapsam frontend/statik hosting güvenlik sertleştirmesidir.
+
+## 7A.4 — Tekrarlanan kod ve sürdürülebilirlik
+- [ ] Tekrarlanan CSS selector/override bloklarını envanterleyip görsel regresyon oluşturmadan birleştirme.
+- [ ] Çok uzun, sıkıştırılmış JSX/JS satırlarını okunabilir ve küçük sorumluluklu bileşen/modüllere ayırma.
+- [ ] Büyük `App.jsx` dosyasındaki uygun route, layout, state ve yardımcı bileşenleri kontrollü biçimde modülerleştirme; toplu ve riskli yeniden yazımdan kaçınma.
+- [ ] Yinelenen route tanımlarını, özellikle birden fazla catch-all (`*`) rotasının gerçekten gerekli olup olmadığını inceleme; yalnızca doğrulanmış gereksiz tekrarları kaldırma.
+- [ ] Ortak toast, modal, form, tablo ve yardımcı fonksiyonları tekrar kullanılabilir hale getirme; aynı işi yapan paralel çözümler üretmeme.
+- [ ] Kod tekrarı taraması (ör. jscpd veya eşdeğeri) eklemeyi değerlendirip başlangıç ölçümü alma; otomatik eşleşmeleri bağlamdan bağımsız hata saymama.
+- [ ] Her refaktör sonrasında ilgili testleri ve görsel/işlevsel regresyon kontrollerini çalıştırma.
+
+## 7A.5 — Derleme, performans ve dağıtım doğrulaması
+- [ ] Production bundle boyutları için başlangıç ölçümü oluşturma; mevcut JS/CSS gzip boyutlarını referans alarak gereksiz büyümeyi izleme.
+- [ ] Büyük bağımlılıkları, kullanılmayan kodu ve gereksiz yeniden render/asset yüklerini inceleme; ölçümle desteklenmeyen optimizasyon yapmama.
+- [ ] Vite production build ve preview çıktısını doğrulama; kritik konsol/derleme uyarılarını değerlendirme.
+- [ ] Cloudflare Pages yapılandırması, yönlendirme/fallback ve security header davranışını dağıtım ortamında kontrol etme.
+- [ ] Geniş ve dar ekranlarda temel sayfa açılışlarını, navigasyonu ve mevcut Faz 6 modüllerini regresyon testinden geçirme.
+- [ ] GitHub Actions sonuçlarını, test kapsamını, build çıktısını ve bilinen sınırlamaları devlog'a kaydetme.
+
+## 7A kabul kriterleri
+- [ ] Bağımlılık kurulumu lockfile üzerinden `npm ci` ile tekrarlanabilir olmalı.
+- [ ] CI desteklenen Node LTS üzerinde çalışmalı; kritik deprecation ve güvenlik uyarıları çözülmüş veya gerekçeli biçimde kayıt altına alınmış olmalı.
+- [ ] Audit sonucu sıfır bilinen güvenlik açığı hedeflenmeli; kalan bulgular açıkça raporlanmalı.
+- [ ] Lint, birim/bileşen testleri, kalite kontrolü ve production build başarılı olmalı.
+- [ ] Temel E2E/smoke akışları CI'da veya belgelenmiş kontrollü test ortamında başarıyla doğrulanmalı.
+- [ ] CSP ve diğer güvenlik başlıkları gerçek dağıtım yanıtında doğrulanmalı; CSP mevcut uygulama işlevlerini bozmamalı.
+- [ ] Tekrarlanan kod/refaktör çalışmaları sonrası mevcut sayfalarda görsel veya işlevsel regresyon bulunmamalı.
+- [ ] Mobil ve masaüstü temel akışları kontrol edilmeli; konsol hataları ve kritik erişilebilirlik sorunları giderilmeli.
+- [ ] Faz 7A sonuçları, test kanıtları ve kalan riskler devlog'a yazılmalı.
+- [ ] 7A tamamlanmadan 7B'ye geçilmemeli.
+
+---
+
+# Faz 7B — Arayüz ve Akıllı Etkileşim Güncellemeleri
+
+**Ön koşul:** Faz 7A'nın tüm kabul kriterleri tamamlanmış, test/kalite/build sonuçları başarılı ve 7A devlog kaydı oluşturulmuş olmalı.  
+**Kapsam:** Önceden belirlenen Görev 61–70 arayüz güncellemeleri. Aşama yalnızca frontend demo deneyimidir; backend veya gerçek servis eklenmez.
+
 
 ## 1. Kapsam ve teknik sınırlar
 
@@ -25,7 +95,7 @@
 
 ---
 
-## 2. Görev listesi
+## 2. Faz 7B görev listesi — Arayüz güncellemeleri
 
 ### 7.1 — Sürükle-bırak arayüz bileşenleri (Görev 61)
 - [ ] Kanban kartları, görevler veya uygun liste öğeleri için sürükle-bırak ile sıralama ve kolonlar arasında taşıma.
@@ -120,7 +190,7 @@
 
 ---
 
-## 3. Tüm görevler için ortak deneyim standartları
+## 3. Faz 7B — Tüm arayüz görevleri için ortak deneyim standartları
 
 Bu bölüm yeni görev numarası açmaz; 61–70 arasındaki bütün görevler için geçerlidir.
 
@@ -136,7 +206,7 @@ Bu bölüm yeni görev numarası açmaz; 61–70 arasındaki bütün görevler i
 
 ---
 
-## 4. Önerilen uygulama sırası ve bağımlılıklar
+## 4. Faz 7B — Önerilen uygulama sırası ve bağımlılıklar
 
 1. Mevcut tablo, form, dashboard, toast/modal ve demo state altyapısının envanteri.
 2. Ortak demo state/fixture yaklaşımı, depolama sürümü ve hata geri dönüş davranışları.
@@ -152,7 +222,7 @@ Uygulama grupları mevcut bileşen bağımlılıklarına göre optimize edilebil
 
 ---
 
-## 5. Kalite ve kabul kriterleri
+## 5. Faz 7B — Arayüz kalite ve kabul kriterleri
 
 Faz 7 tamamlandı sayılmadan önce:
 
@@ -175,7 +245,7 @@ Faz 7 tamamlandı sayılmadan önce:
 
 ---
 
-## 6. Faz 7 dışında kalanlar — yapılmayacaklar
+## 6. Faz 7B dışında kalanlar — yapılmayacaklar
 
 Aşağıdakiler bu fazın parçası değildir ve ayrıca yeni kapsam belirlenmedikçe başlatılmaz:
 
@@ -191,11 +261,13 @@ Aşağıdakiler bu fazın parçası değildir ve ayrıca yeni kapsam belirlenmed
 
 ---
 
-## 7. Çalışma ve raporlama ilkesi
+## 7. Faz 7A ve 7B — Çalışma ve raporlama ilkesi
 
-- İşler 2–3 görevlik mantıklı gruplar halinde uygulanır; rutin adımlarda tekrar tekrar onay istenmez.
+- **Zorunlu sıra:** Önce Faz 7A tamamlanır ve kabul kriterleri doğrulanır; ancak bundan sonra Faz 7B başlatılır.
+- Her faz kendi içinde 2–3 görevlik mantıklı gruplar halinde uygulanır; rutin adımlarda tekrar tekrar onay istenmez.
 - Her grup sonrası ilgili ekranlar, farklı demo personları ve dar/geniş ekran davranışları kontrol edilir.
-- Faz sonunda regresyon, mobil görünüm, erişilebilirlik, konsol/kalite kontrolü ve production build birlikte yürütülür.
+- 7A sonunda altyapı, güvenlik, otomatik test, kod tekrarı, dağıtım ve production build sonuçları raporlanır.
+- 7B sonunda arayüz regresyonu, mobil görünüm, erişilebilirlik, konsol/kalite kontrolü ve production build birlikte yürütülür.
 - Her önemli karar, test sonucu ve bilinen sınırlama GitHub devlog'una eklenir.
 - Bir görev, yalnızca uygulanıp ilgili kontrolleri geçtikten sonra tamamlandı işaretlenir; yalnızca arayüzün çizilmiş olması yeterli değildir.
 - `main` dalına merge yalnızca kullanıcı açıkça onay verdikten sonra yapılır.
