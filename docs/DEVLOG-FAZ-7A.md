@@ -5,7 +5,7 @@
 **Çalışma dalı:** `phase-7a-hardening`  
 **Ana dal başlangıç noktası:** `main` — `df5db9359276add857399450691c013fdc3149a2`  
 **Başlangıç tarihi:** 2026-12-21  
-**Genel durum:** Devam ediyor. Altyapı/CI güvenlik kontrolleri büyük ölçüde tamamlandı; üretim alan adı doğrulaması ve gerçek cihaz manuel kontrolü açık. Faz 7A kabul kriterleri tamamlanmadan Faz 7B'ye geçilmeyecek. `main` dalına birleştirme için kullanıcı onayı zorunludur.
+**Genel durum:** Devam ediyor. Otomatik altyapı/CI güvenlik kapıları ve preview dağıtım doğrulaması başarılı; kontrollü CSS/JS modülerleştirme, kapsamlı manuel regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
 
 ## Kapsam sınırı
 
@@ -20,80 +20,90 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 - [x] Eksik `package-lock.json` tespiti; ilk durumda `npm ci` kullanılamıyordu.
 - [x] CI Node.js 20 ve `npm install` kullanıyordu; loglarda Node 20 Actions ve Node `punycode` deprecation uyarıları gözlendi.
 - [x] Kaynak boyutları: `src/App.jsx` yaklaşık 232 KB; `src/styles.css` yaklaşık 200 KB; `src/admin-operations.css` yaklaşık 84 KB.
-- [x] Ana uygulama, müşteri çalışma alanı ve faz modüllerinde hedefli tehlikeli DOM/dinamik kod taraması: `dangerouslySetInnerHTML`, `innerHTML`, `eval(`, `new Function`, `document.write` eşleşmesi bulunmadı.
-- [x] Tarama yapılan UI modüllerinde `target="_blank"` kullanımı bulunmadı.
-- [x] CSS tekrar taraması çok sayıda yinelenen selector gösterdi. Son ölçüm: 115 tekrar eden selector/context grubu, 0 birebir aynı grup ve 109 `!important` bildirimi. Responsive/kademeli override olasılığı nedeniyle otomatik silme yapılmayacak; her refaktör görsel/işlevsel regresyon kanıtıyla yürütülecek.
-- [x] jscpd ölçümünde 0 kod klonu bulundu (eşik: en az 5 satır / 80 token).
-- [x] İki catch-all rota tanımı bulundu; farklı portal ve genel site route ağaçlarında oldukları için gereksiz tekrar sayılmadı.
+- [x] Tüm kaynak modüllerinde hedefli tehlikeli DOM/dinamik kod taraması: `dangerouslySetInnerHTML`, `innerHTML`, `eval(`, `new Function`, `document.write`, `window.open`, `document.cookie`, `postMessage` eşleşmesi bulunmadı.
+- [x] Tarama yapılan UI modüllerinde `target="_blank"` ve `javascript:` URL kullanımı bulunmadı.
+- [x] CSS tekrar taraması: 115 farklı selector/context override grubu; birebir aynı kural kalmadı. 109 `!important` bildirimi bulundu.
+- [x] jscpd: 13 JS/JSX/CSS dosyası, 68.691 token, 80 token/5 satır eşiğinde 0 clone.
+- [x] Knip bağımlılık kontrolünde kullanılmayan dependency raporlanmadı.
+- [x] İki catch-all rota tanımı farklı portal ve genel site route ağaçlarında; gereksiz tekrar olarak değerlendirilmedi.
 
 ## Uygulanan iyileştirmeler
 
 ### Paket yönetimi ve CI
 - [x] CI Node.js 24'e taşındı; `actions/checkout@v5` ve `actions/setup-node@v6` kullanılıyor.
-- [x] `package-lock.json` lockfile v3 ile üretildi ve depoya eklendi; Playwright ve ESLint dahil 201 paket girdisi bulunuyor; ESLint 10.17.0 kullanılıyor.
-- [x] CI kurulumu `npm ci` kullanıyor. Temiz kurulum son CI'da başarılı. npm 11 `allowScripts` allowlist'inde yalnızca gerekli `esbuild` postinstall script'i onaylandı.
-- [x] Node.js 24'e geçişten sonra önceki Node 20 ve `punycode` deprecation uyarıları tekrarlanmadı.
+- [x] `.nvmrc` ile yerel Node ana sürümü 24 olarak sabitlendi.
+- [x] `package-lock.json` lockfile v3 ile üretildi ve depoya eklendi; Playwright, ESLint, jscpd ve Knip dahil 347 paket girdisi bulunuyor.
+- [x] CI kurulumu `npm ci` kullanıyor. Son temiz kurulum, lockfile commit edildikten sonra bootstrap adımı olmadan başarılı.
+- [x] npm 11 `allowScripts` allowlist'inde yalnızca gerekli `esbuild` postinstall script'i onaylandı.
+- [x] Node.js 24'e geçişten sonra önceki Node 20 ve `punycode` deprecation uyarıları tekrarlanmadı; son CI logunda npm install/deprecation uyarısı görülmedi.
+- [x] Knip `--dependencies` ile kullanılmayan bağımlılık kontrolü CI'a eklendi; bulgu yok.
 - [x] Dependency audit CI'da sıfır bulgu hedefiyle çalışıyor; herhangi bir önem derecesinde bulgu oluşursa job başarısız olacak.
 
 ### Test ve statik analiz
 - [x] Node.js yerleşik test koşucusu eklendi; güvenli tarayıcı depolama adaptörü için 4 birim testi.
-- [x] Playwright + Chromium ile 8 tarayıcı smoke/E2E senaryosu: ana sayfa, 404, admin/müşteri demo girişi, özel rota noindex, mobil navigasyon ve admin/müşteri portal rol izolasyonu.
-- [x] ESLint 10.17.0 flat config ve `npm run lint` eklendi. Undefined değişken ve erişilemeyen kod kontrolleri uygulanıyor; yeni yardımcı modüller, testler ve scriptlerde kullanılmayan değişken kontrolü de etkin.
-- [x] Mevcut `quality:check` regresyon betiği korundu ve güvenlik kontrolleriyle genişletildi.
-- [x] Kaynak kodda tehlikeli HTML/dinamik kod kalıpları, doğrudan browser storage erişimi ve statik hosting güvenlik başlıkları için otomatik guard eklendi.
-- [x] `scripts/security-scan.mjs` ile yüksek güvenli özel anahtar/token desenleri taranıyor; `.env`, `.env.*`, `.pem`, `.key` ve `.crt` dosyaları da kapsama alındı.
-- [x] `jscpd` tekrar taraması CI'a eklendi; eşiklerde JavaScript/JSX/CSS için 0 clone bulundu.
+- [x] Playwright 1.66.1 + Chromium ile 8 tarayıcı E2E/smoke senaryosu: ana sayfa/CSP ihlali, 404, admin ve müşteri demo girişleri, rol izolasyonu, form doğrulama ve mobil navigasyon.
+- [x] ESLint 10.17.0 flat config ve `npm run lint` eklendi. Undefined değişken ve erişilemeyen kod kontrolleri uygulanıyor; yeni yardımcı modüller, testler ve scriptlerde kullanılmayan değişken kontrolü etkin.
+- [x] `quality:check` regresyon betiği korundu; unsafe HTML/dynamic code, popup/cookie/postMessage, javascript URL, target blank rel, doğrudan storage ve CSP/header kontrolleri eklendi.
+- [x] PostCSS tabanlı CSS selector/override raporu eklendi; otomatik CSS silme yapmıyor.
+- [x] jscpd kod tekrarı raporu eklendi; son raporda 0 clone.
+- [x] 31 metin dosyasında yüksek güvenilirlikli gizli anahtar/token kalıpları tarandı; bulgu yok.
+- [x] GitHub Actions içinde dev smoke, secret scan, Knip, audit, lint, CSS audit, jscpd, birim testleri, quality check, production build, bundle raporu, E2E ve preview HTTP header kontrolleri sıralandı.
 
 ### Güvenli depolama ve hosting başlıkları
 - [x] App ve müşteri çalışma alanındaki doğrudan `localStorage` / `sessionStorage` çağrıları merkezi, hata toleranslı adaptöre taşındı.
 - [x] Bozuk JSON, engellenmiş depolama, quota/yazma hataları ve eksik anahtarlar için güvenli varsayılanlar ve birim testleri eklendi.
 - [x] Demo profil kaydı, depolama başarısız olduğunda başarı bildirimi göstermeyecek şekilde düzeltildi.
-- [x] Cloudflare Pages `public/_headers` dosyasına tam CSP, `Referrer-Policy`, kısıtlayıcı `Permissions-Policy`, `X-Frame-Options: DENY` ve `nosniff` eklendi.
-- [x] Cloudflare Pages preview HTTP yanıtında beş güvenlik başlığı doğrulandı; HTML `no-store`, fingerprint'li JS dosyaları `max-age=31536000, immutable` dönüyor. Ana sayfa E2E kontrolünde CSP ihlali veya console hatası görülmedi.
-- [ ] Özel production alan adının HTTP yanıtı ayrıca doğrulanmalı; preview doğrulaması production doğrulamasının yerine geçmez.
+- [x] `public/_headers` içinde tam CSP: `default-src 'self'`, yalnızca gerekli Google Fonts stylesheet/font kaynakları, self/data/blob görseller, self bağlantılar, `frame-src 'none'`, `object-src 'none'`, `base-uri`, `form-action` ve `frame-ancestors`.
+- [x] `Referrer-Policy`, kısıtlayıcı `Permissions-Policy`, `X-Frame-Options: DENY` ve `X-Content-Type-Options: nosniff` eklendi.
+- [x] Gerçek Cloudflare Pages branch preview HTTP yanıtında CSP ve güvenlik başlıkları doğrulandı; Playwright ana sayfa testinde CSP ihlali görülmedi.
+- [x] HTML yanıtında `Cache-Control: no-cache, no-store, must-revalidate`; fingerprinted JS asset'lerde `public, max-age=31536000, immutable` doğrulandı.
+- [x] Global no-store politikasının asset cache başlığıyla birleşip çakıştığı HTTP yanıtından tespit edildi; Cloudflare Pages `! Cache-Control` detach kuralıyla düzeltildi.
+- [ ] Production ana alan adı (main branch) güvenlik başlıklarının merge sonrası doğrulanması bekleniyor; main'e henüz merge yapılmadı.
 
 ### Performans ve bundle ölçümü
 - [x] Production bundle raporu ve gzip bütçeleri eklendi.
-- [x] Ölçülen değerler: toplam JavaScript 142.99 KB gzip, toplam CSS 54.75 KB gzip, ana JavaScript chunk 79.64 KB gzip.
+- [x] Son ölçüm: toplam JavaScript 142.99 KB gzip, toplam CSS 54.75 KB gzip, ana JavaScript chunk 79.64 KB gzip.
 - [x] CI bütçeleri: toplam JS 170 KB, toplam CSS 65 KB, ana JS chunk 95 KB gzip. Son doğrulamada tüm bütçeler geçti.
+- [x] Son production build süresi 1.52 saniye.
+- [x] Vite geliştirme sunucusu smoke testi: ana sayfa, SPA derin rota fallback'i ve dönüştürülmüş entry modülünün MIME türü doğrulandı.
 
-## Son CI doğrulaması
+## Son tam CI doğrulaması
 
-Son tam doğrulanan CI: [run #50864450651](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50864450651)
+Son tam temiz CI: [run #50864450651](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50864450651)
 
-- [x] `npm ci` (esbuild allowlist ile, uyarısız)
-- [x] Vite development server smoke testi (ana sayfa, SPA derin rota fallback'i ve modül MIME türü)
-- [x] Dependency audit: 0 açık
-- [x] Gizli anahtar taraması (`security:scan`): başarılı, yüksek güvenli desen bulunmadı
-- [x] Bağımlılık kullanım kontrolü (`depcheck` / Knip): başarılı
-- [x] ESLint
-- [x] CSS selector raporu: 115 override grubu, 0 birebir aynı grup
+- [x] `npm ci` (esbuild allowlist ile)
+- [x] Vite dev-server smoke
+- [x] Secret scan: 31 dosya, 0 bulgu
+- [x] Knip dependency audit: kullanılmayan paket raporlanmadı
+- [x] npm audit: info/low/moderate/high/critical toplam 0
+- [x] ESLint 10.17.0
+- [x] CSS audit: 115 override grubu, 0 birebir duplicate, 109 `!important`
 - [x] jscpd: 0 clone
 - [x] 4 birim testi
 - [x] `quality:check`
 - [x] Production build (1.52 saniye)
 - [x] Bundle gzip bütçeleri (142.99 KB JS / 54.75 KB CSS / 79.64 KB ana JS)
-- [x] Chromium E2E: 8/8 başarılı; admin ve müşteri demo oturumlarının birbirinin portal rotalarına erişemediği, e-posta biçimi ve zorunlu şifre doğrulaması ayrıca test edildi.
-- [x] Müşteri destek sohbeti ve AI demo istemi alanlarına uzunluk sınırları ve boş gönderim koruması eklendi.
-
-Son CI ayrıca ESLint'in yeni dosyalardaki kullanılmayan değişken kontrolünü, tüm önem seviyelerinde sıfır audit bulgusu politikasını, Vite dev-server smoke testini, güvenlik taramasını, kod tekrar analizini ve Cloudflare preview HTTP başlık/cache davranışını doğruladı. npm uyarısı/deprecation uyarısı görülmedi.
+- [x] Chromium E2E: 8/8 başarılı
+- [x] Cloudflare Pages preview HTTP başlıkları ve immutable asset cache
 
 ## Devam eden işler
 
-- [x] Son ESLint/audit sıkılaştırma commit'inin tam CI doğrulaması.
-- [x] Form girdileri, dış bağlantılar, demo rol sınırları ve istemci tarafı depolama için genişletilmiş statik güvenlik incelemesi; admin/müşteri rol izolasyonu için 2 ek E2E senaryosu.
-- [ ] Kalan form alanlarında alan bazlı uzunluk/biçim doğrulaması ve gerçek cihaz etkileşimleri tamamlanmalı.
-- [ ] CSS/JS tekrarlarını kontrollü refaktör etme; özellikle büyük `App.jsx` ve CSS dosyalarında görsel regresyon riskini gözetme.
-- [ ] Gerçek iPhone/Android cihazda ve farklı masaüstü çözünürlüklerinde manuel görsel/etkileşim kontrolü.
-- [x] Preview ortamında güvenlik başlıklarını ve asset cache politikasını gerçek HTTP yanıtından doğrulama.
-- [ ] Production alan adında aynı doğrulamayı ayrıca yapma.
+- [ ] Büyük `App.jsx` dosyasını route/layout/component bazında kontrollü modülerleştirme; toplu yeniden yazımdan kaçınma.
+- [ ] CSS'teki 115 farklı override grubunu selector ve media-query bağlamıyla tek tek inceleme; yalnızca doğrulanmış tekrarları birleştirme.
+- [ ] `!important` kullanımını tek tek değerlendirme; responsive ve tema override'larını görsel doğrulama olmadan kaldırmama.
+- [ ] Ortak toast, modal, form ve tablo bileşenlerinin tekrar kullanımını artırma.
+- [ ] Form/state dönüşümleri ve React bileşenleri için daha geniş component test kapsamı ekleme.
+- [ ] Tüm Faz 6 sayfalarında kapsamlı masaüstü/mobil regresyon ve gerçek iPhone manuel kontrolü.
+- [ ] Gerçek production ana alan adı header kontrolü; main'e merge öncesi yalnızca preview doğrulaması mevcut.
+- [ ] Erişilebilirlik (klavye, odak, kontrast, reduced-motion) için kapsamlı manuel kontrol.
 - [ ] Kalan kabul kriterleri, riskler ve kanıtları kapatma.
 
 ## Bilinen sınırlamalar
 
 - Çalışma ortamında GitHub'a doğrudan ağ bağlantısı bulunmadığından yerel clone ve yerel npm komutları çalıştırılamadı; derleme/test doğrulamaları GitHub Actions üzerinden yapılıyor.
-- Cloudflare Pages preview HTTP yanıtı CI üzerinden doğrulandı. Özel production alan adı için aynı HTTP kontrolü henüz yapılmadı.
-- Playwright CI tarayıcı smoke testleri sağlıyor; kullanıcının gerçek iPhone cihazında manuel E2E kontrolünün yerini tutmuyor.
+- Cloudflare Pages branch preview gerçek HTTP ile doğrulandı. Production ana alanı main'e merge yapılmadığı için henüz bu değişiklikleri içermiyor.
+- Playwright CI tarayıcı testleri sağlıyor; kullanıcının gerçek iPhone cihazında manuel E2E kontrolünün yerini tutmuyor.
+- CSS'te kalan selector tekrarları farklı değer/override bağlamlarına sahip; otomatik silme yapılmadı.
 - `main` dalına hiçbir değişiklik aktarılmadı.
 
 ## Değişiklik geçmişi
@@ -101,10 +111,8 @@ Son CI ayrıca ESLint'in yeni dosyalardaki kullanılmayan değişken kontrolün�
 | Tarih | Değişiklik | Doğrulama |
 |---|---|---|
 | 2026-12-21 | Faz 7A çalışma dalı açıldı; başlangıç repo/CI/kod taraması yapıldı. | Ana dal CI #222 başarılı; audit 0 açık |
-| 2026-12-21 | CI Node.js 24'e taşındı; Actions sürümleri güncellendi. | Node 24 CI başarılı |
-| 2026-12-21 | Statik hosting güvenlik başlıkları sertleştirildi. | Kaynak guard başarılı; production HTTP kontrolü bekliyor |
-| 2026-12-21 | Lockfile ve `npm ci` eklendi; güvenli storage adaptörü ve 4 birim testi yazıldı. | npm ci, birim testleri ve build başarılı |
-| 2026-12-21 | Playwright/Chromium ile 5 E2E senaryosu eklendi. | 5/5 başarılı |
-| 2026-12-21 | ESLint 10.17.0, Vite dev smoke, kaynak güvenlik guard'ları ve gzip bundle bütçeleri eklendi; esbuild script allowlist'i tanımlandı. | Sonraki CI #50860170054 başarılı: npm ci, 0 audit bulgusu, lint, 4 birim, 5 E2E, build ve bundle bütçeleri geçti; npm uyarısı yok |
-| 2026-12-21 | Gizli anahtar taraması, Knip dependency kontrolü, jscpd, CSS selector raporu, sohbet alanı sınırları, admin/müşteri rol izolasyonu ve demo form doğrulama E2E testleri eklendi. | CI #50864450651 başarılı: 8/8 E2E, 4 birim, 0 audit bulgusu, dependency scan, 0 kod klonu, bundle bütçeleri ve preview HTTP güvenlik/cache başlıkları geçti |
-| 2026-12-21 | Gizli anahtar taraması, jscpd, CSS selector raporu, sohbet alanı sınırları ve admin/müşteri rol izolasyonu E2E testleri eklendi. | CI #50863485437 başarılı: 7/7 E2E, 4 birim, 0 audit bulgusu, 0 kod klonu, bundle bütçeleri ve preview HTTP güvenlik/cache başlıkları geçti |
+| 2026-12-21 | CI Node.js 24'e taşındı; lockfile ve `npm ci` eklendi. | Temiz kurulum başarılı |
+| 2026-12-21 | Güvenli storage adaptörü ve birim testleri eklendi. | 4/4 birim testi |
+| 2026-12-21 | Playwright, ESLint, Knip, jscpd, CSS audit ve secret scan eklendi. | 8/8 E2E; 0 audit; 0 jscpd clone; kullanılmayan bağımlılık yok |
+| 2026-12-21 | CSP ve Cloudflare Pages header/cache davranışı düzeltildi. | Branch preview HTTP: security headers ve asset cache başarılı |
+| 2026-12-21 | Bundle gzip bütçeleri ve dev-server smoke eklendi. | Son CI #50864450651: tüm adımlar başarılı |
