@@ -514,3 +514,18 @@ assert.ok(settingsPageApp.includes("import {SettingsPage} from './components/Set
 assert.ok(!settingsPageApp.includes('function SettingsPage('),'SettingsPage must not remain inline in App.jsx')
 for(const token of ['kizil_demo_profile','sessionStore.getJSON','sessionStore.setJSON','Gerçek hesap ve şifre yönetimi backend gerektirir.','type="password"'])assert.ok(settingsPageModule.includes(token),'SettingsPage must preserve '+token)
 console.log('Customer SettingsPage extraction and demo-storage guards passed.')
+
+ 
+// Homepage ScrollStory and ProductCard extraction guards.
+const storyApp=read('src/App.jsx')
+const storyModule=read('src/components/ScrollStory.jsx')
+assert.ok(storyApp.includes("import {ScrollStory} from './components/ScrollStory.jsx'"),'App must import ScrollStory')
+assert.ok(storyApp.includes('<ScrollStory/>'),'Home must render ScrollStory')
+assert.ok(!storyApp.includes('function ScrollStory('),'ScrollStory must not remain inline in App.jsx')
+for(const token of ['FROM IDEA TO IMPACT','OUR PROCESS','story-step','story-progress-track'])assert.ok(storyModule.includes(token),'ScrollStory must preserve '+token)
+const productCardApp=read('src/App.jsx')
+const productCardModule=read('src/components/ProductCard.jsx')
+assert.ok(productCardApp.includes("import {ProductCard} from './components/ProductCard.jsx'"),'App must import ProductCard')
+assert.ok(!productCardApp.includes('function ProductCard('),'ProductCard must not remain inline in App.jsx')
+for(const token of ['premium-product-card','product-art','p.features.map','to="/urunler"','FIELD OPERATIONS'])assert.ok(productCardModule.includes(token),'ProductCard must preserve '+token)
+console.log('Homepage ScrollStory and ProductCard extraction guards passed.')
