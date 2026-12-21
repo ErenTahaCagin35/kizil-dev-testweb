@@ -20,14 +20,6 @@ import './admin-operations.css'
 import {Routes,Route,Link,NavLink,Navigate,useNavigate,useLocation} from 'react-router-dom'
 import {ArrowUpRight,ArrowRight,X,Code2,Sparkles,Workflow,ShieldCheck,Layers,Activity,ChevronDown,Check,Plus,Search,Bell,Settings,LayoutDashboard,Users,FolderKanban,Ticket,Receipt,LogOut,Zap,Mail,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,EyeOff,Image as ImageIcon,CheckCircle2,AlertCircle,PanelLeftClose,FolderOpen} from 'lucide-react'
 
-function Products(){
- const p=products[0]
- return <PageShell eyebrow="KIZIL.DEV PRODUCT STUDIO" title={<>Fikirlerimizi ürüne,<br/><span className="gradient-text">ürünleri etkiye dönüştürüyoruz.</span></>} intro="kızıl.dev bünyesinde geliştirdiğimiz ürünler, gerçek iş ihtiyaçlarından doğar. İlk ürünümüz SahaLink ile saha operasyonlarını daha görünür, bağlantılı ve yönetilebilir hale getiriyoruz.">
-  <section className="phase2-product-hero"><div className="phase2-product-copy"><span className="phase2-product-status"><i/> {p.status} / 01</span><small>FIELD OPERATIONS PLATFORM</small><h2>SahaLink<span>.</span></h2><p>{p.desc}</p><div className="phase2-product-tags"><span>OPERATIONS</span><span>WORKFORCE</span><span>INTELLIGENCE</span></div><div className="phase2-product-actions"><Button to="/iletisim">Ürün hakkında görüşelim <ArrowUpRight/></Button><Link to="/cozumler" className="text-link">Çözüm alanlarını incele <ArrowRight size={16}/></Link></div></div><div className="phase2-product-visual"><div className="phase2-product-window"><div className="phase2-window-top"><span/><span/><span/><b>SAHALINK / OVERVIEW</b></div><div className="phase2-window-body"><aside><i/><i/><i/><i/><i/></aside><div className="phase2-window-main"><div className="phase2-window-greeting">Operasyon merkezi <span>● LIVE VIEW</span></div><div className="phase2-window-metrics"><div><small>AKTİF GÖREVLER</small><b>24</b><i/></div><div><small>SAHA EKİPLERİ</small><b>08</b><i/></div><div><small>SERVİS AKIŞI</small><b>12</b><i/></div></div><div className="phase2-window-chart"><div><b>Haftalık operasyon</b><span>ÖRNEK ARAYÜZ</span></div><div className="phase2-chart-bars">{[38,62,48,78,56,88,68,96,72,84,58,76].map((v,i)=><i key={i} style={{height:v+'%'}}/>)}</div></div><div className="phase2-window-feed"><i/><span>Yeni servis kaydı oluşturuldu</span><small>ŞİMDİ</small></div></div></div></div><div className="phase2-product-orbit orbit-one"/><div className="phase2-product-orbit orbit-two"/></div></section>
-  <section className="phase2-product-capabilities"><div><span className="eyebrow"><i/> ONE CONNECTED WORKSPACE</span><h2>Saha operasyonunun<br/><span className="gradient-text">ihtiyaç duyduğu her şey.</span></h2><p>Modüler yapı; ekiplerin, yöneticilerin ve müşterilerin aynı süreç üzerinde buluşmasına yardımcı olur.</p></div><div className="phase2-product-feature-grid">{[{ic:Users,t:"Ekip yönetimi",d:"Saha ekiplerini, rolleri ve sorumlulukları düzenleyin."},{ic:FolderKanban,t:"Görev & servis",d:"İş emirlerini ve servis süreçlerini tek akışta izleyin."},{ic:BarChart3,t:"Operasyon analizi",d:"Süreçlerin durumunu raporlarla görünür hale getirin."},{ic:Sparkles,t:"SahaLink Intelligence",d:"Verilerden özetler ve akıllı iş akışları üretin."}].map((f,i)=><article key={f.t}><span>0{i+1}</span><f.ic size={23}/><h3>{f.t}</h3><p>{f.d}</p></article>)}</div></section>
-  <div className="phase2-bottom-cta"><div><span className="eyebrow"><i/> BUILT FOR REAL OPERATIONS</span><h2>SahaLink'i işletmenizin ihtiyaçlarıyla birlikte değerlendirelim.</h2></div><Button to="/iletisim">SahaLink hakkında bilgi alın <ArrowUpRight/></Button></div>
- </PageShell>
-}
 function About(){
  const principles=[
   {n:"01",t:"Önce anlamak",d:"İşe teknoloji seçerek değil, problemi ve hedefi anlayarak başlarız.",ic:Search},
@@ -806,6 +798,7 @@ import {ProductPreview} from './components/ProductPreview.jsx'
 import {Home} from './pages/Home.jsx'
 import {Services} from './pages/Services.jsx'
 import {Solutions} from './pages/Solutions.jsx'
+import {Products} from './pages/Products.jsx'
 
 export default function App(){
  const loc=useLocation()

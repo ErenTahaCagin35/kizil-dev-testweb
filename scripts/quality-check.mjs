@@ -570,3 +570,13 @@ assert.ok(solutionsApp.includes('<Route path="/cozumler" element={<Solutions/>}/
 assert.ok(!solutionsApp.includes('function Solutions('),'Solutions must not remain inline in App.jsx')
 for(const token of ['const cases=','setActive','active===i','THE BUSINESS CHALLENGE','OUR APPROACH','current.steps.map'])assert.ok(solutionsModule.includes(token),'Solutions page must preserve '+token)
 console.log('Solutions page extraction and interaction guards passed.')
+
+ 
+// Products page extraction and SahaLink presentation guards.
+const productsApp=read('src/App.jsx')
+const productsModule=read('src/pages/Products.jsx')
+assert.ok(productsApp.includes("import {Products} from './pages/Products.jsx'"),'App must import the extracted Products page')
+assert.ok(productsApp.includes('<Route path="/urunler" element={<Products/>}/>'),'Products route must render the extracted page')
+assert.ok(!productsApp.includes('function Products('),'Products must not remain inline in App.jsx')
+for(const token of ['SahaLink','phase2-product-hero','phase2-product-feature-grid','SahaLink Intelligence','products[0]'])assert.ok(productsModule.includes(token),'Products page must preserve '+token)
+console.log('Products page extraction and SahaLink presentation guards passed.')
