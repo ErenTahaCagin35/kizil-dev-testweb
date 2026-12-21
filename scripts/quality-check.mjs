@@ -505,3 +505,12 @@ assert.ok(legalApp.includes("import {Legal} from './components/Legal.jsx'"),'App
 assert.ok(!legalApp.includes('function Legal('),'Legal page must not remain inline in App.jsx')
 for(const token of ['privacy:','kvkk:','cookies:','terms:','phase2-legal-content','Yayına hazırlık taslağı'])assert.ok(legalModule.includes(token),'Legal page must preserve '+token)
 console.log('Public Support and Legal page extraction guards passed.')
+
+ 
+// Customer settings page extraction guards.
+const settingsPageApp=read('src/App.jsx')
+const settingsPageModule=read('src/components/SettingsPage.jsx')
+assert.ok(settingsPageApp.includes("import {SettingsPage} from './components/SettingsPage.jsx'"),'App must import the extracted SettingsPage')
+assert.ok(!settingsPageApp.includes('function SettingsPage('),'SettingsPage must not remain inline in App.jsx')
+for(const token of ['kizil_demo_profile','sessionStore.getJSON','sessionStore.setJSON','Gerçek hesap ve şifre yönetimi backend gerektirir.','type="password"'])assert.ok(settingsPageModule.includes(token),'SettingsPage must preserve '+token)
+console.log('Customer SettingsPage extraction and demo-storage guards passed.')
