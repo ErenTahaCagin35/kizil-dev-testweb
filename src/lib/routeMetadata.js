@@ -21,5 +21,7 @@ export const routeMetadata ={
 export function getRouteMetadata(pathname){
  if(routeMetadata[pathname])return routeMetadata[pathname]
  if(/^\/hizmetler\/[a-z0-9-]+$/i.test(pathname))return {title:'Hizmet detayları — kızıl.dev',description:'kızıl.dev özel yazılım, yapay zekâ, otomasyon ve dijital ürün hizmetlerinin kapsamını keşfedin.'}
+ if(pathname==='/panel'||pathname.startsWith('/panel/'))return {title:'Müşteri çalışma alanı — kızıl.dev',description:'Projelerinizi, görevlerinizi, dosyalarınızı ve destek süreçlerinizi yönetin.'}
+ if(pathname==='/admin'||pathname.startsWith('/admin/'))return {title:'Yönetim merkezi — kızıl.dev',description:'kızıl.dev demo yönetim ve operasyon çalışma alanı.'}
  return {title:'Sayfa bulunamadı — kızıl.dev',description:'Aradığınız sayfa bulunamadı. kızıl.dev ana sayfasına dönün.'}
 }
