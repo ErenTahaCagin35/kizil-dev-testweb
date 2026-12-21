@@ -18,5 +18,9 @@ export default [
       'no-unreachable': 'error',
       'no-empty': ['error',{allowEmptyCatch: true}]
     }
+  },
+  {
+    files: ['src/lib/**/*.js','scripts/**/*.mjs','tests/**/*.js','e2e/**/*.js','playwright.config.js','vite.config.js'],
+    rules: {'no-unused-vars': ['error',{argsIgnorePattern: '^_',varsIgnorePattern: '^_'}]}
   }
 ]
