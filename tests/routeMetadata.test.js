@@ -28,3 +28,14 @@ test('service metadata matching rejects malformed and nested paths',()=>{
   assert.equal(getRouteMetadata('/hizmetler/slug/extra').title,'Sayfa bulunamadı — kızıl.dev')
   assert.equal(getRouteMetadata('/hizmetler/').title,'Sayfa bulunamadı — kızıl.dev')
 })
+
+test('private portal routes receive meaningful metadata',()=>{
+  for(const path of ['/panel','/panel/projeler','/panel/destek','/admin','/admin/musteriler','/admin/ayarlar']){
+    const metadata=getRouteMetadata(path)
+    assert.doesNotMatch(metadata.title,/Sayfa bulunamadı/)
+    assert.ok(metadata.title.trim())
+    assert.ok(metadata.description.trim())
+  }
+  assert.match(getRouteMetadata('/panel/destek').title,/Müşteri çalışma alanı/)
+  assert.match(getRouteMetadata('/admin/musteriler').title,/Yönetim merkezi/)
+})
