@@ -82,6 +82,6 @@ test('administrator demo cannot open customer routes', async ({page}) => {
   await page.getByRole('button',{name:'Yönetici demosunu aç'}).click()
   await expect(page).toHaveURL(/\/admin$/)
   await page.goto('/panel')
-  await expect(page).toHaveURL(/\\/giris$/)
+  await expect(page).toHaveURL(/\/giris$/)
   await expect(page.getByRole('heading',{name:'Müşteri paneli önizlemesi'})).toBeVisible()
 })
