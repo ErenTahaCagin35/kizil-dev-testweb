@@ -38,7 +38,7 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 - [ ] Node.js 24 üzerinde yeni CI çalışmasının sonucunu doğrulama.
 - [ ] `punycode` deprecation kaynağını stack trace ile belirleme ve uyumlu çözümü değerlendirme.
 - [x] `package-lock.json` üretildi (lockfile v3, 122 paket girdisi); ayrı CI çalışmasında `npm ci`, audit, kalite betiği ve production build başarılı (run #50857707962).
-- [~] Node.js yerleşik test koşucusu eklendi; güvenli tarayıcı depolama adaptörü için 4 birim testi yazıldı ve CI'a bağlandı. Yeni testli CI sonucu bekleniyor. Bileşen ve tarayıcı E2E kapsamı henüz eklenmedi.
+- [~] Node.js yerleşik test koşucusu eklendi; güvenli tarayıcı depolama adaptörü için 4 birim testi CI'da başarılı (run #50858098439). Playwright/Chromium tarayıcı smoke testleri eklendi; ilk uçtan uca CI sonucu bekleniyor.
 - [ ] Lint/statik analiz altyapısını mevcut mimariye uygun biçimde ekleme.
 - [ ] Dependency audit politikasını ve CI başarısızlık koşullarını gözden geçirme.
 - [ ] Frontend güvenlik incelemesini depolama, dış bağlantılar, form girdileri ve demo rol sınırlarıyla genişletme.
@@ -59,4 +59,4 @@ Bu faz yalnızca mevcut React 18 + Vite frontend prototipinin paket yönetimi, t
 |---|---|---|
 | 2026-12-21 | Faz 7A çalışma dalı açıldı; başlangıç repo/CI/kod taraması yapıldı. | Ana dal CI #222 başarılı; audit 0 açık |
 | 2026-12-21 | CI Node.js 24'e taşındı, Actions sürümleri güncellendi, çalışma dalı CI kapsamına alındı. | Yeni CI çalışması bekleniyor |
-| 2026-12-21 | Statik hosting güvenlik başlıkları sertleştirildi. | Production HTTP yanıtı kontrolü bekleniyor |\n| 2026-12-21 | Lockfile üretildi; CI `npm ci` ile doğrulandı. Node 24 CI başarılı; 0 audit açığı. Güvenli storage adaptörü ve 4 birim testi eklendi. | npm ci CI başarılı; yeni testli CI bekleniyor |
+| 2026-12-21 | Statik hosting güvenlik başlıkları sertleştirildi. | Production HTTP yanıtı kontrolü bekleniyor |\n| 2026-12-21 | Lockfile üretildi; CI `npm ci` ile doğrulandı. Node 24 CI başarılı; 0 audit açığı. Güvenli storage adaptörü ve 4 birim testi eklendi. | npm ci, birim testleri ve production build CI başarılı |\n| 2026-12-21 | Kaynak kod güvenlik regresyon kontrolleri ve hosting header varlığı kalite betiğine eklendi. Playwright/Chromium ile beş tarayıcı smoke senaryosu eklendi. | Statik güvenlik guard CI başarılı; Playwright CI bekleniyor |
