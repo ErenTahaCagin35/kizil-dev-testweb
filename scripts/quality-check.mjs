@@ -4,6 +4,7 @@ const read=path=>fs.readFileSync(path,'utf8')
 const dependencyMeta=JSON.parse(read('package.json'))
 assert.ok(dependencyMeta.dependencies['react-router-dom'].startsWith('^7.18.'),'React Router must remain on the patched 7.18 line')
 const app=read('src/App.jsx')
+const portalRoutes=read('src/PortalRoutes.jsx')
 const routeMetadataHook=read('src/hooks/useRouteMetadata.js')
 const pageEffectsHook=read('src/hooks/usePageEffects.js')
 const portal=read('src/CustomerWorkspace.jsx')
@@ -11,7 +12,7 @@ const styles=read('src/styles.css')
 const portalStyles=read('src/customer-workspace.css')
 const html=read('index.html')
 const requiredRoutes=['/panel/zaman-cizelgesi','/panel/gorevler','/panel/dosya-merkezi','/panel/destek','/panel/aktiviteler','/panel/hizmetlerim','/panel/takvim','/panel/faturalar','/panel/ayarlar']
-for(const route of requiredRoutes)assert.ok(app.includes(route),'Missing portal route: '+route)
+for(const route of requiredRoutes)assert.ok(portalRoutes.includes(route),'Missing portal route: '+route)
 for(const page of ['timeline','tasks','files','support','activity','services','calendar','billing','settings'])assert.ok(portal.includes(page),'Missing workspace module: '+page)
 assert.ok(!app.includes('lazyNamed')&&!app.includes('React.lazy'),'Route modules must be eagerly loaded to prevent stale chunk MIME failures')
 assert.ok(styles.includes('prefers-reduced-motion'),'Global reduced-motion support is required')
@@ -95,7 +96,7 @@ const portalCssFoundation=read('src/customer-workspace.css');
 assert.ok(portalCssFoundation.includes('Customer portal foundation: self-contained responsive layout'),'Customer portal base styles must be present in its own stylesheet')
 assert.ok(portalCssFoundation.includes('.cw-root .cw-head h1'),'Customer portal headings must have explicit responsive typography')
 assert.ok(portalCssFoundation.includes('@media(max-width:680px)'),'Customer portal must define a mobile layout')
-const adminOperations=read('src/App.jsx')+read('src/components/AdminOperations.jsx')+read('src/components/AdminSupport.jsx');
+const adminOperations=read('src/App.jsx')+portalRoutes+read('src/components/AdminOperations.jsx')+read('src/components/AdminSupport.jsx');
 assert.ok(adminOperations.includes('Müşteri seçimi'),'Admin operations must scope records by selected customer')
 assert.ok(adminOperations.includes('export function AdminSupport({notify})'),'Admin support must use an extracted conversation inbox')
 assert.ok(adminOperations.includes('role="alertdialog"'),'Destructive operations must require confirmation')
@@ -114,16 +115,16 @@ console.log('Global route loading and Cloudflare cache/MIME regression guards pa
 
 
 // Phase 6 customer management regression guards.
-const phase6App=read('src/App.jsx')+read('src/components/AdminCustomers.jsx')+read('src/components/AdminDashboard.jsx')
+const phase6App=read('src/App.jsx')+portalRoutes+read('src/components/AdminCustomers.jsx')+read('src/components/AdminDashboard.jsx')
 const adminStyles=read('src/admin-operations.css')
-assert.ok(read('src/App.jsx').includes("import {AdminDashboard} from './components/AdminDashboard.jsx'")&&read('src/components/AdminDashboard.jsx').includes('export function AdminDashboard('),'Admin Control Center dashboard must be extracted and imported')
+assert.ok(portalRoutes.includes("import {AdminDashboard} from './components/AdminDashboard.jsx'")&&read('src/components/AdminDashboard.jsx').includes('export function AdminDashboard('),'Admin Control Center dashboard must be extracted and imported')
 assert.ok(phase6App.includes("useSharedAdminData('customers',customerSeed)")&&phase6App.includes("useSharedAdminData('projects',projectSeed)")&&phase6App.includes("useSharedAdminData('support',[{id:'TK-1042'"),'Dashboard KPIs must read shared customer, project and support records')
 assert.ok(phase6App.includes("useSharedAdminData('activity',activitySeed)")&&phase6App.includes('const activity=activities.slice(0,5).map'),'Dashboard recent activity must read the shared activity feed')
 assert.ok(phase6App.includes('const activeProjects=projects.filter')&&phase6App.includes('const openTickets=tickets.filter'),'Dashboard active project and open ticket counts must be derived from records')
 assert.ok(phase6App.includes('const tasks=activeProjects.map')&&phase6App.includes('p.dueDate||p.date'),'Dashboard project list must reflect current project records and due dates')
 assert.ok(phase6App.includes("new Date().toLocaleDateString('tr-TR'"),'Dashboard hero date must not be hard-coded')
 assert.ok(phase6App.includes("value:period==='7'?'₺48.200':period==='90'?'₺512.800':'₺184.500'")&&phase6App.includes("bars:period==='7'"),'Dashboard period selection must update demo revenue and trend data')
-assert.ok(read('src/App.jsx').includes("import {AdminCustomers} from './components/AdminCustomers.jsx'")&&!read('src/App.jsx').includes('function AdminCustomers(')&&read('src/components/AdminCustomers.jsx').includes('export function AdminCustomers('),'Admin customer management module must be extracted and imported')
+assert.ok(portalRoutes.includes("import {AdminCustomers} from './components/AdminCustomers.jsx'")&&!read('src/App.jsx').includes('function AdminCustomers(')&&read('src/components/AdminCustomers.jsx').includes('export function AdminCustomers('),'Admin customer management module must be extracted and imported')
 assert.ok(phase6App.includes("x==='musteriler'?<AdminCustomers notify={addAdminNotification}/>") ,'Admin customer route must render the CRM module with notifications')
 assert.ok(phase6App.includes("useSharedAdminData('customers',customerSeed')") || phase6App.includes("useSharedAdminData('customers',customerSeed)"),'Customer records must use shared demo persistence')
 assert.ok(phase6App.includes('setCustomers(list=>list.map(c=>c.id===selected.id'),'Customer edit must update the selected record')
@@ -136,7 +137,7 @@ console.log('Phase 6 dashboard and CRM regression guards passed.')
 
 
 // Phase 6 project management regression guards.
-const phase6ProjectApp=read('src/App.jsx')+read('src/components/AdminProjects.jsx')
+const phase6ProjectApp=read('src/App.jsx')+portalRoutes+read('src/components/AdminProjects.jsx')
 const phase6ProjectCss=read('src/admin-operations.css')
 assert.ok(phase6ProjectApp.includes('export function AdminProjects({notify})'),'Project management module must exist')
 assert.ok(phase6ProjectApp.includes("x==='projeler'?<AdminProjects notify={addAdminNotification}/>") ,'Admin projects route must render the project workspace with its notification handler')
@@ -157,7 +158,7 @@ console.log('Phase 6 project management regression guards passed.')
 
 
 // Phase 6 offer and order workflow regression guards.
-const phase6OfferApp=read('src/App.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminSettingsCenter.jsx')
+const phase6OfferApp=read('src/App.jsx')+portalRoutes+read('src/components/AdminOffers.jsx')+read('src/components/AdminSettingsCenter.jsx')
 const phase6OfferCss=read('src/admin-operations.css')
 assert.ok(phase6OfferApp.includes('export function AdminOffers({notify})'),'Offers and orders management module must exist')
 assert.ok(phase6OfferApp.includes("x==='teklifler'?<AdminOffers notify={addAdminNotification}/>") ,'Offers route must render the commercial workspace with its notification handler')
@@ -178,9 +179,9 @@ console.log('Phase 6 offers and orders regression guards passed.')
 
 
 // Phase 6 support desk regression guards.
-const phase6SupportApp=read('src/App.jsx')+read('src/components/AdminSupport.jsx')
+const phase6SupportApp=read('src/App.jsx')+portalRoutes+read('src/components/AdminSupport.jsx')
 const phase6SupportCss=read('src/admin-operations.css')
-assert.ok(read('src/App.jsx').includes("import {AdminSupport} from './components/AdminSupport.jsx'")&&!read('src/App.jsx').includes('function AdminSupport(')&&read('src/components/AdminSupport.jsx').includes('export function AdminSupport('),'Admin support inbox must be extracted and imported')
+assert.ok(portalRoutes.includes("import {AdminSupport} from './components/AdminSupport.jsx'")&&!read('src/App.jsx').includes('function AdminSupport(')&&read('src/components/AdminSupport.jsx').includes('export function AdminSupport('),'Admin support inbox must be extracted and imported')
 assert.ok(phase6SupportApp.includes('const createTicket=e=>'),'Support desk must allow creating tickets')
 assert.ok(phase6SupportApp.includes('admin-support-assignment'),'Support tickets must expose assignee and priority controls')
 assert.ok(phase6SupportApp.includes('aria-label="Destek taleplerinde ara"'),'Support search must be accessible')
@@ -190,7 +191,7 @@ console.log('Phase 6 support desk regression guards passed.')
 
 
 // Phase 6 service/product catalog regression guards.
-const phase6CatalogApp=read('src/App.jsx')+read('src/components/AdminCatalog.jsx')
+const phase6CatalogApp=read('src/App.jsx')+portalRoutes+read('src/components/AdminCatalog.jsx')
 const phase6CatalogCss=read('src/admin-operations.css')
 assert.ok(phase6CatalogApp.includes('function AdminCatalog()'),'Service and product catalog module must exist')
 assert.ok(phase6CatalogApp.includes("x==='hizmetler'?<AdminCatalog/>"),'Catalog route must render the catalog module')
@@ -202,7 +203,7 @@ console.log('Phase 6 service/product catalog regression guards passed.')
 
 
 // Phase 6 editorial content studio regression guards.
-const phase6ContentApp=read('src/App.jsx')
+const phase6ContentApp=read('src/App.jsx')+portalRoutes
 const phase6ContentModule=read('src/components/AdminContentStudio.jsx')
 const phase6ContentCss=read('src/admin-operations.css')
 assert.ok(phase6ContentModule.includes('export function AdminContentStudio()'),'Editorial content studio must exist')
@@ -217,7 +218,7 @@ console.log('Phase 6 editorial content studio regression guards passed.')
 
 
 // Phase 6 media library regression guards.
-const phase6MediaApp=read('src/App.jsx')
+const phase6MediaApp=read('src/App.jsx')+portalRoutes
 const phase6MediaModule=read('src/components/AdminMediaLibrary.jsx')
 const phase6MediaCss=read('src/admin-operations.css')
 assert.ok(phase6MediaModule.includes('export function AdminMediaLibrary()'),'Media library module must exist')
@@ -231,7 +232,7 @@ console.log('Phase 6 media library regression guards passed.')
 
 
 // Phase 6 notifications and activity center regression guards.
-const phase6ActivityApp=read('src/App.jsx')+read('src/components/AdminCustomers.jsx')+read('src/components/AdminSupport.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminProjects.jsx')
+const phase6ActivityApp=read('src/App.jsx')+portalRoutes+read('src/components/AdminCustomers.jsx')+read('src/components/AdminSupport.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminProjects.jsx')
 const phase6ActivityModule=read('src/components/AdminActivityCenter.jsx')
 const phase6ActivityCss=read('src/admin-operations.css')
 assert.ok(phase6ActivityModule.includes('export function AdminActivityCenter()'),'Activity center module must exist')
@@ -248,7 +249,7 @@ console.log('Phase 6 notifications and activity center regression guards passed.
 
 
 // Phase 6 admin settings regression guards.
-const phase6SettingsApp=read('src/App.jsx')+read('src/components/AdminSettingsCenter.jsx')
+const phase6SettingsApp=read('src/App.jsx')+portalRoutes+read('src/components/AdminSettingsCenter.jsx')
 const phase6SettingsCss=read('src/admin-operations.css')
 assert.ok(phase6SettingsApp.includes('export function AdminSettingsCenter()'),'Admin settings center module must exist')
 assert.ok(phase6SettingsApp.includes("x==='ayarlar'?<AdminSettingsCenter/>"),'Admin settings route must render the settings center')
@@ -261,7 +262,7 @@ console.log('Phase 6 admin settings regression guards passed.')
 
 
 // Phase 6 route registry and approved brand asset guards.
-const phase6Routes=read('src/App.jsx')+read('src/components/AdminDashboard.jsx')+read('src/components/AdminCustomers.jsx')+read('src/components/AdminSupport.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminContentStudio.jsx')+read('src/components/AdminCatalog.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminProjects.jsx')+read('src/components/AdminSettingsCenter.jsx')
+const phase6Routes=read('src/App.jsx')+portalRoutes+read('src/components/AdminDashboard.jsx')+read('src/components/AdminCustomers.jsx')+read('src/components/AdminSupport.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminContentStudio.jsx')+read('src/components/AdminCatalog.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminProjects.jsx')+read('src/components/AdminSettingsCenter.jsx')
 const phase6RouteChecks=[
   ["/admin/musteriler","Customer management navigation"],
   ["/admin/projeler","Project management navigation"],
@@ -632,9 +633,9 @@ for(const token of ['Bu liste yalnızca demo oturumunda tutulur','setItems','dra
 console.log('ContentManager extraction and demo-local editing guards passed.')
 
 // Generic data-page extraction and demo-only table interactions.
-const dataPageApp=read('src/App.jsx')
+const dataPageApp=read('src/App.jsx')+portalRoutes
 const dataPageModule=read('src/components/DataPage.jsx')
-assert.ok(dataPageApp.includes("import {DataPage} from './components/DataPage.jsx'"),'App must import the extracted DataPage')
+assert.ok(portalRoutes.includes("import {DataPage} from './components/DataPage.jsx'"),'App must import the extracted DataPage')
 assert.ok(!dataPageApp.includes('function DataPage(')&&!dataPageApp.includes('function downloadDemoFile('),'DataPage and demo downloads must not remain inline in App.jsx')
 for(const token of ['export function DataPage({type,admin=false})','useLocation()','aria-label={`${title} listesinde ara`}','<Modal title={selectedRecord?','URL.createObjectURL','<ContentManager/>'])assert.ok(dataPageModule.includes(token),'DataPage must preserve '+token)
 console.log('DataPage extraction and demo table interaction guards passed.')

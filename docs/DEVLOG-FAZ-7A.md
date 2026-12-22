@@ -767,3 +767,10 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] `tests/portalRoutes.test.js` ile müşteri/yönetici route kapsamı, App-shell ayrımı, bildirim bağlantısı ve 404 fallback'i için 3 regresyon testi eklendi.
 - [ ] Yeni commit için Push/PR CI, birim testleri, Chromium E2E ve Cloudflare preview kontrolleri bekleniyor.
 - [x] Backend'e dokunulmadı; main'e merge yapılmadı; Faz 7B başlatılmadı.
+
+
+## 2026-12-23 — Portal route extraction kalite guard uyarlaması
+
+- [x] Portal route ağacı App.jsx dışına alındığı için mevcut Faz 6 regresyon guard'larının route/import kontrolleri yeni `src/PortalRoutes.jsx` konumuna yönlendirildi; uygulama davranışı veya route tanımları değiştirilmedi.
+- [x] Admin dashboard, CRM, teklifler, destek, katalog, içerik, medya, aktivite, ayarlar ve DataPage route kontrolleri yeni modülde doğrulanacak şekilde güncellendi.
+- [ ] Güncel commit'in Push/PR CI, birim testleri, Chromium E2E, production build ve preview kontrolleri bekleniyor.
