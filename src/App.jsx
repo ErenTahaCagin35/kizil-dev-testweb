@@ -1,5 +1,3 @@
-import {notificationSeed,activitySeed} from './lib/adminSeeds.js'
-import {createAdminActivity,createAdminNotification,createAdminRecordId,prependUniqueRecord} from './lib/adminNotifications.js'
 import {Suspense, useEffect, useState} from 'react'
 import {Header} from './components/SiteHeader.jsx'
 import {Footer} from './components/SiteFooter.jsx'
@@ -27,25 +25,8 @@ import './admin-operations.css'
 
 import {Routes,Route,Navigate,useLocation} from 'react-router-dom'
 
-function addAdminNotification(ruleKey,category,title,detail,link,eventId){
- try{
-  const defaults={newCustomer:true,projectUpdates:true,supportTickets:true,offerChanges:true}
-  const storedRules=localStore.getJSON('cw_notificationRules',null)
-  const rules=storedRules&&typeof storedRules==='object'?{...defaults,...storedRules}:defaults
-  if(rules[ruleKey]!==false){
-   const stored=localStore.getJSON('cw_notifications',null)
-   const notifications=Array.isArray(stored)?stored:notificationSeed
-   const record=createAdminNotification({eventId,id:createAdminRecordId('ntf'),title,detail,category,link})
-   localStore.setJSON('cw_notifications',prependUniqueRecord(notifications,record))
-  }
-  if(ruleKey!=='projectUpdates'){
-   const storedActivity=localStore.getJSON('cw_activity',null)
-   const activities=Array.isArray(storedActivity)?storedActivity:activitySeed
-   const event=createAdminActivity({eventId,id:createAdminRecordId('act-ntf'),title,detail,category})
-   localStore.setJSON('cw_activity',prependUniqueRecord(activities,event))
-  }
- }catch{}
-}
+import {addAdminNotification} from './lib/adminNotificationService.js'
+
 import {SiteLoader} from './components/SiteLoader.jsx'
 
 import {GlobalCommandMenu} from './components/GlobalCommandMenu.jsx'
