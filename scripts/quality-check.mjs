@@ -408,13 +408,13 @@ for(const token of ['className="not-found"','PAGE NOT FOUND','Bu sayfayı bulama
 console.log('Not-found page extraction guards passed.')
 
 
-// Shared dashboard stat component guards.
+// Admin dashboard route and standalone stat component guards.
 const statApp=read('src/App.jsx')
 const statModule=read('src/components/Stat.jsx')
-assert.ok(statApp.includes("import {Stat} from './components/Stat.jsx'"),'App must use the extracted dashboard stat component')
-assert.ok(!statApp.includes('function Stat('),'Dashboard stat must not be duplicated in App.jsx')
-for(const token of ['className="stat-card"','className="stat-top"','className="stat-change"','<Icon size={18}/>'])assert.ok(statModule.includes(token),'Dashboard stat must preserve '+token)
-console.log('Dashboard stat component guards passed.')
+assert.ok(statApp.includes('<Route path="/admin" element={<AdminDashboard/>}/>'),'Admin route must render the dedicated AdminDashboard directly')
+assert.ok(!statApp.includes('function Dashboard(')&&!statApp.includes("import {Stat} from './components/Stat.jsx'"),'Unused legacy dashboard wrapper and stat import must not remain in App.jsx')
+for(const token of ['className="stat-card"','className="stat-top"','className="stat-change"','<Icon size={18}/>'])assert.ok(statModule.includes(token),'Stat component must preserve '+token)
+console.log('Admin dashboard route cleanup and stat component guards passed.')
 
 
 // Animated site loader extraction guards.

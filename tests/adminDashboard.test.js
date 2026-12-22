@@ -8,8 +8,8 @@ const css=readFileSync(new URL('../src/admin-operations.css',import.meta.url),'u
 
 test('AdminDashboard is extracted and remains connected to the admin dashboard wrapper',()=>{
  assert.ok(app.includes("import {AdminDashboard} from './components/AdminDashboard.jsx'"))
- assert.ok(app.includes('if(admin)return <AdminDashboard/>'))
- assert.ok(!app.includes('function AdminDashboard('))
+ assert.ok(app.includes('<Route path="/admin" element={<AdminDashboard/>}/>'))
+ assert.ok(!app.includes('function Dashboard('))
  assert.ok(module.includes('export function AdminDashboard('))
 })
 
