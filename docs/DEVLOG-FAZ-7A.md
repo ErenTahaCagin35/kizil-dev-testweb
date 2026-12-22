@@ -5,7 +5,7 @@
 **Çalışma dalı:** `phase-7a-hardening`  
 **Ana dal başlangıç noktası:** `main` — `df5db9359276add857399450691c013fdc3149a2`  
 **Başlangıç tarihi:** 2026-12-21  
-**Genel durum:** Devam ediyor. 2026-12-22 tarihli güncel Push ve PR CI kontrolleri (head `6ec2b1d`) bütünüyle başarılı; kontrollü modülerleştirme, kapsamlı manuel regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
+**Genel durum:** Devam ediyor. 2026-12-22 tarihli güncel Push ve PR CI kontrolleri (head `24ef02a`) bütünüyle başarılı; kontrollü CSS/JS modülerleştirme, kapsamlı manuel regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
 
 ## Kapsam sınırı
 
@@ -625,4 +625,20 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [ ] Fiziksel iPhone Safari ve gerçek ekran okuyucu testi hâlâ kullanıcı cihazında manuel kabul gerektirir.
 - [ ] Production ana alan adı güvenlik başlıkları yalnızca main dağıtımından sonra doğrulanabilir; PR henüz merge edilmedi.
 - [ ] CSS override gruplarının görsel regresyonla kontrollü sadeleştirilmesi ve kalan modülerleştirme devam edecek.
+
+
+
+## 2026-12-22 — Legacy dashboard wrapper temizliği ve CI tekrar doğrulaması
+
+- [x] App.jsx içindeki eski `Dashboard` wrapper kaldırıldı. Bu wrapper yalnızca eski, sabit verili müşteri dashboard varyantını içeriyordu; müşteri portalının gerçek ekranı zaten `CustomerWorkspace`, admin dashboard ise `AdminDashboard` modülündeydi.
+- [x] `/admin` rotası doğrudan `AdminDashboard` bileşenine bağlandı. Dashboard iş mantığı, KPI hesaplamaları, filtreler ve uyarı sistemi değiştirilmedi.
+- [x] Artık kullanılmayan `Button`, `Stat`, `siteContent.projects`, dashboard ikonları ve React Router `Link` importları App.jsx'ten temizlendi. `Stat.jsx` ortak bileşen olarak korundu; mevcut regresyon testi devam ediyor.
+- [x] App.jsx kaynak boyutu 15.220 karakterden 11.429 karaktere indirildi (yaklaşık %24,9 azalma).
+- [x] Admin dashboard rota testi ve quality guard, doğrudan modül rotasını ve eski wrapper/importların bulunmadığını doğrulayacak şekilde güncellendi.
+- [x] Push CI [#51157783998](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51157783998) başarılı.
+- [x] PR CI [#51157805833](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51157805833) başarılı; ikisi de head `24ef02a5b38584d55ea6a5dec74e7f9d88f8f108` üzerinde tamamlandı.
+- [x] 108/108 birim testi ve 12/12 Chromium E2E senaryosu başarılı; lint, security/dependency audit, CSS/duplication audit, quality guard, production build ve preview HTTP security/cache headers kontrolleri geçti.
+- [x] Production bundle: toplam JS 143.54 KB gzip, CSS 52.46 KB gzip, ana JS chunk 80.19 KB gzip; tanımlı bütçelerin altında.
+- [ ] Fiziksel iPhone Safari, gerçek ekran okuyucu ve kapsamlı manuel kontrast/klavye kabulü kullanıcı cihazında tamamlanmalı.
+- [ ] Production ana alan adı HTTP güvenlik başlıkları main dağıtımından sonra doğrulanmalı.
 
