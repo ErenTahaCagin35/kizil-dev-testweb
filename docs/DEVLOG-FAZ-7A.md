@@ -438,3 +438,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 - İlk Push CI [run #51126740892](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51126740892), `quality:check` içindeki mobil portal başlığı guard'ının metni artık App yerine ayrıştırılan `PortalLayout.jsx` içinde araması nedeniyle başarısız oldu. Birim testleri 76/76 geçti; hata ürün kodu derlemesinden değil, taşınan bileşeni eski dosyada arayan statik guard'dan kaynaklandı.
 - Guard yeni modül konumuna taşındı. Ayrıştırma sonrası kullanılmayan App import'ları da temizlendi. Başarılı sonuç için düzeltme commit'inin Push ve PR CI doğrulaması bekleniyor.
+
+
+- İkinci düzeltme CI [run #51126994030](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51126994030) ve PR CI [run #51127008254](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51127008254) içinde lint aşamasında durdu: guard taşınırken artık kullanılmayan `appSource` değişkeni kalmıştı. Ürün kodu lint hatası değildi; kullanılmayan değişken kaldırıldı. Bu ara başarısızlıklar geçmiş CI kaydı olarak tutuluyor.

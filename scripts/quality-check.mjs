@@ -56,7 +56,6 @@ assert.ok(!portalApp.includes("lazyNamed('./CustomerWorkspace.jsx'"),'Customer p
 assert.ok(read('src/components/AppErrorBoundary.jsx').includes('errorMessage'),'Extracted error boundary must expose a concise diagnostic message')
 console.log('Portal loading regression guard passed: eager workspace module and visible diagnostic.')
 
-const appSource=read('src/App.jsx')
 const portalLayoutSource=read('src/components/PortalLayout.jsx')
 const stylesSource=read('src/styles.css')
 assert.ok(portalLayoutSource.includes("admin?'Yönetim merkezi':'Müşteri Portalı'"),'Client portal heading must use the short mobile-safe label')
