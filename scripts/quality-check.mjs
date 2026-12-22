@@ -107,7 +107,7 @@ console.log('Global route loading and Cloudflare cache/MIME regression guards pa
 
 
 // Phase 6 customer management regression guards.
-const phase6App=read('src/App.jsx')
+const phase6App=read('src/App.jsx')+read('src/components/AdminCustomers.jsx')
 const adminStyles=read('src/admin-operations.css')
 assert.ok(phase6App.includes('function AdminDashboard()'),'Admin Control Center dashboard must be registered')
 assert.ok(phase6App.includes("useSharedAdminData('customers',customerSeed)")&&phase6App.includes("useSharedAdminData('projects',projectSeed)")&&phase6App.includes("useSharedAdminData('support',[{id:'TK-1042'"),'Dashboard KPIs must read shared customer, project and support records')
@@ -116,7 +116,7 @@ assert.ok(phase6App.includes('const activeProjects=projects.filter')&&phase6App.
 assert.ok(phase6App.includes('const tasks=activeProjects.map')&&phase6App.includes('p.dueDate||p.date'),'Dashboard project list must reflect current project records and due dates')
 assert.ok(phase6App.includes("new Date().toLocaleDateString('tr-TR'"),'Dashboard hero date must not be hard-coded')
 assert.ok(phase6App.includes("value:period==='7'?'₺48.200':period==='90'?'₺512.800':'₺184.500'")&&phase6App.includes("bars:period==='7'"),'Dashboard period selection must update demo revenue and trend data')
-assert.ok(phase6App.includes('function AdminCustomers()'),'Admin customer management module must exist')
+assert.ok(phase6App.includes("import {AdminCustomers} from './components/AdminCustomers.jsx'")&&!phase6App.includes('function AdminCustomers('),'Admin customer management module must be extracted and imported')
 assert.ok(phase6App.includes("x==='musteriler'?<AdminCustomers/>"),'Admin customer route must render the CRM module')
 assert.ok(phase6App.includes("useSharedAdminData('customers',customerSeed')") || phase6App.includes("useSharedAdminData('customers',customerSeed)"),'Customer records must use shared demo persistence')
 assert.ok(phase6App.includes('setCustomers(list=>list.map(c=>c.id===selected.id'),'Customer edit must update the selected record')
@@ -171,9 +171,9 @@ console.log('Phase 6 offers and orders regression guards passed.')
 
 
 // Phase 6 support desk regression guards.
-const phase6SupportApp=read('src/App.jsx')
+const phase6SupportApp=read('src/App.jsx')+read('src/components/AdminSupport.jsx')
 const phase6SupportCss=read('src/admin-operations.css')
-assert.ok(phase6SupportApp.includes('function AdminSupport()'),'Admin support inbox must exist')
+assert.ok(phase6SupportApp.includes("import {AdminSupport} from './components/AdminSupport.jsx'")&&!phase6SupportApp.includes('function AdminSupport('),'Admin support inbox must be extracted and imported')
 assert.ok(phase6SupportApp.includes('const createTicket=e=>'),'Support desk must allow creating tickets')
 assert.ok(phase6SupportApp.includes('admin-support-assignment'),'Support tickets must expose assignee and priority controls')
 assert.ok(phase6SupportApp.includes('aria-label="Destek taleplerinde ara"'),'Support search must be accessible')
@@ -253,7 +253,7 @@ console.log('Phase 6 admin settings regression guards passed.')
 
 
 // Phase 6 route registry and approved brand asset guards.
-const phase6Routes=read('src/App.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminContentStudio.jsx')+read('src/components/AdminCatalog.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminProjects.jsx')+read('src/components/AdminSettingsCenter.jsx')
+const phase6Routes=read('src/App.jsx')+read('src/components/AdminCustomers.jsx')+read('src/components/AdminSupport.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminContentStudio.jsx')+read('src/components/AdminCatalog.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminProjects.jsx')+read('src/components/AdminSettingsCenter.jsx')
 const phase6RouteChecks=[
   ["/admin/musteriler","Customer management navigation"],
   ["/admin/projeler","Project management navigation"],
@@ -266,13 +266,13 @@ const phase6RouteChecks=[
   ["/admin/ayarlar","Admin settings navigation"]
 ]
 for(const [route,label] of phase6RouteChecks)assert.ok(phase6Routes.includes(route),label+" must be reachable from admin navigation")
-for(const component of ["AdminDashboard","AdminCustomers","AdminProjects","AdminOffers","AdminSupport","AdminCatalog","AdminContentStudio","AdminMediaLibrary","AdminActivityCenter","AdminSettingsCenter"])assert.ok(phase6Routes.includes("function "+component+"("),component+" must be implemented")
+for(const component of ["AdminDashboard","AdminCustomers","AdminProjects","AdminOffers","AdminSupport","AdminCatalog","AdminContentStudio","AdminMediaLibrary","AdminActivityCenter","AdminSettingsCenter"])assert.ok(phase6Routes.includes("function "+component+"(")||phase6Routes.includes("export function "+component+"("),component+" must be implemented")
 assert.ok(fs.existsSync('public/kizil-dev-logo.png'),'Approved kızıl.dev logo asset must exist in the public bundle')
 console.log('Phase 6 route registry, module presence and brand asset guards passed.')
 
 
 // Phase 6 cross-module relationship integrity regression guards.
-const relationshipApp=read('src/App.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminProjects.jsx')
+const relationshipApp=read('src/App.jsx')+read('src/components/AdminCustomers.jsx')+read('src/components/AdminSupport.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminProjects.jsx')
 assert.ok(relationshipApp.includes("const availableCustomers=customers.filter(c=>c.status!=='Arşivlendi')"),'New operational records must use active customers only')
 assert.ok(relationshipApp.includes("Arşivlenmiş müşteriye yeni proje bağlanamaz."),'Projects must reject new links to archived customers')
 assert.ok(relationshipApp.includes("Arşivlenmiş müşteriye yeni teklif bağlanamaz."),'Offers must reject new links to archived customers')
@@ -314,7 +314,7 @@ console.log('Phase 6.11 quote export and contract tracking regression guards pas
 
 
 // Phase 6.12 dashboard alerts and customer commercial-history guards.
-const operationsApp=read('src/App.jsx')
+const operationsApp=read('src/App.jsx')+read('src/components/AdminCustomers.jsx')
 const operationsCss=read('src/admin-operations.css')
 assert.ok(operationsApp.includes('const criticalAlerts=')&&operationsApp.includes('overdueProjects')&&operationsApp.includes('urgentTickets')&&operationsApp.includes('expiredOffers'),'Dashboard must derive overdue project, urgent support and expired offer alerts from shared records')
 assert.ok(operationsApp.includes('admin-home-alert-list')&&operationsApp.includes('ATTENTION REQUIRED'),'Dashboard must expose actionable priority alerts')

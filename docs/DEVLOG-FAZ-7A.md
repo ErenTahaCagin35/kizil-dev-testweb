@@ -552,3 +552,11 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - Settings modülü için sonraki kalite çalıştırmasında 97/97 birim testi geçti; quality guard, mobil rol/yetki matrisi markup'ını hâlâ `AdminOffers` ve `App.jsx` kaynaklarında aradığı için durdu. İlgili guard artık ayrıştırılmış `AdminSettingsCenter.jsx` dosyasını da tarayacak. Bu, taşınan ayar arayüzüne ait eski dosya-bağımlı doğrulama kuralının güncellenmesidir.
+
+
+## 2026-12-22 — AdminCustomers ve AdminSupport bileşenlerinin ayrıştırılması
+
+- Müşteri CRM ekranı `src/components/AdminCustomers.jsx` modülüne taşındı. Müşteri arama/segment/durum filtreleri, sıralama, sayfalama, profil, teklif-sipariş-destek geçmişi, düzenleme, arşivleme ve yeniden aktifleştirme akışları korundu.
+- Destek merkezi `src/components/AdminSupport.jsx` modülüne taşındı. Paylaşılan demo konuşmaları, müşteri/proje ilişkisi, arama/filtreler, yanıt, atama, öncelik, kapatma/yeniden açma ve yeni talep akışları korundu.
+- Bildirimler mevcut kural tabanlı `addAdminNotification` işleyicisinden prop olarak aktarılıyor; backend veya kimlik doğrulama katmanına dokunulmadı.
+- Her modül için regresyon testleri ve kalite scriptinde modül konumuna duyarlı guard güncellemeleri eklendi. CI sonuçları tamamlanmadan bu ayrıştırma başarılı kabul edilmeyecek.

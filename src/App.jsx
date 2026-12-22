@@ -23,10 +23,12 @@ import {AdminCatalog} from './components/AdminCatalog.jsx'
 import {AdminOffers} from './components/AdminOffers.jsx'
 import {AdminProjects} from './components/AdminProjects.jsx'
 import {AdminSettingsCenter} from './components/AdminSettingsCenter.jsx'
+import {AdminCustomers} from './components/AdminCustomers.jsx'
+import {AdminSupport} from './components/AdminSupport.jsx'
 import './admin-operations.css'
 
 import {Routes,Route,Link,Navigate,useLocation} from 'react-router-dom'
-import {ArrowUpRight,ArrowRight,ShieldCheck,Layers,Activity,Check,Plus,Search,Settings,Users,FolderKanban,Ticket,Receipt,Zap,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Info,Eye,CheckCircle2,AlertCircle} from 'lucide-react'
+import {ArrowUpRight,ShieldCheck,Layers,Activity,Check,Plus,Search,Settings,Users,FolderKanban,Ticket,Receipt,Zap,Download,MoreHorizontal,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Info,CheckCircle2} from 'lucide-react'
 
 function addAdminNotification(ruleKey,category,title,detail,link,eventId){
  try{
@@ -95,135 +97,6 @@ function AdminOperations({type}){
 
 
 
-
-
-function AdminCustomers(){
- const [customers,setCustomers]=useSharedAdminData('customers',customerSeed)
- const [activity,setActivity]=useSharedAdminData('activity',activitySeed)
- const [tickets]=useSharedAdminData('support',[{id:'TK-1042',title:'SahaLink erişim desteği',status:'Yanıt bekliyor',customerId:'studio',messages:[]},{id:'TK-1038',title:'Rapor ekranı hakkında',status:'Kapatıldı',customerId:'nova',messages:[]}])
- const [offers]=useSharedAdminData('offers',offerSeed)
- const [orders]=useSharedAdminData('orders',[])
- const [query,setQuery]=useState('')
- const [status,setStatus]=useState('Tümü')
- const [segment,setSegment]=useState('Tümü')
- const [sort,setSort]=useState('recent')
- const [page,setPage]=useState(1)
- const [editor,setEditor]=useState(false)
- const [selected,setSelected]=useState(null)
- const [confirm,setConfirm]=useState(null)
- const [toast,setToast]=useState('')
- const emptyDraft={name:'',contact:'',email:'',phone:'',sector:'',segment:'KOBİ',status:'Aktif',notes:''}
- const [draft,setDraft]=useState(emptyDraft)
- const [error,setError]=useState('')
- const pageSize=6
- const normalized=query.trim().toLocaleLowerCase('tr')
- const filtered=customers.filter(c=>(status==='Tümü'||c.status===status)&&(segment==='Tümü'||c.segment===segment)&&[c.name,c.contact,c.email,c.phone,c.sector].join(' ').toLocaleLowerCase('tr').includes(normalized))
- const sorted=[...filtered].sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,'tr'):sort==='status'?a.status.localeCompare(b.status,'tr'):String(b.createdAt||'').localeCompare(String(a.createdAt||'')))
- const pageCount=Math.max(1,Math.ceil(sorted.length/pageSize))
- const visible=sorted.slice((page-1)*pageSize,page*pageSize)
- const activeCount=customers.filter(c=>c.status==='Aktif').length
- const prospectCount=customers.filter(c=>c.status==='Teklif aşamasında').length
- const openTickets=tickets.filter(t=>t.status!=='Kapatıldı')
- const ticketCount=id=>tickets.filter(t=>t.customerId===id).length
- const projectCount=c=>Array.isArray(c.projects)?c.projects.length:0
- const openCreate=()=>{setSelected(null);setDraft(emptyDraft);setError('');setEditor(true)}
- const openEdit=c=>{setSelected(c);setDraft({...emptyDraft,...c});setError('');setEditor(true)}
- const saveCustomer=e=>{
-  e.preventDefault()
-  if(!draft.name.trim()||!draft.email.trim()){setError('Firma adı ve e-posta alanları zorunludur.');return}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())){setError('Geçerli bir e-posta adresi girin.');return}
-  if(selected){setCustomers(list=>list.map(c=>c.id===selected.id?{...c,...draft,name:draft.name.trim(),email:draft.email.trim()}:c));setToast('Müşteri bilgileri güncellendi.')}
-  else{const id='customer-'+Date.now();setCustomers(list=>[{...draft,id,name:draft.name.trim(),email:draft.email.trim(),createdAt:new Date().toISOString().slice(0,10),projects:[]},...list]);addAdminNotification('newCustomer','Müşteri','Yeni müşteri kaydı oluşturuldu',draft.name.trim(),'/admin/musteriler');setToast('Yeni müşteri kaydı oluşturuldu.');setPage(1)}
-  setEditor(false);setError('')
- }
- const archiveCustomer=()=>{
-  if(!confirm)return
-  setCustomers(list=>list.map(c=>c.id===confirm.id?{...c,status:'Arşivlendi'}:c))
-  setActivity(list=>[{id:'act-'+Date.now(),title:'Müşteri arşivlendi',detail:confirm.name,actor:'Yönetim',createdAt:'Şimdi',category:'Müşteri',customerId:confirm.id},...list].slice(0,100))
-  setConfirm(null);setSelected(null);setToast('Müşteri arşivlendi. İlişkili proje, teklif ve destek geçmişi korundu.')
- }
- const restoreCustomer=c=>{setCustomers(list=>list.map(x=>x.id===c.id?{...x,status:'Aktif'}:x));setActivity(list=>[{id:'act-'+Date.now(),title:'Müşteri yeniden aktifleştirildi',detail:c.name,actor:'Yönetim',createdAt:'Şimdi',category:'Müşteri',customerId:c.id},...list].slice(0,100));setToast('Müşteri yeniden aktifleştirildi.')}
- const statusClass=s=>s==='Aktif'?'is-active':s==='Arşivlendi'?'is-archived':s==='Teklif aşamasında'?'is-prospect':'is-paused'
- useEffect(()=>setPage(1),[query,status,segment,sort])
- return <div className="admin-customers">
-  <div className="page-title-row"><div><span className="eyebrow"><i/> CRM / CUSTOMER RELATIONS</span><h1>Müşteri yönetimi</h1><p>Müşteri kayıtlarını, ilişkili projeleri ve iletişim bilgilerini tek merkezden yönetin.</p></div><Button onClick={openCreate}><Plus size={16}/> Müşteri ekle</Button></div>
-  <div className="admin-customer-stats">
-   <article><span>Toplam müşteri</span><b>{customers.length}</b><small>Tüm kayıtlar</small></article>
-   <article><span>Aktif müşteriler</span><b>{activeCount}</b><small>Devam eden ilişkiler</small></article>
-   <article><span>Teklif aşamasında</span><b>{prospectCount}</b><small>Potansiyel iş birlikleri</small></article>
-   <article><span>Açık destek</span><b>{openTickets.length}</b><small>Yanıt bekleyen kayıtlar</small></article>
-  </div>
-  <section className="panel-card admin-customer-list">
-   <div className="admin-customer-toolbar"><div><h3>Müşteri portföyü</h3><p>{sorted.length} kayıt · {customers.length} toplam</p></div><div className="admin-customer-filters">
-    <label className="admin-customer-search"><Search size={15}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Firma, kişi veya e-posta ara..." aria-label="Müşteri ara"/></label>
-    <select aria-label="Duruma göre filtrele" value={status} onChange={e=>setStatus(e.target.value)}><option>Tümü</option><option>Aktif</option><option>Teklif aşamasında</option><option>Pasif</option><option>Arşivlendi</option></select>
-    <select aria-label="Segmente göre filtrele" value={segment} onChange={e=>setSegment(e.target.value)}><option>Tümü</option><option>Kurumsal</option><option>KOBİ</option><option>İç ekip</option><option>Startup</option></select>
-    <select aria-label="Sıralama" value={sort} onChange={e=>setSort(e.target.value)}><option value="recent">En yeni</option><option value="name">Firma adı</option><option value="status">Durum</option></select>
-   </div></div>
-   <div className="admin-customer-table-wrap"><table className="admin-customer-table"><thead><tr><th>Firma / iletişim</th><th>Sektör</th><th>Segment</th><th>Projeler</th><th>Destek</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>
-    {visible.map(c=><tr key={c.id}><td><button type="button" className="admin-customer-name" onClick={()=>setSelected(c)}><span>{c.name.slice(0,1).toLocaleUpperCase('tr')}</span><span><b>{c.name}</b><small>{c.contact||'Yetkili belirtilmedi'} · {c.email}</small></span></button></td><td>{c.sector||'—'}</td><td>{c.segment||'—'}</td><td><b>{projectCount(c)}</b></td><td>{ticketCount(c.id)}</td><td><span className={'admin-customer-status '+statusClass(c.status)}>{c.status}</span></td><td><div className="admin-customer-actions"><button type="button" onClick={()=>setSelected(c)} aria-label={c.name+' detayları'}><Eye size={15}/></button><button type="button" onClick={()=>openEdit(c)} aria-label={c.name+' düzenle'}><MoreHorizontal size={16}/></button></div></td></tr>)}
-   </tbody></table>{!visible.length&&<div className="admin-customer-empty"><Users size={24}/><b>Kayıt bulunamadı</b><span>Filtreleri değiştirin veya yeni müşteri ekleyin.</span></div>}</div>
-   <div className="admin-customer-pagination"><span>{sorted.length?((page-1)*pageSize+1):0}–{Math.min(page*pageSize,sorted.length)} / {sorted.length} kayıt</span><div><button type="button" disabled={page===1} onClick={()=>setPage(p=>Math.max(1,p-1))}>Önceki</button><b>{page} / {pageCount}</b><button type="button" disabled={page===pageCount} onClick={()=>setPage(p=>Math.min(pageCount,p+1))}>Sonraki</button></div></div>
-  </section>
-  <div className="admin-customer-disclaimer"><Info size={15}/> Kayıtlar bu tarayıcıda demo amaçlı saklanır. Gerçek CRM verisi, kullanıcı yetkileri ve kalıcı senkronizasyon backend entegrasyonu gerektirir.</div>
-  {toast&&<div className="toast" role="status" aria-live="polite"><CheckCircle2 size={16}/>{toast}</div>}
-  {editor&&<Modal title={selected?'Müşteri bilgilerini düzenle':'Yeni müşteri oluştur'} close={()=>setEditor(false)}><form className="admin-customer-form" onSubmit={saveCustomer}>
-   <div className="admin-customer-form-grid"><label>Firma adı *<input required maxLength="100" value={draft.name} onChange={e=>setDraft(d=>({...d,name:e.target.value}))} placeholder="Firma adı"/></label><label>Yetkili kişi<input maxLength="80" value={draft.contact||''} onChange={e=>setDraft(d=>({...d,contact:e.target.value}))} placeholder="Ad soyad"/></label><label>E-posta *<input required type="email" maxLength="120" value={draft.email} onChange={e=>setDraft(d=>({...d,email:e.target.value}))} placeholder="ornek@firma.com"/></label><label>Telefon<input maxLength="30" value={draft.phone||''} onChange={e=>setDraft(d=>({...d,phone:e.target.value}))} placeholder="+90 5XX XXX XX XX"/></label><label>Sektör<input maxLength="60" value={draft.sector||''} onChange={e=>setDraft(d=>({...d,sector:e.target.value}))} placeholder="Örn. Teknoloji"/></label><label>Segment<select value={draft.segment} onChange={e=>setDraft(d=>({...d,segment:e.target.value}))}><option>Kurumsal</option><option>KOBİ</option><option>Startup</option><option>İç ekip</option></select></label><label>Durum<select value={draft.status} onChange={e=>setDraft(d=>({...d,status:e.target.value}))}><option>Aktif</option><option>Teklif aşamasında</option><option>Pasif</option><option>Arşivlendi</option></select></label></div>
-   <label>Notlar<textarea rows="3" maxLength="600" value={draft.notes||''} onChange={e=>setDraft(d=>({...d,notes:e.target.value}))} placeholder="İletişim veya müşteri ilişkisi notları..."/></label>
-   {error&&<div className="inline-alert"><AlertCircle size={15}/>{error}</div>}<div className="admin-customer-form-actions"><Button type="button" variant="outline" onClick={()=>setEditor(false)}>Vazgeç</Button><Button type="submit"><Check size={15}/> Kaydet</Button></div>
-  </form></Modal>}
-  {selected&&!editor&&<Modal title="Müşteri profili" close={()=>setSelected(null)}><div className="admin-customer-profile"><div className="admin-customer-profile-head"><span>{selected.name.slice(0,1).toLocaleUpperCase('tr')}</span><div><h3>{selected.name}</h3><small>{selected.sector||'Sektör belirtilmedi'} · {selected.segment||'Segment belirtilmedi'}</small><em className={'admin-customer-status '+statusClass(selected.status)}>{selected.status}</em></div></div><div className="admin-customer-profile-grid"><div><small>Yetkili kişi</small><b>{selected.contact||'—'}</b></div><div><small>E-posta</small><b>{selected.email||'—'}</b></div><div><small>Telefon</small><b>{selected.phone||'—'}</b></div><div><small>Kayıt tarihi</small><b>{selected.createdAt||'—'}</b></div></div><div className="admin-customer-profile-section"><h4>Bağlı projeler</h4>{(selected.projects||[]).length?<ul>{selected.projects.map(p=><li key={p}>{p}</li>)}</ul>:<p>Henüz bu müşteriye bağlı proje bulunmuyor.</p>}</div><div className="admin-customer-profile-section"><h4>Teklif geçmişi</h4>{offers.filter(o=>o.customerId===selected.id).length?<ul>{offers.filter(o=>o.customerId===selected.id).map(o=><li key={o.id}><b>{o.number}</b> · {o.title} — {o.status}</li>)}</ul>:<p>Henüz teklif kaydı bulunmuyor.</p>}<Link to="/admin/teklifler" className="admin-customer-related-link">Teklif yönetimine git <ArrowUpRight size={13}/></Link></div><div className="admin-customer-profile-section"><h4>Sipariş ve sözleşmeler</h4>{orders.filter(o=>o.customerId===selected.id).length?<ul>{orders.filter(o=>o.customerId===selected.id).map(o=><li key={o.id}><b>{o.number}</b> · {o.title} — {o.contractStatus||'Hazırlanıyor'}</li>)}</ul>:<p>Henüz sipariş kaydı bulunmuyor.</p>}</div><div className="admin-customer-profile-section"><h4>Destek geçmişi</h4><p>{ticketCount(selected.id)} destek kaydı · {tickets.filter(t=>t.customerId===selected.id&&t.status!=='Kapatıldı').length} açık kayıt</p></div>{selected.notes&&<div className="admin-customer-profile-section"><h4>İlişki notları</h4><p>{selected.notes}</p></div>}<div className="admin-customer-profile-actions"><Button variant="outline" onClick={()=>{setSelected(null);window.location.assign('/admin/talepler')}}>Destek merkezini aç</Button><Button variant="outline" onClick={()=>openEdit(selected)}>Düzenle</Button>{selected.status==='Arşivlendi'?<Button onClick={()=>{restoreCustomer(selected);setSelected(null)}}>Yeniden aktifleştir</Button>:<Button className="danger" onClick={()=>setConfirm({id:selected.id,name:selected.name})}>Arşivle</Button>}</div></div></Modal>}
-  {confirm&&<Modal title="Müşteriyi arşivle" close={()=>setConfirm(null)}><p><b>{confirm.name}</b> arşivlenecek. İlişkili geçmiş kayıtlar silinmez.</p><div className="admin-customer-form-actions"><Button variant="outline" onClick={()=>setConfirm(null)}>Vazgeç</Button><Button className="danger" onClick={archiveCustomer}>Arşivle</Button></div></Modal>}
- </div>
-}
-
-
-function AdminSupport(){
- const [customers]=useSharedAdminData('customers',customerSeed)
- const [projectsData]=useSharedAdminData('projects',projectSeed)
- const availableCustomers=customers.filter(c=>c.status!=='Arşivlendi')
- const seed=[{id:'TK-1042',title:'SahaLink erişim desteği',status:'Yanıt bekliyor',priority:'Yüksek',created:'20 Ara 2026',assignee:'Deniz Yılmaz',project:'SahaLink Platform',customerId:'studio',messages:[{from:'customer',name:'Müşteri',time:'20 Ara · 10:12',text:'Müşteri portalına giriş yaparken zaman zaman oturum uyarısı alıyorum. Kontrol edebilir misiniz?'},{from:'agent',name:'Deniz Yılmaz · Destek',time:'20 Ara · 11:05',text:'Merhaba, bildiriminiz için teşekkürler. Giriş akışını inceliyoruz. Tarayıcı önbelleğini temizleyip tekrar denemenizi rica ederiz.'}]},{id:'TK-1038',title:'Rapor ekranı hakkında',status:'Kapatıldı',priority:'Normal',created:'18 Ara 2026',assignee:'Mert Kaya',project:'Kurumsal web deneyimi',customerId:'nova',messages:[{from:'customer',name:'Müşteri',time:'18 Ara · 09:10',text:'Rapor ekranındaki tarih aralığını değiştirmek istiyorum.'},{from:'agent',name:'Mert Kaya · Destek',time:'18 Ara · 12:15',text:'Merhaba, tarih aralığı filtresini kullanabilirsiniz. İlgili alanı ekranın sağ üst bölümüne ekledik.'}]}]
- const [tickets,setTickets]=useSharedAdminData('support',seed)
- const [customerId,setCustomerId]=useState('all')
- const [active,setActive]=useState(null)
- const [reply,setReply]=useState('')
- const [statusFilter,setStatusFilter]=useState('Tümü')
- const [priorityFilter,setPriorityFilter]=useState('Tümü')
- const [query,setQuery]=useState('')
- const [confirm,setConfirm]=useState(null)
- const [creating,setCreating]=useState(false)
- const [draft,setDraft]=useState({title:'',customerId:availableCustomers[0]?.id||'',priority:'Normal',assignee:'Destek ekibi',message:''})
- const [error,setError]=useState('')
- const rows=tickets.filter(t=>(customerId==='all'||(t.customerId||'studio')===customerId)&&(statusFilter==='Tümü'||t.status===statusFilter)&&(priorityFilter==='Tümü'||(t.priority||'Normal')===priorityFilter)&&[t.id,t.title,t.project,t.assignee].join(' ').toLocaleLowerCase('tr').includes(query.trim().toLocaleLowerCase('tr')))
- const current=tickets.find(t=>t.id===active)
- const openCount=tickets.filter(t=>t.status!=='Kapatıldı').length
- const urgentCount=tickets.filter(t=>t.priority==='Yüksek'&&t.status!=='Kapatıldı').length
- const closedCount=tickets.filter(t=>t.status==='Kapatıldı').length
- const send=e=>{e.preventDefault();if(!reply.trim()||!current)return;setTickets(a=>a.map(t=>t.id===active?{...t,messages:[...t.messages,{from:'agent',name:'kızıl.dev Destek',time:'Şimdi',text:reply.trim()}],status:'Yanıtlandı'}:t));addAdminNotification('supportTickets','Destek','Destek talebine yanıt verildi',current.id+' · '+current.title,'/admin/talepler');setReply('')}
- const updateTicket=(id,patch)=>setTickets(a=>a.map(t=>t.id===id?{...t,...patch}:t))
- const toggleStatus=()=>{if(!current)return;updateTicket(active,{status:current.status==='Kapatıldı'?'Yanıt bekliyor':'Kapatıldı'});setConfirm(null)}
- const createTicket=e=>{
-  e.preventDefault()
-  if(!draft.title.trim()||!draft.message.trim()||!draft.customerId){setError('Başlık, müşteri ve ilk mesaj alanları zorunludur.');return}
-  const customer=customers.find(c=>c.id===draft.customerId)
-  if(!customer||customer.status==='Arşivlendi'){setError('Arşivlenmiş müşteri için yeni destek talebi açılamaz. Önce müşteriyi yeniden aktifleştirin.');return}
-  const id='TK-'+String(Date.now()).slice(-5)
-  const ticket={id,title:draft.title.trim(),customerId:draft.customerId,project:projectsData.find(p=>p.customerId===customer.id&&p.status!=='Arşivlendi')?.name||'',priority:draft.priority,status:'Yanıt bekliyor',created:'Bugün',assignee:draft.assignee,messages:[{from:'customer',name:customer?.name||'Müşteri',time:'Şimdi',text:draft.message.trim()}]}
-  setTickets(a=>[ticket,...a]);addAdminNotification('supportTickets','Destek','Yeni destek talebi oluşturuldu',ticket.id+' · '+ticket.title,'/admin/talepler');setActive(id);setCustomerId('all');setStatusFilter('Tümü');setPriorityFilter('Tümü');setQuery('');setCreating(false);setError('');setDraft({title:'',customerId:availableCustomers[0]?.id||'',priority:'Normal',assignee:'Destek ekibi',message:''})
- }
- return <div className="admin-support-page">
-  <div className="page-title-row"><div><span className="eyebrow"><i/> SUPPORT / SERVICE DESK</span><h1>Destek merkezi</h1><p>Müşteri taleplerini sınıflandırın, sorumlu atayın ve görüşmeleri tek merkezden yönetin.</p></div><Button onClick={()=>{setCreating(true);setError('')}}><Plus size={16}/> Talep oluştur</Button></div>
-  <div className="admin-support-stats"><article><span>Açık talepler</span><b>{openCount}</b><small>Yanıt veya işlem bekliyor</small></article><article><span>Yüksek öncelik</span><b>{urgentCount}</b><small>Öncelikli inceleme</small></article><article><span>Kapatılan</span><b>{closedCount}</b><small>Çözümlenen kayıtlar</small></article><article><span>Toplam görüşme</span><b>{tickets.length}</b><small>Demo destek kayıtları</small></article></div>
-  <div className="admin-sync-note"><MessageSquare size={17}/> Müşteri portalıyla aynı demo konuşma kayıtları kullanılır. Gerçek e-posta veya anlık mesaj gönderimi yapılmaz.</div>
-  <div className="admin-support-layout"><section className="panel-card admin-support-list"><div className="panel-head"><div><h3>Gelen talepler</h3><p>{rows.length} konuşma</p></div></div>
-   <label className="admin-support-search"><Search size={15}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Talep, müşteri veya sorumlu ara..." aria-label="Destek taleplerinde ara"/></label>
-   <div className="admin-support-filters"><select value={customerId} onChange={e=>setCustomerId(e.target.value)} aria-label="Müşteriye göre filtrele"><option value="all">Tüm müşteriler</option>{customers.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select><select value={statusFilter} onChange={e=>setStatusFilter(e.target.value)} aria-label="Duruma göre filtrele"><option>Tümü</option><option>Yanıt bekliyor</option><option>Yanıtlandı</option><option>Kapatıldı</option></select><select value={priorityFilter} onChange={e=>setPriorityFilter(e.target.value)} aria-label="Önceliğe göre filtrele"><option>Tümü</option><option>Yüksek</option><option>Normal</option><option>Düşük</option></select></div>
-   {rows.map(t=><button type="button" key={t.id} className={'admin-support-ticket '+(active===t.id?'active':'')} onClick={()=>setActive(t.id)}><span><b>{t.title}</b><small>{t.id} · {customers.find(c=>c.id===(t.customerId||'studio'))?.name||'Demo müşteri'}</small><small>{t.messages.length} mesaj · {t.status} · {t.priority||'Normal'}</small></span><ArrowRight size={16}/></button>)}{!rows.length&&<div className="admin-support-empty"><MessageSquare size={24}/><b>Talep bulunamadı</b><p>Arama veya filtreleri değiştirebilirsiniz.</p></div>}</section>
-   <section className="panel-card admin-support-chat">{current?<><header className="admin-support-chat-head"><div><small>{current.id} / {current.project||'Genel destek'}</small><h2>{current.title}</h2><span>{current.status}</span></div><button type="button" onClick={()=>setConfirm('close')}>{current.status==='Kapatıldı'?'Talebi yeniden aç':'Talebi kapat'}</button></header><div className="admin-support-assignment"><label>Sorumlu<select value={current.assignee||'Destek ekibi'} onChange={e=>updateTicket(active,{assignee:e.target.value})}><option>Destek ekibi</option><option>Deniz Yılmaz</option><option>Mert Kaya</option><option>Eren</option></select></label><label>Öncelik<select value={current.priority||'Normal'} onChange={e=>updateTicket(active,{priority:e.target.value})}><option>Düşük</option><option>Normal</option><option>Yüksek</option></select></label></div><div className="admin-support-messages">{current.messages.map((m,i)=><article key={i} className={'admin-support-message '+(m.from==='agent'?'agent':'customer')}><small>{m.name} · {m.time}</small><p>{m.text}</p></article>)}</div><form className="admin-support-reply" onSubmit={send}><textarea rows="2" value={reply} onChange={e=>setReply(e.target.value)} placeholder="Müşteriye yanıt yazın..." required/><button className="btn primary" type="submit" disabled={!reply.trim()}><Send size={15}/> Yanıtı gönder</button></form><p className="muted">Yanıtlar bu tarayıcıdaki müşteri portalı demo oturumunda görünür.</p></>:<div className="admin-support-empty"><MessageSquare size={28}/><h3>Bir görüşme seçin</h3><p>Soldaki taleplerden birini seçerek mesaj geçmişini açın.</p></div>}</section></div>
-  {creating&&<Modal title="Yeni destek talebi" close={()=>setCreating(false)}><form className="admin-support-create" onSubmit={createTicket}><label>Konu *<input required maxLength="120" value={draft.title} onChange={e=>setDraft(d=>({...d,title:e.target.value}))} placeholder="Talep konusu"/></label><label>Müşteri *<select required value={draft.customerId} onChange={e=>setDraft(d=>({...d,customerId:e.target.value}))}>{availableCustomers.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label><div className="admin-support-create-grid"><label>Öncelik<select value={draft.priority} onChange={e=>setDraft(d=>({...d,priority:e.target.value}))}><option>Düşük</option><option>Normal</option><option>Yüksek</option></select></label><label>Sorumlu<select value={draft.assignee} onChange={e=>setDraft(d=>({...d,assignee:e.target.value}))}><option>Destek ekibi</option><option>Deniz Yılmaz</option><option>Mert Kaya</option><option>Eren</option></select></label></div><label>İlk mesaj *<textarea required rows="4" maxLength="1200" value={draft.message} onChange={e=>setDraft(d=>({...d,message:e.target.value}))} placeholder="Talebin ayrıntılarını yazın..."/></label>{error&&<div className="inline-alert"><AlertCircle size={15}/>{error}</div>}<div className="admin-support-create-actions"><Button type="button" variant="outline" onClick={()=>setCreating(false)}>Vazgeç</Button><Button type="submit"><Plus size={15}/> Talep oluştur</Button></div></form></Modal>}
-  {confirm==='close'&&<Modal title="Talep durumunu değiştir" close={()=>setConfirm(null)}><p>Bu işlem talebin durumunu güncelleyecek.</p><div className="admin-support-create-actions"><Button variant="outline" onClick={()=>setConfirm(null)}>Vazgeç</Button><Button onClick={toggleStatus}>Onayla</Button></div></Modal>}
- </div>
-}
 
 
 function AdminDashboard(){
@@ -358,7 +231,7 @@ export default function App(){
  },[loc.pathname])
  const portalAuthorized=portal&&(demoFallback[admin?'admin':'client']||(()=>{try{return sessionStore.getItem(admin?'kizil_demo_admin':'kizil_demo_client')==='1'}catch{return false}})())
  const content=portal
-  ? (portalAuthorized ? <PortalLayout admin={admin}><Suspense fallback={<PageSkeleton/>}><Routes><Route path="/panel" element={<CustomerWorkspace page="overview"/>}/><Route path="/panel/zaman-cizelgesi" element={<CustomerWorkspace page="timeline"/>}/><Route path="/panel/gorevler" element={<CustomerWorkspace page="tasks"/>}/><Route path="/panel/dosya-merkezi" element={<CustomerWorkspace page="files"/>}/><Route path="/panel/destek" element={<CustomerWorkspace page="support"/>}/><Route path="/panel/aktiviteler" element={<CustomerWorkspace page="activity"/>}/><Route path="/panel/hizmetlerim" element={<CustomerWorkspace page="services"/>}/><Route path="/panel/takvim" element={<CustomerWorkspace page="calendar"/>}/><Route path="/panel/faturalar" element={<CustomerWorkspace page="billing"/>}/><Route path="/panel/ayarlar" element={<CustomerWorkspace page="settings"/>}/><Route path="/panel/projeler" element={<DataPage type="projeler"/>}/><Route path="/panel/dosyalar" element={<CustomerWorkspace page="files"/>}/><Route path="/admin" element={<Dashboard admin/>}/><Route path="/admin/gorevler" element={<AdminOperations type="tasks"/>}/><Route path="/admin/etkinlikler" element={<AdminOperations type="events"/>}/><Route path="/admin/cizelge" element={<AdminOperations type="timeline"/>}/>{['musteriler','projeler','teklifler','hizmetler','talepler','leadler','icerik','medya','aktivite-merkezi','ayarlar'].map(x=><Route key={x} path={'/admin/'+x} element={x==='talepler'?<AdminSupport/>:x==='musteriler'?<AdminCustomers/>:x==='projeler'?<AdminProjects notify={addAdminNotification}/>:x==='teklifler'?<AdminOffers notify={addAdminNotification}/>:x==='hizmetler'?<AdminCatalog/>:x==='icerik'?<AdminContentStudio/>:x==='medya'?<AdminMediaLibrary/>:x==='aktivite-merkezi'?<AdminActivityCenter/>:x==='ayarlar'?<AdminSettingsCenter/>:<DataPage key={x} type={x} admin/>}/>)}<Route path="*" element={<NotFound/>}/></Routes></Suspense></PortalLayout> : <Navigate to={admin?'/admin-giris':'/giris'} replace/>)
+  ? (portalAuthorized ? <PortalLayout admin={admin}><Suspense fallback={<PageSkeleton/>}><Routes><Route path="/panel" element={<CustomerWorkspace page="overview"/>}/><Route path="/panel/zaman-cizelgesi" element={<CustomerWorkspace page="timeline"/>}/><Route path="/panel/gorevler" element={<CustomerWorkspace page="tasks"/>}/><Route path="/panel/dosya-merkezi" element={<CustomerWorkspace page="files"/>}/><Route path="/panel/destek" element={<CustomerWorkspace page="support"/>}/><Route path="/panel/aktiviteler" element={<CustomerWorkspace page="activity"/>}/><Route path="/panel/hizmetlerim" element={<CustomerWorkspace page="services"/>}/><Route path="/panel/takvim" element={<CustomerWorkspace page="calendar"/>}/><Route path="/panel/faturalar" element={<CustomerWorkspace page="billing"/>}/><Route path="/panel/ayarlar" element={<CustomerWorkspace page="settings"/>}/><Route path="/panel/projeler" element={<DataPage type="projeler"/>}/><Route path="/panel/dosyalar" element={<CustomerWorkspace page="files"/>}/><Route path="/admin" element={<Dashboard admin/>}/><Route path="/admin/gorevler" element={<AdminOperations type="tasks"/>}/><Route path="/admin/etkinlikler" element={<AdminOperations type="events"/>}/><Route path="/admin/cizelge" element={<AdminOperations type="timeline"/>}/>{['musteriler','projeler','teklifler','hizmetler','talepler','leadler','icerik','medya','aktivite-merkezi','ayarlar'].map(x=><Route key={x} path={'/admin/'+x} element={x==='talepler'?<AdminSupport notify={addAdminNotification}/>:x==='musteriler'?<AdminCustomers notify={addAdminNotification}/>:x==='projeler'?<AdminProjects notify={addAdminNotification}/>:x==='teklifler'?<AdminOffers notify={addAdminNotification}/>:x==='hizmetler'?<AdminCatalog/>:x==='icerik'?<AdminContentStudio/>:x==='medya'?<AdminMediaLibrary/>:x==='aktivite-merkezi'?<AdminActivityCenter/>:x==='ayarlar'?<AdminSettingsCenter/>:<DataPage key={x} type={x} admin/>}/>)}<Route path="*" element={<NotFound/>}/></Routes></Suspense></PortalLayout> : <Navigate to={admin?'/admin-giris':'/giris'} replace/>)
   : <><Header/><main id="main-content" tabIndex="-1" key={loc.pathname} className="route-enter"><Suspense fallback={<PageSkeleton/>}><Routes><Route path="/" element={<Home/>}/><Route path="/hizmetler" element={<Services/>}/><Route path="/calismalar" element={<WorkShowcase/>}/><Route path="/notlar" element={<InsightsPage/>}/><Route path="/surec" element={<ProcessPage/>}/>
 <Route path="/hizmetler/:slug" element={<ServiceDetail/>}/><Route path="/hizmet-karsilastir" element={<ServiceCompare/>}/><Route path="/cozum-bulucu" element={<SolutionFinder/>}/><Route path="/proje-sihirbazi" element={<ProjectWizard/>}/><Route path="/teklif" element={<QuoteConfigurator/>}/><Route path="/verimlilik" element={<EfficiencyCalculator/>}/><Route path="/crm-simulatoru" element={<CRMSimulator/>}/><Route path="/otomasyon-olusturucu" element={<WorkflowBuilder/>}/><Route path="/teknoloji-mimarisi" element={<ArchitectureMap/>}/><Route path="/ai-asistan" element={<AIAssistant/>}/><Route path="/baslangic-merkezi" element={<ConversionHub/>}/><Route path="/cozumler" element={<Solutions/>}/><Route path="/urunler" element={<Products/>}/><Route path="/hakkimizda" element={<About/>}/><Route path="/iletisim" element={<Contact/>}/><Route path="/giris" element={<Auth onAuthorized={()=>setDemoFallback(v=>({...v,client:true}))}/>}/><Route path="/admin-giris" element={<Auth admin onAuthorized={()=>setDemoFallback(v=>({...v,admin:true}))}/>}/><Route path="/destek" element={<Support/>}/><Route path="/gizlilik" element={<Legal type="privacy"/>}/><Route path="/kvkk-aydinlatma" element={<Legal type="kvkk"/>}/><Route path="/cerezler" element={<Legal type="cookies"/>}/><Route path="/kosullar" element={<Legal type="terms"/>}/><Route path="*" element={<NotFound/>}/></Routes></Suspense></main><Footer/></>
  return <><GlobalCommandMenu/><MediaLightbox/><CustomCursor/><a className="skip-link" href="#main-content">İçeriğe geç</a><ScrollProgress/>{loading&&<SiteLoader exiting={exiting}/>}<div className="app-shell"><AppErrorBoundary>{content}</AppErrorBoundary></div><BackToTop/></>
