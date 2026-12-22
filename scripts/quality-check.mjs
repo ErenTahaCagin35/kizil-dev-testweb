@@ -617,12 +617,20 @@ console.log('Auth demo page extraction and access boundary guards passed.')
 
  
 // Demo ContentManager extraction and local-only editing guards.
-const contentManagerApp=read('src/App.jsx')
+const contentManagerApp=read('src/components/DataPage.jsx')
 const contentManagerModule=read('src/components/ContentManager.jsx')
 assert.ok(contentManagerApp.includes("import {ContentManager} from './components/ContentManager.jsx'"),'App must import ContentManager')
 assert.ok(!contentManagerApp.includes('function ContentManager('),'ContentManager must not remain inline in App.jsx')
 for(const token of ['Bu liste yalnızca demo oturumunda tutulur','setItems','draft.title.trim()','draft.description.trim()','<Modal title="İçerik düzenle"'])assert.ok(contentManagerModule.includes(token),'ContentManager must preserve '+token)
 console.log('ContentManager extraction and demo-local editing guards passed.')
+
+// Generic data-page extraction and demo-only table interactions.
+const dataPageApp=read('src/App.jsx')
+const dataPageModule=read('src/components/DataPage.jsx')
+assert.ok(dataPageApp.includes("import {DataPage} from './components/DataPage.jsx'"),'App must import the extracted DataPage')
+assert.ok(!dataPageApp.includes('function DataPage(')&&!dataPageApp.includes('function downloadDemoFile('),'DataPage and demo downloads must not remain inline in App.jsx')
+for(const token of ['export function DataPage({type,admin=false})','useLocation()','aria-label={`${title} listesinde ara`}','<Modal title={selectedRecord?','window.URL.createObjectURL','<ContentManager/>'])assert.ok(dataPageModule.includes(token),'DataPage must preserve '+token)
+console.log('DataPage extraction and demo table interaction guards passed.')
 
 
 // PortalLayout extraction, navigation, demo-session and accessibility guards.
