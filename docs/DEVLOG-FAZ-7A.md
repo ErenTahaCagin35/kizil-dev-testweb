@@ -1,3 +1,11 @@
+
+
+## 2026-12-22 — Teklif/sipariş responsive CSS override sadeleştirmesi
+
+- [x] Teklif/sipariş CSS'inde aynı medya eşiklerinde daha sonra tekrar tanımlanıp etkisiz kalan iki `grid-template-columns` bildirimi kaldırıldı. Grid satırı/kolon yerleşimini belirleyen diğer kurallar korundu.
+- [x] Yeni Chromium E2E senaryosu, kabul edilmiş demo teklifini siparişe dönüştürerek gerçek sipariş kartını 390px mobil ve 900px tablet genişliğinde doğruluyor; mobilde iki sütunlu akış ve sözleşme alanının tam satır davranışı, tablette üç sütun ve sözleşme alanının üçüncü sütundaki konumu denetleniyor.
+- [ ] Bu değişikliğin Push/PR CI, production build, CSS audit ve 15+ E2E kapsamındaki sonuçları commit sonrasında işlenecek.
+- [ ] Fiziksel iPhone Safari, gerçek ekran okuyucu ve production ana alan adı güvenlik başlıkları için manuel/dağıtım sonrası kabul gereksinimleri devam ediyor.
 # kızıl.dev — Faz 7A Devlog
 
 ## Altyapı, güvenlik ve kod kalitesi

@@ -249,3 +249,32 @@ test('customer and admin portals expose keyboard skip navigation and named landm
   await page.keyboard.press('Enter')
   await expect(page.locator('#main-content')).toBeFocused()
 })
+
+
+test('admin order list preserves contract layout at mobile and tablet widths', async ({page}) => {
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/admin-giris')
+  await waitForLoader(page)
+  await page.locator('input[name="email"]').fill('admin@kizil.dev')
+  await page.locator('input[name="password"]').fill('demo-only')
+  await page.getByRole('button',{name:'Yönetici demosunu aç'}).click()
+  await expect(page).toHaveURL('/admin')
+
+  await page.goto('/admin/teklifler')
+  await page.getByRole('button',{name:'TKL-2026-016 detaylarını aç'}).click()
+  await page.getByRole('button',{name:'Siparişe dönüştür'}).click()
+  const order=page.locator('.admin-order-list article').filter({hasText:'SIP-'})
+  await expect(order).toBeVisible()
+  await expect(order.locator('.admin-order-contract')).toBeVisible()
+  await expect(order).toHaveCSS('grid-template-columns',/ /)
+  const mobileLayout=await order.evaluate(element=>({columns:getComputedStyle(element).gridTemplateColumns.split(' ').length,contractColumn:getComputedStyle(element.querySelector('.admin-order-contract')).gridColumnStart,contractRow:getComputedStyle(element.querySelector('.admin-order-contract')).gridRowStart,contractEnd:getComputedStyle(element.querySelector('.admin-order-contract')).gridColumnEnd}))
+  expect(mobileLayout.columns).toBe(2)
+  expect(mobileLayout.contractColumn).toBe('1')
+  expect(mobileLayout.contractEnd).toBe('-1')
+
+  await page.setViewportSize({width:900,height:900})
+  const tabletLayout=await order.evaluate(element=>({columns:getComputedStyle(element).gridTemplateColumns.split(' ').length,contractColumn:getComputedStyle(element.querySelector('.admin-order-contract')).gridColumnStart,contractRow:getComputedStyle(element.querySelector('.admin-order-contract')).gridRow}))
+  expect(tabletLayout.columns).toBe(3)
+  expect(tabletLayout.contractColumn).toBe('3')
+  expect(tabletLayout.contractRow).toBe('1 / 4')
+})
