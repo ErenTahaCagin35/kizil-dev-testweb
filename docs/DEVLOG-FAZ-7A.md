@@ -795,3 +795,10 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] CI, CustomerWorkspace modülünün artık App.jsx yerine PortalRoutes.jsx tarafından eager import edildiğini doğruladı; eski kalite guard yanlış dosyada arama yapıyordu.
 - [x] Eager-loading regresyon kontrolü yeni route modülüne taşındı. Lazy-loading yasağı ve görünür hata teşhisi kontrolleri korundu.
 - [ ] Güncel düzeltme commit'inin tam CI doğrulaması bekleniyor.
+
+
+## 2026-12-23 — Admin operations route guard düzeltmesi
+
+- [x] Birim testleri başarıyla tamamlandı; kalite guard'ında kalan admin görev/etkinlik/zaman çizelgesi route kontrolünün eski App.jsx konumuna bağlı olduğu belirlendi.
+- [x] Üç route kontrolü PortalRoutes.jsx dosyasına yönlendirildi. AdminOperations bileşeninin export ve veri senkronizasyon kontrolleri korundu.
+- [ ] Son düzeltme commit'i için tam CI doğrulaması bekleniyor.
