@@ -485,3 +485,12 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - İlk AdminContentStudio Push CI [run #51131042701](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51131042701) içinde 85 testten 84'ü geçti. Tek başarısızlık yeni regresyon testinin yeni içerik kaydını listenin başına ekleyen gerçek `...list` ifadesini beklememesiydi. Ürün kodunda hata bulunmadı; test beklentisi gerçek ekleme davranışıyla hizalandı. Bu ara CI kaydı korunuyor.
+
+
+## 2026-12-22 — AdminCatalog bileşeninin ayrıştırılması
+
+- Hizmet ve ürün kataloğu `src/App.jsx` içinden `src/components/AdminCatalog.jsx` modülüne taşındı.
+- Katalog oluşturma/düzenleme/silme, arama, tür ve yayın durumu filtreleri, taslak/yayında geçişi ve paylaşılan demo veri deposu korundu.
+- Paket seçenekleri için çok satırlı veri ayrıştırma, fiyat/kolon doğrulaması, özellik listeleri ve kart fiyat gösterimi korundu; teklif editörünün okuyacağı katalog veri sözleşmesi değiştirilmedi.
+- `tests/adminCatalog.test.js` ile rota bağlantısı, CRUD/yayın akışı ve paket fiyatlandırması için 3 regresyon testi eklendi.
+- Kalite guard'ları yeni modül yoluna taşındı; katalogdan teklif kalemi seçme akışı mevcut AdminOffers modülünde doğrulanmaya devam edecek. CI tamamlanmadan başarılı kabul edilmeyecek.

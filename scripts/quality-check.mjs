@@ -183,7 +183,7 @@ console.log('Phase 6 support desk regression guards passed.')
 
 
 // Phase 6 service/product catalog regression guards.
-const phase6CatalogApp=read('src/App.jsx')
+const phase6CatalogApp=read('src/App.jsx')+read('src/components/AdminCatalog.jsx')
 const phase6CatalogCss=read('src/admin-operations.css')
 assert.ok(phase6CatalogApp.includes('function AdminCatalog()'),'Service and product catalog module must exist')
 assert.ok(phase6CatalogApp.includes("x==='hizmetler'?<AdminCatalog/>"),'Catalog route must render the catalog module')
@@ -253,7 +253,7 @@ console.log('Phase 6 admin settings regression guards passed.')
 
 
 // Phase 6 route registry and approved brand asset guards.
-const phase6Routes=read('src/App.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminContentStudio.jsx')
+const phase6Routes=read('src/App.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminContentStudio.jsx')+read('src/components/AdminCatalog.jsx')
 const phase6RouteChecks=[
   ["/admin/musteriler","Customer management navigation"],
   ["/admin/projeler","Project management navigation"],
@@ -329,7 +329,7 @@ const dashboardSource=read('src/App.jsx').split('function AdminDashboard(){')[1]
 assert.ok(dashboardSource.includes("useSharedAdminData('offers',offerSeed)")&&dashboardSource.includes('const expiredOffers=offers.filter'),'Dashboard alert calculations must read the shared offer store in the dashboard scope')
 console.log('Phase 6.12 dashboard data-scope regression guard passed.')
 
-const packageCatalogApp=read('src/App.jsx')
+const packageCatalogApp=read('src/components/AdminCatalog.jsx')
 const packageCatalogCss=read('src/admin-operations.css')
 assert.ok(packageCatalogApp.includes('packages:[]')&&packageCatalogApp.includes('Paket seçenekleri'),'Catalog editor must support optional package tiers')
 assert.ok(packageCatalogApp.includes('Number.isFinite(Number(fields[1]))')&&packageCatalogApp.includes('fields.length>3'),'Malformed package prices and columns must be rejected')
