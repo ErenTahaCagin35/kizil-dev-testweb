@@ -19,7 +19,7 @@ test('editor preserves slug uniqueness, scheduled publishing and SEO validation'
 })
 
 test('content preview, formatting and shared media picker remain functional',()=>{
- for(const token of ["useSharedAdminData('media',mediaSeed)","setMediaPicker(true)","featuredMediaId","setPreview(p)","addFormat=","setPosts(list=>list.map","setPosts(list=>[{...record,id:'post-'+Date.now()}])"])
+ for(const token of ["useSharedAdminData('media',mediaSeed)","setMediaPicker(true)","featuredMediaId","setPreview(p)","addFormat=","setPosts(list=>list.map","setPosts(list=>[{...record,id:'post-'+Date.now()},...list])"])
   assert.ok(module.includes(token),`Expected content studio contract: ${token}`)
  assert.ok(css.includes('.admin-content-media-picker'))
  assert.ok(css.includes('@media(max-width:600px){.admin-content-media-picker'))

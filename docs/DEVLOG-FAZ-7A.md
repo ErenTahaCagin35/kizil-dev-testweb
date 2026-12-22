@@ -482,3 +482,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Medya kütüphanesiyle ortak kapak görseli seçimi ve aynı demo depodaki içerik kayıtları korundu.
 - `tests/adminContentStudio.test.js` ile rota/modül bağlantısı, slug ve zamanlama kuralları, SEO, önizleme ve medya seçimi için 3 regresyon testi eklendi.
 - Faz 6 editör ve rota kalite guard'ları yeni modül konumuna güncellendi. CI sonuçları gelmeden değişiklik başarılı sayılmayacak.
+
+
+- İlk AdminContentStudio Push CI [run #51131042701](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51131042701) içinde 85 testten 84'ü geçti. Tek başarısızlık yeni regresyon testinin yeni içerik kaydını listenin başına ekleyen gerçek `...list` ifadesini beklememesiydi. Ürün kodunda hata bulunmadı; test beklentisi gerçek ekleme davranışıyla hizalandı. Bu ara CI kaydı korunuyor.
