@@ -5,7 +5,7 @@
 **Çalışma dalı:** `phase-7a-hardening`  
 **Ana dal başlangıç noktası:** `main` — `df5db9359276add857399450691c013fdc3149a2`  
 **Başlangıç tarihi:** 2026-12-21  
-**Genel durum:** Devam ediyor. 2026-12-22 tarihli güncel Push ve PR CI kontrolleri (head `24ef02a`) bütünüyle başarılı; kontrollü CSS/JS modülerleştirme, kapsamlı manuel regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
+**Genel durum:** Devam ediyor. 2026-12-22 tarihli güncel Push ve PR CI kontrolleri (head `228147d`) bütünüyle başarılı; kontrollü CSS/JS modülerleştirme, kapsamlı manuel regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
 
 ## Kapsam sınırı
 
@@ -642,3 +642,11 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [ ] Fiziksel iPhone Safari, gerçek ekran okuyucu ve kapsamlı manuel kontrast/klavye kabulü kullanıcı cihazında tamamlanmalı.
 - [ ] Production ana alan adı HTTP güvenlik başlıkları main dağıtımından sonra doğrulanmalı.
 
+
+
+## 2026-12-22 — Klavye erişimi ve reduced-motion E2E kapsamı
+
+- [x] Skip-link davranışı için Chromium E2E senaryosu eklendi: klavye odağı bağlantıya veriliyor, Enter ile ana içerik landmark'ına aktarım doğrulanıyor.
+- [x] Kullanıcının işletim sistemi azaltılmış hareket tercihi için E2E senaryosu eklendi: `prefers-reduced-motion: reduce` altında belge kaydırmasının `auto` olduğu doğrulanıyor.
+- [ ] Bu iki yeni E2E senaryosunun Push ve PR CI doğrulaması commit sonrasında bekleniyor.
+- [ ] Bu otomatik kontroller fiziksel iPhone Safari, gerçek ekran okuyucu veya görsel kontrast incelemesinin yerine geçmez.

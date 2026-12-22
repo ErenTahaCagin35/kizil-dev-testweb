@@ -202,3 +202,21 @@ test('admin dialogs trap keyboard focus, close with Escape and restore the trigg
   await page.keyboard.press('Escape')
   await expect(alert).toHaveCount(0)
 })
+
+
+test('skip link transfers keyboard focus to the main landmark', async ({page}) => {
+  await page.goto('/')
+  await waitForLoader(page)
+  const skipLink=page.locator('a.skip-link')
+  await skipLink.focus()
+  await expect(skipLink).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#main-content')).toBeFocused()
+})
+
+test('reduced-motion preference disables smooth document scrolling', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto('/')
+  await waitForLoader(page)
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior','auto')
+})
