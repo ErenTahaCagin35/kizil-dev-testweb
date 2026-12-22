@@ -26,6 +26,7 @@ import './admin-operations.css'
 import {Routes,Route,Navigate,useLocation} from 'react-router-dom'
 
 import {addAdminNotification} from './lib/adminNotificationService.js'
+import {useRouteMetadata} from './hooks/useRouteMetadata.js'
 
 import {SiteLoader} from './components/SiteLoader.jsx'
 
@@ -50,24 +51,7 @@ import {Auth} from './pages/Auth.jsx'
 
 export default function App(){
  const loc=useLocation()
- useEffect(()=>{
-  const meta=getRouteMetadata(loc.pathname)
-  document.title=meta.title
-  const description=document.querySelector('meta[name="description"]')
-  if(description)description.setAttribute('content',meta.description)
-  const ogTitle=document.querySelector('meta[property="og:title"]')
-  if(ogTitle)ogTitle.setAttribute('content',meta.title)
-  const ogDescription=document.querySelector('meta[property="og:description"]')
-  if(ogDescription)ogDescription.setAttribute('content',meta.description)
-  const isPrivateRoute=loc.pathname.startsWith('/panel')||loc.pathname.startsWith('/admin')
-  const robots=document.querySelector('meta[name="robots"]')
-  if(robots)robots.setAttribute('content',isPrivateRoute?'noindex,nofollow':'index,follow')
-  let canonical=document.querySelector('link[rel="canonical"]')
-  if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical)}
-  canonical.href=window.location.origin+loc.pathname
-  const ogUrl=document.querySelector('meta[property="og:url"]')
-  if(ogUrl)ogUrl.setAttribute('content',canonical.href)
- },[loc.pathname])
+ useRouteMetadata(loc.pathname)
  const isAdminRoute=loc.pathname==='/admin'||loc.pathname.startsWith('/admin/')
  const isClientRoute=loc.pathname==='/panel'||loc.pathname.startsWith('/panel/')
  const portal=isClientRoute||isAdminRoute
