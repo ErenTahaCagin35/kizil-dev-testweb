@@ -598,3 +598,5 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Müşteri kapsamı, ortak demo depolama, müşteri portalıyla görev/takvim/zaman çizelgesi senkronizasyonu ve silme onayı davranışları korundu.
 - `tests/adminOperations.test.js` ile modül bağlantısı, müşteri kapsamı, zaman çizelgesi başlangıç verisi ve yıkıcı işlem onayı için regresyon kontrolleri eklendi.
 - `quality:check` artık çıkarılmış modülün kendisini doğruluyor; eski inline bileşen varsayımı kaldırıldı.
+
+- İlk ayrıştırma CI turunda `quality:check` içindeki görev/takvim senkronizasyon guard'ının eski `App.jsx` konumunu aradığı görüldü; guard yeni `AdminOperations.jsx` modülünü kontrol edecek şekilde düzeltildi. Bu, uygulama regresyonu değil, taşınma sonrası güncellenmemiş test varsayımıydı.

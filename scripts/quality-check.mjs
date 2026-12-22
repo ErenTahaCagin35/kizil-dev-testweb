@@ -81,7 +81,8 @@ assert.ok(updatedApp.includes('/admin/gorevler')&&updatedApp.includes('/admin/et
 assert.ok(read('src/components/AdminOperations.jsx').includes('export function AdminOperations'),'Extracted admin operations UI must be available');
 assert.ok(read('src/CustomerWorkspace.jsx').includes("localStore.getJSON('cw_'+key,initial)")&&read('src/hooks/useSharedAdminData.js').includes("localStore.getItem('cw_'+key)"),'Customer workspace records must share guarded demo storage with admin');
 assert.ok(read('src/CustomerWorkspace.jsx').includes("store('timeline',defaults)"),'Customer timeline must read shared admin timeline data');
-assert.ok(updatedApp.includes("useSharedAdminData('tasks'")&&updatedApp.includes("useSharedAdminData('calendar'"),'Admin must update the same task and calendar records as the client portal');
+const adminOperationsSource=read('src/components/AdminOperations.jsx');
+assert.ok(adminOperationsSource.includes("useSharedAdminData('tasks'")&&adminOperationsSource.includes("useSharedAdminData('calendar'"),'Admin operations must update the same task and calendar records as the client portal');
 console.log('Phase 5 admin/client synchronization and Phase 4 route loading guards passed.');
 
 const portalCssFoundation=read('src/customer-workspace.css');
