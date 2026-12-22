@@ -537,3 +537,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Ortak demo veri deposu, profil güncelleme, yinelenen e-posta kontrolü, ekip üyesi ekleme/düzenleme/kaldırma, yetki matrisi ve audit kayıtları korundu.
 - `tests/adminSettingsCenter.test.js` ile rota/modül bağlantısı, veri sözleşmesi, ekip/yetki/audit akışları ve demo güvenlik sınırları için 3 regresyon testi eklendi.
 - Faz 6 yönetim ayarları ve rota kalite guard'ları yeni modül konumuna güncellendi. Push/PR CI sonuçları tamamlanmadan değişiklik başarılı kabul edilmeyecek.
+
+
+- AdminSettingsCenter ayrıştırması sonrası ilk Push CI [run #51144804091](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51144804091) tüm lint ve birim test aşamalarını geçti; `quality:check` içindeki eski governance guard'ı ayarlar bileşenini artık App.jsx içinde aradığı için durdu. Guard yeni `AdminSettingsCenter.jsx` modülünü okuyacak şekilde güncellendi. Bu CI sonucu modül davranışı hatası değil, taşınan bileşenin eski dosya konumuna bağlı statik kontrol varsayımıdır.

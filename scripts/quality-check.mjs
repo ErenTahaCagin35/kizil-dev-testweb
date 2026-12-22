@@ -356,10 +356,10 @@ console.log('Phase 6.15 editorial slug and scheduling regression guards passed.'
 
 
 // Phase 6.16 media usage and team governance regression guards.
-const governanceApp=read('src/App.jsx')+read('src/components/AdminMediaLibrary.jsx')
+const governanceApp=read('src/App.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminSettingsCenter.jsx')
 const governanceCss=read('src/admin-operations.css')
 const mediaModule=read('src/components/AdminMediaLibrary.jsx').split('export function AdminMediaLibrary(){')[1]
-const settingsModule=governanceApp.split('function AdminSettingsCenter(){')[1].split('function AdminMediaLibrary(){')[0]
+const settingsModule=read('src/components/AdminSettingsCenter.jsx').split('export function AdminSettingsCenter(){')[1]
 assert.ok(mediaModule.includes('const usageCount=item=>')&&mediaModule.includes("usage==='Kullanımda'")&&mediaModule.includes('usageCount(m)===0'),'Media library must filter assets by cross-module usage')
 assert.ok(mediaModule.includes('usageCount(preview)>0')&&mediaModule.includes('disabled={usageCount(preview)>0}'),'Linked media must be protected from deletion in the detail view')
 assert.ok(settingsModule.includes("toLocaleLowerCase('en')")&&settingsModule.includes("settings.team.some(m=>String(m.email||'').trim().toLocaleLowerCase('en')===email)"),'Team creation must reject duplicate email addresses')
