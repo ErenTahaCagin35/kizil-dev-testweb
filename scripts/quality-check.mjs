@@ -210,14 +210,15 @@ console.log('Phase 6 editorial content studio regression guards passed.')
 
 // Phase 6 media library regression guards.
 const phase6MediaApp=read('src/App.jsx')
+const phase6MediaModule=read('src/components/AdminMediaLibrary.jsx')
 const phase6MediaCss=read('src/admin-operations.css')
-assert.ok(phase6MediaApp.includes('function AdminMediaLibrary()'),'Media library module must exist')
+assert.ok(phase6MediaModule.includes('export function AdminMediaLibrary()'),'Media library module must exist')
 assert.ok(phase6MediaApp.includes("x==='medya'?<AdminMediaLibrary/>"),'Admin media route must render the library')
-assert.ok(phase6MediaApp.includes("useSharedAdminData('media',mediaSeed)"),'Media metadata must persist in shared demo storage')
-assert.ok(phase6MediaApp.includes('reader.readAsDataURL(file)'),'Image upload must create a local preview')
-assert.ok(phase6MediaApp.includes('file.size>800*1024'),'Demo upload size must be bounded')
+assert.ok(phase6MediaModule.includes("useSharedAdminData('media',mediaSeed)"),'Media metadata must persist in shared demo storage')
+assert.ok(phase6MediaModule.includes('reader.readAsDataURL(file)'),'Image upload must create a local preview')
+assert.ok(phase6MediaModule.includes('file.size>800*1024'),'Demo upload size must be bounded')
 assert.ok(phase6MediaCss.includes('.admin-media-grid')&&phase6MediaCss.includes('@media(max-width:600px){.admin-media-stats'),'Media library must have responsive grid and filters')
-assert.ok(phase6MediaApp.includes("useSharedAdminData('projects',projectSeed)")&&phase6MediaApp.includes("useSharedAdminData('posts',postSeed)")&&phase6MediaApp.includes('linkedProject||linkedPost'),'Media deletion must protect assets linked to projects and content')
+assert.ok(phase6MediaModule.includes("useSharedAdminData('projects',projectSeed)")&&phase6MediaModule.includes("useSharedAdminData('posts',postSeed)")&&phase6MediaModule.includes('linkedProject||linkedPost'),'Media deletion must protect assets linked to projects and content')
 console.log('Phase 6 media library regression guards passed.')
 
 
@@ -251,7 +252,7 @@ console.log('Phase 6 admin settings regression guards passed.')
 
 
 // Phase 6 route registry and approved brand asset guards.
-const phase6Routes=read('src/App.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/PortalLayout.jsx')
+const phase6Routes=read('src/App.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/PortalLayout.jsx')
 const phase6RouteChecks=[
   ["/admin/musteriler","Customer management navigation"],
   ["/admin/projeler","Project management navigation"],
@@ -355,9 +356,9 @@ console.log('Phase 6.15 editorial slug and scheduling regression guards passed.'
 
 
 // Phase 6.16 media usage and team governance regression guards.
-const governanceApp=read('src/App.jsx')
+const governanceApp=read('src/App.jsx')+read('src/components/AdminMediaLibrary.jsx')
 const governanceCss=read('src/admin-operations.css')
-const mediaModule=governanceApp.split('function AdminMediaLibrary(){')[1].split('function AdminContentStudio(){')[0]
+const mediaModule=read('src/components/AdminMediaLibrary.jsx').split('export function AdminMediaLibrary(){')[1]
 const settingsModule=governanceApp.split('function AdminSettingsCenter(){')[1].split('function AdminMediaLibrary(){')[0]
 assert.ok(mediaModule.includes('const usageCount=item=>')&&mediaModule.includes("usage==='Kullanımda'")&&mediaModule.includes('usageCount(m)===0'),'Media library must filter assets by cross-module usage')
 assert.ok(mediaModule.includes('usageCount(preview)>0')&&mediaModule.includes('disabled={usageCount(preview)>0}'),'Linked media must be protected from deletion in the detail view')

@@ -461,3 +461,12 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - AdminActivityCenter ilk PR CI [run #51128142510](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51128142510) lint aşamasında yeni test dosyasındaki regex'te gereksiz `<` kaçışı nedeniyle durdu. Rota kontrolü regex yerine doğrudan metin eşleşmesine çevrildi. Bu ara başarısız CI kaydı korunuyor; düzeltme sonrası iki CI tekrar çalıştırılacak.
+
+
+## 2026-12-22 — AdminMediaLibrary bileşeninin ayrıştırılması
+
+- Yönetim merkezinin medya kütüphanesi `src/App.jsx` içinden `src/components/AdminMediaLibrary.jsx` modülüne taşındı.
+- Klasör/tür/kullanım filtreleri, arama, yerel görsel önizlemesi, 800 KB demo yükleme sınırı, dosya ayrıntıları ve silme onayı korundu.
+- Proje veya blog içeriği tarafından kullanılan medya varlıklarının silinmesini engelleyen çapraz modül kontrolü korundu.
+- `tests/adminMediaLibrary.test.js` ile modül/rota bağlantısı, yükleme sınırları, ortak demo veri kaynakları ve bağlı varlık koruması için 3 regresyon testi eklendi.
+- Kalite guard'ları yeni modül yoluna taşındı; yönetim rota ve ekip/medya yönetişimi kontrolleri yeni bileşeni de tarayacak şekilde güncellendi. CI tamamlanmadan başarılı kabul edilmeyecek.
