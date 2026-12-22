@@ -143,7 +143,7 @@ test('admin task, event and timeline workflows remain functional on mobile', asy
   await page.locator('input[name="email"]').fill('admin@kizil.dev')
   await page.locator('input[name="password"]').fill('demo-only')
   await page.getByRole('button',{name:'Yönetici demosunu aç'}).click()
-  await expect(page).toHaveURL(/\\/admin$/)
+  await expect(page).toHaveURL('/admin')
 
   await page.goto('/admin/gorevler')
   await expect(page.getByRole('heading',{name:'Görev yönetimi'})).toBeVisible()
