@@ -1,5 +1,17 @@
 
 
+## 2026-12-22 — Responsive sipariş kartı ve CSS sadeleştirme CI sonucu
+
+- [x] Teklif/sipariş ekranındaki iki etkisiz responsive `grid-template-columns` bildirimi kaldırıldı; 900px ve 600px medya sorgularındaki geçerli son kurallar ve kalan satır/kolon yerleşimleri korundu.
+- [x] Playwright E2E, kabul edilmiş `TKL-2026-016` demo teklifini siparişe dönüştürerek sipariş kartının 390px mobil ve 900px tablet yerleşimini gerçek tarayıcıda doğruladı.
+- [x] Push CI [#51166085061](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51166085061) ve PR CI [#51166097745](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51166097745) başarılı.
+- [x] Her iki CI'da 108/108 birim testi ve 16/16 Chromium E2E başarılı; smoke, secret/security scan, dependency kontrolü/audit, ESLint, CSS audit, duplicate audit, quality guard, production build, bundle bütçeleri ve Cloudflare Pages preview HTTP güvenlik/cache başlıkları kontrolleri geçti.
+- [x] Bundle: toplam JS 143.54 KB gzip, toplam CSS 52.45 KB gzip, ana JS chunk 80.19 KB gzip.
+- [x] Preview HTML için CSP, Permissions-Policy, Referrer-Policy, X-Content-Type-Options, X-Frame-Options ve no-cache politikası; fingerprinted JS asset için bir yıllık immutable cache doğrulandı.
+- [ ] Fiziksel iPhone Safari ve gerçek ekran okuyucu/VoiceOver testleri manuel kullanıcı kabulü gerektirir.
+- [ ] Production ana alan adı güvenlik başlıkları, main dağıtımı sonrasında ayrıca doğrulanmalı; PR taslak ve merge edilmemiş durumda.
+
+
 ## 2026-12-22 — Teklif/sipariş responsive CSS override sadeleştirmesi
 
 - [x] Teklif/sipariş CSS'inde aynı medya eşiklerinde daha sonra tekrar tanımlanıp etkisiz kalan iki `grid-template-columns` bildirimi kaldırıldı. Grid satırı/kolon yerleşimini belirleyen diğer kurallar korundu.
