@@ -605,3 +605,5 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 - Son CI turunda görev, etkinlik ve zaman çizelgesi modülünün otomatik tarayıcı kapsamı da genişletildi: mobil viewport'ta görev oluşturma/silme onayı, etkinlik oluşturma/kart görünümü ve zaman çizelgesi aşamaları E2E ile doğrulanıyor.
 - Yeni mobil E2E senaryosunda zaman çizelgesi alanlarının değerleri input kontrolünde tutulduğu için `row.hasText` seçicisinin input değerlerini yakalamadığı belirlendi. Test, erişilebilir `Aşama adı` etiketleri ve beklenen değerler üzerinden doğrulama yapacak şekilde düzeltildi; uygulama davranışında hata tespit edilmedi.
+
+- Erişilebilirlik sertleştirmesi: ortak Modal bileşenine Escape ile kapatma, klavye odağı tuzağı, başlangıç odağı ve kapanışta tetikleyiciye odak iadesi eklendi. Admin silme onayı aynı erişilebilir Modal altyapısını kullanıyor. Portal ana içeriğine `main-content` hedefi eklendi; skip-link yönetim ve müşteri panellerinde de çalışıyor. Klavye odak döngüsü, Escape ve odak iadesi Playwright E2E kapsamına alındı.

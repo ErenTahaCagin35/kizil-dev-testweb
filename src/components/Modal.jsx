@@ -1,11 +1,28 @@
-import {useEffect} from 'react'
+import {useEffect,useId,useRef} from 'react'
 import {X} from 'lucide-react'
 
-export function Modal({title,close,children}){
+export function Modal({title,close,children,dialogRole='dialog'}){
+ const dialogRef=useRef(null)
+ const closeRef=useRef(close)
+ const titleId=useId()
+ closeRef.current=close
  useEffect(()=>{
-  const onKeyDown=e=>{if(e.key==='Escape')close()}
+  const previous=document.activeElement
+  const dialog=dialogRef.current
+  const focusableSelector='a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+  const getFocusable=()=>[...(dialog?.querySelectorAll(focusableSelector)||[])].filter(element=>!element.hasAttribute('hidden')&&element.getClientRects().length>0)
+  dialog?.focus()
+  const onKeyDown=event=>{
+   if(event.key==='Escape'){event.preventDefault();closeRef.current();return}
+   if(event.key!=='Tab')return
+   const items=getFocusable()
+   if(!items.length){event.preventDefault();dialog?.focus();return}
+   const first=items[0],last=items[items.length-1]
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+  }
   window.addEventListener('keydown',onKeyDown)
-  return()=>window.removeEventListener('keydown',onKeyDown)
- },[close])
- return <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><div className="modal" role="dialog" aria-modal="true" aria-labelledby="portal-modal-title"><div className="modal-head"><h3 id="portal-modal-title">{title}</h3><button type="button" autoFocus onClick={close} aria-label="Pencereyi kapat"><X/></button></div>{children}</div></div>
+  return()=>{window.removeEventListener('keydown',onKeyDown);previous?.focus?.()}
+ },[])
+ return <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><div ref={dialogRef} className="modal" role={dialogRole} aria-modal="true" aria-labelledby={titleId} tabIndex={-1}><div className="modal-head"><h3 id={titleId}>{title}</h3><button type="button" onClick={close} aria-label="Pencereyi kapat"><X/></button></div>{children}</div></div>
 }
