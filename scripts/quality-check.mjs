@@ -78,7 +78,7 @@ console.log('Customer portal UX regression guard passed.')
 const updatedApp=read('src/App.jsx');
 assert.ok(updatedApp.includes("import {WorkShowcase,InsightsPage,ProcessPage} from './Phase4.jsx'"),'Phase 4 routes must be statically imported to prevent missing lazy-chunk MIME responses');
 assert.ok(updatedApp.includes('/admin/gorevler')&&updatedApp.includes('/admin/etkinlikler')&&updatedApp.includes('/admin/cizelge'),'Admin task, event and timeline routes must exist');
-assert.ok(updatedApp.includes('function AdminOperations'),'Admin operations UI must be available');
+assert.ok(read('src/components/AdminOperations.jsx').includes('export function AdminOperations'),'Extracted admin operations UI must be available');
 assert.ok(read('src/CustomerWorkspace.jsx').includes("localStore.getJSON('cw_'+key,initial)")&&read('src/hooks/useSharedAdminData.js').includes("localStore.getItem('cw_'+key)"),'Customer workspace records must share guarded demo storage with admin');
 assert.ok(read('src/CustomerWorkspace.jsx').includes("store('timeline',defaults)"),'Customer timeline must read shared admin timeline data');
 assert.ok(updatedApp.includes("useSharedAdminData('tasks'")&&updatedApp.includes("useSharedAdminData('calendar'"),'Admin must update the same task and calendar records as the client portal');
@@ -88,7 +88,7 @@ const portalCssFoundation=read('src/customer-workspace.css');
 assert.ok(portalCssFoundation.includes('Customer portal foundation: self-contained responsive layout'),'Customer portal base styles must be present in its own stylesheet')
 assert.ok(portalCssFoundation.includes('.cw-root .cw-head h1'),'Customer portal headings must have explicit responsive typography')
 assert.ok(portalCssFoundation.includes('@media(max-width:680px)'),'Customer portal must define a mobile layout')
-const adminOperations=read('src/App.jsx')+read('src/components/AdminSupport.jsx');
+const adminOperations=read('src/components/AdminOperations.jsx')+read('src/components/AdminSupport.jsx');
 assert.ok(adminOperations.includes('Müşteri seçimi'),'Admin operations must scope records by selected customer')
 assert.ok(adminOperations.includes('export function AdminSupport({notify})'),'Admin support must use an extracted conversation inbox')
 assert.ok(adminOperations.includes('role="alertdialog"'),'Destructive operations must require confirmation')
@@ -139,7 +139,7 @@ assert.ok(phase6ProjectApp.includes("status:'Arşivlendi',archivedAt:new Date().
 assert.ok(phase6ProjectApp.includes("status==='Tümü'?p.status!=='Arşivlendi':p.status===status")&&phase6ProjectApp.includes("{name:'Arşivlendi',tone:'archived'}"),'Archived projects must be hidden by default and available through a dedicated filter')
 assert.ok(phase6ProjectApp.includes('const activeProjects=items.filter(p=>p.status!==\'Arşivlendi\')'),'Archived projects must not distort active portfolio metrics')
 assert.ok(phase6ProjectCss.includes('.admin-project-lane-dot.archived'),'Archived project status must have a visual indicator')
-assert.ok(phase6ProjectApp.includes('function AdminOperations({type})'),'Task and timeline operations must remain available')
+assert.ok(read('src/components/AdminOperations.jsx').includes('export function AdminOperations({type})'),'Extracted task and timeline operations must remain available')
 assert.ok(phase6ProjectApp.includes("if(type==='timeline'&&project&&!plans[project])"),'New projects must receive a starter timeline when opened')
 assert.ok(phase6ProjectApp.includes('const changeStatus=(p,next)=>{setItems'),'Project status updates must be interactive')
 assert.ok(phase6ProjectCss.includes('.admin-project-board')&&phase6ProjectCss.includes('@media(max-width:600px){.admin-projects'),'Project board must support responsive horizontal mobile navigation')

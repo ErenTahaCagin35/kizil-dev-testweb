@@ -591,3 +591,10 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Yönetim kontrol merkezi `src/components/AdminDashboard.jsx` modülüne taşındı.
 - Müşteri/proje/destek/teklif/aktivite ortak demo kayıtlarından beslenen KPI kartları, dönem seçimi, proje arama ve filtreleme, aktivite akışı, öncelikli operasyon uyarıları ve hızlı erişim bağlantıları korundu.
 - Dashboard için bağımsız regresyon testleri ve quality-check modül konumu guard güncellemeleri eklendi. Backend veya ana dal değişikliği yapılmadı.
+
+
+## Admin operasyon ekranlarının ayrıştırılması — 22 Aralık 2026
+- Görev yönetimi, etkinlik/toplantı yönetimi ve proje zaman çizelgesi `src/components/AdminOperations.jsx` modülüne taşındı; `App.jsx` yalnızca modülü yönlendiriyor.
+- Müşteri kapsamı, ortak demo depolama, müşteri portalıyla görev/takvim/zaman çizelgesi senkronizasyonu ve silme onayı davranışları korundu.
+- `tests/adminOperations.test.js` ile modül bağlantısı, müşteri kapsamı, zaman çizelgesi başlangıç verisi ve yıkıcı işlem onayı için regresyon kontrolleri eklendi.
+- `quality:check` artık çıkarılmış modülün kendisini doğruluyor; eski inline bileşen varsayımı kaldırıldı.
