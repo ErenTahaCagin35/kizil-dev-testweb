@@ -718,3 +718,13 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] İlk CI doğrulamasında quality guard'ın eski fonksiyon imzasını beklediği görüldü; guard yeni servis imzasına göre düzeltildi. İlk başarısız CI denemesi geçmişte korunuyor.
 - [ ] Düzeltme sonrası Push CI ve PR CI son adımları (Chromium E2E ve preview kontrolleri) tamamlanıyor.
 - [x] `main` dalına merge yapılmadı; Faz 7B başlatılmadı.
+
+
+## 2026-12-23 — Route metadata hook ayrıştırması
+
+- [x] Sayfa başlığı, description/Open Graph alanları, canonical URL ve private portal `noindex,nofollow` kuralı `src/hooks/useRouteMetadata.js` modülüne taşındı.
+- [x] `App.jsx` artık route değişiminde tek hook çağrısıyla metadata senkronizasyonunu yürütüyor; route metadata verisi ve public/private davranışı korunuyor.
+- [x] `tests/useRouteMetadata.test.js` ile public/private index politikası, canonical üretimi ve Open Graph metadata için 3 birim testi eklendi.
+- [x] `quality:check` eski dosya-konumu varsayımı yerine hook importunu ve private-route SEO kuralını yeni modülde doğrulayacak şekilde güncellendi.
+- [ ] Bu değişikliğin Push/PR CI, Chromium E2E ve preview header doğrulamaları bekleniyor.
+- [x] Backend'e dokunulmadı; main'e merge yapılmadı; Faz 7B başlatılmadı.
