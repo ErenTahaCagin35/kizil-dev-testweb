@@ -150,10 +150,10 @@ console.log('Phase 6 project management regression guards passed.')
 
 
 // Phase 6 offer and order workflow regression guards.
-const phase6OfferApp=read('src/App.jsx')
+const phase6OfferApp=read('src/App.jsx')+read('src/components/AdminOffers.jsx')
 const phase6OfferCss=read('src/admin-operations.css')
-assert.ok(phase6OfferApp.includes('function AdminOffers()'),'Offers and orders management module must exist')
-assert.ok(phase6OfferApp.includes("x==='teklifler'?<AdminOffers/>"),'Offers route must render the commercial workspace')
+assert.ok(phase6OfferApp.includes('export function AdminOffers({notify})'),'Offers and orders management module must exist')
+assert.ok(phase6OfferApp.includes("x==='teklifler'?<AdminOffers notify={addAdminNotification}/>") ,'Offers route must render the commercial workspace with its notification handler')
 assert.ok(phase6OfferApp.includes("useSharedAdminData('offers',offerSeed)"),'Offers must persist in the shared demo store')
 assert.ok(phase6OfferApp.includes("useSharedAdminData('orders',[])"),'Orders must persist in the shared demo store')
 assert.ok(phase6OfferApp.includes('convertToOrder=')&&phase6OfferApp.includes('convertToProject='),'Accepted offers must convert to orders and projects')
@@ -253,7 +253,7 @@ console.log('Phase 6 admin settings regression guards passed.')
 
 
 // Phase 6 route registry and approved brand asset guards.
-const phase6Routes=read('src/App.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminContentStudio.jsx')+read('src/components/AdminCatalog.jsx')
+const phase6Routes=read('src/App.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminContentStudio.jsx')+read('src/components/AdminCatalog.jsx')+read('src/components/AdminOffers.jsx')
 const phase6RouteChecks=[
   ["/admin/musteriler","Customer management navigation"],
   ["/admin/projeler","Project management navigation"],
@@ -283,7 +283,7 @@ console.log('Phase 6 cross-module customer relationship regression guards passed
 
 
 // Phase 6 accepted-offer conversion and cross-record idempotency guards.
-const conversionApp=read('src/App.jsx')
+const conversionApp=read('src/App.jsx')+read('src/components/AdminOffers.jsx')
 assert.ok(conversionApp.includes("const orderId='order-'+o.id"),'Orders must use a deterministic offer-linked identifier')
 assert.ok(conversionApp.includes("const projectId='project-offer-'+o.id"),'Projects created from offers must use a deterministic identifier')
 assert.ok(conversionApp.includes("list.some(x=>x.offerId===o.id)?list:[order,...list]"),'Order conversion must be idempotent inside the state updater')
@@ -302,7 +302,7 @@ console.log('Phase 6 offer/order/project conversion regression guards passed.')
 
 
 // Phase 6.11 quote print and contract workflow regression guards.
-const commercialApp=read('src/App.jsx')
+const commercialApp=read('src/App.jsx')+read('src/components/AdminOffers.jsx')
 const commercialCss=read('src/admin-operations.css')
 assert.ok(commercialApp.includes('admin-offer-printable')&&commercialApp.includes('window.print()'),'Offer details must provide a print/PDF export view')
 assert.ok(commercialApp.includes('admin-offer-print-footnote')&&commercialApp.includes('Resmî sözleşme veya tahsilat belgesi değildir'),'Printed demo offers must disclose their non-legal/demo scope')
@@ -338,9 +338,9 @@ assert.ok(packageCatalogApp.includes('item.packages.map((pack,index)'),'Package 
 assert.ok(packageCatalogCss.includes('.admin-catalog-package-list'),'Package pricing must have dedicated styles')
 console.log('Phase 6.13 catalog package pricing regression guards passed.')
 
-const quoteCatalogApp=read('src/App.jsx')
+const quoteCatalogApp=read('src/App.jsx')+read('src/components/AdminOffers.jsx')
 const quoteCatalogCss=read('src/admin-operations.css')
-const offerEditor=quoteCatalogApp.split('function AdminOffers(){')[1].split('function AdminProjects(){')[0]
+const offerEditor=read('src/components/AdminOffers.jsx').split('export function AdminOffers({notify}){')[1]
 assert.ok(offerEditor.includes("useSharedAdminData('catalog',catalogSeed)"),'Offer editor must read the shared service/product catalog')
 assert.ok(offerEditor.includes('selectCatalogItem')&&offerEditor.includes('selectCatalogPackage'),'Offer editor must map catalog and package selection into line items')
 assert.ok(offerEditor.includes("catalog.filter(x=>x.status==='Yayında')"),'Only published catalog entries may be selected for new quotes')
@@ -381,7 +381,7 @@ console.log('Phase 6.17 activity center regression guards passed.')
 
 
 // Phase 6.18 cross-record commercial integrity regression guards.
-const linkedCommercialApp=read('src/App.jsx')
+const linkedCommercialApp=read('src/App.jsx')+read('src/components/AdminOffers.jsx')
 const linkedOfferEditor=linkedCommercialApp.split('const saveOffer=e=>{')[1].split('const updateStatus=')[0]
 assert.ok(linkedOfferEditor.includes('const linkedOrder=orders.find(order=>order.offerId===selected.id)')&&linkedOfferEditor.includes('const linkedProject=projectsData.find(project=>project.offerId===selected.id)'),'Offer editing must resolve linked orders and projects by source offer')
 assert.ok(linkedOfferEditor.includes('draft.customerId!==selected.customerId')&&linkedOfferEditor.includes('Müşteri bağlantısını değiştirmek için önce ilişkili kayıtları ayrı bir işlemle taşıyın.'),'Converted offers must not silently change their customer relationship')

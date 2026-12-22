@@ -497,3 +497,13 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - İlk AdminCatalog Push CI [run #51140814031](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51140814031) ve PR CI [run #51140825389](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51140825389) yeni test dosyasındaki iki aria-label sabitinin dış/iç tırnak çakışması nedeniyle lint aşamasında durdu. Test beklentilerinin string literal yazımı düzeltildi; ürün modülünde lint kaynaklı hata saptanmadı. Bu ara başarısız CI kayıtları korunuyor.
+
+
+## 2026-12-22 — AdminOffers bileşeninin ayrıştırılması
+
+- Teklif, sipariş ve sözleşme yönetimi `src/App.jsx` içinden `src/components/AdminOffers.jsx` modülüne taşındı.
+- Teklif oluşturma/düzenleme, katalog ve paket seçimi, müşteri/proje/sipariş bağlantılarını eşitleme, durum takibi ve sözleşme yaşam döngüsü korundu.
+- Kabul edilen tekliflerin deterministik kimliklerle siparişe/projeye dönüştürülmesi, tekrarlı dönüşümlerin engellenmesi, müşteri proje listesinin güncellenmesi ve aktivite/bildirim üretimi korundu. Bildirim işleyicisi route üzerinden prop olarak geçirildi; mevcut kural ve kayıt mantığı değiştirilmedi.
+- Yazdırılabilir demo teklif belgesi ve resmî belge olmadığına ilişkin uyarı korundu.
+- `tests/adminOffers.test.js` ile modül/rota/notify bağlantısı, ilişkili kayıt eşitleme ve idempotent dönüşüm/sözleşme akışı için 3 regresyon testi eklendi.
+- Faz 6 ticari akış, dönüşüm, route ve katalogdan teklif seçimi kalite guard'ları yeni modül konumuna güncellendi. CI sonuçları tamamlanmadan başarılı kabul edilmeyecek.
