@@ -516,3 +516,13 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - AdminOffers kalite guard'ının ikinci turu Push CI [run #51142502335](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51142502335) içinde arşivlenmiş müşteriye yeni teklif oluşturmayı engelleyen kuralın eski `App.jsx` konumunda aranması nedeniyle durdu. Guard, kuralın yeni `AdminOffers.jsx` modülünde de taranacağı şekilde güncellendi. Bu ara başarısız CI kaydı korunuyor.
+
+
+## 2026-12-22 — AdminProjects bileşeninin ayrıştırılması
+
+- Proje yönetim panosu ve detay çalışma alanı `src/App.jsx` içinden `src/components/AdminProjects.jsx` modülüne taşındı.
+- Proje oluşturma/düzenleme, müşteri-proje ilişkilerinin eşitlenmesi, durum panosu, arama/filtreler, arşivleme ve yeniden etkinleştirme akışları korundu.
+- Projeye bağlı dosya yükleme (800 KB demo sınırı), görsel yerel önizlemesi, dosya kaldırma ve yalnızca ilgili projeye ait aktivite geçmişi korundu.
+- Bildirim üretimi route üzerinden verilen `notify` prop'u ile sürdürülerek mevcut kural tabanlı bildirim altyapısı korundu.
+- `tests/adminProjects.test.js` ile rota/notify bağlantısı, müşteri ilişkisi ve arşiv yaşam döngüsü, dosya sınırları ve proje kapsamlı aktivite için 3 regresyon testi eklendi.
+- Proje, route ve arşivlenmiş müşteri kalite guard'ları yeni modül konumuna güncellendi. CI sonuçları tamamlanmadan başarılı kabul edilmeyecek.

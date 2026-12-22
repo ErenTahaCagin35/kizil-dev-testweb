@@ -129,10 +129,10 @@ console.log('Phase 6 dashboard and CRM regression guards passed.')
 
 
 // Phase 6 project management regression guards.
-const phase6ProjectApp=read('src/App.jsx')
+const phase6ProjectApp=read('src/App.jsx')+read('src/components/AdminProjects.jsx')
 const phase6ProjectCss=read('src/admin-operations.css')
-assert.ok(phase6ProjectApp.includes('function AdminProjects()'),'Project management module must exist')
-assert.ok(phase6ProjectApp.includes("x==='projeler'?<AdminProjects/>"),'Admin projects route must render the project workspace')
+assert.ok(phase6ProjectApp.includes('export function AdminProjects({notify})'),'Project management module must exist')
+assert.ok(phase6ProjectApp.includes("x==='projeler'?<AdminProjects notify={addAdminNotification}/>") ,'Admin projects route must render the project workspace with its notification handler')
 assert.ok(phase6ProjectApp.includes("useSharedAdminData('projects',projectSeed)"),'Project records must persist in the shared demo store')
 assert.ok(phase6ProjectApp.includes('syncCustomerProjects'),'Project create/edit must maintain customer-project relationships')
 assert.ok(phase6ProjectApp.includes("status:'Arşivlendi',archivedAt:new Date().toISOString()")&&phase6ProjectApp.includes('Proje arşivlendi. Dosyalar, müşteri bağlantısı ve aktivite geçmişi korundu.'),'Project removal must archive reversibly and preserve linked records')
@@ -253,7 +253,7 @@ console.log('Phase 6 admin settings regression guards passed.')
 
 
 // Phase 6 route registry and approved brand asset guards.
-const phase6Routes=read('src/App.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminContentStudio.jsx')+read('src/components/AdminCatalog.jsx')+read('src/components/AdminOffers.jsx')
+const phase6Routes=read('src/App.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminContentStudio.jsx')+read('src/components/AdminCatalog.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminProjects.jsx')
 const phase6RouteChecks=[
   ["/admin/musteriler","Customer management navigation"],
   ["/admin/projeler","Project management navigation"],
@@ -272,7 +272,7 @@ console.log('Phase 6 route registry, module presence and brand asset guards pass
 
 
 // Phase 6 cross-module relationship integrity regression guards.
-const relationshipApp=read('src/App.jsx')+read('src/components/AdminOffers.jsx')
+const relationshipApp=read('src/App.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminProjects.jsx')
 assert.ok(relationshipApp.includes("const availableCustomers=customers.filter(c=>c.status!=='Arşivlendi')"),'New operational records must use active customers only')
 assert.ok(relationshipApp.includes("Arşivlenmiş müşteriye yeni proje bağlanamaz."),'Projects must reject new links to archived customers')
 assert.ok(relationshipApp.includes("Arşivlenmiş müşteriye yeni teklif bağlanamaz."),'Offers must reject new links to archived customers')
