@@ -38,7 +38,7 @@
 **Çalışma dalı:** `phase-7a-hardening`  
 **Ana dal başlangıç noktası:** `main` — `df5db9359276add857399450691c013fdc3149a2`  
 **Başlangıç tarihi:** 2026-12-21  
-**Genel durum:** Devam ediyor. 2026-12-22 tarihli güncel Push ve PR CI kontrolleri (head `2ee42e4`) bütünüyle başarılı; kontrollü CSS/JS modülerleştirme, kapsamlı manuel regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
+**Genel durum:** Devam ediyor. 2026-12-23 tarihli güncel Push ve PR CI kontrolleri (head `bc6a826`) bütünüyle başarılı; kontrollü modülerleştirme, kapsamlı manuel regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
 
 ## Kapsam sınırı
 
@@ -757,4 +757,13 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] `tests/usePortalAccess.test.js` ile portal route sınırları, rol anahtarı izolasyonu, in-memory fallback, public route reddi ve storage hata davranışı için 5 test eklendi.
 - [x] `quality:check`, App-hook bağlantısını, eski App içi session/state kodunun kaldırılmasını ve rol anahtarlarını doğrulayacak şekilde genişletildi.
 - [ ] Yeni commit'in Push/PR CI, Chromium E2E ve Cloudflare preview güvenlik başlıkları doğrulamaları bekleniyor.
+- [x] Backend'e dokunulmadı; main'e merge yapılmadı; Faz 7B başlatılmadı.
+
+
+## 2026-12-23 — Portal route ağacının App.jsx dışına ayrıştırılması
+
+- [x] Müşteri ve yönetici portal route tanımları `src/PortalRoutes.jsx` bileşenine taşındı; App kabuğu yalnızca portal erişim durumunu ve route ağacını bağlıyor.
+- [x] Admin sayfalarının importları, yönetici bildirim callback'i ve admin operasyon stilleri yeni route modülünde toplandı; route yolları ve mevcut sayfa bileşenleri değiştirilmedi.
+- [x] `tests/portalRoutes.test.js` ile müşteri/yönetici route kapsamı, App-shell ayrımı, bildirim bağlantısı ve 404 fallback'i için 3 regresyon testi eklendi.
+- [ ] Yeni commit için Push/PR CI, birim testleri, Chromium E2E ve Cloudflare preview kontrolleri bekleniyor.
 - [x] Backend'e dokunulmadı; main'e merge yapılmadı; Faz 7B başlatılmadı.

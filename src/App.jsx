@@ -3,31 +3,17 @@ import {Header} from './components/SiteHeader.jsx'
 import {Footer} from './components/SiteFooter.jsx'
 import {PageSkeleton} from './components/PageSkeleton.js'
 import {NotFound} from './components/NotFound.jsx'
-import CustomerWorkspace from './CustomerWorkspace.jsx'
 import {WorkShowcase,InsightsPage,ProcessPage} from './Phase4.jsx'
 import {ServiceDetail,ServiceCompare,SolutionFinder,ProjectWizard,QuoteConfigurator,EfficiencyCalculator,CRMSimulator,WorkflowBuilder,ArchitectureMap,AIAssistant,ConversionHub} from './Phase3.jsx'
 import {PortalLayout} from './components/PortalLayout.jsx'
-import {AdminActivityCenter} from './components/AdminActivityCenter.jsx'
-import {AdminMediaLibrary} from './components/AdminMediaLibrary.jsx'
-import {AdminContentStudio} from './components/AdminContentStudio.jsx'
-import {AdminCatalog} from './components/AdminCatalog.jsx'
-import {AdminOffers} from './components/AdminOffers.jsx'
-import {AdminProjects} from './components/AdminProjects.jsx'
-import {AdminSettingsCenter} from './components/AdminSettingsCenter.jsx'
-import {AdminCustomers} from './components/AdminCustomers.jsx'
-import {AdminSupport} from './components/AdminSupport.jsx'
-import {AdminDashboard} from './components/AdminDashboard.jsx'
-import {AdminOperations} from './components/AdminOperations.jsx'
-import {DataPage} from './components/DataPage.jsx'
-import './admin-operations.css'
 
 import {Routes,Route,Navigate,useLocation} from 'react-router-dom'
 
-import {addAdminNotification} from './lib/adminNotificationService.js'
 import {useRouteMetadata} from './hooks/useRouteMetadata.js'
 import {usePageEffects} from './hooks/usePageEffects.js'
 import {useSiteLoader} from './hooks/useSiteLoader.js'
 import {usePortalAccess} from './hooks/usePortalAccess.js'
+import {PortalRoutes} from './PortalRoutes.jsx'
 
 import {SiteLoader} from './components/SiteLoader.jsx'
 
@@ -57,7 +43,7 @@ export default function App(){
  const {loading,exiting}=useSiteLoader()
  usePageEffects(loc.pathname)
  const content=portal
-  ? (portalAuthorized ? <PortalLayout admin={admin}><Suspense fallback={<PageSkeleton/>}><Routes><Route path="/panel" element={<CustomerWorkspace page="overview"/>}/><Route path="/panel/zaman-cizelgesi" element={<CustomerWorkspace page="timeline"/>}/><Route path="/panel/gorevler" element={<CustomerWorkspace page="tasks"/>}/><Route path="/panel/dosya-merkezi" element={<CustomerWorkspace page="files"/>}/><Route path="/panel/destek" element={<CustomerWorkspace page="support"/>}/><Route path="/panel/aktiviteler" element={<CustomerWorkspace page="activity"/>}/><Route path="/panel/hizmetlerim" element={<CustomerWorkspace page="services"/>}/><Route path="/panel/takvim" element={<CustomerWorkspace page="calendar"/>}/><Route path="/panel/faturalar" element={<CustomerWorkspace page="billing"/>}/><Route path="/panel/ayarlar" element={<CustomerWorkspace page="settings"/>}/><Route path="/panel/projeler" element={<DataPage type="projeler"/>}/><Route path="/panel/dosyalar" element={<CustomerWorkspace page="files"/>}/><Route path="/admin" element={<AdminDashboard/>}/><Route path="/admin/gorevler" element={<AdminOperations type="tasks"/>}/><Route path="/admin/etkinlikler" element={<AdminOperations type="events"/>}/><Route path="/admin/cizelge" element={<AdminOperations type="timeline"/>}/>{['musteriler','projeler','teklifler','hizmetler','talepler','leadler','icerik','medya','aktivite-merkezi','ayarlar'].map(x=><Route key={x} path={'/admin/'+x} element={x==='talepler'?<AdminSupport notify={addAdminNotification}/>:x==='musteriler'?<AdminCustomers notify={addAdminNotification}/>:x==='projeler'?<AdminProjects notify={addAdminNotification}/>:x==='teklifler'?<AdminOffers notify={addAdminNotification}/>:x==='hizmetler'?<AdminCatalog/>:x==='icerik'?<AdminContentStudio/>:x==='medya'?<AdminMediaLibrary/>:x==='aktivite-merkezi'?<AdminActivityCenter/>:x==='ayarlar'?<AdminSettingsCenter/>:<DataPage key={x} type={x} admin/>}/>)}<Route path="*" element={<NotFound/>}/></Routes></Suspense></PortalLayout> : <Navigate to={admin?'/admin-giris':'/giris'} replace/>)
+  ? (portalAuthorized ? <PortalLayout admin={admin}><Suspense fallback={<PageSkeleton/>}><PortalRoutes/></Suspense></PortalLayout> : <Navigate to={admin?'/admin-giris':'/giris'} replace/>)
   : <><Header/><main id="main-content" tabIndex="-1" key={loc.pathname} className="route-enter"><Suspense fallback={<PageSkeleton/>}><Routes><Route path="/" element={<Home/>}/><Route path="/hizmetler" element={<Services/>}/><Route path="/calismalar" element={<WorkShowcase/>}/><Route path="/notlar" element={<InsightsPage/>}/><Route path="/surec" element={<ProcessPage/>}/>
 <Route path="/hizmetler/:slug" element={<ServiceDetail/>}/><Route path="/hizmet-karsilastir" element={<ServiceCompare/>}/><Route path="/cozum-bulucu" element={<SolutionFinder/>}/><Route path="/proje-sihirbazi" element={<ProjectWizard/>}/><Route path="/teklif" element={<QuoteConfigurator/>}/><Route path="/verimlilik" element={<EfficiencyCalculator/>}/><Route path="/crm-simulatoru" element={<CRMSimulator/>}/><Route path="/otomasyon-olusturucu" element={<WorkflowBuilder/>}/><Route path="/teknoloji-mimarisi" element={<ArchitectureMap/>}/><Route path="/ai-asistan" element={<AIAssistant/>}/><Route path="/baslangic-merkezi" element={<ConversionHub/>}/><Route path="/cozumler" element={<Solutions/>}/><Route path="/urunler" element={<Products/>}/><Route path="/hakkimizda" element={<About/>}/><Route path="/iletisim" element={<Contact/>}/><Route path="/giris" element={<Auth onAuthorized={()=>authorizeDemo('client')}/>}/><Route path="/admin-giris" element={<Auth admin onAuthorized={()=>authorizeDemo('admin')}/>}/><Route path="/destek" element={<Support/>}/><Route path="/gizlilik" element={<Legal type="privacy"/>}/><Route path="/kvkk-aydinlatma" element={<Legal type="kvkk"/>}/><Route path="/cerezler" element={<Legal type="cookies"/>}/><Route path="/kosullar" element={<Legal type="terms"/>}/><Route path="*" element={<NotFound/>}/></Routes></Suspense></main><Footer/></>
  return <><GlobalCommandMenu/><MediaLightbox/><CustomCursor/><a className="skip-link" href="#main-content">İçeriğe geç</a><ScrollProgress/>{loading&&<SiteLoader exiting={exiting}/>}<div className="app-shell"><AppErrorBoundary>{content}</AppErrorBoundary></div><BackToTop/></>
