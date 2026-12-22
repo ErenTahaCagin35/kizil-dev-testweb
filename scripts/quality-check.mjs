@@ -647,3 +647,9 @@ assert.ok(portalLayoutApp.includes('<PortalLayout admin={admin}>'),'Portal route
 assert.ok(!portalLayoutApp.includes('function PortalLayout('),'PortalLayout must not remain inline in App.jsx')
 for(const token of ['export function PortalLayout','useNavigate','sessionStore.removeItem','kizil_demo_admin','kizil_demo_client','aria-label={admin?"Yönetim menüsü":"Müşteri paneli menüsü"}','aria-expanded={notifications}','aria-haspopup="true"','demo-workspace-notice','portal-footer','sideItems'])assert.ok(portalLayoutModule.includes(token),'PortalLayout must preserve '+token)
 console.log('PortalLayout extraction, navigation, demo-session and accessibility guards passed.')
+
+const siteLoaderHook=read('src/hooks/useSiteLoader.js')
+assert.ok(app.includes("import {useSiteLoader} from './hooks/useSiteLoader.js'")&&app.includes('const {loading,exiting}=useSiteLoader()'),'App must delegate loader state and lifecycle to the site loader hook')
+assert.ok(!app.includes('window.setTimeout(()=>setExiting(true),3900)'),'Loader timers must not remain inline in App.jsx')
+assert.ok(siteLoaderHook.includes('windowRef.setTimeout(onExit,3900)')&&siteLoaderHook.includes('windowRef.setTimeout(onDone,4550)')&&siteLoaderHook.includes('windowRef.clearTimeout(exitTimer)')&&siteLoaderHook.includes('windowRef.clearTimeout(doneTimer)'),'Site loader hook must preserve timer timing and cleanup')
+console.log('Site loader extraction and timer lifecycle guards passed.')

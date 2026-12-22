@@ -1,4 +1,4 @@
-import {Suspense, useEffect, useState} from 'react'
+import {Suspense, useState} from 'react'
 import {Header} from './components/SiteHeader.jsx'
 import {Footer} from './components/SiteFooter.jsx'
 import {PageSkeleton} from './components/PageSkeleton.js'
@@ -27,6 +27,7 @@ import {Routes,Route,Navigate,useLocation} from 'react-router-dom'
 import {addAdminNotification} from './lib/adminNotificationService.js'
 import {useRouteMetadata} from './hooks/useRouteMetadata.js'
 import {usePageEffects} from './hooks/usePageEffects.js'
+import {useSiteLoader} from './hooks/useSiteLoader.js'
 
 import {SiteLoader} from './components/SiteLoader.jsx'
 
@@ -57,9 +58,7 @@ export default function App(){
  const portal=isClientRoute||isAdminRoute
  const admin=isAdminRoute
  const [demoFallback,setDemoFallback]=useState({client:false,admin:false})
- const [loading,setLoading]=useState(true)
- const [exiting,setExiting]=useState(false)
- useEffect(()=>{const exitTimer=window.setTimeout(()=>setExiting(true),3900);const doneTimer=window.setTimeout(()=>setLoading(false),4550);return ()=>{window.clearTimeout(exitTimer);window.clearTimeout(doneTimer)}},[])
+ const {loading,exiting}=useSiteLoader()
  usePageEffects(loc.pathname)
  const portalAuthorized=portal&&(demoFallback[admin?'admin':'client']||(()=>{try{return sessionStore.getItem(admin?'kizil_demo_admin':'kizil_demo_client')==='1'}catch{return false}})())
  const content=portal

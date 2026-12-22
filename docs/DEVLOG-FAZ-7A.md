@@ -738,3 +738,13 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] `App.jsx` artık global görsel efektleri tek hook çağrısıyla bağlıyor; `quality:check` yeni modülün cleanup sözleşmesini doğruluyor.
 - [ ] Push/PR CI, Chromium E2E ve Cloudflare preview başlık doğrulamaları bekleniyor.
 - [x] Backend'e dokunulmadı; main'e merge yapılmadı; Faz 7B başlatılmadı.
+
+
+## 2026-12-23 — Site loader yaşam döngüsünün hook'a ayrıştırılması
+
+- [x] Açılış loader'ının görünür kalma ve çıkış animasyonu zamanlamaları (`3900ms` / `4550ms`) `src/hooks/useSiteLoader.js` modülüne taşındı.
+- [x] `App.jsx` artık yalnızca `useSiteLoader()` ile `loading` ve `exiting` durumlarını alıyor; zamanlayıcı kurulumu ve cleanup sorumluluğu hook içinde.
+- [x] `tests/useSiteLoader.test.js` ile iki zamanlayıcının sırası/süreleri ve unmount cleanup davranışı için 2 test eklendi.
+- [x] `quality:check`, App bağlantısını, eski inline timer bloğunun kaldırılmasını ve iki timer'ın cleanup sözleşmesini doğrulayacak şekilde genişletildi.
+- [ ] Bu değişikliğin Push/PR CI, Chromium E2E ve Cloudflare preview güvenlik başlığı doğrulamaları commit sonrasında bekleniyor.
+- [x] Backend'e dokunulmadı; main'e merge yapılmadı; Faz 7B başlatılmadı.
