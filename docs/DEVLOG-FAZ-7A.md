@@ -38,7 +38,7 @@
 **Çalışma dalı:** `phase-7a-hardening`  
 **Ana dal başlangıç noktası:** `main` — `df5db9359276add857399450691c013fdc3149a2`  
 **Başlangıç tarihi:** 2026-12-21  
-**Genel durum:** Devam ediyor. 2026-12-23 tarihli güncel Push ve PR CI kontrolleri (head `bc6a826`) bütünüyle başarılı; kontrollü modülerleştirme, kapsamlı manuel regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
+**Genel durum:** Devam ediyor. 2026-12-23 tarihli güncel Push ve PR CI kontrolleri (head `fc12860d`) bütünüyle başarılı; kapsamlı manuel regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
 
 ## Kapsam sınırı
 
@@ -809,3 +809,15 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] CI birim testleri geçti; kalite guard'ında AdminDashboard ana route kontrolünün App.jsx içinde aranması nedeniyle hata verdiği belirlendi.
 - [x] Ana admin route kontrolü PortalRoutes.jsx dosyasına taşındı. App.jsx'teki eski dashboard wrapper ve kullanılmayan Stat importu kontrolleri aynı dosyada bırakıldı.
 - [ ] Bu commit için Push/PR CI, build, E2E ve Cloudflare preview sonuçları bekleniyor.
+
+
+## 2026-12-23 — Portal route ayrıştırması sonrası tam CI doğrulaması
+
+- [x] Son düzeltme commit'i `fc12860d75bdd8cbf4524e856b11daa9840e43cc` için Push CI [#51181596585](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51181596585) başarılı.
+- [x] Aynı commit için PR CI [#51181607135](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51181607135) başarılı.
+- [x] Her iki CI kanalında temiz `npm ci`, Vite dev smoke, secret scan (134 metin dosyası, bulgu yok), Knip dependency kontrolü, npm audit (0 açık), ESLint, CSS audit, duplicate-code audit, birim testleri, quality guard ve production build geçti.
+- [x] Her iki CI kanalında Chromium kurulumunun ardından 17/17 Playwright E2E testi geçti.
+- [x] Cloudflare Pages preview HTTP doğrulaması geçti: HTML için CSP ve güvenlik başlıkları ile no-store cache politikası; fingerprinted JS asset için bir yıllık immutable cache politikası doğrulandı.
+- [x] PR #26 açık ve taslak durumda; `main` dalına merge yapılmadı. Faz 7B başlatılmadı.
+- [ ] Fiziksel iPhone Safari/VoiceOver, gerçek ekran okuyucu ve kapsamlı manuel erişilebilirlik-regresyon kabulü.
+- [ ] Production ana alan adı HTTP güvenlik başlıklarının `main` dağıtımı sonrasında doğrulanması.
