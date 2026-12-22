@@ -563,3 +563,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - İlk modül ayrıştırma CI'si öncesi ek kalite taramasında eski müşteri portalı guard'larından birinin `AdminSupport` fonksiyonunu yalnızca App.jsx içinde aradığı görüldü. Bu guard da yeni destek modülünü okuyacak şekilde güncellendi; davranış kodu değişmedi.
+
+
+- İlk PR CI lint aşamasında destek talebi oluşturma yolundaki ikinci bildirim çağrısının prop adına dönüştürülmediği belirlendi. Bu çağrı da `notify` prop'una bağlandı; diğer bildirim ve destek işlevleri değişmedi.

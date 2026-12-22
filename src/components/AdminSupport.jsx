@@ -36,7 +36,7 @@ export function AdminSupport({notify}){
   if(!customer||customer.status==='Arşivlendi'){setError('Arşivlenmiş müşteri için yeni destek talebi açılamaz. Önce müşteriyi yeniden aktifleştirin.');return}
   const id='TK-'+String(Date.now()).slice(-5)
   const ticket={id,title:draft.title.trim(),customerId:draft.customerId,project:projectsData.find(p=>p.customerId===customer.id&&p.status!=='Arşivlendi')?.name||'',priority:draft.priority,status:'Yanıt bekliyor',created:'Bugün',assignee:draft.assignee,messages:[{from:'customer',name:customer?.name||'Müşteri',time:'Şimdi',text:draft.message.trim()}]}
-  setTickets(a=>[ticket,...a]);addAdminNotification('supportTickets','Destek','Yeni destek talebi oluşturuldu',ticket.id+' · '+ticket.title,'/admin/talepler');setActive(id);setCustomerId('all');setStatusFilter('Tümü');setPriorityFilter('Tümü');setQuery('');setCreating(false);setError('');setDraft({title:'',customerId:availableCustomers[0]?.id||'',priority:'Normal',assignee:'Destek ekibi',message:''})
+  setTickets(a=>[ticket,...a]);notify('supportTickets','Destek','Yeni destek talebi oluşturuldu',ticket.id+' · '+ticket.title,'/admin/talepler');setActive(id);setCustomerId('all');setStatusFilter('Tümü');setPriorityFilter('Tümü');setQuery('');setCreating(false);setError('');setDraft({title:'',customerId:availableCustomers[0]?.id||'',priority:'Normal',assignee:'Destek ekibi',message:''})
  }
  return <div className="admin-support-page">
   <div className="page-title-row"><div><span className="eyebrow"><i/> SUPPORT / SERVICE DESK</span><h1>Destek merkezi</h1><p>Müşteri taleplerini sınıflandırın, sorumlu atayın ve görüşmeleri tek merkezden yönetin.</p></div><Button onClick={()=>{setCreating(true);setError('')}}><Plus size={16}/> Talep oluştur</Button></div>
