@@ -728,3 +728,13 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] `quality:check` eski dosya-konumu varsayımı yerine hook importunu ve private-route SEO kuralını yeni modülde doğrulayacak şekilde güncellendi.
 - [ ] Bu değişikliğin Push/PR CI, Chromium E2E ve preview header doğrulamaları bekleniyor.
 - [x] Backend'e dokunulmadı; main'e merge yapılmadı; Faz 7B başlatılmadı.
+
+
+## 2026-12-23 — Global sayfa efektleri hook ayrıştırması
+
+- [x] Route değişiminde sayfayı en üste alma, IntersectionObserver tabanlı reveal animasyonları ve kart glow koordinatları `src/hooks/usePageEffects.js` modülüne taşındı.
+- [x] IntersectionObserver bulunmayan tarayıcılardaki görünür içerik fallback'i, stagger gecikmeleri ve observer/pointer listener cleanup davranışları korundu.
+- [x] `tests/usePageEffects.test.js` ile fallback, observer görünürlük akışı, glow koordinatları ve cleanup için 3 birim testi eklendi.
+- [x] `App.jsx` artık global görsel efektleri tek hook çağrısıyla bağlıyor; `quality:check` yeni modülün cleanup sözleşmesini doğruluyor.
+- [ ] Push/PR CI, Chromium E2E ve Cloudflare preview başlık doğrulamaları bekleniyor.
+- [x] Backend'e dokunulmadı; main'e merge yapılmadı; Faz 7B başlatılmadı.
