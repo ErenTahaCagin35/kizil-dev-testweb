@@ -223,12 +223,13 @@ console.log('Phase 6 media library regression guards passed.')
 
 // Phase 6 notifications and activity center regression guards.
 const phase6ActivityApp=read('src/App.jsx')
+const phase6ActivityModule=read('src/components/AdminActivityCenter.jsx')
 const phase6ActivityCss=read('src/admin-operations.css')
-assert.ok(phase6ActivityApp.includes('function AdminActivityCenter()'),'Activity center module must exist')
+assert.ok(phase6ActivityModule.includes('export function AdminActivityCenter()'),'Activity center module must exist')
 assert.ok(phase6ActivityApp.includes("x==='aktivite-merkezi'?<AdminActivityCenter/>"),'Activity center route must render')
-assert.ok(phase6ActivityApp.includes("useSharedAdminData('notifications',notificationSeed)"),'Notifications must persist in shared demo storage')
-assert.ok(phase6ActivityApp.includes('const markAll=()=>setNotifications'),'Mark-all-read action must be available')
-assert.ok(phase6ActivityApp.includes("useSharedAdminData('notificationRules'"),'Notification preferences must persist in demo storage')
+assert.ok(phase6ActivityModule.includes("useSharedAdminData('notifications',notificationSeed)"),'Notifications must persist in shared demo storage')
+assert.ok(phase6ActivityModule.includes('const markAll=()=>setNotifications'),'Mark-all-read action must be available')
+assert.ok(phase6ActivityModule.includes("useSharedAdminData('notificationRules'"),'Notification preferences must persist in demo storage')
 assert.ok(phase6ActivityApp.includes('function addAdminNotification')&&phase6ActivityApp.includes('if(rules[ruleKey]!==false)'),'Notification rules must control locally generated events')
 assert.ok(phase6ActivityApp.includes("localStore.setJSON('cw_activity'")&&phase6ActivityApp.includes("ruleKey!=='projectUpdates'"),'Rule-aware notifications must also update the activity feed without duplicating project history')
 assert.ok(phase6ActivityApp.includes("addAdminNotification('newCustomer'")&&phase6ActivityApp.includes("addAdminNotification('projectUpdates'")&&phase6ActivityApp.includes("addAdminNotification('offerChanges'")&&phase6ActivityApp.includes("addAdminNotification('supportTickets'"),'Customer, project, offer and support workflows must emit rule-aware notifications')
@@ -250,7 +251,7 @@ console.log('Phase 6 admin settings regression guards passed.')
 
 
 // Phase 6 route registry and approved brand asset guards.
-const phase6Routes=read('src/App.jsx')+read('src/components/PortalLayout.jsx')
+const phase6Routes=read('src/App.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/PortalLayout.jsx')
 const phase6RouteChecks=[
   ["/admin/musteriler","Customer management navigation"],
   ["/admin/projeler","Project management navigation"],
@@ -357,7 +358,7 @@ console.log('Phase 6.15 editorial slug and scheduling regression guards passed.'
 const governanceApp=read('src/App.jsx')
 const governanceCss=read('src/admin-operations.css')
 const mediaModule=governanceApp.split('function AdminMediaLibrary(){')[1].split('function AdminContentStudio(){')[0]
-const settingsModule=governanceApp.split('function AdminSettingsCenter(){')[1].split('function AdminActivityCenter(){')[0]
+const settingsModule=governanceApp.split('function AdminSettingsCenter(){')[1].split('function AdminMediaLibrary(){')[0]
 assert.ok(mediaModule.includes('const usageCount=item=>')&&mediaModule.includes("usage==='Kullanımda'")&&mediaModule.includes('usageCount(m)===0'),'Media library must filter assets by cross-module usage')
 assert.ok(mediaModule.includes('usageCount(preview)>0')&&mediaModule.includes('disabled={usageCount(preview)>0}'),'Linked media must be protected from deletion in the detail view')
 assert.ok(settingsModule.includes("toLocaleLowerCase('en')")&&settingsModule.includes("settings.team.some(m=>String(m.email||'').trim().toLocaleLowerCase('en')===email)"),'Team creation must reject duplicate email addresses')
@@ -368,9 +369,8 @@ console.log('Phase 6.16 media usage and team governance regression guards passed
 
 
 // Phase 6.17 activity center filtering and empty-state regression guards.
-const activityCenterApp=read('src/App.jsx')
+const activityCenter=read('src/components/AdminActivityCenter.jsx')
 const activityCenterCss=read('src/admin-operations.css')
-const activityCenter=activityCenterApp.split('function AdminActivityCenter(){')[1].split('function AdminMediaLibrary(){')[0]
 assert.ok(activityCenter.includes('const activityRows=activities.filter')&&activityCenter.includes('activityQuery.trim()'),'Activity feed must search across title, detail, actor and category')
 assert.ok(activityCenter.includes("activityFilter==='Tümü'||a.category===activityFilter")&&activityCenter.includes('!activityRows.length'),'Activity feed must filter by category and show an empty state')
 assert.ok(activityCenter.includes("'Sipariş'")&&activityCenter.includes("'Teklif'"),'Activity and notification filters must include commercial order events')

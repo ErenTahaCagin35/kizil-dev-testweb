@@ -444,3 +444,17 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - Üçüncü Push CI [run #51127244600](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51127244600) içinde 15 adıma kadar ilerledi; bu kez Faz 6 yönetim navigasyonu guard'ı admin menü yollarını yalnızca `App.jsx` içinde aradığı için başarısız oldu. Navigasyon artık `PortalLayout.jsx` içinde bulunduğundan Faz 6 rota guard'ı iki modülü birlikte tarayacak şekilde düzeltildi. Bu da taşınan kodun işlev hatası değil, statik doğrulamanın eski dosya varsayımıdır; CI yeniden çalıştırılacaktır.
+
+
+## 2026-12-22 — PortalLayout ayrıştırmasının CI doğrulaması
+
+- PortalLayout kod head'i için düzeltmelerden sonraki Push CI [run #51127470814](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51127470814) ve PR CI [run #51127475553](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51127475553) başarılı tamamlandı; iki job da 22/22 adımı geçti.
+- Son doğrulamada 76/76 birim testi, quality check, ESLint, secret/dependency audit, production build, bundle gzip bütçeleri, Chromium E2E ve Cloudflare Pages preview security/cache header kontrolleri başarılı.
+- Doğrulanmış kod/kalite guard head'i: `d92ba0c1b3c628b3c405096fb8770b68bbda8734`.
+
+## 2026-12-22 — AdminActivityCenter bileşeninin ayrıştırılması
+
+- Yönetim merkezindeki bildirim listesi, okundu/okunmadı filtreleri, toplu okundu işaretleme, bildirim kuralları ve aktivite akışı `src/App.jsx` içinden `src/components/AdminActivityCenter.jsx` modülüne taşındı.
+- Ortak demo storage bağlantısı, arama/kategori filtreleri, boş durumlar ve bildirimlerin müşteri/proje/destek/teklif akışlarıyla ilişkisi korundu.
+- `tests/adminActivityCenter.test.js` ile rota bağlantısı, paylaşılan veri kaynakları, filtreler ve erişilebilir boş durumlar için 3 regresyon testi eklendi; ilgili Faz 6 kalite guard'ları yeni modül yoluna göre güncellendi.
+- Bu değişiklik arayüz tasarımını veya demo davranışını değiştirmeyi hedeflemez. CI sonuçları tamamlanmadan başarılı kabul edilmeyecektir.
