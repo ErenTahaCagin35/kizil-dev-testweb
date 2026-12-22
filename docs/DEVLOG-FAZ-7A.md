@@ -529,3 +529,11 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - AdminProjects ilk Push CI [run #51143340394](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51143340394) içinde bildirim guard'ının proje güncelleme olayını eski doğrudan `addAdminNotification` çağrısı olarak araması nedeniyle durdu. Proje ve teklif bildirimleri route üzerinden `notify` prop'u kullandığından, guard iki modülün prop çağrılarını doğrulayacak şekilde genişletildi. Bu ara CI başarısızlığı devlog'da tutuluyor.
+
+
+## 2026-12-22 — AdminSettingsCenter bileşeninin ayrıştırılması
+
+- Yönetici profil, ekip üyeleri, rol/yetki matrisi, sistem tercihleri, güvenlik tercihleri ve işlem kayıtları ekranı `src/App.jsx` içinden `src/components/AdminSettingsCenter.jsx` modülüne taşındı.
+- Ortak demo veri deposu, profil güncelleme, yinelenen e-posta kontrolü, ekip üyesi ekleme/düzenleme/kaldırma, yetki matrisi ve audit kayıtları korundu.
+- `tests/adminSettingsCenter.test.js` ile rota/modül bağlantısı, veri sözleşmesi, ekip/yetki/audit akışları ve demo güvenlik sınırları için 3 regresyon testi eklendi.
+- Faz 6 yönetim ayarları ve rota kalite guard'ları yeni modül konumuna güncellendi. Push/PR CI sonuçları tamamlanmadan değişiklik başarılı kabul edilmeyecek.

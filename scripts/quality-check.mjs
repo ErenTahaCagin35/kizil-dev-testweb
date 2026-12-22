@@ -240,9 +240,9 @@ console.log('Phase 6 notifications and activity center regression guards passed.
 
 
 // Phase 6 admin settings regression guards.
-const phase6SettingsApp=read('src/App.jsx')
+const phase6SettingsApp=read('src/App.jsx')+read('src/components/AdminSettingsCenter.jsx')
 const phase6SettingsCss=read('src/admin-operations.css')
-assert.ok(phase6SettingsApp.includes('function AdminSettingsCenter()'),'Admin settings center must exist')
+assert.ok(phase6SettingsApp.includes('export function AdminSettingsCenter()'),'Admin settings center module must exist')
 assert.ok(phase6SettingsApp.includes("x==='ayarlar'?<AdminSettingsCenter/>"),'Admin settings route must render the settings center')
 assert.ok(phase6SettingsApp.includes("useSharedAdminData('adminSettings',adminSettingsSeed)"),'Admin settings must persist in shared demo storage')
 assert.ok(phase6SettingsApp.includes('function togglePermission')||phase6SettingsApp.includes('const togglePermission='),'Role permissions must be interactive')
@@ -253,7 +253,7 @@ console.log('Phase 6 admin settings regression guards passed.')
 
 
 // Phase 6 route registry and approved brand asset guards.
-const phase6Routes=read('src/App.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminContentStudio.jsx')+read('src/components/AdminCatalog.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminProjects.jsx')
+const phase6Routes=read('src/App.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminContentStudio.jsx')+read('src/components/AdminCatalog.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminProjects.jsx')+read('src/components/AdminSettingsCenter.jsx')
 const phase6RouteChecks=[
   ["/admin/musteriler","Customer management navigation"],
   ["/admin/projeler","Project management navigation"],
