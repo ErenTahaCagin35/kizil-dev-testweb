@@ -340,7 +340,7 @@ console.log('Phase 6.13 catalog package pricing regression guards passed.')
 
 const quoteCatalogApp=read('src/App.jsx')+read('src/components/AdminOffers.jsx')
 const quoteCatalogCss=read('src/admin-operations.css')
-const offerEditor=read('src/components/AdminOffers.jsx').split('export function AdminOffers({notify}){')[1]
+const offerEditor=quoteCatalogApp.split('export function AdminOffers({notify}){')[1]
 assert.ok(offerEditor.includes("useSharedAdminData('catalog',catalogSeed)"),'Offer editor must read the shared service/product catalog')
 assert.ok(offerEditor.includes('selectCatalogItem')&&offerEditor.includes('selectCatalogPackage'),'Offer editor must map catalog and package selection into line items')
 assert.ok(offerEditor.includes("catalog.filter(x=>x.status==='Yayında')"),'Only published catalog entries may be selected for new quotes')

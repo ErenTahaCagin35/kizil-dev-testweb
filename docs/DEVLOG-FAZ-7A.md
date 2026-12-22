@@ -507,3 +507,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Yazdırılabilir demo teklif belgesi ve resmî belge olmadığına ilişkin uyarı korundu.
 - `tests/adminOffers.test.js` ile modül/rota/notify bağlantısı, ilişkili kayıt eşitleme ve idempotent dönüşüm/sözleşme akışı için 3 regresyon testi eklendi.
 - Faz 6 ticari akış, dönüşüm, route ve katalogdan teklif seçimi kalite guard'ları yeni modül konumuna güncellendi. CI sonuçları tamamlanmadan başarılı kabul edilmeyecek.
+
+
+- İlk AdminOffers PR CI [run #51141832181](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51141832181) yeni testteki Teklif ara aria-label sabitinin tırnak çakışması ve kalite guard'ındaki artık kullanılmayan ara değişken nedeniyle lint aşamasında durdu. Test literal'i düzeltildi ve guard değişkeni gerçekten kullanılacak şekilde bağlandı. Bu ara CI hatası devlog'da tutuluyor.

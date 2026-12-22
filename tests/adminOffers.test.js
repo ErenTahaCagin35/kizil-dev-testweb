@@ -11,7 +11,7 @@ test('AdminOffers is extracted and receives the existing notification handler fr
  assert.ok(app.includes("x==='teklifler'?<AdminOffers notify={addAdminNotification}/>"))
  assert.ok(!app.includes('function AdminOffers('))
  assert.ok(module.includes('export function AdminOffers({notify})'))
- assert.equal((module.match(/notify\(/g)||[]).length,3)
+ assert.equal(module.split('notify(').length-1,3)
 })
 
 test('offer editing retains shared records, catalog packages and linked record synchronization',()=>{
@@ -20,7 +20,7 @@ test('offer editing retains shared records, catalog packages and linked record s
 })
 
 test('accepted offers convert idempotently to orders/projects and preserve contract lifecycle',()=>{
- for(const token of ["const orderId='order-'+o.id","const projectId='project-offer-'+o.id","list.some(x=>x.offerId===o.id)?list:[order,...list]","list.some(p=>p.offerId===o.id)?list:[project,...list]","contractStates=['Hazırlanıyor','İmzaya gönderildi','İmzalandı','Gerekli değil']","window.print()","Resmî sözleşme veya tahsilat belgesi değildir","aria-label="Teklif ara""])
+ for(const token of ["const orderId='order-'+o.id","const projectId='project-offer-'+o.id","list.some(x=>x.offerId===o.id)?list:[order,...list]","list.some(p=>p.offerId===o.id)?list:[project,...list]","contractStates=['Hazırlanıyor','İmzaya gönderildi','İmzalandı','Gerekli değil']","window.print()","Resmî sözleşme veya tahsilat belgesi değildir",'aria-label="Teklif ara"'])
   assert.ok(module.includes(token),`Expected offer conversion contract: ${token}`)
  assert.ok(css.includes('.admin-offer-row'))
  assert.ok(css.includes('@media(max-width:600px){.admin-offers'))
