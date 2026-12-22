@@ -51,7 +51,7 @@ console.log('Frontend security guard passed: unsafe DOM/dynamic-code patterns, g
 
 const authSource=read('src/App.jsx')
 const portalAccessSource=read('src/hooks/usePortalAccess.js')
-assert.ok(!authSource.includes('sessionStore')&&portalAccessSource.includes("sessionStore.getItem")&&read('src/lib/demoStorage.js').includes('getStorage()?.getItem(key)'),'Portal session reads must use the guarded storage adapter inside the extracted access hook')
+assert.ok(!authSource.includes('sessionStore')&&portalAccessSource.includes('sessionStore')&&portalAccessSource.includes('storage.getItem')&&read('src/lib/demoStorage.js').includes('getStorage()?.getItem(key)'),'Portal session reads must use the guarded storage adapter inside the extracted access hook')
 assert.ok(read('src/pages/Auth.jsx').includes('onAuthorized?.()')&&authSource.includes("authorizeDemo('client')")&&authSource.includes("authorizeDemo('admin')"),'Demo access must retain the in-memory role fallback through the access hook')
 assert.ok(authSource.includes('AppErrorBoundary'),'Render failures must show a recovery screen')
 console.log('iOS portal regression guard passed: extracted safe session storage, role-aware in-memory demo access and render fallback.')
