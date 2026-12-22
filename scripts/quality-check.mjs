@@ -196,13 +196,14 @@ console.log('Phase 6 service/product catalog regression guards passed.')
 
 // Phase 6 editorial content studio regression guards.
 const phase6ContentApp=read('src/App.jsx')
+const phase6ContentModule=read('src/components/AdminContentStudio.jsx')
 const phase6ContentCss=read('src/admin-operations.css')
-assert.ok(phase6ContentApp.includes('function AdminContentStudio()'),'Editorial content studio must exist')
+assert.ok(phase6ContentModule.includes('export function AdminContentStudio()'),'Editorial content studio must exist')
 assert.ok(phase6ContentApp.includes("x==='icerik'?<AdminContentStudio/>"),'Admin content route must render the editorial studio')
-assert.ok(phase6ContentApp.includes("useSharedAdminData('posts',postSeed)"),'Posts must persist in shared demo storage')
-assert.ok(phase6ContentApp.includes('SEO ayarları')&&phase6ContentApp.includes('Zamanlandı'),'Content editor must support SEO and scheduled status')
-assert.ok(phase6ContentApp.includes('setPreview(p)')&&phase6ContentApp.includes('addFormat='),'Content preview and formatting controls must be interactive')
-assert.ok(phase6ContentApp.includes("useSharedAdminData('media',mediaSeed)")&&phase6ContentApp.includes('setMediaPicker(true)')&&phase6ContentApp.includes('featuredMediaId'),'Content studio must select and preview media-library cover images')
+assert.ok(phase6ContentModule.includes("useSharedAdminData('posts',postSeed)"),'Posts must persist in shared demo storage')
+assert.ok(phase6ContentModule.includes('SEO ayarları')&&phase6ContentModule.includes('Zamanlandı'),'Content editor must support SEO and scheduled status')
+assert.ok(phase6ContentModule.includes('setPreview(p)')&&phase6ContentModule.includes('addFormat='),'Content preview and formatting controls must be interactive')
+assert.ok(phase6ContentModule.includes("useSharedAdminData('media',mediaSeed)")&&phase6ContentModule.includes('setMediaPicker(true)')&&phase6ContentModule.includes('featuredMediaId'),'Content studio must select and preview media-library cover images')
 assert.ok(phase6ContentCss.includes('.admin-content-media-picker')&&phase6ContentCss.includes('@media(max-width:600px){.admin-content-media-picker'),'Content media picker must be responsive')
 assert.ok(phase6ContentCss.includes('.admin-content-preview')&&phase6ContentCss.includes('@media(max-width:600px){.admin-content-stats'),'Content editor and preview must be responsive')
 console.log('Phase 6 editorial content studio regression guards passed.')
@@ -252,7 +253,7 @@ console.log('Phase 6 admin settings regression guards passed.')
 
 
 // Phase 6 route registry and approved brand asset guards.
-const phase6Routes=read('src/App.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/PortalLayout.jsx')
+const phase6Routes=read('src/App.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminContentStudio.jsx')
 const phase6RouteChecks=[
   ["/admin/musteriler","Customer management navigation"],
   ["/admin/projeler","Project management navigation"],
@@ -347,8 +348,7 @@ assert.ok(offerEditor.includes("packageName:packageName||''")&&offerEditor.inclu
 assert.ok(quoteCatalogCss.includes('.admin-offer-item-catalog'),'Catalog selectors must have responsive styling')
 console.log('Phase 6.14 catalog-to-quote workflow regression guards passed.')
 
-const editorialApp=read('src/App.jsx')
-const editorialEditor=editorialApp.split('function AdminContentStudio(){')[1].split('function AdminCatalog(){')[0]
+const editorialEditor=read('src/components/AdminContentStudio.jsx').split('export function AdminContentStudio(){')[1]
 assert.ok(editorialEditor.includes('posts.some(post=>post.slug===normalizedSlug&&post.id!==selected?.id)'),'Content editor must prevent duplicate slugs while allowing the current record')
 assert.ok(editorialEditor.includes('new Date(draft.scheduleAt).getTime()<=Date.now()'),'Scheduled content must require a future publication date')
 assert.ok(editorialEditor.includes('slug:normalizedSlug'),'Saved content must persist its normalized URL slug')

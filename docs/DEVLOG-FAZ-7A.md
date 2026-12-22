@@ -473,3 +473,12 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - İlk AdminMediaLibrary Push CI [run #51130145045](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51130145045) lint aşamasında yeni regresyon testinde iki aria-label sabitinin JavaScript string tırnaklarının çakışması nedeniyle durdu. Test beklentileri tek tırnaklı dış stringlerle düzeltildi. Bu test yazımı kaynaklı ara CI hatası devlog'da tutuluyor; yeni Push/PR CI sonucu bekleniyor.
+
+
+## 2026-12-22 — AdminContentStudio bileşeninin ayrıştırılması
+
+- Blog ve içerik editörü `src/App.jsx` içinden `src/components/AdminContentStudio.jsx` modülüne taşındı.
+- İçerik oluşturma/düzenleme, slug normalizasyonu ve benzersizlik kontrolü, ileri tarihli zamanlama doğrulaması, SEO alanları, biçimlendirme kontrolleri ve önizleme korundu.
+- Medya kütüphanesiyle ortak kapak görseli seçimi ve aynı demo depodaki içerik kayıtları korundu.
+- `tests/adminContentStudio.test.js` ile rota/modül bağlantısı, slug ve zamanlama kuralları, SEO, önizleme ve medya seçimi için 3 regresyon testi eklendi.
+- Faz 6 editör ve rota kalite guard'ları yeni modül konumuna güncellendi. CI sonuçları gelmeden değişiklik başarılı sayılmayacak.
