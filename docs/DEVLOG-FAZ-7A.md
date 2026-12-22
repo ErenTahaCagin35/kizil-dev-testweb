@@ -470,3 +470,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Proje veya blog içeriği tarafından kullanılan medya varlıklarının silinmesini engelleyen çapraz modül kontrolü korundu.
 - `tests/adminMediaLibrary.test.js` ile modül/rota bağlantısı, yükleme sınırları, ortak demo veri kaynakları ve bağlı varlık koruması için 3 regresyon testi eklendi.
 - Kalite guard'ları yeni modül yoluna taşındı; yönetim rota ve ekip/medya yönetişimi kontrolleri yeni bileşeni de tarayacak şekilde güncellendi. CI tamamlanmadan başarılı kabul edilmeyecek.
+
+
+- İlk AdminMediaLibrary Push CI [run #51130145045](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51130145045) lint aşamasında yeni regresyon testinde iki aria-label sabitinin JavaScript string tırnaklarının çakışması nedeniyle durdu. Test beklentileri tek tırnaklı dış stringlerle düzeltildi. Bu test yazımı kaynaklı ara CI hatası devlog'da tutuluyor; yeni Push/PR CI sonucu bekleniyor.

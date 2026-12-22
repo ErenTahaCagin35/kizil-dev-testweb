@@ -19,7 +19,7 @@ test('media uploads retain size limits, local image previews and shared demo dat
 })
 
 test('linked media cannot be deleted and library filters remain available',()=>{
- for(const token of ["useSharedAdminData('projects',projectSeed)","useSharedAdminData('posts',postSeed)","linkedProject||linkedPost","usage==='Kullanımda'","usageCount(preview)>0","disabled={usageCount(preview)>0}","aria-label="Medyada ara"","aria-label="Klasöre göre filtrele""])
+ for(const token of ["useSharedAdminData('projects',projectSeed)","useSharedAdminData('posts',postSeed)","linkedProject||linkedPost","usage==='Kullanımda'","usageCount(preview)>0","disabled={usageCount(preview)>0}",'aria-label="Medyada ara"','aria-label="Klasöre göre filtrele"'])
   assert.ok(module.includes(token),`Expected media library contract: ${token}`)
  assert.ok(css.includes('.admin-media-grid'))
  assert.ok(css.includes('@media(max-width:600px){.admin-media-stats'))
