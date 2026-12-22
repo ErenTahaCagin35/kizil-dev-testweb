@@ -89,7 +89,7 @@ const portalCssFoundation=read('src/customer-workspace.css');
 assert.ok(portalCssFoundation.includes('Customer portal foundation: self-contained responsive layout'),'Customer portal base styles must be present in its own stylesheet')
 assert.ok(portalCssFoundation.includes('.cw-root .cw-head h1'),'Customer portal headings must have explicit responsive typography')
 assert.ok(portalCssFoundation.includes('@media(max-width:680px)'),'Customer portal must define a mobile layout')
-const adminOperations=read('src/components/AdminOperations.jsx')+read('src/components/AdminSupport.jsx');
+const adminOperations=read('src/App.jsx')+read('src/components/AdminOperations.jsx')+read('src/components/AdminSupport.jsx');
 assert.ok(adminOperations.includes('Müşteri seçimi'),'Admin operations must scope records by selected customer')
 assert.ok(adminOperations.includes('export function AdminSupport({notify})'),'Admin support must use an extracted conversation inbox')
 assert.ok(adminOperations.includes('role="alertdialog"'),'Destructive operations must require confirmation')

@@ -600,3 +600,4 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - `quality:check` artık çıkarılmış modülün kendisini doğruluyor; eski inline bileşen varsayımı kaldırıldı.
 
 - İlk ayrıştırma CI turunda `quality:check` içindeki görev/takvim senkronizasyon guard'ının eski `App.jsx` konumunu aradığı görüldü; guard yeni `AdminOperations.jsx` modülünü kontrol edecek şekilde düzeltildi. Bu, uygulama regresyonu değil, taşınma sonrası güncellenmemiş test varsayımıydı.
+- İkinci CI turunda destek rotası bağlantısını doğrulayan guard'ın da `App.jsx` kaynak metnini kapsaması gerektiği görüldü; denetim artık uygulama yönlendirmesi ile iki ayrıştırılmış modülü birlikte kontrol ediyor.
