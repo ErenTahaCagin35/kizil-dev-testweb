@@ -26,6 +26,7 @@ import {Routes,Route,Navigate,useLocation} from 'react-router-dom'
 
 import {addAdminNotification} from './lib/adminNotificationService.js'
 import {useRouteMetadata} from './hooks/useRouteMetadata.js'
+import {usePageEffects} from './hooks/usePageEffects.js'
 
 import {SiteLoader} from './components/SiteLoader.jsx'
 
@@ -59,18 +60,7 @@ export default function App(){
  const [loading,setLoading]=useState(true)
  const [exiting,setExiting]=useState(false)
  useEffect(()=>{const exitTimer=window.setTimeout(()=>setExiting(true),3900);const doneTimer=window.setTimeout(()=>setLoading(false),4550);return ()=>{window.clearTimeout(exitTimer);window.clearTimeout(doneTimer)}},[])
- useEffect(()=>{
-  window.scrollTo(0,0)
-  const selector='.section-head,.service-card,.split-band > div:first-child,.architecture,.product-card,.cta-inner,.page-hero .eyebrow,.page-hero h1,.page-hero p,.service-row,.solution-card,.process-item,.value-card,.contact-layout > *, .form-card,.panel-card,.stat-card,.activity-row,.file-card,.settings-grid > *'
-  const nodes=[...document.querySelectorAll(selector)]
-  if(!('IntersectionObserver' in window)){nodes.forEach(n=>n.classList.add('is-visible'));return}
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -45px 0px'})
-  nodes.forEach((node,index)=>{node.classList.add('reveal-on-scroll');node.style.setProperty('--reveal-delay',`${Math.min(index%4,3)*85}ms`);observer.observe(node)})
-  const glowCards=[...document.querySelectorAll('.service-card,.product-card')]
-  const moveGlow=event=>{const rect=event.currentTarget.getBoundingClientRect();event.currentTarget.style.setProperty('--mx',`${event.clientX-rect.left}px`);event.currentTarget.style.setProperty('--my',`${event.clientY-rect.top}px`)}
-  glowCards.forEach(card=>card.addEventListener('pointermove',moveGlow))
-  return ()=>{observer.disconnect();glowCards.forEach(card=>card.removeEventListener('pointermove',moveGlow))}
- },[loc.pathname])
+ usePageEffects(loc.pathname)
  const portalAuthorized=portal&&(demoFallback[admin?'admin':'client']||(()=>{try{return sessionStore.getItem(admin?'kizil_demo_admin':'kizil_demo_client')==='1'}catch{return false}})())
  const content=portal
   ? (portalAuthorized ? <PortalLayout admin={admin}><Suspense fallback={<PageSkeleton/>}><Routes><Route path="/panel" element={<CustomerWorkspace page="overview"/>}/><Route path="/panel/zaman-cizelgesi" element={<CustomerWorkspace page="timeline"/>}/><Route path="/panel/gorevler" element={<CustomerWorkspace page="tasks"/>}/><Route path="/panel/dosya-merkezi" element={<CustomerWorkspace page="files"/>}/><Route path="/panel/destek" element={<CustomerWorkspace page="support"/>}/><Route path="/panel/aktiviteler" element={<CustomerWorkspace page="activity"/>}/><Route path="/panel/hizmetlerim" element={<CustomerWorkspace page="services"/>}/><Route path="/panel/takvim" element={<CustomerWorkspace page="calendar"/>}/><Route path="/panel/faturalar" element={<CustomerWorkspace page="billing"/>}/><Route path="/panel/ayarlar" element={<CustomerWorkspace page="settings"/>}/><Route path="/panel/projeler" element={<DataPage type="projeler"/>}/><Route path="/panel/dosyalar" element={<CustomerWorkspace page="files"/>}/><Route path="/admin" element={<AdminDashboard/>}/><Route path="/admin/gorevler" element={<AdminOperations type="tasks"/>}/><Route path="/admin/etkinlikler" element={<AdminOperations type="events"/>}/><Route path="/admin/cizelge" element={<AdminOperations type="timeline"/>}/>{['musteriler','projeler','teklifler','hizmetler','talepler','leadler','icerik','medya','aktivite-merkezi','ayarlar'].map(x=><Route key={x} path={'/admin/'+x} element={x==='talepler'?<AdminSupport notify={addAdminNotification}/>:x==='musteriler'?<AdminCustomers notify={addAdminNotification}/>:x==='projeler'?<AdminProjects notify={addAdminNotification}/>:x==='teklifler'?<AdminOffers notify={addAdminNotification}/>:x==='hizmetler'?<AdminCatalog/>:x==='icerik'?<AdminContentStudio/>:x==='medya'?<AdminMediaLibrary/>:x==='aktivite-merkezi'?<AdminActivityCenter/>:x==='ayarlar'?<AdminSettingsCenter/>:<DataPage key={x} type={x} admin/>}/>)}<Route path="*" element={<NotFound/>}/></Routes></Suspense></PortalLayout> : <Navigate to={admin?'/admin-giris':'/giris'} replace/>)
