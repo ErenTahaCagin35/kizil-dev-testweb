@@ -746,5 +746,15 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] `App.jsx` artık yalnızca `useSiteLoader()` ile `loading` ve `exiting` durumlarını alıyor; zamanlayıcı kurulumu ve cleanup sorumluluğu hook içinde.
 - [x] `tests/useSiteLoader.test.js` ile iki zamanlayıcının sırası/süreleri ve unmount cleanup davranışı için 2 test eklendi.
 - [x] `quality:check`, App bağlantısını, eski inline timer bloğunun kaldırılmasını ve iki timer'ın cleanup sözleşmesini doğrulayacak şekilde genişletildi.
-- [ ] Bu değişikliğin Push/PR CI, Chromium E2E ve Cloudflare preview güvenlik başlığı doğrulamaları commit sonrasında bekleniyor.
+- [x] Push ve PR CI başarılı: birim testleri, kalite kontrolü, production build, Chromium E2E ve Cloudflare preview güvenlik başlıkları geçti.
+- [x] Backend'e dokunulmadı; main'e merge yapılmadı; Faz 7B başlatılmadı.
+
+
+## 2026-12-23 — Portal erişim durumunun hook'a ayrıştırılması
+
+- [x] Admin/müşteri portal route tespiti, rol bazlı demo session kontrolü ve storage erişimi hata verdiğinde güvenli fallback davranışı `src/hooks/usePortalAccess.js` modülüne taşındı.
+- [x] Demo giriş ekranlarının başarı callback'leri hook'un `authorizeDemo` fonksiyonuna bağlandı; App.jsx içindeki `useState`, demo fallback ve doğrudan session storage bağımlılığı kaldırıldı.
+- [x] `tests/usePortalAccess.test.js` ile portal route sınırları, rol anahtarı izolasyonu, in-memory fallback, public route reddi ve storage hata davranışı için 5 test eklendi.
+- [x] `quality:check`, App-hook bağlantısını, eski App içi session/state kodunun kaldırılmasını ve rol anahtarlarını doğrulayacak şekilde genişletildi.
+- [ ] Yeni commit'in Push/PR CI, Chromium E2E ve Cloudflare preview güvenlik başlıkları doğrulamaları bekleniyor.
 - [x] Backend'e dokunulmadı; main'e merge yapılmadı; Faz 7B başlatılmadı.
