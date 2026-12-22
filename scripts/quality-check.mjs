@@ -150,7 +150,7 @@ console.log('Phase 6 project management regression guards passed.')
 
 
 // Phase 6 offer and order workflow regression guards.
-const phase6OfferApp=read('src/App.jsx')+read('src/components/AdminOffers.jsx')
+const phase6OfferApp=read('src/App.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminSettingsCenter.jsx')
 const phase6OfferCss=read('src/admin-operations.css')
 assert.ok(phase6OfferApp.includes('export function AdminOffers({notify})'),'Offers and orders management module must exist')
 assert.ok(phase6OfferApp.includes("x==='teklifler'?<AdminOffers notify={addAdminNotification}/>") ,'Offers route must render the commercial workspace with its notification handler')

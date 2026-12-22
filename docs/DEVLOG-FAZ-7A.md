@@ -549,3 +549,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - Push CI [#51145356055](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51145356055) logları, lint aşamasında governance guard'ı yeniden düzenlenirken artık kullanılmayan `governanceApp` değişkeninin kaldığını gösterdi. Değişken kaldırılıyor; medya ve ayarlar modülleri zaten doğrudan okunuyor. Diğer önceki kontroller (smoke, secret scan, dependency audit) başarılıydı.
+
+
+- Settings modülü için sonraki kalite çalıştırmasında 97/97 birim testi geçti; quality guard, mobil rol/yetki matrisi markup'ını hâlâ `AdminOffers` ve `App.jsx` kaynaklarında aradığı için durdu. İlgili guard artık ayrıştırılmış `AdminSettingsCenter.jsx` dosyasını da tarayacak. Bu, taşınan ayar arayüzüne ait eski dosya-bağımlı doğrulama kuralının güncellenmesidir.
