@@ -578,3 +578,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - Regresyon guard'larında modül dosyası ile App.jsx birlikte tarandığı için export edilmiş fonksiyon imzası yanlışlıkla inline tanım kabul ediliyordu. Kontroller, App.jsx'te inline tanım bulunmadığını ve ayrı modülde export'un mevcut olduğunu ayrı ayrı doğrulayacak şekilde düzeltildi.
+
+
+- Bildirim kalite guard'ı müşteri ve destek işlemlerini hâlâ App.jsx içindeki doğrudan bildirim çağrıları olarak arıyordu. Ayrıştırılan iki modül de kontrol kapsamına eklendi ve tüm modüllerin `notify` prop sözleşmesi doğrulanacak şekilde güncellendi.

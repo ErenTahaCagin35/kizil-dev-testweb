@@ -224,7 +224,7 @@ console.log('Phase 6 media library regression guards passed.')
 
 
 // Phase 6 notifications and activity center regression guards.
-const phase6ActivityApp=read('src/App.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminProjects.jsx')
+const phase6ActivityApp=read('src/App.jsx')+read('src/components/AdminCustomers.jsx')+read('src/components/AdminSupport.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminProjects.jsx')
 const phase6ActivityModule=read('src/components/AdminActivityCenter.jsx')
 const phase6ActivityCss=read('src/admin-operations.css')
 assert.ok(phase6ActivityModule.includes('export function AdminActivityCenter()'),'Activity center module must exist')
@@ -234,7 +234,7 @@ assert.ok(phase6ActivityModule.includes('const markAll=()=>setNotifications'),'M
 assert.ok(phase6ActivityModule.includes("useSharedAdminData('notificationRules'"),'Notification preferences must persist in demo storage')
 assert.ok(phase6ActivityApp.includes('function addAdminNotification')&&phase6ActivityApp.includes('if(rules[ruleKey]!==false)'),'Notification rules must control locally generated events')
 assert.ok(phase6ActivityApp.includes("localStore.setJSON('cw_activity'")&&phase6ActivityApp.includes("ruleKey!=='projectUpdates'"),'Rule-aware notifications must also update the activity feed without duplicating project history')
-assert.ok(phase6ActivityApp.includes("addAdminNotification('newCustomer'")&&phase6ActivityApp.includes("notify('projectUpdates'")&&phase6ActivityApp.includes("notify('offerChanges'")&&phase6ActivityApp.includes("addAdminNotification('supportTickets'"),'Customer, project, offer and support workflows must emit rule-aware notifications')
+assert.ok(phase6ActivityApp.includes("notify('newCustomer'")&&phase6ActivityApp.includes("notify('projectUpdates'")&&phase6ActivityApp.includes("notify('offerChanges'")&&phase6ActivityApp.includes("notify('supportTickets'"),'Customer, project, offer and support workflows must emit rule-aware notifications')
 assert.ok(phase6ActivityCss.includes('.admin-notification-list')&&phase6ActivityCss.includes('@media(max-width:600px){.admin-activity-stats'),'Activity center must be responsive')
 console.log('Phase 6 notifications and activity center regression guards passed.')
 
