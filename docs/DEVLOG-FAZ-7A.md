@@ -5,7 +5,7 @@
 **Çalışma dalı:** `phase-7a-hardening`  
 **Ana dal başlangıç noktası:** `main` — `df5db9359276add857399450691c013fdc3149a2`  
 **Başlangıç tarihi:** 2026-12-21  
-**Genel durum:** Devam ediyor. Otomatik altyapı/CI güvenlik kapıları ve preview dağıtım doğrulaması başarılı; kontrollü CSS/JS modülerleştirme, kapsamlı manuel regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
+**Genel durum:** Devam ediyor. 2026-12-22 tarihli güncel Push ve PR CI kontrolleri (head `6ec2b1d`) bütünüyle başarılı; kontrollü modülerleştirme, kapsamlı manuel regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
 
 ## Kapsam sınırı
 
@@ -610,4 +610,19 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Ortak modal kalite guard'ları da güncellendi; odak tuzağı, başlangıç odağı, Escape ve kapanışta odağın tetikleyiciye dönmesi statik regresyon denetimine eklendi. Silme onayı için görsel stiller yeni ortak Modal yapısına taşındı.
 - Modal odağı başlangıçta dialog kabına yerleştirildi; kullanıcı ilk tuş olarak Shift+Tab kullansa da odak son eyleme sarılıyor. Bu kenar durum E2E testine eklendi.
 
-- `DataPage` ve demo dosya indirme yardımcı fonksiyonu `src/components/DataPage.jsx` içine ayrıştırıldı. Müşteri/proje/talep/fatura/lead tabloları, arama, detay ve yeni kayıt pencereleri, demo dosya indirme ve içerik yöneticisi yönlendirmesi korundu. App.jsx artık yalnızca çıkarılmış modülü rotalara bağlıyor; regresyon ve kalite guard'ları eklendi.
+- `DataPage` ve demo dosya indirme yardımcı fonksiyonu `src/components/DataPage.jsx` içine ayrıştırıldı. Müşteri/proje/talep/fatura/lead tabloları, arama, detay ve yeni kayıt pencereleri, demo dosya indirme ve içerik yöneticisi yönlendirmesi korundu. App.jsx artık yalnızca çıkarılmış modülü rotalara bağlıyor; regresyon ve kalite guard'ları eklendi. Güncel Push/PR CI doğrulaması 6ec2b1d commit'inde başarılı.
+
+
+## 2026-12-22 — DataPage ayrıştırması ve tam CI doğrulaması
+
+- [x] `DataPage` ve demo dosya indirme yardımcısı `src/components/DataPage.jsx` modülüne ayrıştırıldı; içerik yöneticisi import yolu yeni modül yapısına göre doğrulandı.
+- [x] Eski `quality-check` varsayımı düzeltildi: ContentManager artık App.jsx yerine DataPage.jsx üzerinden doğrulanıyor. Ürün kodunda davranış değişikliği yapılmadı.
+- [x] Push CI [#51156878201](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51156878201) başarılı.
+- [x] PR CI [#51156889124](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51156889124) başarılı.
+- [x] Her iki CI da aynı head SHA `6ec2b1d1b694e3fee4389f2f13ef979fb4ba21ab` üzerinde tamamlandı: temiz kurulum, dev smoke, secret/security scan, dependency kontrolü/audit, ESLint, CSS ve duplicate audit, birim testleri, quality guard, production build, bundle bütçeleri, Chromium kurulumu, E2E ve Cloudflare Pages preview güvenlik/cache başlıkları başarılı.
+- [x] Birim testleri: 108/108 başarılı.
+- [x] Cloudflare Pages branch preview deploy: başarılı; CI preview HTTP header ve fingerprinted asset cache kontrolleri geçti.
+- [ ] Fiziksel iPhone Safari ve gerçek ekran okuyucu testi hâlâ kullanıcı cihazında manuel kabul gerektirir.
+- [ ] Production ana alan adı güvenlik başlıkları yalnızca main dağıtımından sonra doğrulanabilir; PR henüz merge edilmedi.
+- [ ] CSS override gruplarının görsel regresyonla kontrollü sadeleştirilmesi ve kalan modülerleştirme devam edecek.
+
