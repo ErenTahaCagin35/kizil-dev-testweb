@@ -134,3 +134,37 @@ test('unknown service slug renders a not-found state instead of another service'
   await expect(page.getByRole('link',{name:'Tüm hizmetleri görüntüle'})).toHaveAttribute('href','/hizmetler')
   await expect(page).toHaveTitle('Sayfa bulunamadı — kızıl.dev')
 })
+
+
+test('admin task, event and timeline workflows remain functional on mobile', async ({page}) => {
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/admin-giris')
+  await waitForLoader(page)
+  await page.locator('input[name="email"]').fill('admin@kizil.dev')
+  await page.locator('input[name="password"]').fill('demo-only')
+  await page.getByRole('button',{name:'Yönetici demosunu aç'}).click()
+  await expect(page).toHaveURL(/\\/admin$/)
+
+  await page.goto('/admin/gorevler')
+  await expect(page.getByRole('heading',{name:'Görev yönetimi'})).toBeVisible()
+  await page.getByPlaceholder('Görev başlığı').fill('E2E görev kontrolü')
+  await page.getByRole('button',{name:'Görev oluştur'}).click()
+  const taskRow=page.getByRole('row').filter({hasText:'E2E görev kontrolü'})
+  await expect(taskRow).toBeVisible()
+  await taskRow.getByRole('button',{name:'Sil'}).click()
+  await expect(page.getByRole('alertdialog')).toBeVisible()
+  await page.getByRole('button',{name:'Evet, sil'}).click()
+  await expect(taskRow).toHaveCount(0)
+
+  await page.goto('/admin/etkinlikler')
+  await expect(page.getByRole('heading',{name:'Etkinlik ve toplantılar'})).toBeVisible()
+  await page.getByPlaceholder('Toplantı başlığı').fill('E2E mobil toplantı')
+  await page.getByRole('button',{name:'Takvime ekle'}).click()
+  await expect(page.locator('.admin-event-cards article').filter({hasText:'E2E mobil toplantı'})).toBeVisible()
+  await expect(page.locator('.admin-event-table')).toBeHidden()
+
+  await page.goto('/admin/cizelge')
+  await expect(page.getByRole('heading',{name:'Proje çizelgesi'})).toBeVisible()
+  await expect(page.getByRole('row').filter({hasText:'Keşif ve analiz'})).toBeVisible()
+  await expect(page.getByRole('row').filter({hasText:'Test ve teslim'})).toBeVisible()
+})
