@@ -526,3 +526,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Bildirim üretimi route üzerinden verilen `notify` prop'u ile sürdürülerek mevcut kural tabanlı bildirim altyapısı korundu.
 - `tests/adminProjects.test.js` ile rota/notify bağlantısı, müşteri ilişkisi ve arşiv yaşam döngüsü, dosya sınırları ve proje kapsamlı aktivite için 3 regresyon testi eklendi.
 - Proje, route ve arşivlenmiş müşteri kalite guard'ları yeni modül konumuna güncellendi. CI sonuçları tamamlanmadan başarılı kabul edilmeyecek.
+
+
+- AdminProjects ilk Push CI [run #51143340394](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51143340394) içinde bildirim guard'ının proje güncelleme olayını eski doğrudan `addAdminNotification` çağrısı olarak araması nedeniyle durdu. Proje ve teklif bildirimleri route üzerinden `notify` prop'u kullandığından, guard iki modülün prop çağrılarını doğrulayacak şekilde genişletildi. Bu ara CI başarısızlığı devlog'da tutuluyor.
