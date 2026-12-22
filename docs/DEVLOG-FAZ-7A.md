@@ -494,3 +494,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Paket seçenekleri için çok satırlı veri ayrıştırma, fiyat/kolon doğrulaması, özellik listeleri ve kart fiyat gösterimi korundu; teklif editörünün okuyacağı katalog veri sözleşmesi değiştirilmedi.
 - `tests/adminCatalog.test.js` ile rota bağlantısı, CRUD/yayın akışı ve paket fiyatlandırması için 3 regresyon testi eklendi.
 - Kalite guard'ları yeni modül yoluna taşındı; katalogdan teklif kalemi seçme akışı mevcut AdminOffers modülünde doğrulanmaya devam edecek. CI tamamlanmadan başarılı kabul edilmeyecek.
+
+
+- İlk AdminCatalog Push CI [run #51140814031](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51140814031) ve PR CI [run #51140825389](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51140825389) yeni test dosyasındaki iki aria-label sabitinin dış/iç tırnak çakışması nedeniyle lint aşamasında durdu. Test beklentilerinin string literal yazımı düzeltildi; ürün modülünde lint kaynaklı hata saptanmadı. Bu ara başarısız CI kayıtları korunuyor.

@@ -14,7 +14,7 @@ test('AdminCatalog is extracted and remains connected to its admin route',()=>{
 })
 
 test('catalog CRUD, search, filters and publication controls retain shared demo state',()=>{
- for(const token of ["useSharedAdminData('catalog',catalogSeed)","const filtered=items.filter(","const toggleVisibility=x=>setItems","setItems(list=>[{...record,id:'catalog-'+Date.now()},...list])","setItems(list=>list.filter(x=>x.id!==confirm.id))","aria-label="Katalogda ara"","aria-label="Yayın durumu""])
+ for(const token of ["useSharedAdminData('catalog',catalogSeed)","const filtered=items.filter(","const toggleVisibility=x=>setItems","setItems(list=>[{...record,id:'catalog-'+Date.now()},...list])","setItems(list=>list.filter(x=>x.id!==confirm.id))",'aria-label="Katalogda ara"','aria-label="Yayın durumu"'])
   assert.ok(module.includes(token),`Expected catalog workflow contract: ${token}`)
 })
 
