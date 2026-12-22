@@ -1,5 +1,11 @@
 
 
+## 2026-12-22 — Klavye gezinimi testi lint düzeltmesi
+
+- [x] İlk CI, yeni E2E senaryosundaki iki URL regex'inde fazla kaçış karakteri nedeniyle ESLint parse hatası yakaladı; yalnızca bu iki yeni assertion düzeltildi, daha önce geçen regex'lere dokunulmadı.
+- [ ] Düzeltme sonrası Push/PR CI ve 17/17 E2E sonucu bekleniyor.
+
+
 ## 2026-12-22 — Portal klavye gezinimi erişilebilirlik regresyonu
 
 - [x] Yeni Chromium E2E senaryosu, müşteri ve yönetici portallarında adlandırılmış gezinme alanlarını doğruluyor.
