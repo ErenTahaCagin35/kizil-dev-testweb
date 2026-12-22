@@ -629,7 +629,7 @@ const dataPageApp=read('src/App.jsx')
 const dataPageModule=read('src/components/DataPage.jsx')
 assert.ok(dataPageApp.includes("import {DataPage} from './components/DataPage.jsx'"),'App must import the extracted DataPage')
 assert.ok(!dataPageApp.includes('function DataPage(')&&!dataPageApp.includes('function downloadDemoFile('),'DataPage and demo downloads must not remain inline in App.jsx')
-for(const token of ['export function DataPage({type,admin=false})','useLocation()','aria-label={`${title} listesinde ara`}','<Modal title={selectedRecord?','window.URL.createObjectURL','<ContentManager/>'])assert.ok(dataPageModule.includes(token),'DataPage must preserve '+token)
+for(const token of ['export function DataPage({type,admin=false})','useLocation()','aria-label={`${title} listesinde ara`}','<Modal title={selectedRecord?','URL.createObjectURL','<ContentManager/>'])assert.ok(dataPageModule.includes(token),'DataPage must preserve '+token)
 console.log('DataPage extraction and demo table interaction guards passed.')
 
 

@@ -13,5 +13,5 @@ test('generic data page is extracted and imported by the application router',()=
 })
 
 test('data page retains search, detail modal, demo records and local file downloads',()=>{
- for(const token of ['aria-label={`${title} listesinde ara`}','setSelectedRecord(r)','setAddedRows(current=>[record,...current])','window.URL.createObjectURL','Sunucuya gönderilmez.','<ContentManager/>'])assert.ok(module.includes(token),token+' must remain')
+ for(const token of ['aria-label={`${title} listesinde ara`}','setSelectedRecord(r)','setAddedRows(current=>[record,...current])','URL.createObjectURL','Sunucuya gönderilmez.','<ContentManager/>'])assert.ok(module.includes(token),token+' must remain')
 })
