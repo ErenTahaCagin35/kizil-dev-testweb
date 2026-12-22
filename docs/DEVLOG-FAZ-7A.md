@@ -432,3 +432,9 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Yönetici/müşteri navigasyon listeleri, daraltılabilir kenar çubuğu, demo bildirim menüsü, profil menüsü, oturum kapatma yönlendirmeleri ve demo çalışma alanı uyarısı korundu.
 - `tests/portalLayout.test.js` ile modül bağlantısı, iki rolün yönlendirme/oturum anahtarları ve erişilebilir menü durumları için 3 regresyon testi eklendi; `quality:check` mimari guard'ı güncellendi.
 - Bu değişiklik yalnızca Faz 7A modülerleştirme kapsamındadır; arayüz tasarımı veya demo işlevleri değiştirilmedi. CI sonucu tamamlanmadan başarılı kabul edilmeyecektir.
+
+
+### PortalLayout CI düzeltme kaydı
+
+- İlk Push CI [run #51126740892](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51126740892), `quality:check` içindeki mobil portal başlığı guard'ının metni artık App yerine ayrıştırılan `PortalLayout.jsx` içinde araması nedeniyle başarısız oldu. Birim testleri 76/76 geçti; hata ürün kodu derlemesinden değil, taşınan bileşeni eski dosyada arayan statik guard'dan kaynaklandı.
+- Guard yeni modül konumuna taşındı. Ayrıştırma sonrası kullanılmayan App import'ları da temizlendi. Başarılı sonuç için düzeltme commit'inin Push ve PR CI doğrulaması bekleniyor.
