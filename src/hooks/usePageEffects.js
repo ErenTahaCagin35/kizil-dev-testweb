@@ -3,7 +3,7 @@ import {useEffect} from 'react'
 const revealSelector='.section-head,.service-card,.split-band > div:first-child,.architecture,.product-card,.cta-inner,.page-hero .eyebrow,.page-hero h1,.page-hero p,.service-row,.solution-card,.process-item,.value-card,.contact-layout > *, .form-card,.panel-card,.stat-card,.activity-row,.file-card,.settings-grid > *'
 const glowSelector='.service-card,.product-card'
 
-export function setupPageEffects(pathname,{documentRef,windowRef}){
+export function setupPageEffects({documentRef,windowRef}){
  windowRef.scrollTo(0,0)
  const nodes=[...documentRef.querySelectorAll(revealSelector)]
  if(!('IntersectionObserver' in windowRef)){
@@ -32,5 +32,5 @@ export function setupPageEffects(pathname,{documentRef,windowRef}){
 }
 
 export function usePageEffects(pathname){
- useEffect(()=>setupPageEffects(pathname,{documentRef:document,windowRef:window}),[pathname])
+ useEffect(()=>setupPageEffects({documentRef:document,windowRef:window}),[pathname])
 }
