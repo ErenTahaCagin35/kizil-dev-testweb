@@ -781,3 +781,10 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] 11 admin/DataPage test dosyasının route sahipliği kontrolleri `App.jsx` yerine yeni `PortalRoutes.jsx` modülünü doğrulayacak şekilde güncellendi.
 - [x] Admin bileşenlerinin import, route eşlemesi ve bildirim callback kontrolleri korunuyor; App kabuğuna ait bağlantı ayrıca `portalRoutes.test.js` ile test ediliyor.
 - [ ] Yeni commit için Push/PR CI ve tüm otomatik doğrulamalar bekleniyor.
+
+
+## 2026-12-23 — Aktivite Merkezi testinin route modülüne taşınması
+
+- [x] Son CI birim testlerinde kalan tek eski route-import varsayımı tespit edildi: Aktivite Merkezi testi hâlâ AdminActivityCenter importunu App.jsx içinde arıyordu.
+- [x] Test, diğer admin modülleriyle aynı şekilde PortalRoutes.jsx dosyasını doğrulayacak şekilde güncellendi; aktivite ve bildirim veri davranışları değişmedi.
+- [ ] Düzeltme commit'inin Push/PR CI, birim testleri, kalite guard, build, E2E ve preview kontrolleri bekleniyor.

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 
-const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8')
+const app=readFileSync(new URL('../src/PortalRoutes.jsx',import.meta.url),'utf8')
 const module=readFileSync(new URL('../src/components/AdminActivityCenter.jsx',import.meta.url),'utf8')
 
 test('AdminActivityCenter is extracted and remains connected to its admin route',()=>{
