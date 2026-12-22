@@ -117,7 +117,7 @@ assert.ok(phase6App.includes('const tasks=activeProjects.map')&&phase6App.includ
 assert.ok(phase6App.includes("new Date().toLocaleDateString('tr-TR'"),'Dashboard hero date must not be hard-coded')
 assert.ok(phase6App.includes("value:period==='7'?'₺48.200':period==='90'?'₺512.800':'₺184.500'")&&phase6App.includes("bars:period==='7'"),'Dashboard period selection must update demo revenue and trend data')
 assert.ok(phase6App.includes("import {AdminCustomers} from './components/AdminCustomers.jsx'")&&!phase6App.includes('function AdminCustomers('),'Admin customer management module must be extracted and imported')
-assert.ok(phase6App.includes("x==='musteriler'?<AdminCustomers/>"),'Admin customer route must render the CRM module')
+assert.ok(phase6App.includes("x==='musteriler'?<AdminCustomers notify={addAdminNotification}/>") ,'Admin customer route must render the CRM module with notifications')
 assert.ok(phase6App.includes("useSharedAdminData('customers',customerSeed')") || phase6App.includes("useSharedAdminData('customers',customerSeed)"),'Customer records must use shared demo persistence')
 assert.ok(phase6App.includes('setCustomers(list=>list.map(c=>c.id===selected.id'),'Customer edit must update the selected record')
 assert.ok(phase6App.includes("status:'Arşivlendi'"),'Customer archive action must preserve the record')

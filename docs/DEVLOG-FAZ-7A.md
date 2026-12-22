@@ -569,3 +569,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - Güncel kalite çalıştırmasında tüm 97 birim testi geçti; bir eski portal guard'ı `AdminSupport` bileşenini hâlâ `function AdminSupport()` imzasıyla arıyordu. Guard, yeni `export function AdminSupport({notify})` imzasını doğrulayacak şekilde düzeltildi.
+
+
+- Sonraki quality guard taramasında müşteri rotasının eski `<AdminCustomers/>` kullanımını beklediği görüldü. Rota artık bildirim işleyicisini prop olarak aldığı için guard bu bağlantıyı doğrulayacak şekilde güncellendi.
