@@ -141,7 +141,7 @@ assert.ok(phase6ProjectApp.includes("status==='Tümü'?p.status!=='Arşivlendi':
 assert.ok(phase6ProjectApp.includes('const activeProjects=items.filter(p=>p.status!==\'Arşivlendi\')'),'Archived projects must not distort active portfolio metrics')
 assert.ok(phase6ProjectCss.includes('.admin-project-lane-dot.archived'),'Archived project status must have a visual indicator')
 assert.ok(read('src/components/AdminOperations.jsx').includes('export function AdminOperations({type})'),'Extracted task and timeline operations must remain available')
-assert.ok(phase6ProjectApp.includes("if(type==='timeline'&&project&&!plans[project])"),'New projects must receive a starter timeline when opened')
+assert.ok(read('src/components/AdminOperations.jsx').includes("if(type==='timeline'&&project&&!plans[project])"),'New projects must receive a starter timeline when opened')
 assert.ok(phase6ProjectApp.includes('const changeStatus=(p,next)=>{setItems'),'Project status updates must be interactive')
 assert.ok(phase6ProjectCss.includes('.admin-project-board')&&phase6ProjectCss.includes('@media(max-width:600px){.admin-projects'),'Project board must support responsive horizontal mobile navigation')
 assert.ok(phase6ProjectApp.includes("useSharedAdminData('media',mediaSeed)")&&phase6ProjectApp.includes("useSharedAdminData('activity',activitySeed)"),'Project detail must share the media and activity stores')
