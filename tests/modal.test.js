@@ -6,7 +6,7 @@ const app=readFileSync('src/components/DataPage.jsx','utf8')
 const module=readFileSync('src/components/Modal.jsx','utf8')
 
 test('shared portal Modal is extracted and wired into the extracted data page',()=>{
- assert.ok(app.includes("import {Modal} from './components/Modal.jsx'"))
+ assert.ok(app.includes("import {Modal} from './Modal.jsx'"))
  assert.ok(!app.includes('function Modal('))
  assert.ok(module.includes('export function Modal('))
 })

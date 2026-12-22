@@ -6,7 +6,7 @@ const app=readFileSync('src/components/DataPage.jsx','utf8')
 const module=readFileSync('src/components/SettingsPage.jsx','utf8')
 
 test('SettingsPage is extracted and wired into the extracted data workspace',()=>{
- assert.ok(app.includes("import {SettingsPage} from './components/SettingsPage.jsx'"))
+ assert.ok(app.includes("import {SettingsPage} from './SettingsPage.jsx'"))
  assert.ok(!app.includes('function SettingsPage('))
  assert.ok(module.includes('export function SettingsPage('))
  assert.ok(app.includes('<SettingsPage/>'))
