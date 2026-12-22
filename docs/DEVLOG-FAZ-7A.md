@@ -441,3 +441,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - İkinci düzeltme CI [run #51126994030](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51126994030) ve PR CI [run #51127008254](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51127008254) içinde lint aşamasında durdu: guard taşınırken artık kullanılmayan `appSource` değişkeni kalmıştı. Ürün kodu lint hatası değildi; kullanılmayan değişken kaldırıldı. Bu ara başarısızlıklar geçmiş CI kaydı olarak tutuluyor.
+
+
+- Üçüncü Push CI [run #51127244600](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51127244600) içinde 15 adıma kadar ilerledi; bu kez Faz 6 yönetim navigasyonu guard'ı admin menü yollarını yalnızca `App.jsx` içinde aradığı için başarısız oldu. Navigasyon artık `PortalLayout.jsx` içinde bulunduğundan Faz 6 rota guard'ı iki modülü birlikte tarayacak şekilde düzeltildi. Bu da taşınan kodun işlev hatası değil, statik doğrulamanın eski dosya varsayımıdır; CI yeniden çalıştırılacaktır.

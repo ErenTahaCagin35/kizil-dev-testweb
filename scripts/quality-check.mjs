@@ -250,7 +250,7 @@ console.log('Phase 6 admin settings regression guards passed.')
 
 
 // Phase 6 route registry and approved brand asset guards.
-const phase6Routes=read('src/App.jsx')
+const phase6Routes=read('src/App.jsx')+read('src/components/PortalLayout.jsx')
 const phase6RouteChecks=[
   ["/admin/musteriler","Customer management navigation"],
   ["/admin/projeler","Project management navigation"],
