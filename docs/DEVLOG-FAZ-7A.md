@@ -659,3 +659,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [ ] Yeni portal E2E senaryosunun Push ve PR CI doğrulaması commit sonrasında bekleniyor.
 - [x] Önceki commit `a4ec73a` Push CI [#51160077207](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51160077207) ve PR CI [#51160093883](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51160093883) üzerinde başarılı: 108 birim testi, 14 Chromium E2E, lint, security/dependency audit, CSS/duplicate audit, quality guard, production build, bundle raporu ve preview HTTP security/cache başlıkları geçti.
 - [ ] Otomatik landmark/klavye kontrolleri fiziksel cihaz, VoiceOver/NVDA veya gerçek kullanıcı testi değildir; manuel kabul gereksinimi devam eder.
+
+
+- CI düzeltme notu: Portal landmark E2E senaryosunda URL regex literal'ındaki fazla kaçış karakteri ESLint tarafından yakalandı; yalnızca test ifadesi düzeltildi. Uygulama kodunda değişiklik yok. Düzeltme sonrası CI yeniden çalıştırılacak.
