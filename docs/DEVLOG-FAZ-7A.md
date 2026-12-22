@@ -560,3 +560,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Destek merkezi `src/components/AdminSupport.jsx` modülüne taşındı. Paylaşılan demo konuşmaları, müşteri/proje ilişkisi, arama/filtreler, yanıt, atama, öncelik, kapatma/yeniden açma ve yeni talep akışları korundu.
 - Bildirimler mevcut kural tabanlı `addAdminNotification` işleyicisinden prop olarak aktarılıyor; backend veya kimlik doğrulama katmanına dokunulmadı.
 - Her modül için regresyon testleri ve kalite scriptinde modül konumuna duyarlı guard güncellemeleri eklendi. CI sonuçları tamamlanmadan bu ayrıştırma başarılı kabul edilmeyecek.
+
+
+- İlk modül ayrıştırma CI'si öncesi ek kalite taramasında eski müşteri portalı guard'larından birinin `AdminSupport` fonksiyonunu yalnızca App.jsx içinde aradığı görüldü. Bu guard da yeni destek modülünü okuyacak şekilde güncellendi; davranış kodu değişmedi.
