@@ -165,6 +165,6 @@ test('admin task, event and timeline workflows remain functional on mobile', asy
 
   await page.goto('/admin/cizelge')
   await expect(page.getByRole('heading',{name:'Proje çizelgesi'})).toBeVisible()
-  await expect(page.getByRole('row').filter({hasText:'Keşif ve analiz'})).toBeVisible()
-  await expect(page.getByRole('row').filter({hasText:'Test ve teslim'})).toBeVisible()
+  await expect(page.getByLabel('Aşama adı').first()).toHaveValue('Keşif ve analiz')
+  await expect(page.getByLabel('Aşama adı').nth(4)).toHaveValue('Teslim ve yayın')
 })

@@ -604,3 +604,4 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - CI kaynaklı üçüncü eski konum varsayımı da düzeltildi: zaman çizelgesi başlangıç verisi kontrolü artık `AdminOperations.jsx` modülünü doğruluyor.
 
 - Son CI turunda görev, etkinlik ve zaman çizelgesi modülünün otomatik tarayıcı kapsamı da genişletildi: mobil viewport'ta görev oluşturma/silme onayı, etkinlik oluşturma/kart görünümü ve zaman çizelgesi aşamaları E2E ile doğrulanıyor.
+- Yeni mobil E2E senaryosunda zaman çizelgesi alanlarının değerleri input kontrolünde tutulduğu için `row.hasText` seçicisinin input değerlerini yakalamadığı belirlendi. Test, erişilebilir `Aşama adı` etiketleri ve beklenen değerler üzerinden doğrulama yapacak şekilde düzeltildi; uygulama davranışında hata tespit edilmedi.
