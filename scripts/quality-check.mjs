@@ -50,10 +50,11 @@ console.log('Frontend security guard passed: unsafe DOM/dynamic-code patterns, g
 
 
 const authSource=read('src/App.jsx')
-assert.ok(authSource.includes("sessionStore.getItem(admin?'kizil_demo_admin':'kizil_demo_client')")&&read('src/lib/demoStorage.js').includes('getStorage()?.getItem(key)'),'Session storage reads must use the guarded storage adapter')
-assert.ok(read('src/pages/Auth.jsx').includes('onAuthorized?.()'),'Demo access must have an in-memory fallback')
+const portalAccessSource=read('src/hooks/usePortalAccess.js')
+assert.ok(!authSource.includes('sessionStore')&&portalAccessSource.includes("sessionStore.getItem")&&read('src/lib/demoStorage.js').includes('getStorage()?.getItem(key)'),'Portal session reads must use the guarded storage adapter inside the extracted access hook')
+assert.ok(read('src/pages/Auth.jsx').includes('onAuthorized?.()')&&authSource.includes("authorizeDemo('client')")&&authSource.includes("authorizeDemo('admin')"),'Demo access must retain the in-memory role fallback through the access hook')
 assert.ok(authSource.includes('AppErrorBoundary'),'Render failures must show a recovery screen')
-console.log('iOS portal regression guard passed: safe session storage, in-memory demo access and render fallback.')
+console.log('iOS portal regression guard passed: extracted safe session storage, role-aware in-memory demo access and render fallback.')
 
 const portalApp=read('src/App.jsx')
 assert.ok(portalApp.includes("import CustomerWorkspace from './CustomerWorkspace.jsx'"),'Customer portal must be bundled eagerly')
