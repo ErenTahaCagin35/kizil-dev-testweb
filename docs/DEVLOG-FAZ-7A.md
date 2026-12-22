@@ -575,3 +575,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - Bir başka eski route guard'ı destek merkezinin bildirimsiz JSX kullanımını bekliyordu. Bu kontrol de güncel `notify` prop bağlantısına göre düzenlendi.
+
+
+- Regresyon guard'larında modül dosyası ile App.jsx birlikte tarandığı için export edilmiş fonksiyon imzası yanlışlıkla inline tanım kabul ediliyordu. Kontroller, App.jsx'te inline tanım bulunmadığını ve ayrı modülde export'un mevcut olduğunu ayrı ayrı doğrulayacak şekilde düzeltildi.
