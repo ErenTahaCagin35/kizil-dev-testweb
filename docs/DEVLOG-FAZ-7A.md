@@ -543,3 +543,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - Settings modülünün App.jsx dışına alınmasından sonraki ilk düzeltme CI'ları [Push #51145022936](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51145022936) ve [PR #51145034877](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51145034877) lint aşamasında durdu. Taşınan ayar ekranına ait `X`, `Lock` ve kullanılmayan görsel/klasör ikon importları App.jsx'te kalmıştı; yalnızca artık kullanılmayan importlar temizlendi. Ürün davranışı değiştirilmedi.
+
+
+- İkinci lint doğrulamasında Push [#51145195916](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51145195916) ve PR [#51145211890](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51145211890) kontrolleri, App.jsx'te artık başka yerde kullanılmayan `mediaSeed`, `postSeed` ve `catalogSeed` importlarını yakaladı. Bu seed importları daha önce ayrıştırılmış medya/içerik/katalog modüllerinde kullanıldığından App.jsx'ten temizleniyor.

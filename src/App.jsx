@@ -1,4 +1,4 @@
-import {projectCustomer,customerSeed,projectSeed,notificationSeed,activitySeed,mediaSeed,postSeed,catalogSeed,offerSeed} from './lib/adminSeeds.js'
+import {projectCustomer,customerSeed,projectSeed,notificationSeed,activitySeed,offerSeed} from './lib/adminSeeds.js'
 import {tasksSeed,eventsSeed,planSeed} from './lib/adminOperationSeeds.js'
 import {useSharedAdminData} from './hooks/useSharedAdminData.js'
 import {createAdminActivity,createAdminNotification,createAdminRecordId,prependUniqueRecord} from './lib/adminNotifications.js'
