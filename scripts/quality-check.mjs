@@ -233,8 +233,9 @@ assert.ok(phase6ActivityApp.includes("x==='aktivite-merkezi'?<AdminActivityCente
 assert.ok(phase6ActivityModule.includes("useSharedAdminData('notifications',notificationSeed)"),'Notifications must persist in shared demo storage')
 assert.ok(phase6ActivityModule.includes('const markAll=()=>setNotifications'),'Mark-all-read action must be available')
 assert.ok(phase6ActivityModule.includes("useSharedAdminData('notificationRules'"),'Notification preferences must persist in demo storage')
-assert.ok(phase6ActivityApp.includes('function addAdminNotification')&&phase6ActivityApp.includes('if(rules[ruleKey]!==false)'),'Notification rules must control locally generated events')
-assert.ok(phase6ActivityApp.includes("localStore.setJSON('cw_activity'")&&phase6ActivityApp.includes("ruleKey!=='projectUpdates'"),'Rule-aware notifications must also update the activity feed without duplicating project history')
+const phase6NotificationService=read('src/lib/adminNotificationService.js')
+assert.ok(phase6NotificationService.includes('export function addAdminNotification(')&&phase6NotificationService.includes('if(rules[ruleKey]!==false)'),'Notification rules must control locally generated events in the extracted service')
+assert.ok(phase6NotificationService.includes("store.setJSON('cw_activity'")&&phase6NotificationService.includes("ruleKey!=='projectUpdates'"),'Rule-aware notifications must also update the activity feed without duplicating project history')
 assert.ok(phase6ActivityApp.includes("notify('newCustomer'")&&phase6ActivityApp.includes("notify('projectUpdates'")&&phase6ActivityApp.includes("notify('offerChanges'")&&phase6ActivityApp.includes("notify('supportTickets'"),'Customer, project, offer and support workflows must emit rule-aware notifications')
 assert.ok(phase6ActivityCss.includes('.admin-notification-list')&&phase6ActivityCss.includes('@media(max-width:600px){.admin-activity-stats'),'Activity center must be responsive')
 console.log('Phase 6 notifications and activity center regression guards passed.')
@@ -284,7 +285,7 @@ console.log('Phase 6 cross-module customer relationship regression guards passed
 
 
 // Phase 6 accepted-offer conversion and cross-record idempotency guards.
-const conversionApp=read('src/App.jsx')+read('src/components/AdminSupport.jsx')+read('src/components/AdminOffers.jsx')
+const conversionApp=read('src/App.jsx')+read('src/components/AdminSupport.jsx')+read('src/components/AdminOffers.jsx')+read('src/lib/adminNotificationService.js')
 assert.ok(conversionApp.includes("const orderId='order-'+o.id"),'Orders must use a deterministic offer-linked identifier')
 assert.ok(conversionApp.includes("const projectId='project-offer-'+o.id"),'Projects created from offers must use a deterministic identifier')
 assert.ok(conversionApp.includes("list.some(x=>x.offerId===o.id)?list:[order,...list]"),'Order conversion must be idempotent inside the state updater')
