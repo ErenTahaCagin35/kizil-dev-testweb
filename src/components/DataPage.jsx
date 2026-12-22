@@ -4,6 +4,7 @@ import {Plus,FileText,Download,Search,MoreHorizontal,Check,CheckCircle2} from 'l
 import {Button} from './SitePrimitives.jsx'
 import {Modal} from './Modal.jsx'
 import {ContentManager} from './ContentManager.jsx'
+import {SettingsPage} from './SettingsPage.jsx'
 import {projects} from '../lib/siteContent.js'
 
 function downloadDemoFile(filename){
