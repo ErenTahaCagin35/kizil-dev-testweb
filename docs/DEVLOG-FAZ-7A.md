@@ -5,7 +5,7 @@
 **Çalışma dalı:** `phase-7a-hardening`  
 **Ana dal başlangıç noktası:** `main` — `df5db9359276add857399450691c013fdc3149a2`  
 **Başlangıç tarihi:** 2026-12-21  
-**Genel durum:** Devam ediyor. 2026-12-22 tarihli güncel Push ve PR CI kontrolleri (head `a4ec73a`) bütünüyle başarılı; kontrollü CSS/JS modülerleştirme, kapsamlı manuel regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
+**Genel durum:** Devam ediyor. 2026-12-22 tarihli güncel Push ve PR CI kontrolleri (head `2ee42e4`) bütünüyle başarılı; kontrollü CSS/JS modülerleştirme, kapsamlı manuel regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
 
 ## Kapsam sınırı
 
@@ -662,3 +662,15 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - CI düzeltme notu: Portal landmark E2E senaryosunda URL regex literal'ındaki fazla kaçış karakteri ESLint tarafından yakalandı; yalnızca test ifadesi düzeltildi. Uygulama kodunda değişiklik yok. Düzeltme sonrası CI yeniden çalıştırılacak.
+
+
+## 2026-12-22 — Portal landmark testleri ve CI sonucu
+
+- [x] Müşteri ve yönetici panellerinde klavye ile skip-link kullanımını, ana içerik landmark'ını ve isimlendirilmiş navigasyon landmark'larını doğrulayan Chromium E2E senaryosu eklendi.
+- [x] İlk test yazımında URL regex kaçış hatası ESLint tarafından yakalandı; test ifadesi düzeltildi ve devlog'a düzeltme notu işlendi. Uygulama kaynak kodu etkilenmedi.
+- [x] Düzeltme commit'i `2ee42e4` için Push CI [#51161438466](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51161438466) başarılı.
+- [x] PR CI [#51161451196](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51161451196) başarılı.
+- [x] 108/108 birim testi ve 15/15 Chromium E2E senaryosu başarılı; smoke, security scan, dependency audit, ESLint, CSS audit, duplicate audit, quality guard, production build, bundle bütçeleri ve preview HTTP security/cache header kontrolleri geçti.
+- [x] Bundle ölçümleri: JS 143.54 KB gzip, CSS 52.46 KB gzip, ana JS chunk 80.19 KB gzip.
+- [ ] Fiziksel iPhone Safari, VoiceOver/gerçek ekran okuyucu ve kapsamlı görsel kontrast/klavye kabulü manuel kullanıcı testi gerektirir.
+- [ ] Production ana alan adı HTTP güvenlik başlıkları main dağıtımı sonrasında doğrulanabilir.
