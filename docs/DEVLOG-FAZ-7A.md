@@ -5,7 +5,7 @@
 **Çalışma dalı:** `phase-7a-hardening`  
 **Ana dal başlangıç noktası:** `main` — `df5db9359276add857399450691c013fdc3149a2`  
 **Başlangıç tarihi:** 2026-12-21  
-**Genel durum:** Devam ediyor. 2026-12-22 tarihli güncel Push ve PR CI kontrolleri (head `228147d`) bütünüyle başarılı; kontrollü CSS/JS modülerleştirme, kapsamlı manuel regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
+**Genel durum:** Devam ediyor. 2026-12-22 tarihli güncel Push ve PR CI kontrolleri (head `a4ec73a`) bütünüyle başarılı; kontrollü CSS/JS modülerleştirme, kapsamlı manuel regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
 
 ## Kapsam sınırı
 
@@ -650,3 +650,12 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] Kullanıcının işletim sistemi azaltılmış hareket tercihi için E2E senaryosu eklendi: `prefers-reduced-motion: reduce` altında belge kaydırmasının `auto` olduğu doğrulanıyor.
 - [ ] Bu iki yeni E2E senaryosunun Push ve PR CI doğrulaması commit sonrasında bekleniyor.
 - [ ] Bu otomatik kontroller fiziksel iPhone Safari, gerçek ekran okuyucu veya görsel kontrast incelemesinin yerine geçmez.
+
+
+## 2026-12-22 — Portal klavye navigasyonu ve landmark doğrulaması
+
+- [x] Müşteri ve yönetici portallarında skip-link üzerinden ana içerik alanına klavye odağı aktarımı için ayrı ayrı doğrulama eklendi.
+- [x] Her iki portalın tek bir ana içerik landmark'ı sunduğu ve yan menülerinin erişilebilir isim taşıdığı E2E ile kontrol ediliyor.
+- [ ] Yeni portal E2E senaryosunun Push ve PR CI doğrulaması commit sonrasında bekleniyor.
+- [x] Önceki commit `a4ec73a` Push CI [#51160077207](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51160077207) ve PR CI [#51160093883](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51160093883) üzerinde başarılı: 108 birim testi, 14 Chromium E2E, lint, security/dependency audit, CSS/duplicate audit, quality guard, production build, bundle raporu ve preview HTTP security/cache başlıkları geçti.
+- [ ] Otomatik landmark/klavye kontrolleri fiziksel cihaz, VoiceOver/NVDA veya gerçek kullanıcı testi değildir; manuel kabul gereksinimi devam eder.
