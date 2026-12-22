@@ -57,7 +57,7 @@ assert.ok(read('src/pages/Auth.jsx').includes('onAuthorized?.()')&&authSource.in
 assert.ok(authSource.includes('AppErrorBoundary'),'Render failures must show a recovery screen')
 console.log('iOS portal regression guard passed: extracted safe session storage, role-aware in-memory demo access and render fallback.')
 
-const portalApp=read('src/App.jsx')
+const portalApp=read('src/PortalRoutes.jsx')
 assert.ok(portalApp.includes("import CustomerWorkspace from './CustomerWorkspace.jsx'"),'Customer portal must be bundled eagerly')
 assert.ok(!portalApp.includes("lazyNamed('./CustomerWorkspace.jsx'"),'Customer portal must not rely on a separate lazy chunk')
 assert.ok(read('src/components/AppErrorBoundary.jsx').includes('errorMessage'),'Extracted error boundary must expose a concise diagnostic message')

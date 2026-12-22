@@ -788,3 +788,10 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] Son CI birim testlerinde kalan tek eski route-import varsayımı tespit edildi: Aktivite Merkezi testi hâlâ AdminActivityCenter importunu App.jsx içinde arıyordu.
 - [x] Test, diğer admin modülleriyle aynı şekilde PortalRoutes.jsx dosyasını doğrulayacak şekilde güncellendi; aktivite ve bildirim veri davranışları değişmedi.
 - [ ] Düzeltme commit'inin Push/PR CI, birim testleri, kalite guard, build, E2E ve preview kontrolleri bekleniyor.
+
+
+## 2026-12-23 — Portal eager-loading guard düzeltmesi
+
+- [x] CI, CustomerWorkspace modülünün artık App.jsx yerine PortalRoutes.jsx tarafından eager import edildiğini doğruladı; eski kalite guard yanlış dosyada arama yapıyordu.
+- [x] Eager-loading regresyon kontrolü yeni route modülüne taşındı. Lazy-loading yasağı ve görünür hata teşhisi kontrolleri korundu.
+- [ ] Güncel düzeltme commit'inin tam CI doğrulaması bekleniyor.
