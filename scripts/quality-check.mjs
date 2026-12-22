@@ -283,7 +283,7 @@ console.log('Phase 6 cross-module customer relationship regression guards passed
 
 
 // Phase 6 accepted-offer conversion and cross-record idempotency guards.
-const conversionApp=read('src/App.jsx')+read('src/components/AdminOffers.jsx')
+const conversionApp=read('src/App.jsx')+read('src/components/AdminSupport.jsx')+read('src/components/AdminOffers.jsx')
 assert.ok(conversionApp.includes("const orderId='order-'+o.id"),'Orders must use a deterministic offer-linked identifier')
 assert.ok(conversionApp.includes("const projectId='project-offer-'+o.id"),'Projects created from offers must use a deterministic identifier')
 assert.ok(conversionApp.includes("list.some(x=>x.offerId===o.id)?list:[order,...list]"),'Order conversion must be idempotent inside the state updater')
