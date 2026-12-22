@@ -458,3 +458,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - Ortak demo storage bağlantısı, arama/kategori filtreleri, boş durumlar ve bildirimlerin müşteri/proje/destek/teklif akışlarıyla ilişkisi korundu.
 - `tests/adminActivityCenter.test.js` ile rota bağlantısı, paylaşılan veri kaynakları, filtreler ve erişilebilir boş durumlar için 3 regresyon testi eklendi; ilgili Faz 6 kalite guard'ları yeni modül yoluna göre güncellendi.
 - Bu değişiklik arayüz tasarımını veya demo davranışını değiştirmeyi hedeflemez. CI sonuçları tamamlanmadan başarılı kabul edilmeyecektir.
+
+
+- AdminActivityCenter ilk PR CI [run #51128142510](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51128142510) lint aşamasında yeni test dosyasındaki regex'te gereksiz `<` kaçışı nedeniyle durdu. Rota kontrolü regex yerine doğrudan metin eşleşmesine çevrildi. Bu ara başarısız CI kaydı korunuyor; düzeltme sonrası iki CI tekrar çalıştırılacak.

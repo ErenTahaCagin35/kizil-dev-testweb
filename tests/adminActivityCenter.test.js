@@ -7,7 +7,7 @@ const module=readFileSync(new URL('../src/components/AdminActivityCenter.jsx',im
 
 test('AdminActivityCenter is extracted and remains connected to its admin route',()=>{
  assert.match(app,/import \{AdminActivityCenter\} from '\.\/components\/AdminActivityCenter\.jsx'/)
- assert.match(app,/x==='aktivite-merkezi'\?\<AdminActivityCenter\/>/)
+ assert.ok(app.includes("x==='aktivite-merkezi'?<AdminActivityCenter/>"))
  assert.doesNotMatch(app,/function AdminActivityCenter\(/)
  assert.match(module,/export function AdminActivityCenter\(/)
 })
