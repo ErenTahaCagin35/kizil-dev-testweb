@@ -608,3 +608,4 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 - Erişilebilirlik sertleştirmesi: ortak Modal bileşenine Escape ile kapatma, klavye odağı tuzağı, başlangıç odağı ve kapanışta tetikleyiciye odak iadesi eklendi. Admin silme onayı aynı erişilebilir Modal altyapısını kullanıyor. Portal ana içeriğine `main-content` hedefi eklendi; skip-link yönetim ve müşteri panellerinde de çalışıyor. Klavye odak döngüsü, Escape ve odak iadesi Playwright E2E kapsamına alındı.
 - Ortak modal kalite guard'ları da güncellendi; odak tuzağı, başlangıç odağı, Escape ve kapanışta odağın tetikleyiciye dönmesi statik regresyon denetimine eklendi. Silme onayı için görsel stiller yeni ortak Modal yapısına taşındı.
+- Modal odağı başlangıçta dialog kabına yerleştirildi; kullanıcı ilk tuş olarak Shift+Tab kullansa da odak son eyleme sarılıyor. Bu kenar durum E2E testine eklendi.

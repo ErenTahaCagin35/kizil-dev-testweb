@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs'
 const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8')
 const module=readFileSync(new URL('../src/components/AdminOperations.jsx',import.meta.url),'utf8')
 const css=readFileSync(new URL('../src/admin-operations.css',import.meta.url),'utf8')
+const modal=readFileSync(new URL('../src/components/Modal.jsx',import.meta.url),'utf8')
 
 test('AdminOperations is extracted and all three routes use the shared module',()=>{
  assert.ok(app.includes("import {AdminOperations} from './components/AdminOperations.jsx'"))
@@ -21,7 +22,9 @@ test('task, event and timeline records remain scoped to the selected customer',(
 test('timeline initialization and destructive actions retain safe interaction patterns',()=>{
  assert.ok(module.includes("if(type==='timeline'&&project&&!plans[project])"))
  assert.ok(module.includes('role="alertdialog"'))
- assert.ok(module.includes('aria-modal="true"'))
+ assert.ok(module.includes('role="alertdialog"'))
+ assert.ok(modal.includes('aria-modal="true"'))
+ assert.ok(modal.includes('last.focus()')&&modal.includes('first.focus()'))
  assert.ok(module.includes('Kaydı silmek istiyor musunuz?'))
  assert.ok(css.includes('.admin-op-form'))
  assert.ok(css.includes('@media(max-width:680px)'))

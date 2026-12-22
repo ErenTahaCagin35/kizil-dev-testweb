@@ -18,7 +18,7 @@ export function Modal({title,close,children,role='dialog'}){
    const items=getFocusable()
    if(!items.length){event.preventDefault();dialog?.focus();return}
    const first=items[0],last=items[items.length-1]
-   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+   if(event.shiftKey&&(document.activeElement===first||document.activeElement===dialog)){event.preventDefault();last.focus()}
    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
   }
   window.addEventListener('keydown',onKeyDown)
