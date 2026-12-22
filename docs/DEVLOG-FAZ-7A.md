@@ -510,3 +510,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - İlk AdminOffers PR CI [run #51141832181](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51141832181) yeni testteki Teklif ara aria-label sabitinin tırnak çakışması ve kalite guard'ındaki artık kullanılmayan ara değişken nedeniyle lint aşamasında durdu. Test literal'i düzeltildi ve guard değişkeni gerçekten kullanılacak şekilde bağlandı. Bu ara CI hatası devlog'da tutuluyor.
+
+
+- AdminOffers düzeltme denemesinin ilk Push CI [run #51142256503](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51142256503) kalite guard aşamasında durdu: teklif bildirimi artık route üzerinden verilen `notify` prop'u ile tetiklendiğinden, bildirim regresyon guard'ı eski doğrudan fonksiyon çağrısını arıyordu. Guard yeni prop çağrısını da doğrulayacak şekilde güncellendi. Bu ara CI başarısızlığı devlog'da tutuluyor.
