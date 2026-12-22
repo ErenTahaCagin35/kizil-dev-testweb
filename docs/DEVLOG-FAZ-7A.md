@@ -513,3 +513,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - AdminOffers düzeltme denemesinin ilk Push CI [run #51142256503](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51142256503) kalite guard aşamasında durdu: teklif bildirimi artık route üzerinden verilen `notify` prop'u ile tetiklendiğinden, bildirim regresyon guard'ı eski doğrudan fonksiyon çağrısını arıyordu. Guard yeni prop çağrısını da doğrulayacak şekilde güncellendi. Bu ara CI başarısızlığı devlog'da tutuluyor.
+
+
+- AdminOffers kalite guard'ının ikinci turu Push CI [run #51142502335](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51142502335) içinde arşivlenmiş müşteriye yeni teklif oluşturmayı engelleyen kuralın eski `App.jsx` konumunda aranması nedeniyle durdu. Guard, kuralın yeni `AdminOffers.jsx` modülünde de taranacağı şekilde güncellendi. Bu ara başarısız CI kaydı korunuyor.

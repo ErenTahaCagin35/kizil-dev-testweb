@@ -272,7 +272,7 @@ console.log('Phase 6 route registry, module presence and brand asset guards pass
 
 
 // Phase 6 cross-module relationship integrity regression guards.
-const relationshipApp=read('src/App.jsx')
+const relationshipApp=read('src/App.jsx')+read('src/components/AdminOffers.jsx')
 assert.ok(relationshipApp.includes("const availableCustomers=customers.filter(c=>c.status!=='Arşivlendi')"),'New operational records must use active customers only')
 assert.ok(relationshipApp.includes("Arşivlenmiş müşteriye yeni proje bağlanamaz."),'Projects must reject new links to archived customers')
 assert.ok(relationshipApp.includes("Arşivlenmiş müşteriye yeni teklif bağlanamaz."),'Offers must reject new links to archived customers')
