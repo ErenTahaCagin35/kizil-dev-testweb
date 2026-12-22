@@ -707,3 +707,14 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] Bundle ölçümleri: JS 143.54 KB gzip, CSS 52.46 KB gzip, ana JS chunk 80.19 KB gzip.
 - [ ] Fiziksel iPhone Safari, VoiceOver/gerçek ekran okuyucu ve kapsamlı görsel kontrast/klavye kabulü manuel kullanıcı testi gerektirir.
 - [ ] Production ana alan adı HTTP güvenlik başlıkları main dağıtımı sonrasında doğrulanabilir.
+
+
+## 2026-12-22 — Admin bildirim servisinin App.jsx dışına ayrıştırılması
+
+- [x] Bildirim kuralı okuma, bildirim/aktivite kaydı oluşturma, kararlı event ID ile tekilleştirme ve güvenli storage hata izolasyonu `src/lib/adminNotificationService.js` modülüne taşındı.
+- [x] `App.jsx` yalnızca servis fonksiyonunu import edip mevcut `notify` çağrı noktalarına aktarıyor; müşteri, proje, teklif ve destek iş akışlarının davranışı korunuyor.
+- [x] `tests/adminNotificationService.test.js` içinde etkin/kapalı bildirim tercihleri, proje aktivite tekilleştirmesi, yinelenen event ID'leri ve storage hatası izolasyonu için 5 test eklendi.
+- [x] `scripts/quality-check.mjs` mimari guard'ları yeni servis modülüne taşındı; eski inline fonksiyon bağımlılığı kaldırıldı.
+- [x] İlk CI doğrulamasında quality guard'ın eski fonksiyon imzasını beklediği görüldü; guard yeni servis imzasına göre düzeltildi. İlk başarısız CI denemesi geçmişte korunuyor.
+- [ ] Düzeltme sonrası Push CI ve PR CI son adımları (Chromium E2E ve preview kontrolleri) tamamlanıyor.
+- [x] `main` dalına merge yapılmadı; Faz 7B başlatılmadı.
