@@ -29,7 +29,7 @@ import {AdminDashboard} from './components/AdminDashboard.jsx'
 import './admin-operations.css'
 
 import {Routes,Route,Link,Navigate,useLocation} from 'react-router-dom'
-import {ArrowUpRight,ShieldCheck,Activity,Check,Plus,Search,Settings,Users,FolderKanban,Ticket,Receipt,Download,MoreHorizontal,MessageSquare,CalendarDays,FileText,Info,CheckCircle2} from 'lucide-react'
+import {ArrowUpRight,ShieldCheck,Activity,Check,Plus,Search,Settings,Users,FolderKanban,Ticket,Receipt,Download,MoreHorizontal,MessageSquare,CalendarDays,BarChart3,FileText,Info,CheckCircle2} from 'lucide-react'
 
 function addAdminNotification(ruleKey,category,title,detail,link,eventId){
  try{
