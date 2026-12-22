@@ -107,9 +107,9 @@ console.log('Global route loading and Cloudflare cache/MIME regression guards pa
 
 
 // Phase 6 customer management regression guards.
-const phase6App=read('src/App.jsx')+read('src/components/AdminCustomers.jsx')
+const phase6App=read('src/App.jsx')+read('src/components/AdminCustomers.jsx')+read('src/components/AdminDashboard.jsx')
 const adminStyles=read('src/admin-operations.css')
-assert.ok(phase6App.includes('function AdminDashboard()'),'Admin Control Center dashboard must be registered')
+assert.ok(read('src/App.jsx').includes("import {AdminDashboard} from './components/AdminDashboard.jsx'")&&read('src/components/AdminDashboard.jsx').includes('export function AdminDashboard('),'Admin Control Center dashboard must be extracted and imported')
 assert.ok(phase6App.includes("useSharedAdminData('customers',customerSeed)")&&phase6App.includes("useSharedAdminData('projects',projectSeed)")&&phase6App.includes("useSharedAdminData('support',[{id:'TK-1042'"),'Dashboard KPIs must read shared customer, project and support records')
 assert.ok(phase6App.includes("useSharedAdminData('activity',activitySeed)")&&phase6App.includes('const activity=activities.slice(0,5).map'),'Dashboard recent activity must read the shared activity feed')
 assert.ok(phase6App.includes('const activeProjects=projects.filter')&&phase6App.includes('const openTickets=tickets.filter'),'Dashboard active project and open ticket counts must be derived from records')
@@ -253,7 +253,7 @@ console.log('Phase 6 admin settings regression guards passed.')
 
 
 // Phase 6 route registry and approved brand asset guards.
-const phase6Routes=read('src/App.jsx')+read('src/components/AdminCustomers.jsx')+read('src/components/AdminSupport.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminContentStudio.jsx')+read('src/components/AdminCatalog.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminProjects.jsx')+read('src/components/AdminSettingsCenter.jsx')
+const phase6Routes=read('src/App.jsx')+read('src/components/AdminDashboard.jsx')+read('src/components/AdminCustomers.jsx')+read('src/components/AdminSupport.jsx')+read('src/components/PortalLayout.jsx')+read('src/components/AdminActivityCenter.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminContentStudio.jsx')+read('src/components/AdminCatalog.jsx')+read('src/components/AdminOffers.jsx')+read('src/components/AdminProjects.jsx')+read('src/components/AdminSettingsCenter.jsx')
 const phase6RouteChecks=[
   ["/admin/musteriler","Customer management navigation"],
   ["/admin/projeler","Project management navigation"],
@@ -314,7 +314,7 @@ console.log('Phase 6.11 quote export and contract tracking regression guards pas
 
 
 // Phase 6.12 dashboard alerts and customer commercial-history guards.
-const operationsApp=read('src/App.jsx')+read('src/components/AdminCustomers.jsx')
+const operationsApp=read('src/App.jsx')+read('src/components/AdminCustomers.jsx')+read('src/components/AdminDashboard.jsx')
 const operationsCss=read('src/admin-operations.css')
 assert.ok(operationsApp.includes('const criticalAlerts=')&&operationsApp.includes('overdueProjects')&&operationsApp.includes('urgentTickets')&&operationsApp.includes('expiredOffers'),'Dashboard must derive overdue project, urgent support and expired offer alerts from shared records')
 assert.ok(operationsApp.includes('admin-home-alert-list')&&operationsApp.includes('ATTENTION REQUIRED'),'Dashboard must expose actionable priority alerts')
@@ -325,7 +325,7 @@ console.log('Phase 6.12 dashboard alerts and customer commercial-history regress
 
 
 // Dashboard alert data must be declared in the dashboard's own hook scope.
-const dashboardSource=read('src/App.jsx').split('function AdminDashboard(){')[1].split('function Dashboard(')[0]
+const dashboardSource=read('src/components/AdminDashboard.jsx').split('export function AdminDashboard(){')[1]
 assert.ok(dashboardSource.includes("useSharedAdminData('offers',offerSeed)")&&dashboardSource.includes('const expiredOffers=offers.filter'),'Dashboard alert calculations must read the shared offer store in the dashboard scope')
 console.log('Phase 6.12 dashboard data-scope regression guard passed.')
 

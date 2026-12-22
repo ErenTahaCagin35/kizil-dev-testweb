@@ -584,3 +584,10 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - Tekliften proje/sipariş dönüşüm guard'ında destek talebi oluşturma akışının aktif müşteri projesiyle ilişkilendirilmesi kontrolü de eski App.jsx konumuna bağlı kalmıştı. Destek modülü kalite taramasına eklendi.
+
+
+## 2026-12-22 — AdminDashboard bileşeninin ayrıştırılması
+
+- Yönetim kontrol merkezi `src/components/AdminDashboard.jsx` modülüne taşındı.
+- Müşteri/proje/destek/teklif/aktivite ortak demo kayıtlarından beslenen KPI kartları, dönem seçimi, proje arama ve filtreleme, aktivite akışı, öncelikli operasyon uyarıları ve hızlı erişim bağlantıları korundu.
+- Dashboard için bağımsız regresyon testleri ve quality-check modül konumu guard güncellemeleri eklendi. Backend veya ana dal değişikliği yapılmadı.

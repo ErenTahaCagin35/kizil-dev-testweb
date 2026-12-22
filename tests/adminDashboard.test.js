@@ -1,0 +1,20 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+
+const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8')
+const module=readFileSync(new URL('../src/components/AdminDashboard.jsx',import.meta.url),'utf8')
+const css=readFileSync(new URL('../src/admin-operations.css',import.meta.url),'utf8')
+
+test('AdminDashboard is extracted and remains connected to the admin dashboard wrapper',()=>{
+ assert.ok(app.includes("import {AdminDashboard} from './components/AdminDashboard.jsx'"))
+ assert.ok(app.includes('if(admin)return <AdminDashboard/>'))
+ assert.ok(!app.includes('function AdminDashboard('))
+ assert.ok(module.includes('export function AdminDashboard('))
+})
+
+test('dashboard metrics, activity, project filtering and operational alerts use shared demo records',()=>{
+ for(const token of ["useSharedAdminData('customers',customerSeed)","useSharedAdminData('projects',projectSeed)","useSharedAdminData('support',[{id:'TK-1042'", "useSharedAdminData('offers',offerSeed)","useSharedAdminData('activity',activitySeed)",'const criticalAlerts=','overdueProjects','urgentTickets','expiredOffers','const tasks=activeProjects.map','aria-label="Projelerde ara"','ATTENTION REQUIRED','Son 7 gün','Son 30 gün','Son 90 gün'])
+  assert.ok(module.includes(token),'Expected dashboard contract: '+token)
+ assert.ok(css.includes('.admin-home-alert-list')&&css.includes('.admin-home-metrics'))
+})
