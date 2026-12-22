@@ -419,7 +419,7 @@ console.log('Not-found page extraction guards passed.')
 // Admin dashboard route and standalone stat component guards.
 const statApp=read('src/App.jsx')
 const statModule=read('src/components/Stat.jsx')
-assert.ok(statApp.includes('<Route path="/admin" element={<AdminDashboard/>}/>'),'Admin route must render the dedicated AdminDashboard directly')
+assert.ok(portalRoutes.includes('<Route path="/admin" element={<AdminDashboard/>}/>'),'Admin route must render the dedicated AdminDashboard directly')
 assert.ok(!statApp.includes('function Dashboard(')&&!statApp.includes("import {Stat} from './components/Stat.jsx'"),'Unused legacy dashboard wrapper and stat import must not remain in App.jsx')
 for(const token of ['className="stat-card"','className="stat-top"','className="stat-change"','<Icon size={18}/>'])assert.ok(statModule.includes(token),'Stat component must preserve '+token)
 console.log('Admin dashboard route cleanup and stat component guards passed.')

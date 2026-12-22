@@ -802,3 +802,10 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] Birim testleri başarıyla tamamlandı; kalite guard'ında kalan admin görev/etkinlik/zaman çizelgesi route kontrolünün eski App.jsx konumuna bağlı olduğu belirlendi.
 - [x] Üç route kontrolü PortalRoutes.jsx dosyasına yönlendirildi. AdminOperations bileşeninin export ve veri senkronizasyon kontrolleri korundu.
 - [ ] Son düzeltme commit'i için tam CI doğrulaması bekleniyor.
+
+
+## 2026-12-23 — Admin dashboard route guard düzeltmesi
+
+- [x] CI birim testleri geçti; kalite guard'ında AdminDashboard ana route kontrolünün App.jsx içinde aranması nedeniyle hata verdiği belirlendi.
+- [x] Ana admin route kontrolü PortalRoutes.jsx dosyasına taşındı. App.jsx'teki eski dashboard wrapper ve kullanılmayan Stat importu kontrolleri aynı dosyada bırakıldı.
+- [ ] Bu commit için Push/PR CI, build, E2E ve Cloudflare preview sonuçları bekleniyor.
