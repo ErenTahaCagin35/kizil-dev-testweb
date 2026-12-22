@@ -619,8 +619,8 @@ console.log('Auth demo page extraction and access boundary guards passed.')
 // Demo ContentManager extraction and local-only editing guards.
 const contentManagerApp=read('src/components/DataPage.jsx')
 const contentManagerModule=read('src/components/ContentManager.jsx')
-assert.ok(contentManagerApp.includes("import {ContentManager} from './components/ContentManager.jsx'"),'App must import ContentManager')
-assert.ok(!contentManagerApp.includes('function ContentManager('),'ContentManager must not remain inline in App.jsx')
+assert.ok(contentManagerApp.includes("import {ContentManager} from './ContentManager.jsx'"),'DataPage must import the extracted ContentManager')
+assert.ok(!contentManagerApp.includes('function ContentManager('),'ContentManager must not remain inline in DataPage.jsx')
 for(const token of ['Bu liste yalnızca demo oturumunda tutulur','setItems','draft.title.trim()','draft.description.trim()','<Modal title="İçerik düzenle"'])assert.ok(contentManagerModule.includes(token),'ContentManager must preserve '+token)
 console.log('ContentManager extraction and demo-local editing guards passed.')
 
