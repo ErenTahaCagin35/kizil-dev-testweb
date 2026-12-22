@@ -475,9 +475,9 @@ console.log('ScrollProgress extraction and lifecycle guards passed.')
 
  
 // Shared portal Modal extraction and interaction guards.
-const modalApp=read('src/App.jsx')
+const modalApp=read('src/components/DataPage.jsx')
 const modalModule=read('src/components/Modal.jsx')
-assert.ok(modalApp.includes("import {Modal} from './components/Modal.jsx'"),'App must import the shared portal Modal')
+assert.ok(modalApp.includes("import {Modal} from './Modal.jsx'"),'DataPage must import the shared portal Modal')
 assert.ok(!modalApp.includes('function Modal('),'Modal must not remain inline in App.jsx')
 for(const token of ["role='dialog'",'role={role}','aria-modal="true"','aria-labelledby={titleId}',"event.key==='Escape'","event.key!=='Tab'","previous?.focus?.()","removeEventListener('keydown',onKeyDown)"])assert.ok(modalModule.includes(token),'Modal must preserve '+token)
 assert.ok(modalModule.includes('dialog?.focus()')&&modalModule.includes('last.focus()')&&modalModule.includes('first.focus()'),'Modal must trap keyboard focus and establish initial focus')
