@@ -2,10 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 
-const app=readFileSync('src/App.jsx','utf8')
+const app=readFileSync('src/components/DataPage.jsx','utf8')
 const module=readFileSync('src/components/ContentManager.jsx','utf8')
 
-test('ContentManager is extracted and remains wired into admin content studio',()=>{
+test('ContentManager is extracted and remains wired into the extracted data workspace',()=>{
  assert.ok(app.includes("import {ContentManager} from './components/ContentManager.jsx'"))
  assert.ok(!app.includes('function ContentManager('))
  assert.ok(module.includes('export function ContentManager('))
