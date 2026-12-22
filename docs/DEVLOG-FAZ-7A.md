@@ -572,3 +572,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - Sonraki quality guard taramasında müşteri rotasının eski `<AdminCustomers/>` kullanımını beklediği görüldü. Rota artık bildirim işleyicisini prop olarak aldığı için guard bu bağlantıyı doğrulayacak şekilde güncellendi.
+
+
+- Bir başka eski route guard'ı destek merkezinin bildirimsiz JSX kullanımını bekliyordu. Bu kontrol de güncel `notify` prop bağlantısına göre düzenlendi.
