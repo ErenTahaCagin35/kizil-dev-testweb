@@ -774,3 +774,10 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] Portal route ağacı App.jsx dışına alındığı için mevcut Faz 6 regresyon guard'larının route/import kontrolleri yeni `src/PortalRoutes.jsx` konumuna yönlendirildi; uygulama davranışı veya route tanımları değiştirilmedi.
 - [x] Admin dashboard, CRM, teklifler, destek, katalog, içerik, medya, aktivite, ayarlar ve DataPage route kontrolleri yeni modülde doğrulanacak şekilde güncellendi.
 - [ ] Güncel commit'in Push/PR CI, birim testleri, Chromium E2E, production build ve preview kontrolleri bekleniyor.
+
+
+## 2026-12-23 — Route extraction sonrası bileşen testlerinin taşınması
+
+- [x] 11 admin/DataPage test dosyasının route sahipliği kontrolleri `App.jsx` yerine yeni `PortalRoutes.jsx` modülünü doğrulayacak şekilde güncellendi.
+- [x] Admin bileşenlerinin import, route eşlemesi ve bildirim callback kontrolleri korunuyor; App kabuğuna ait bağlantı ayrıca `portalRoutes.test.js` ile test ediliyor.
+- [ ] Yeni commit için Push/PR CI ve tüm otomatik doğrulamalar bekleniyor.

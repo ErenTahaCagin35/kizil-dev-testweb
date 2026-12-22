@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 
-const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8')
+const app=readFileSync(new URL('../src/PortalRoutes.jsx',import.meta.url),'utf8')
 const module=readFileSync(new URL('../src/components/AdminOperations.jsx',import.meta.url),'utf8')
 const css=readFileSync(new URL('../src/admin-operations.css',import.meta.url),'utf8')
 const modal=readFileSync(new URL('../src/components/Modal.jsx',import.meta.url),'utf8')
@@ -15,7 +15,7 @@ test('AdminOperations is extracted and all three routes use the shared module',(
 })
 
 test('task, event and timeline records remain scoped to the selected customer',()=>{
- for(const token of ["useSharedAdminData('customers',customerSeed)","useSharedAdminData('tasks',tasksSeed)","useSharedAdminData('calendar',eventsSeed)","useSharedAdminData('timeline',planSeed)",'const scopedTasks=tasks.filter','const scopedEvents=events.filter','localStore.setItem(\'cw_customer_id\',next)'])
+ for(const token of ["useSharedAdminData('customers',customerSeed)","useSharedAdminData('tasks',tasksSeed)","useSharedAdminData('calendar',eventsSeed)","useSharedAdminData('timeline',planSeed)",'const scopedTasks=tasks.filter','const scopedEvents=events.filter',"localStore.setItem('cw_customer_id',next)"])
   assert.ok(module.includes(token),'Expected admin operations contract: '+token)
 })
 

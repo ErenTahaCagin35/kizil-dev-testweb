@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 
-const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8')
+const app=readFileSync(new URL('../src/PortalRoutes.jsx',import.meta.url),'utf8')
 const module=readFileSync(new URL('../src/components/AdminOffers.jsx',import.meta.url),'utf8')
 const css=readFileSync(new URL('../src/admin-operations.css',import.meta.url),'utf8')
 
