@@ -26,7 +26,7 @@ import {AdminSettingsCenter} from './components/AdminSettingsCenter.jsx'
 import './admin-operations.css'
 
 import {Routes,Route,Link,Navigate,useLocation} from 'react-router-dom'
-import {ArrowUpRight,ArrowRight,X,ShieldCheck,Layers,Activity,Check,Plus,Search,Settings,Users,FolderKanban,Ticket,Receipt,Zap,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Lock,Info,Eye,Image as ImageIcon,CheckCircle2,AlertCircle,FolderOpen} from 'lucide-react'
+import {ArrowUpRight,ArrowRight,ShieldCheck,Layers,Activity,Check,Plus,Search,Settings,Users,FolderKanban,Ticket,Receipt,Zap,Download,MoreHorizontal,Send,MessageSquare,CalendarDays,BarChart3,LifeBuoy,FileText,Info,Eye,CheckCircle2,AlertCircle} from 'lucide-react'
 
 function addAdminNotification(ruleKey,category,title,detail,link,eventId){
  try{

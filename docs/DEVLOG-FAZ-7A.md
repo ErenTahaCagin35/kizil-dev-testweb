@@ -540,3 +540,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - AdminSettingsCenter ayrıştırması sonrası ilk Push CI [run #51144804091](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51144804091) tüm lint ve birim test aşamalarını geçti; `quality:check` içindeki eski governance guard'ı ayarlar bileşenini artık App.jsx içinde aradığı için durdu. Guard yeni `AdminSettingsCenter.jsx` modülünü okuyacak şekilde güncellendi. Bu CI sonucu modül davranışı hatası değil, taşınan bileşenin eski dosya konumuna bağlı statik kontrol varsayımıdır.
+
+
+- Settings modülünün App.jsx dışına alınmasından sonraki ilk düzeltme CI'ları [Push #51145022936](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51145022936) ve [PR #51145034877](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51145034877) lint aşamasında durdu. Taşınan ayar ekranına ait `X`, `Lock` ve kullanılmayan görsel/klasör ikon importları App.jsx'te kalmıştı; yalnızca artık kullanılmayan importlar temizlendi. Ürün davranışı değiştirilmedi.
