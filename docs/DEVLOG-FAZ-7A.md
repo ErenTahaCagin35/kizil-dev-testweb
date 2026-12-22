@@ -1,5 +1,12 @@
 
 
+## 2026-12-22 — Portal klavye gezinimi erişilebilirlik regresyonu
+
+- [x] Yeni Chromium E2E senaryosu, müşteri ve yönetici portallarında adlandırılmış gezinme alanlarını doğruluyor.
+- [x] Her iki portalda aktif sayfa bağlantısının `aria-current="page"` semantiği ve ilk iki menü öğesi arasında doğal Tab sıralaması doğrulanıyor.
+- [ ] Push/PR CI sonuçları commit sonrasında işlenecek; fiziksel cihaz ve ekran okuyucu testleri ayrıca manuel kabul gerektirir.
+
+
 ## 2026-12-22 — Responsive sipariş kartı ve CSS sadeleştirme CI sonucu
 
 - [x] Teklif/sipariş ekranındaki iki etkisiz responsive `grid-template-columns` bildirimi kaldırıldı; 900px ve 600px medya sorgularındaki geçerli son kurallar ve kalan satır/kolon yerleşimleri korundu.
