@@ -424,3 +424,11 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - İçeriklerin yalnızca demo oturumunda tutulduğu uyarısı, başlık/açıklama zorunlu alan doğrulaması, taslak/yayında durumu ve mevcut ortak Modal bileşeni korundu.
 - `tests/contentManager.test.js` ile App bağlantısı, demo sınırı ve form doğrulaması için 2 regresyon testi eklendi; `quality:check` guard'ı güncellendi.
 - Push CI [run #50904261458](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50904261458) ve PR CI [run #50904273697](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/50904273697) başarılı tamamlandı; her iki job 22/22 adımı geçti.
+
+
+## 2026-12-22 — PortalLayout bileşeninin ayrıştırılması
+
+- Müşteri ve yönetici portalının ortak kabuk bileşeni `src/App.jsx` içinden `src/components/PortalLayout.jsx` modülüne taşındı.
+- Yönetici/müşteri navigasyon listeleri, daraltılabilir kenar çubuğu, demo bildirim menüsü, profil menüsü, oturum kapatma yönlendirmeleri ve demo çalışma alanı uyarısı korundu.
+- `tests/portalLayout.test.js` ile modül bağlantısı, iki rolün yönlendirme/oturum anahtarları ve erişilebilir menü durumları için 3 regresyon testi eklendi; `quality:check` mimari guard'ı güncellendi.
+- Bu değişiklik yalnızca Faz 7A modülerleştirme kapsamındadır; arayüz tasarımı veya demo işlevleri değiştirilmedi. CI sonucu tamamlanmadan başarılı kabul edilmeyecektir.

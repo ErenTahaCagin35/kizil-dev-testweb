@@ -620,3 +620,13 @@ assert.ok(contentManagerApp.includes("import {ContentManager} from './components
 assert.ok(!contentManagerApp.includes('function ContentManager('),'ContentManager must not remain inline in App.jsx')
 for(const token of ['Bu liste yalnızca demo oturumunda tutulur','setItems','draft.title.trim()','draft.description.trim()','<Modal title="İçerik düzenle"'])assert.ok(contentManagerModule.includes(token),'ContentManager must preserve '+token)
 console.log('ContentManager extraction and demo-local editing guards passed.')
+
+
+// PortalLayout extraction, navigation, demo-session and accessibility guards.
+const portalLayoutApp=read('src/App.jsx')
+const portalLayoutModule=read('src/components/PortalLayout.jsx')
+assert.ok(portalLayoutApp.includes("import {PortalLayout} from './components/PortalLayout.jsx'"),'App must import PortalLayout')
+assert.ok(portalLayoutApp.includes('<PortalLayout admin={admin}>'),'Portal routes must render the extracted PortalLayout')
+assert.ok(!portalLayoutApp.includes('function PortalLayout('),'PortalLayout must not remain inline in App.jsx')
+for(const token of ['export function PortalLayout','useNavigate','sessionStore.removeItem','kizil_demo_admin','kizil_demo_client','aria-label={admin?"Yönetim menüsü":"Müşteri paneli menüsü"}','aria-expanded={notifications}','aria-haspopup="true"','demo-workspace-notice','portal-footer','sideItems'])assert.ok(portalLayoutModule.includes(token),'PortalLayout must preserve '+token)
+console.log('PortalLayout extraction, navigation, demo-session and accessibility guards passed.')
