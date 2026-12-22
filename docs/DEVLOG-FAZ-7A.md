@@ -566,3 +566,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - İlk PR CI lint aşamasında destek talebi oluşturma yolundaki ikinci bildirim çağrısının prop adına dönüştürülmediği belirlendi. Bu çağrı da `notify` prop'una bağlandı; diğer bildirim ve destek işlevleri değişmedi.
+
+
+- Güncel kalite çalıştırmasında tüm 97 birim testi geçti; bir eski portal guard'ı `AdminSupport` bileşenini hâlâ `function AdminSupport()` imzasıyla arıyordu. Guard, yeni `export function AdminSupport({notify})` imzasını doğrulayacak şekilde düzeltildi.
