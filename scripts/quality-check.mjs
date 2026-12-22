@@ -479,7 +479,9 @@ const modalApp=read('src/App.jsx')
 const modalModule=read('src/components/Modal.jsx')
 assert.ok(modalApp.includes("import {Modal} from './components/Modal.jsx'"),'App must import the shared portal Modal')
 assert.ok(!modalApp.includes('function Modal('),'Modal must not remain inline in App.jsx')
-for(const token of ['role="dialog"','aria-modal="true"','aria-labelledby="portal-modal-title"',"e.key==='Escape'","e.target===e.currentTarget","removeEventListener('keydown',onKeyDown)"])assert.ok(modalModule.includes(token),'Modal must preserve '+token)
+for(const token of ["role='dialog'",'role={role}','aria-modal="true"','aria-labelledby={titleId}',"event.key==='Escape'","event.key!=='Tab'","previous?.focus?.()","removeEventListener('keydown',onKeyDown)"])assert.ok(modalModule.includes(token),'Modal must preserve '+token)
+assert.ok(modalModule.includes('dialog?.focus()')&&modalModule.includes('last.focus()')&&modalModule.includes('first.focus()'),'Modal must trap keyboard focus and establish initial focus')
+assert.ok(read('src/components/PortalLayout.jsx').includes('id="main-content"'),'Portal main content must be a skip-link target')
 console.log('Shared portal Modal extraction and interaction guards passed.')
 
 

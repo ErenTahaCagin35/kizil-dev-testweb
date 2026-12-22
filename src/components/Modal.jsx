@@ -1,7 +1,7 @@
 import {useEffect,useId,useRef} from 'react'
 import {X} from 'lucide-react'
 
-export function Modal({title,close,children,dialogRole='dialog'}){
+export function Modal({title,close,children,role='dialog'}){
  const dialogRef=useRef(null)
  const closeRef=useRef(close)
  const titleId=useId()
@@ -24,5 +24,5 @@ export function Modal({title,close,children,dialogRole='dialog'}){
   window.addEventListener('keydown',onKeyDown)
   return()=>{window.removeEventListener('keydown',onKeyDown);previous?.focus?.()}
  },[])
- return <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><div ref={dialogRef} className="modal" role={dialogRole} aria-modal="true" aria-labelledby={titleId} tabIndex={-1}><div className="modal-head"><h3 id={titleId}>{title}</h3><button type="button" onClick={close} aria-label="Pencereyi kapat"><X/></button></div>{children}</div></div>
+ return <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><div ref={dialogRef} className="modal" role={role} aria-modal="true" aria-labelledby={titleId} tabIndex={-1}><div className="modal-head"><h3 id={titleId}>{title}</h3><button type="button" onClick={close} aria-label="Pencereyi kapat"><X/></button></div>{children}</div></div>
 }

@@ -5,12 +5,12 @@
 .admin-op-hint{align-self:center;color:#aeb6ce;font-size:12px}
 .admin-op-form input,.admin-op-form select{box-sizing:border-box;max-width:100%;min-width:0}
 .admin-op-form label{min-width:0}
-.admin-confirm-backdrop{position:fixed;z-index:3000;inset:0;display:grid;place-items:center;padding:18px;background:rgba(3,6,15,.78);backdrop-filter:blur(8px)}
-.admin-confirm{width:min(100%,440px);padding:24px;border:1px solid var(--line);border-radius:18px;background:#11172a;box-shadow:0 24px 80px rgba(0,0,0,.4)}
-.admin-confirm h2{margin:0 0 10px;font-size:20px;color:#f2f3ff}
-.admin-confirm p{color:#aeb6ce;font-size:13px;line-height:1.65}
-.admin-confirm>div{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
-.admin-confirm .danger{background:#8e3c59;color:#fff;border-color:#8e3c59}
+
+
+
+
+
+
 .admin-support-layout{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(0,1.4fr);gap:16px;align-items:stretch}
 .admin-support-list,.admin-support-chat{min-width:0;padding:18px}
 .admin-support-filters{display:flex;gap:7px;flex-wrap:wrap}
@@ -47,8 +47,8 @@
 .admin-op-form label{width:100%}
 .admin-op-form input[type="date"],
 .admin-op-form input[type="time"]{display:block;width:100%;min-width:0;max-width:100%;inline-size:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none}
-.admin-confirm .btn:not(.danger){background:#20263a!important;border:1px solid rgba(173,184,220,.22)!important;color:#e6eaff!important;box-shadow:none}
-.admin-confirm .btn:not(.danger):hover{background:#2a324b!important;color:#fff!important}
+
+
 .admin-event-cards{display:none}
 @media(max-width:680px){
  .admin-event-table{display:none}
@@ -615,3 +615,11 @@
  .admin-permission-row input{flex:none;margin:0}
  .admin-settings-content,.admin-settings-layout,.admin-settings-center{min-width:0;max-width:100%}
 }
+
+/* Accessible destructive confirmation rendered through the shared Modal. */
+.modal[role="alertdialog"]{width:min(440px,100%)}
+.modal[role="alertdialog"]>p{color:#aeb6ce;font-size:13px;line-height:1.65}
+.admin-confirm-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.admin-confirm-actions .danger{background:#8e3c59;color:#fff;border-color:#8e3c59}
+.admin-confirm-actions .btn:not(.danger){background:#20263a;border:1px solid rgba(173,184,220,.22);color:#e6eaff;box-shadow:none}
+.admin-confirm-actions .btn:not(.danger):hover{background:#2a324b;color:#fff}
