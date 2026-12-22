@@ -356,7 +356,6 @@ console.log('Phase 6.15 editorial slug and scheduling regression guards passed.'
 
 
 // Phase 6.16 media usage and team governance regression guards.
-const governanceApp=read('src/App.jsx')+read('src/components/AdminMediaLibrary.jsx')+read('src/components/AdminSettingsCenter.jsx')
 const governanceCss=read('src/admin-operations.css')
 const mediaModule=read('src/components/AdminMediaLibrary.jsx').split('export function AdminMediaLibrary(){')[1]
 const settingsModule=read('src/components/AdminSettingsCenter.jsx').split('export function AdminSettingsCenter(){')[1]

@@ -546,3 +546,6 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 
 
 - İkinci lint doğrulamasında Push [#51145195916](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51145195916) ve PR [#51145211890](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51145211890) kontrolleri, App.jsx'te artık başka yerde kullanılmayan `mediaSeed`, `postSeed` ve `catalogSeed` importlarını yakaladı. Bu seed importları daha önce ayrıştırılmış medya/içerik/katalog modüllerinde kullanıldığından App.jsx'ten temizleniyor.
+
+
+- Push CI [#51145356055](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51145356055) logları, lint aşamasında governance guard'ı yeniden düzenlenirken artık kullanılmayan `governanceApp` değişkeninin kaldığını gösterdi. Değişken kaldırılıyor; medya ve ayarlar modülleri zaten doğrudan okunuyor. Diğer önceki kontroller (smoke, secret scan, dependency audit) başarılıydı.
