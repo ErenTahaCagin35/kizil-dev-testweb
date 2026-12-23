@@ -316,10 +316,10 @@ test('customer support ticket selection, conversation reply and new ticket flow 
   await page.locator('input[name="email"]').fill('customer@kizil.dev')
   await page.locator('input[name="password"]').fill('demo-only')
   await page.getByRole('button',{name:'Müşteri demosunu aç'}).click()
-  await expect(page).toHaveURL(/\\/panel$/)
+  await expect(page).toHaveURL(/\/panel$/)
 
   await page.getByRole('link',{name:/Destek/}).click()
-  await expect(page).toHaveURL(/\\/panel\\/destek$/)
+  await expect(page).toHaveURL(/\/panel\/destek$/)
   const existingTicket=page.getByRole('button',{name:/SahaLink erişim desteği/})
   await existingTicket.click()
   const chat=page.locator('.cw-chat-panel')
