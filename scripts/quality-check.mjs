@@ -257,7 +257,7 @@ assert.ok(phase6SettingsApp.includes("x==='ayarlar'?<AdminSettingsCenter/>"),'Ad
 assert.ok(phase6SettingsApp.includes("useSharedAdminData('adminSettings',adminSettingsSeed)"),'Admin settings must persist in shared demo storage')
 assert.ok(phase6SettingsApp.includes('function togglePermission')||phase6SettingsApp.includes('const togglePermission='),'Role permissions must be interactive')
 assert.ok(phase6SettingsApp.includes('const addMember=e=>'),'Team management must support adding members')
-assert.ok(phase6SettingsApp.includes('audit:[{id:'),'Admin changes must append audit events')
+assert.ok(phase6SettingsApp.includes('prependAdminAudit(s.audit,createAdminAuditEntry('),'Admin changes must append audit events through the shared audit helper')
 assert.ok(phase6SettingsCss.includes('.admin-permission-table')&&phase6SettingsCss.includes('@media(max-width:600px){.admin-settings-form'),'Settings, team and permission layouts must be responsive')
 console.log('Phase 6 admin settings regression guards passed.')
 
