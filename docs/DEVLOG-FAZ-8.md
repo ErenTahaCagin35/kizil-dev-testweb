@@ -17,7 +17,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 ### İçerik ve marka deneyimi · 71–80
 
 - [x] **71 — Blog ana sayfası:** Öne çıkan içerikler, kategori filtreleri, arama, içerik kartları ve dönüşüm CTA'sı ile mobil uyumlu blog giriş sayfası oluşturuldu.
-- [ ] **72 — Blog detay sayfası:** Okunabilir makale düzeni, yazar/yayın bilgileri, ilgili içerik ve paylaşım alanı.
+- [x] **72 — Blog detay sayfası:** Dört özgün makale, slug rotaları, makale içindekiler alanı, yazar/yayın bilgileri, paylaşım, ilgili içerikler ve responsive okuma düzeni eklendi.
 - [ ] **73 — Teknoloji sözlüğü:** Terim arama, alfabetik/kategori keşfi ve açıklama detayları.
 - [ ] **74 — Sektörel çözüm sayfaları:** Sektör ihtiyaçları, çözüm yaklaşımı, ilgili hizmetler ve CTA alanları.
 - [ ] **75 — Sık sorulan sorular merkezi:** Kategoriler, arama/filtreleme ve erişilebilir açılır yanıtlar.
@@ -60,10 +60,10 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] Blog ana sayfası; öne çıkan içerik, kategori filtreleri, arama, içerik kartları ve iletişim CTA'sı ile oluşturuldu.
 - [x] Header ve footer üzerinden Blog sayfasına erişim eklendi.
 - [x] İçerik stratejisi, hedef kitle, konu kümeleri, ilk başlık backlog'u ve yayın ritmi belgelendi.
-- [ ] Görev 72 — blog detay şablonu ve dinamik içerik rotası sonraki grupta.
+- [x] Görev 72 — dört makale için detay şablonu ve dinamik içerik rotası tamamlandı.
 - [ ] Birim testleri, lint, kalite kontrolü ve production build doğrulaması devam ediyor.
 
-### 2026-12-23 — Faz kapsamı ve devlog başlangıcı
+### 2026-12-24 — Görev 72: blog detay deneyimi\n- [x] Dört özgün Türkçe makale ve yapılandırılmış yerel içerik veri kümesi eklendi.\n- [x] `/blog/:slug` detay rotası ve makale bazlı title/description metadata oluşturuldu.\n- [x] Makale içindekiler navigasyonu, yazar/tarih/okuma süresi, ilgili içerikler ve iletişim CTA'sı eklendi.\n- [x] Web Share API ve clipboard destekli paylaşım; desteklenmeyen tarayıcılar için durum bildirimi eklendi.\n- [x] Mobil/tablet/masaüstü okuma düzeni, görünür odak ve reduced-motion stilleri eklendi.\n- [ ] Görev 72 için otomatik test, lint, kalite kontrolü, build ve E2E doğrulaması devam ediyor.\n\n### 2026-12-23 — Faz kapsamı ve devlog başlangıcı
 - [x] Faz 8 görev kapsamı 71–90 olarak netleştirildi.
 - [x] İçerik, SEO, yapılandırılmış veri, içerik dağıtımı, dönüşüm, analitik tasarımı, gizlilik ve erişilebilirlik başlıkları tek yol haritasında toplandı.
 - [x] İlk uygulama grubu kapsamında görev 71 ve 81 üzerinde çalışıldı.
