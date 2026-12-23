@@ -3,6 +3,7 @@ import {Link} from 'react-router-dom'
 import {Users,FolderKanban,LifeBuoy,BarChart3,Ticket,Receipt,Activity,FileText,CalendarDays,ArrowUpRight,Search,CheckCircle2,Info,Layers,Zap} from 'lucide-react'
 import {useSharedAdminData} from '../hooks/useSharedAdminData.js'
 import {customerSeed,projectSeed,offerSeed,activitySeed} from '../lib/adminSeeds.js'
+import {getDashboardCriticalAlerts,filterDashboardProjects} from '../lib/adminDashboard.js'
 
 export function AdminDashboard(){
  const [period,setPeriod]=useState('30')
@@ -17,10 +18,7 @@ export function AdminDashboard(){
  const activeProjects=projects.filter(p=>p.status!=='Tamamlandı'&&p.status!=='Arşivlendi')
  const openTickets=tickets.filter(t=>t.status!=='Kapatıldı')
  const todayISO=new Date().toISOString().slice(0,10)
- const overdueProjects=activeProjects.filter(p=>/^\d{4}-\d{2}-\d{2}$/.test(p.dueDate||'')&&(p.dueDate||'')<todayISO)
- const urgentTickets=openTickets.filter(t=>t.priority==='Yüksek')
- const expiredOffers=offers.filter(o=>o.status==='Gönderildi'&&o.validUntil&&o.validUntil<todayISO)
- const criticalAlerts=[...(urgentTickets.length?[{id:'urgent-support',title:'Yüksek öncelikli destek talepleri',detail:urgentTickets.length+' açık talep hızlı yanıt bekliyor.',count:urgentTickets.length,to:'/admin/talepler',tone:'urgent'}]:[]),...(overdueProjects.length?[{id:'overdue-projects',title:'Teslim tarihi geçmiş projeler',detail:overdueProjects.length+' proje için teslim tarihi kontrol edilmeli.',count:overdueProjects.length,to:'/admin/projeler',tone:'warning'}]:[]),...(expiredOffers.length?[{id:'expired-offers',title:'Geçerliliği dolan teklifler',detail:expiredOffers.length+' gönderilmiş teklifin geçerlilik tarihi geçti.',count:expiredOffers.length,to:'/admin/teklifler',tone:'warning'}]:[])]
+ const criticalAlerts=getDashboardCriticalAlerts({tickets,projects,offers,todayISO})
  const metrics=[
   {label:'Toplam müşteri',value:String(activeCustomers.length).padStart(2,'0'),delta:'güncel kayıt',detail:'aktif müşteri',icon:Users,tone:'violet',bars:period==='7'?[38,44,52,48,65,72,80,100]:period==='90'?[22,30,35,42,48,55,64,70,78,84,92,100]:[28,38,34,48,43,62,58,76,70,88,82,100]},
   {label:'Aktif projeler',value:String(activeProjects.length).padStart(2,'0'),delta:'portföy',detail:'tamamlanmamış proje',icon:FolderKanban,tone:'blue',bars:period==='7'?[48,52,56,61,66,72,78,84]:period==='90'?[30,38,42,50,55,63,68,75,80,86,90,96]:[42,46,40,58,54,68,62,76,72,84,80,92]},
@@ -30,7 +28,7 @@ export function AdminDashboard(){
  const activityIcon=category=>category==='Müşteri'?Users:category==='Proje'?FolderKanban:category==='Destek'?Ticket:category==='Teklif'?Receipt:Activity
  const activityTone=category=>category==='Müşteri'?'violet':category==='Proje'?'blue':category==='Destek'?'pink':'cyan'
  const activity=activities.slice(0,5).map((item,i)=>({icon:activityIcon(item.category),title:item.title,detail:[item.detail,item.actor].filter(Boolean).join(' · '),time:item.createdAt||'Yeni',tone:activityTone(item.category),id:item.id||i}))
- const tasks=activeProjects.map(p=>({id:p.id,name:p.name,owner:p.owner||p.client||'Proje ekibi',date:p.dueDate||p.date||'Tarih yok',status:p.status||'Planlandı',progress:Math.max(0,Math.min(100,Number(p.progress)||0))})).filter(x=>(x.name+' '+x.owner+' '+x.status).toLocaleLowerCase('tr').includes(query.toLocaleLowerCase('tr'))).slice(0,5)
+ const tasks=filterDashboardProjects(activeProjects,query)
  const quick=[
   {label:'Müşteri ekle',detail:'Yeni müşteri kaydı',icon:Users,to:'/admin/musteriler'},
   {label:'Proje oluştur',detail:'Yeni proje başlat',icon:FolderKanban,to:'/admin/projeler'},
