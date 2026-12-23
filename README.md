@@ -49,7 +49,7 @@ npm run preview
 
 ## Sayfalar
 - `/` — Kurumsal ana sayfa
-- `/hizmetler`, `/cozumler`, `/urunler`, `/hakkimizda`, `/iletisim`, `/blog`, `/notlar`
+- `/hizmetler`, `/cozumler`, `/urunler`, `/hakkimizda`, `/iletisim`, `/blog`, `/teknoloji-sozlugu`, `/notlar`
 - `/giris` — Müşteri demo girişi
 - `/admin-giris` — Yönetici demo girişi
 - `/panel` — Müşteri paneli (demo oturumu gerekir)
