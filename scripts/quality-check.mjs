@@ -674,7 +674,7 @@ console.log('Portal access extraction, role isolation and storage fallback guard
 const glossaryRouteSource=read('src/PublicRoutes.jsx')
 const glossaryPageSource=read('src/pages/TechnologyGlossary.jsx')
 const glossaryDataSource=read('src/lib/glossaryTerms.js')
-assert.ok(glossaryRouteSource.includes("import {TechnologyGlossary} from './pages/TechnologyGlossary.jsx'")&&glossaryRouteSource.includes('<Route path="/teknoloji-sozlugu" element={<TechnologyGlossary/>}/>'),'Technology glossary must be registered as a public route')
+assert.ok(glossaryRouteSource.includes("const TechnologyGlossary=lazy(()=>import('./pages/TechnologyGlossary.jsx')")&&glossaryRouteSource.includes('<Route path="/teknoloji-sozlugu" element={<TechnologyGlossary/>}/>'),'Technology glossary must be registered as a public route')
 assert.ok(glossaryPageSource.includes('aria-label="Teknoloji sözlüğünde ara"')&&glossaryPageSource.includes('aria-label="Alfabetik filtre"')&&glossaryPageSource.includes('aria-label="Sözlük kategorileri"'),'Glossary search and filters must be accessible')
 assert.ok(glossaryDataSource.includes('export const glossaryTerms=')&&glossaryDataSource.includes('export function getGlossaryTerm(term)'),'Glossary terms must use a structured local dataset')
 assert.ok(!glossaryPageSource.includes('dangerouslySetInnerHTML')&&!glossaryPageSource.includes('innerHTML')&&!glossaryPageSource.includes('eval('),'Glossary must not use unsafe HTML injection or dynamic execution')
