@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, phase-6-control-center-crm, phase-7a-hardening]
+    branches: [main, phase-6-control-center-crm, phase-7a-hardening, phase-7b-ui-interactions]
 jobs:
   build:
     runs-on: ubuntu-latest
