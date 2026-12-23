@@ -529,13 +529,13 @@ console.log('Customer SettingsPage extraction and demo-storage guards passed.')
 
  
 // Homepage ScrollStory and ProductCard extraction guards.
-const storyApp=read('src/App.jsx')
+const storyApp=read('src/pages/Home.jsx')
 const storyModule=read('src/components/ScrollStory.jsx')
 assert.ok(storyApp.includes("import {ScrollStory} from './components/ScrollStory.jsx'"),'App must import ScrollStory')
 assert.ok(read('src/pages/Home.jsx').includes('<ScrollStory/>'),'Home must render ScrollStory')
 assert.ok(!storyApp.includes('function ScrollStory('),'ScrollStory must not remain inline in App.jsx')
 for(const token of ['FROM IDEA TO IMPACT','OUR PROCESS','story-step','story-progress-track'])assert.ok(storyModule.includes(token),'ScrollStory must preserve '+token)
-const productCardApp=read('src/App.jsx')
+const productCardApp=read('src/pages/Home.jsx')
 const productCardModule=read('src/components/ProductCard.jsx')
 assert.ok(productCardApp.includes("import {ProductCard} from './components/ProductCard.jsx'"),'App must import ProductCard')
 assert.ok(read('src/pages/Home.jsx').includes('<ProductCard p={p}'),'Home must render ProductCard')
@@ -545,7 +545,7 @@ console.log('Homepage ScrollStory and ProductCard extraction guards passed.')
 
  
 // Homepage ProductPreview extraction guards.
-const productPreviewApp=read('src/App.jsx')
+const productPreviewApp=read('src/pages/Home.jsx')
 const productPreviewModule=read('src/components/ProductPreview.jsx')
 assert.ok(productPreviewApp.includes("import {ProductPreview} from './components/ProductPreview.jsx'"),'App must import ProductPreview')
 assert.ok(read('src/pages/Home.jsx').includes('<ProductPreview/>'),'Home must render ProductPreview')
