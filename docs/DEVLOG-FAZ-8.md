@@ -61,7 +61,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] Header ve footer üzerinden Blog sayfasına erişim eklendi.
 - [x] İçerik stratejisi, hedef kitle, konu kümeleri, ilk başlık backlog'u ve yayın ritmi belgelendi.
 - [x] Görev 72 — dört makale için detay şablonu ve dinamik içerik rotası tamamlandı.
-- [ ] Birim testleri, lint, kalite kontrolü ve production build doğrulaması devam ediyor.
+- [x] Görev 71/72 için lint, birim testleri, kalite kontrolü, production build ve 24 Playwright E2E testi başarılı oldu.\n- [ ] Dış preview güvenlik başlıkları Cloudflare Access nedeniyle doğrulanamadı; kontrolün atlanma davranışı CI içinde açıkça raporlanacak.
 
 ### 2026-12-24 — Görev 72: blog detay deneyimi\n- [x] Dört özgün Türkçe makale ve yapılandırılmış yerel içerik veri kümesi eklendi.\n- [x] `/blog/:slug` detay rotası ve makale bazlı title/description metadata oluşturuldu.\n- [x] Makale içindekiler navigasyonu, yazar/tarih/okuma süresi, ilgili içerikler ve iletişim CTA'sı eklendi.\n- [x] Web Share API ve clipboard destekli paylaşım; desteklenmeyen tarayıcılar için durum bildirimi eklendi.\n- [x] Mobil/tablet/masaüstü okuma düzeni, görünür odak ve reduced-motion stilleri eklendi.\n- [ ] Görev 72 için otomatik test, lint, kalite kontrolü, build ve E2E doğrulaması devam ediyor.\n\n### 2026-12-23 — Faz kapsamı ve devlog başlangıcı
 - [x] Faz 8 görev kapsamı 71–90 olarak netleştirildi.
