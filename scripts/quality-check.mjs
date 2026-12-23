@@ -4,6 +4,7 @@ const read=path=>fs.readFileSync(path,'utf8')
 const dependencyMeta=JSON.parse(read('package.json'))
 assert.ok(dependencyMeta.dependencies['react-router-dom'].startsWith('^7.18.'),'React Router must remain on the patched 7.18 line')
 const app=read('src/App.jsx')
+const publicRoutes=read('src/PublicRoutes.jsx')
 const portalRoutes=read('src/PortalRoutes.jsx')
 const routeMetadataHook=read('src/hooks/useRouteMetadata.js')
 const pageEffectsHook=read('src/hooks/usePageEffects.js')
@@ -28,7 +29,7 @@ assert.ok(portal.includes('Gerçek tahsilat'),'Billing demo limitations must be 
 assert.ok(portal.includes('Gerçek dosya yükleme'),'File storage demo limitations must be explicit')
 console.log('Quality guard passed: portal routes, lazy loading, responsive/reduced-motion, private SEO, eager route loading and demo disclosures.')
 
-const securitySources=['src/App.jsx','src/CustomerWorkspace.jsx','src/Phase3.jsx','src/Phase4.jsx','src/Phase4Plus.jsx','src/lib/demoStorage.js']
+const securitySources=['src/App.jsx','src/PublicRoutes.jsx','src/CustomerWorkspace.jsx','src/Phase3.jsx','src/Phase4.jsx','src/Phase4Plus.jsx','src/lib/demoStorage.js']
 for(const path of securitySources){
  const source=read(path)
  assert.ok(!/\b(?:dangerouslySetInnerHTML|innerHTML)\b/.test(source),'Unsafe HTML injection API found in '+path)
@@ -50,7 +51,7 @@ for(const path of ['src/App.jsx','src/CustomerWorkspace.jsx'])
 console.log('Frontend security guard passed: unsafe DOM/dynamic-code patterns, guarded storage and static-hosting headers.')
 
 
-const authSource=read('src/App.jsx')
+const authSource=read('src/App.jsx')+publicRoutes
 const portalAccessSource=read('src/hooks/usePortalAccess.js')
 assert.ok(!authSource.includes('sessionStore')&&portalAccessSource.includes('sessionStore')&&portalAccessSource.includes('storage.getItem')&&read('src/lib/demoStorage.js').includes('getStorage()?.getItem(key)'),'Portal session reads must use the guarded storage adapter inside the extracted access hook')
 assert.ok(read('src/pages/Auth.jsx').includes('onAuthorized?.()')&&authSource.includes("authorizeDemo('client')")&&authSource.includes("authorizeDemo('admin')"),'Demo access must retain the in-memory role fallback through the access hook')
@@ -82,7 +83,7 @@ assert.ok(!customerWorkspace.includes('Görev ekle'),'Customers must not create 
 assert.ok(!read('src/customer-workspace.css').includes('data-cwtheme'),'Removed light/dark theme overrides must not remain')
 console.log('Customer portal UX regression guard passed.')
 
-const updatedApp=read('src/App.jsx');
+const updatedApp=read('src/PublicRoutes.jsx');
 assert.ok(updatedApp.includes("import {WorkShowcase,InsightsPage,ProcessPage} from './Phase4.jsx'"),'Phase 4 routes must be statically imported to prevent missing lazy-chunk MIME responses');
 assert.ok(portalRoutes.includes('/admin/gorevler')&&portalRoutes.includes('/admin/etkinlikler')&&portalRoutes.includes('/admin/cizelge'),'Admin task, event and timeline routes must exist');
 assert.ok(read('src/components/AdminOperations.jsx').includes('export function AdminOperations'),'Extracted admin operations UI must be available');
@@ -105,7 +106,7 @@ assert.ok(read('src/CustomerWorkspace.jsx').includes('activeCustomer'),'Customer
 console.log('Customer portal layout, customer scoping, admin confirmations and support inbox guards passed.')
 
 // Global route-chunk MIME regression guard: every page module must be part of the initial application graph.
-const routeSource=read('src/App.jsx');
+const routeSource=read('src/PublicRoutes.jsx');
 assert.ok(routeSource.includes("import {ServiceDetail,ServiceCompare,SolutionFinder,ProjectWizard,QuoteConfigurator,EfficiencyCalculator,CRMSimulator,WorkflowBuilder,ArchitectureMap,AIAssistant,ConversionHub} from './Phase3.jsx'"),'All Phase 3 route modules must be eagerly imported to avoid stale/missing lazy chunks');
 assert.ok(!routeSource.includes('React.lazy')&&!routeSource.includes('import(path)'), 'Route rendering must not request runtime JavaScript chunks that can return HTML MIME errors');
 const deploymentHeaders=read('public/_headers');
@@ -614,7 +615,7 @@ console.log('Contact page extraction and form safety guards passed.')
 
  
 // Auth demo page extraction and non-production access guards.
-const authApp=read('src/App.jsx')
+const authApp=read('src/PublicRoutes.jsx')
 const authModule=read('src/pages/Auth.jsx')
 assert.ok(authApp.includes("import {Auth} from './pages/Auth.jsx'"),'App must import the extracted Auth page')
 assert.ok(!authApp.includes('function Auth('),'Auth must not remain inline in App.jsx')
