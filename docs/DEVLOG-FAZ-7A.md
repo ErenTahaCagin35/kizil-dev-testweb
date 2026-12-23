@@ -983,3 +983,16 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] PR #26 açık/taslak ve merge edilmemiş durumda; `main` dalına değişiklik aktarılmadı. Faz 7B başlatılmadı.
 - [ ] Gerçek iPhone Safari/VoiceOver, fiziksel cihaz ve kapsamlı manuel erişilebilirlik kabulü otomatik Chromium testlerinin kapsamı dışındadır.
 - [ ] Production ana alan adı güvenlik başlıkları yalnızca main dağıtımı sonrasında doğrulanabilir.
+
+## 2026-12-23 — Mobil navigasyon odak yönetimi ve CI kapanış doğrulaması
+
+- [x] Mobil gezinme menüsü için Chromium E2E regresyonu eklendi: menü açıldığında ilk odak hedefi, arka plan kaydırmasının kilitlenmesi, Shift+Tab/Tab ile odak döngüsü, Escape ile kapanma, açan kontrole odak dönüşü ve scroll kilidinin kaldırılması doğrulanıyor.
+- [x] İlk CI denemesinde test seçicisinin CTA'yı button varsayması nedeniyle test assertion hatası tespit edildi; uygulama kodu değil test varsayımı düzeltildi. Son test gerçek semantiğe uygun bağlantı öğesini hedefliyor.
+- [x] Doğrulanmış kod head: `b9ef0315d1ce96809a87a2c8659eb3c022d03f7a`.
+- [x] PR CI [#51401098025](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51401098025) tamamen başarılı; job içindeki tüm adımlar tamamlandı.
+- [x] Birim testleri 163/163; Chromium E2E 22/22 başarılı.
+- [x] Dev smoke, security/secret scan, dependency kontrolü ve audit, ESLint, CSS audit, duplicate-code audit, quality guard, production build ve bundle raporu başarılı.
+- [x] Cloudflare Pages branch preview güvenlik başlıkları ve cache politikası doğrulaması başarılı.
+- [x] PR #26 açık/taslak ve merge edilmemiş durumda; `main` dalına değişiklik aktarılmadı. Faz 7B başlatılmadı.
+- [ ] Gerçek iPhone Safari/VoiceOver, fiziksel cihaz ve kapsamlı manuel erişilebilirlik kabulü otomatik Chromium testlerinin kapsamı dışındadır.
+- [ ] Production ana alan adı güvenlik başlıkları yalnızca main dağıtımı sonrasında doğrulanabilir.
