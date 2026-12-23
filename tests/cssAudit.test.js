@@ -52,4 +52,13 @@ test('verified admin CSS consolidations remove global duplicate selectors',()=>{
  for(const selector of consolidated){
   assert.equal(groups.some(group=>group.context==='global'&&group.selector===selector),false,`Expected ${selector} to have one global rule`)
  }
+ const responsiveConsolidated=[
+  '.admin-op-form',
+  '.admin-op-form label:first-child',
+  '.admin-op-form>.btn',
+  '.admin-support-filters'
+ ]
+ for(const selector of responsiveConsolidated){
+  assert.equal(groups.some(group=>group.context==='@media (max-width:760px)'&&group.selector===selector),false,`Expected ${selector} to have one 760px rule`)
+ }
 })
