@@ -7,7 +7,7 @@ const home=readFileSync('src/pages/Home.jsx','utf8')
 const module=readFileSync('src/components/ProductPreview.jsx','utf8')
 
 test('ProductPreview is extracted and rendered by Home',()=>{
- assert.ok(app.includes("import {ProductPreview} from './components/ProductPreview.jsx'"))
+ assert.ok(home.includes("import {ProductPreview} from '../components/ProductPreview.jsx'"))
  assert.ok(home.includes('<ProductPreview/>'))
  assert.ok(!app.includes('function ProductPreview('))
  assert.ok(module.includes('export function ProductPreview('))
