@@ -4,6 +4,7 @@ import {Button} from './SitePrimitives.jsx'
 import {Modal} from './Modal.jsx'
 import {useSharedAdminData} from '../hooks/useSharedAdminData.js'
 import {customerSeed,projectSeed} from '../lib/adminSeeds.js'
+import {filterSupportTickets,getSupportTicketStats,validateSupportTicketDraft} from '../lib/adminSupport.js'
 
 export function AdminSupport({notify}){
  const [customers]=useSharedAdminData('customers',customerSeed)
@@ -23,19 +24,17 @@ export function AdminSupport({notify}){
  const [creating,setCreating]=useState(false)
  const [draft,setDraft]=useState({title:'',customerId:availableCustomers[0]?.id||'',priority:'Normal',assignee:'Destek ekibi',message:''})
  const [error,setError]=useState('')
- const rows=tickets.filter(t=>(customerId==='all'||(t.customerId||'studio')===customerId)&&(statusFilter==='Tümü'||t.status===statusFilter)&&(priorityFilter==='Tümü'||(t.priority||'Normal')===priorityFilter)&&[t.id,t.title,t.project,t.assignee].join(' ').toLocaleLowerCase('tr').includes(query.trim().toLocaleLowerCase('tr')))
+ const rows=filterSupportTickets(tickets,{customerId,status:statusFilter,priority:priorityFilter,query})
  const current=tickets.find(t=>t.id===active)
- const openCount=tickets.filter(t=>t.status!=='Kapatıldı').length
- const urgentCount=tickets.filter(t=>t.priority==='Yüksek'&&t.status!=='Kapatıldı').length
- const closedCount=tickets.filter(t=>t.status==='Kapatıldı').length
+ const {openCount,urgentCount,closedCount}=getSupportTicketStats(tickets)
  const send=e=>{e.preventDefault();if(!reply.trim()||!current)return;setTickets(a=>a.map(t=>t.id===active?{...t,messages:[...t.messages,{from:'agent',name:'kızıl.dev Destek',time:'Şimdi',text:reply.trim()}],status:'Yanıtlandı'}:t));notify('supportTickets','Destek','Destek talebine yanıt verildi',current.id+' · '+current.title,'/admin/talepler');setReply('')}
  const updateTicket=(id,patch)=>setTickets(a=>a.map(t=>t.id===id?{...t,...patch}:t))
  const toggleStatus=()=>{if(!current)return;updateTicket(active,{status:current.status==='Kapatıldı'?'Yanıt bekliyor':'Kapatıldı'});setConfirm(null)}
  const createTicket=e=>{
   e.preventDefault()
-  if(!draft.title.trim()||!draft.message.trim()||!draft.customerId){setError('Başlık, müşteri ve ilk mesaj alanları zorunludur.');return}
+  const validationError=validateSupportTicketDraft(draft,customers)
+  if(validationError){setError(validationError);return}
   const customer=customers.find(c=>c.id===draft.customerId)
-  if(!customer||customer.status==='Arşivlendi'){setError('Arşivlenmiş müşteri için yeni destek talebi açılamaz. Önce müşteriyi yeniden aktifleştirin.');return}
   const id='TK-'+String(Date.now()).slice(-5)
   const ticket={id,title:draft.title.trim(),customerId:draft.customerId,project:projectsData.find(p=>p.customerId===customer.id&&p.status!=='Arşivlendi')?.name||'',priority:draft.priority,status:'Yanıt bekliyor',created:'Bugün',assignee:draft.assignee,messages:[{from:'customer',name:customer?.name||'Müşteri',time:'Şimdi',text:draft.message.trim()}]}
   setTickets(a=>[ticket,...a]);notify('supportTickets','Destek','Yeni destek talebi oluşturuldu',ticket.id+' · '+ticket.title,'/admin/talepler');setActive(id);setCustomerId('all');setStatusFilter('Tümü');setPriorityFilter('Tümü');setQuery('');setCreating(false);setError('');setDraft({title:'',customerId:availableCustomers[0]?.id||'',priority:'Normal',assignee:'Destek ekibi',message:''})
