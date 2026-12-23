@@ -18,7 +18,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 
 - [x] **71 — Blog ana sayfası:** Öne çıkan içerikler, kategori filtreleri, arama, içerik kartları ve dönüşüm CTA'sı ile mobil uyumlu blog giriş sayfası oluşturuldu.
 - [x] **72 — Blog detay sayfası:** Dört özgün makale, slug rotaları, makale içindekiler alanı, yazar/yayın bilgileri, paylaşım, ilgili içerikler ve responsive okuma düzeni eklendi.
-- [ ] **73 — Teknoloji sözlüğü:** Terim arama, alfabetik/kategori keşfi ve açıklama detayları.
+- [x] **73 — Teknoloji sözlüğü:** 30 teknoloji terimi, arama, Türkçe alfabetik/kategori keşfi, örnekli açıklama ve ilişkili kavram geçişleri.
 - [ ] **74 — Sektörel çözüm sayfaları:** Sektör ihtiyaçları, çözüm yaklaşımı, ilgili hizmetler ve CTA alanları.
 - [ ] **75 — Sık sorulan sorular merkezi:** Kategoriler, arama/filtreleme ve erişilebilir açılır yanıtlar.
 - [ ] **76 — Referans ve müşteri hikâyeleri alanı:** Proje/başarı hikâyesi kartları ve detay anlatımı; doğrulanmamış müşteri veya başarı iddiası kullanılmayacak.
@@ -63,7 +63,25 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] Görev 72 — dört makale için detay şablonu ve dinamik içerik rotası tamamlandı.
 - [x] Görev 71/72 için lint, birim testleri, kalite kontrolü, production build ve 24 Playwright E2E testi başarılı oldu.\n- [ ] Dış preview güvenlik başlıkları Cloudflare Access nedeniyle doğrulanamadı; kontrolün atlanma davranışı CI içinde açıkça raporlanacak.
 
-### 2026-12-24 — Görev 72: blog detay deneyimi\n- [x] Dört özgün Türkçe makale ve yapılandırılmış yerel içerik veri kümesi eklendi.\n- [x] `/blog/:slug` detay rotası ve makale bazlı title/description metadata oluşturuldu.\n- [x] Makale içindekiler navigasyonu, yazar/tarih/okuma süresi, ilgili içerikler ve iletişim CTA'sı eklendi.\n- [x] Web Share API ve clipboard destekli paylaşım; desteklenmeyen tarayıcılar için durum bildirimi eklendi.\n- [x] Mobil/tablet/masaüstü okuma düzeni, görünür odak ve reduced-motion stilleri eklendi.\n- [ ] Görev 72 için otomatik test, lint, kalite kontrolü, build ve E2E doğrulaması devam ediyor.\n\n### 2026-12-23 — Faz kapsamı ve devlog başlangıcı
+### 2026-12-24 — Görev 73: teknoloji sözlüğü
+- [x] 30 terimlik, kategori ve ilişkili kavram bilgisi içeren yerel sözlük veri kümesi oluşturuldu.
+- [x] /teknoloji-sozlugu rotası, özgün sayfa metadata'sı ve footer keşif bağlantısı eklendi.
+- [x] Terim arama, kategori filtreleri, Türkçe alfabe filtreleri ve örnekli açıklama paneli geliştirildi.
+- [x] İlişkili kavramlardan doğrudan terim detayına geçiş ve filtreleri temizleme etkileşimi eklendi.
+- [x] Mobil/tablet/masaüstü düzeni, klavye odak stilleri ve reduced-motion desteği eklendi.
+- [x] Sözlük sayfası lazy-loaded route olarak ayrıldı; ana JavaScript bundle bütçesi korundu.
+- [x] Lint, birim testleri, kalite kontrolü, production build, bundle bütçesi ve Playwright E2E kontrolleri başarılı oldu.
+- [ ] Cloudflare Access korumalı preview nedeniyle dış HTTP güvenlik başlıkları bu CI ortamından doğrulanamadı.
+
+### 2026-12-24 — Görev 72: blog detay deneyimi
+- [x] Dört özgün Türkçe makale ve yapılandırılmış yerel içerik veri kümesi eklendi.
+- [x] /blog/:slug detay rotası ve makale bazlı title/description metadata oluşturuldu.
+- [x] Makale içindekiler navigasyonu, yazar/tarih/okuma süresi, ilgili içerikler ve iletişim CTA'sı eklendi.
+- [x] Web Share API ve clipboard destekli paylaşım; desteklenmeyen tarayıcılar için durum bildirimi eklendi.
+- [x] Mobil/tablet/masaüstü okuma düzeni, görünür odak ve reduced-motion stilleri eklendi.
+- [x] Lint, birim testleri, kalite kontrolü, production build ve mobil Playwright E2E testi başarılı oldu.
+
+### 2026-12-23 — Faz kapsamı ve devlog başlangıcı
 - [x] Faz 8 görev kapsamı 71–90 olarak netleştirildi.
 - [x] İçerik, SEO, yapılandırılmış veri, içerik dağıtımı, dönüşüm, analitik tasarımı, gizlilik ve erişilebilirlik başlıkları tek yol haritasında toplandı.
 - [x] İlk uygulama grubu kapsamında görev 71 ve 81 üzerinde çalışıldı.
