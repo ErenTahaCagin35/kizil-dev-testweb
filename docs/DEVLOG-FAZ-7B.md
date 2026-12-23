@@ -57,13 +57,13 @@
 - [x] Proje liste görünümünde proje, müşteri, sorumlu, teslim tarihi ve ilerleme sütunları sıralanabilir.
 - [x] Sıralama yönü değiştirilebilir ve aktif sütun `aria-sort` ile yardımcı teknolojilere bildirilir.
 - [x] Sıralama için Türkçe metin karşılaştırması ve sayısal ilerleme karşılaştırması kullanılır.
-- [x] Birim testleri, kalite kontrolleri ve production build CI #966'da başarılı; Chromium E2E ve preview header adımları o kontrol anında sürüyordu. Son branch CI onayı bekleniyor.
+- [x] Branch CI #966: birim testleri, kalite/lint/güvenlik/bağımlılık kontrolleri, production build, Chromium E2E ve Cloudflare Pages preview header doğrulaması başarılı.
 
 ### Görev 63 — Gelişmiş filtreleme ve sıralama
 
 - [x] Proje listesi ve panosuna durum, öncelik, sorumlu ekip ve metin araması filtreleri eklendi.
 - [x] Filtreler birlikte çalışır; sonuç sayısı mevcut filtrelenmiş kayıt kümesine göre güncellenir.
-- [x] Birleşik filtreleme mantığı ve erişilebilir kontroller test kapsamına alındı; CI #966 birim testleri, kalite kontrolleri ve production build aşamalarını geçti. E2E/preview tamamlanması ve son commit doğrulaması bekleniyor.
+- [x] Birleşik filtreleme mantığı ve erişilebilir kontroller test kapsamına alındı; branch CI #966 tüm kontrolleri ve Chromium E2E/preview header doğrulamasını geçti.
 
 ### CI doğrulaması — doğrulanmış kod commit'i
 
@@ -77,7 +77,8 @@
 - [x] Proje teslim tarihi biçimi kaydetme öncesinde doğrulanıyor.
 - [x] Teklif kalemlerinde güvenli tam sayı adet, geçerli birim fiyat ve sonlu toplam kontrolü eklendi.
 - [x] Proje ve teklif formu hata mesajları `role="alert"` ve assertive live region ile duyuruluyor.
-- [ ] Yeni form doğrulama testleri ve son branch CI doğrulaması.
+- [x] Proje tarihi regex kontrolündeki fazla kaçış düzeltildi; form doğrulama testleri eklendi.
+- [ ] Düzeltme ve testlerin son branch CI doğrulaması bekleniyor.
 
 ### Görev 68 — Demo rol ve kullanıcı senaryoları
 
@@ -85,7 +86,8 @@
 - [x] Seçilen müşteri persona kimliği `cw_customer_id` anahtarına yazılıyor; müşteri panelindeki proje ve görev kapsamı bu kimliğe göre filtreleniyor.
 - [x] Yönetici demo girişi ayrı rol olarak korunuyor; müşteri persona seçimi yönetici girişinde gösterilmiyor.
 - [x] Demo kimlik doğrulama olmadığı ve girilen e-posta/şifrenin doğrulanmadığı açıklaması korunuyor.
-- [ ] Persona seçimi için birim testleri ve son branch CI doğrulaması.
+- [x] Persona seçimi için birim testi eklendi.
+- [ ] Son branch CI doğrulaması bekleniyor.
 
 ### Sonraki işler
 
