@@ -49,3 +49,16 @@ test('storage failures remain isolated from the calling workflow',()=>{
  const store={getJSON(){throw new Error('storage unavailable')},setJSON(){throw new Error('storage unavailable')}}
  assert.doesNotThrow(()=>addAdminNotification('newCustomer','customer','Başlık','Detay','/admin','event-1',{store}))
 })
+
+test('versioned notification preferences control future notification generation',()=>{
+ const store=createStore({
+  kizil_notification_preferences_v1:{version:1,preferences:{newCustomer:false,projectUpdates:true,supportTickets:true,offerChanges:true}},
+  cw_notifications:[],
+  cw_activity:[]
+ })
+ addAdminNotification('newCustomer','customer','Yeni müşteri','Detay','/admin/musteriler','customer-versioned',{store})
+ assert.deepEqual(store.values.cw_notifications,[])
+ assert.equal(store.values.cw_activity.length,1)
+ addAdminNotification('projectUpdates','project','Proje güncellendi','Detay','/admin/projeler','project-versioned',{store})
+ assert.equal(store.values.cw_notifications.length,1)
+})
