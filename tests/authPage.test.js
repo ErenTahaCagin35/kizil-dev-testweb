@@ -17,3 +17,9 @@ test('Auth page is extracted and both demo routes remain wired',()=>{
 test('Auth preserves safe demo-only access and user disclosures',()=>{
  for(const token of ['sessionStore.setItem(roleKey,\'1\')','onAuthorized?.()','Sunucu doğrulaması yapılmaz','Girilen e-posta ve şifre doğrulanmaz','autoComplete="email"','autoComplete="current-password"']) assert.ok(module.includes(token),token+' must remain')
 })
+
+test('client demo access supports selectable seeded customer personas',()=>{
+ for(const token of ["useState('studio')","localStore.setItem('cw_customer_id',customerId)",'name="demoCustomer"','value="studio"','value="nova"','value="atlas"','value="mavi"','Seçiminiz müşteri panelindeki örnek proje ve görev kapsamını değiştirir.'])
+  assert.ok(module.includes(token),token+' must be available')
+ assert.ok(module.includes("import {localStore,sessionStore} from '../lib/demoStorage.js'"))
+})
