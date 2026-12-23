@@ -934,3 +934,18 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [ ] Gerçek masaüstü ve iPhone Safari/VoiceOver manuel regresyon ve erişilebilirlik kabulü devam ediyor.
 - [ ] Production ana alan adı güvenlik başlıkları main dağıtımı sonrasında doğrulanabilir.
 - [x] Backend'e dokunulmadı; PR #26 açık/taslak; main'e merge yapılmadı ve Faz 7B başlatılmadı.
+
+
+## 2026-12-23 — Güncel head ve tam CI doğrulaması
+
+- [x] Güncel PR #26 head'i doğrulandı: `29f3b700b1ef0ea5b6c96aafc4b619c8095c488d` (`phase-7a-hardening` → `main`); PR açık, taslak ve merge edilmemiş durumda.
+- [x] Güncel head için Push CI [#51384786309](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51384786309) ve PR CI [#51384797152](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51384797152) başarıyla tamamlandı.
+- [x] Push CI adımlarının tamamı başarılı: Node 24 kurulumu, `npm ci`, dev smoke, secret scan, Knip, npm audit, ESLint, CSS audit, jscpd, birim testleri, kalite guard, production build, bundle raporu, Chromium E2E ve Cloudflare Pages preview HTTP başlık doğrulaması.
+- [x] Güncel CI ölçümleri: 163/163 birim testi ve 18/18 Chromium E2E başarılı; dependency audit 0 açık; secret scan 146 metin dosyasında yüksek güvenilirlikli credential bulgusu üretmedi; jscpd 0 clone.
+- [x] CSS audit: `styles.css` 98, `admin-operations.css` 2, `customer-workspace.css` 7, `phase4plus.css` 0 tekrar eden selector/context grubu; toplam 107 grup, 0 birebir aynı grup ve 100 `!important` bildirimi. Bu rapor otomatik silme yapmaz; responsive/state/component override'ları görsel kanıt olmadan kaldırılmayacak.
+- [x] Production bundle gzip: toplam JavaScript 144.19 KB, toplam CSS 52.93 KB, ana JavaScript chunk 80.84 KB; tanımlı bütçeler geçti.
+- [x] Cloudflare Pages branch preview için CSP ve diğer güvenlik başlıkları, HTML no-store politikası ve fingerprinted asset immutable cache kontrolü başarılı.
+- [x] `src/App.jsx` 36 satırlık route composition kabuğuna indirgenmiş; public ve portal route ağaçları ayrı modüllerde. Büyük CSS dosyaları için ölçüm ve güvenli override raporlaması sürüyor.
+- [ ] Gerçek ekran okuyucu/VoiceOver, kapsamlı klavye-odak ve kontrast kabulü otomatik Chromium testleriyle tam ikame edilemez; kalan gerçek cihaz/manuel kabul işleri Faz 7A kapanış raporunda listelenecek.
+- [ ] Production ana alan adı güvenlik başlıkları yalnızca main dağıtımı sonrasında doğrulanabilir. PR #26 merge edilmediği için bu kontrol beklemede.
+- [ ] Faz 7B başlatılmadı. `main` dalına merge için açık kullanıcı onayı gereklidir.
