@@ -26,7 +26,7 @@ test('CSS class matching treats punctuation as a token boundary',()=>{
 
 test('CSS override report preserves selector context and declaration details',async()=>{
  const {collectOverrideGroups}=await import('../scripts/css-audit.mjs')
- const css='.card{color:red;margin:0}\\n@media(max-width:600px){.card{color:blue!important}}\\n.card{color:red;margin:0}'
+ const css='.card{color:red;margin:0}\n@media(max-width:600px){.card{color:blue!important}}\n.card{color:red;margin:0}'
  const groups=collectOverrideGroups(css,'fixture.css')
  assert.equal(groups.length,1)
  assert.equal(groups[0].selector,'.card')
