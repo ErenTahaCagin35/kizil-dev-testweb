@@ -25,6 +25,8 @@ export const routeMetadata ={
 
 export function getRouteMetadata(pathname){
  if(routeMetadata[pathname])return routeMetadata[pathname]
+ const sectorMatch=pathname.match(/^\/sektorler\/([a-z0-9-]+)$/i)
+ if(sectorMatch){const sector=getSectorSolution(sectorMatch[1]);if(sector)return {title:sector.name+' için dijital çözümler | kızıl.dev',description:sector.summary}}
  const blogMatch=pathname.match(/^\/blog\/([a-z0-9-]+)$/i)
  if(blogMatch){const article=getBlogArticle(blogMatch[1]);if(article)return {title:article.title+' | kızıl.dev Blog',description:article.description}}
  const serviceSlugs=new Set(['ozel-yazilim','yapay-zeka','otomasyon','dijital-urunler','web-eticaret','teknik-danismanlik'])
