@@ -1,6 +1,6 @@
 import {useMemo,useState} from 'react'
 import {Link,useParams} from 'react-router-dom'
-import {ArrowLeft,ArrowUpRight,BookOpen,CalendarDays,Check,Clock3,Copy,Share2} from 'lucide-react'
+import {ArrowLeft,ArrowUpRight,BookOpen,CalendarDays,Clock3,Share2} from 'lucide-react'
 import {blogArticles,getBlogArticle} from '../lib/blogArticles.js'
 
 function formatDate(value){return new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(value+'T12:00:00'))}
