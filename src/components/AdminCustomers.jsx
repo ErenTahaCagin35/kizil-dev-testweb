@@ -5,6 +5,7 @@ import {Button} from './SitePrimitives.jsx'
 import {Modal} from './Modal.jsx'
 import {useSharedAdminData} from '../hooks/useSharedAdminData.js'
 import {customerSeed,activitySeed,offerSeed} from '../lib/adminSeeds.js'
+import {filterAdminCustomers,paginateAdminCustomers,validateAdminCustomerDraft} from '../lib/adminCustomers.js'
 
 export function AdminCustomers({notify}){
  const [customers,setCustomers]=useSharedAdminData('customers',customerSeed)
@@ -25,11 +26,8 @@ export function AdminCustomers({notify}){
  const [draft,setDraft]=useState(emptyDraft)
  const [error,setError]=useState('')
  const pageSize=6
- const normalized=query.trim().toLocaleLowerCase('tr')
- const filtered=customers.filter(c=>(status==='Tümü'||c.status===status)&&(segment==='Tümü'||c.segment===segment)&&[c.name,c.contact,c.email,c.phone,c.sector].join(' ').toLocaleLowerCase('tr').includes(normalized))
- const sorted=[...filtered].sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,'tr'):sort==='status'?a.status.localeCompare(b.status,'tr'):String(b.createdAt||'').localeCompare(String(a.createdAt||'')))
- const pageCount=Math.max(1,Math.ceil(sorted.length/pageSize))
- const visible=sorted.slice((page-1)*pageSize,page*pageSize)
+ const sorted=filterAdminCustomers(customers,{query,status,segment,sort})
+ const {page:currentPage,pageCount,visible}=paginateAdminCustomers(sorted,page,pageSize)
  const activeCount=customers.filter(c=>c.status==='Aktif').length
  const prospectCount=customers.filter(c=>c.status==='Teklif aşamasında').length
  const openTickets=tickets.filter(t=>t.status!=='Kapatıldı')
@@ -72,7 +70,7 @@ export function AdminCustomers({notify}){
    <div className="admin-customer-table-wrap"><table className="admin-customer-table"><thead><tr><th>Firma / iletişim</th><th>Sektör</th><th>Segment</th><th>Projeler</th><th>Destek</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>
     {visible.map(c=><tr key={c.id}><td><button type="button" className="admin-customer-name" onClick={()=>setSelected(c)}><span>{c.name.slice(0,1).toLocaleUpperCase('tr')}</span><span><b>{c.name}</b><small>{c.contact||'Yetkili belirtilmedi'} · {c.email}</small></span></button></td><td>{c.sector||'—'}</td><td>{c.segment||'—'}</td><td><b>{projectCount(c)}</b></td><td>{ticketCount(c.id)}</td><td><span className={'admin-customer-status '+statusClass(c.status)}>{c.status}</span></td><td><div className="admin-customer-actions"><button type="button" onClick={()=>setSelected(c)} aria-label={c.name+' detayları'}><Eye size={15}/></button><button type="button" onClick={()=>openEdit(c)} aria-label={c.name+' düzenle'}><MoreHorizontal size={16}/></button></div></td></tr>)}
    </tbody></table>{!visible.length&&<div className="admin-customer-empty"><Users size={24}/><b>Kayıt bulunamadı</b><span>Filtreleri değiştirin veya yeni müşteri ekleyin.</span></div>}</div>
-   <div className="admin-customer-pagination"><span>{sorted.length?((page-1)*pageSize+1):0}–{Math.min(page*pageSize,sorted.length)} / {sorted.length} kayıt</span><div><button type="button" disabled={page===1} onClick={()=>setPage(p=>Math.max(1,p-1))}>Önceki</button><b>{page} / {pageCount}</b><button type="button" disabled={page===pageCount} onClick={()=>setPage(p=>Math.min(pageCount,p+1))}>Sonraki</button></div></div>
+   <div className="admin-customer-pagination"><span>{sorted.length?((page-1)*pageSize+1):0}–{Math.min(page*pageSize,sorted.length)} / {sorted.length} kayıt</span><div><button type="button" disabled={page===1} onClick={()=>setPage(p=>Math.max(1,p-1))}>Önceki</button><b>{currentPage} / {pageCount}</b><button type="button" disabled={page===pageCount} onClick={()=>setPage(p=>Math.min(pageCount,p+1))}>Sonraki</button></div></div>
   </section>
   <div className="admin-customer-disclaimer"><Info size={15}/> Kayıtlar bu tarayıcıda demo amaçlı saklanır. Gerçek CRM verisi, kullanıcı yetkileri ve kalıcı senkronizasyon backend entegrasyonu gerektirir.</div>
   {toast&&<div className="toast" role="status" aria-live="polite"><CheckCircle2 size={16}/>{toast}</div>}
