@@ -629,3 +629,14 @@
 .admin-confirm-actions .danger{background:#8e3c59;color:#fff;border-color:#8e3c59}
 .admin-confirm-actions .btn:not(.danger){background:#20263a;border:1px solid rgba(173,184,220,.22);color:#e6eaff;box-shadow:none}
 .admin-confirm-actions .btn:not(.danger):hover{background:#2a324b;color:#fff}
+
+
+/* CRM bulk selection and actions */
+.admin-customer-bulk{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 15px;border-bottom:1px solid var(--line);background:rgba(137,123,255,.045);color:#aeb6ce;font-size:11px}
+.admin-customer-bulk>div{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.admin-customer-bulk button{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025);color:#dce0f5;font-size:10px}
+.admin-customer-bulk button:disabled{opacity:.38;cursor:not-allowed}
+.admin-customer-table th:first-child,.admin-customer-table td:first-child{width:38px;text-align:center}
+.admin-customer-table input[type="checkbox"]{width:15px;height:15px;margin:0;accent-color:#9b8bff;vertical-align:middle;cursor:pointer}
+.admin-customer-bulk button:focus-visible,.admin-customer-table input[type="checkbox"]:focus-visible{outline:2px solid #a99cff;outline-offset:3px}
+@media(max-width:760px){.admin-customer-bulk{align-items:flex-start;flex-direction:column}.admin-customer-bulk>div{justify-content:flex-start;width:100%}.admin-customer-bulk button{flex:1;justify-content:center}}
