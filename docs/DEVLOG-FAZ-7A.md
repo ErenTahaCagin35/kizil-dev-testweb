@@ -859,3 +859,17 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [ ] CSS override ve `!important` envanterinin görsel regresyonla kontrollü incelenmesi; gereksiz tekrarların doğrulanarak sadeleştirilmesi.
 - [ ] Ortak UI bileşenleri ve form/state dönüşümleri için kalan component test kapsamının değerlendirilmesi.
 - [ ] Production ana alan adı HTTP güvenlik başlıklarının main dağıtımı sonrasında doğrulanması.
+
+
+## 2026-12-23 — CSS audit doğruluğu ve site shell test kapsamı
+
+- [x] CSS audit kaynağı artık yalnızca `src` kökünü değil, `src/components` ve `src/hooks` dahil tüm alt klasörleri recursive tarıyor.
+- [x] CSS sınıfı eşleşmesi alt dizge kontrolünden tam token sınırı kontrolüne geçirildi; benzer isimli sınıfların yanlış eşleşmesi engellendi.
+- [x] `tests/cssAudit.test.js` ile recursive kaynak taraması ve sınıf token eşleşmesi için 3 test eklendi.
+- [x] `tests/siteShell.test.js` ile mobil navigasyon erişilebilirliği, klavye odak döngüsü, global arama bağlantısı, footer/legal bağlantıları ve ortak Button/Brand/PageShell sözleşmeleri için 5 test eklendi.
+- [x] Push ve PR CI'da lint, CSS audit, duplicate-code audit, birim testleri, quality guard, production build ve bundle raporu adımları başarılı.
+- [ ] Güncel commit `c4139f1` için Chromium E2E ve Cloudflare Pages preview güvenlik/cache başlıklarının tamamlanması bekleniyor.
+- [ ] CSS envanterinde 102 `!important` bildirimi ve 119 tekrarlanan selector/context grubu raporlandı. Bunlar otomatik silinmedi; responsive ve state override'ları görsel regresyonla doğrulanmadan temizlenmeyecek.
+- [ ] Masaüstü/Faz 6 ekranları genel regresyonu, gerçek cihaz Safari/VoiceOver ve manuel erişilebilirlik kabulü devam ediyor.
+- [ ] Production ana alan adı HTTP güvenlik başlıkları ancak main dağıtımından sonra doğrulanabilir.
+- [x] Backend'e dokunulmadı; PR #26 açık/taslak; `main` dalına merge yapılmadı ve Faz 7B başlatılmadı.
