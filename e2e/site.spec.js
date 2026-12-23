@@ -389,3 +389,30 @@ test('global command menu supports keyboard focus cycling and restores its trigg
   await expect(dialog).toHaveCount(0)
   await expect(trigger).toBeFocused()
 })
+
+
+test('all customer workspace screens remain usable without page-level horizontal overflow on mobile', async ({page}) => {
+  const errors=[]
+  page.on('pageerror',error=>errors.push(error.message))
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/giris')
+  await waitForLoader(page)
+  await page.locator('input[name="email"]').fill('customer@kizil.dev')
+  await page.locator('input[name="password"]').fill('demo-only')
+  await page.getByRole('button',{name:'Müşteri demosunu aç'}).click()
+  await expect(page).toHaveURL(/\\/panel$/)
+
+  const routes=[
+    '/panel','/panel/zaman-cizelgesi','/panel/gorevler','/panel/dosya-merkezi',
+    '/panel/destek','/panel/aktiviteler','/panel/hizmetlerim','/panel/takvim',
+    '/panel/faturalar','/panel/ayarlar','/panel/projeler','/panel/dosyalar'
+  ]
+  for(const route of routes){
+    await page.goto(route)
+    await expect(page.locator('#main-content')).toBeVisible()
+    await expect(page.locator('#main-content h1').first()).toBeVisible()
+    const width=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}))
+    expect(width.document,width.document+'px document width must fit '+width.viewport+'px viewport on '+route).toBeLessThanOrEqual(width.viewport+1)
+  }
+  expect(errors).toEqual([])
+})
