@@ -1,0 +1,36 @@
+# kızıl.dev — Faz 7B Devlog
+
+## Başlangıç kaydı · 2026-12-23
+
+**Çalışma dalı:** `phase-7b-ui-interactions`  
+**Başlangıç noktası:** `main` — `346350e70c6a4b217ae1f5d5f2cce74237cd9a8c`  
+**Durum:** Aktif geliştirme. `main` dalına merge yapılmadı.  
+**Kapsam:** Yalnızca React/Vite frontend prototipi. Backend, API, SQL/veritabanı veya gerçek bildirim servisi yok.
+
+### Kabul ve yayın kapısı kararı
+
+- [x] Faz 7A kod, CI, otomatik test, kalite/build ve Cloudflare Pages branch preview kontrolleri başarılı.
+- [x] Kullanıcı kararıyla production alan adı güvenlik başlıkları ve fiziksel iPhone Safari/VoiceOver testleri Faz 7'nin son yayın öncesi kabul kapısına ertelendi.
+- [x] Bu erteleme kararıyla 7B geliştirmeleri başlatıldı; canlı testlerin yapılmış olduğu iddia edilmiyor.
+
+### Görev 66 — Bildirim tercihleri
+
+- [x] Bildirim tercihleri `kizil_notification_preferences_v1` anahtarında sürümlü şemayla saklanıyor.
+- [x] Eski `cw_notificationRules` kayıtlarından güvenli göç eklendi.
+- [x] Bilinmeyen anahtarlar ve boolean olmayan değerler normalize ediliyor.
+- [x] Tüm tercihleri aç/kapat ve varsayılana dön kontrolleri eklendi.
+- [x] Depolama yazma hatasında kullanıcıya erişilebilir hata mesajı gösteriliyor; gerçek e-posta/push/SMS gönderimi olmadığı açıkça belirtiliyor.
+- [x] Saf yardımcı fonksiyonlar için birim testleri eklendi; CI doğrulaması bekleniyor.
+
+### Sonraki işler
+
+- [ ] Bildirim tercihleri değişikliklerinin bildirim üretim akışına etkisini tüm ilgili modüllerde doğrulama.
+- [ ] Görev 67 global kısayol yardım paneli ve çakışma/etkinleştirme tercihleri.
+- [ ] Görev 61–65 ortak tablo, filtre, toplu işlem, form doğrulama ve sürükle-bırak altyapısı.
+- [ ] Görev 68–70 demo persona, frontend aktivite ve dashboard veri tutarlılığı.
+- [ ] Mobil, klavye, reduced-motion, regresyon ve production build kontrolleri.
+- [ ] Faz 7 sonunda production domain header ve gerçek cihaz/VoiceOver kabul testleri.
+
+### Güncelleme kuralı
+
+Yalnızca uygulanıp ilgili otomatik kontrolleri geçen maddeler tamamlandı işaretlenir. CI sonuçları, bilinen sınırlamalar ve geri dönüş kararları bu dosyaya eklenir. `main` dalına merge öncesinde kullanıcıdan açık onay alınır.
