@@ -68,7 +68,7 @@ npm run preview
 - [Faz 6 — Yönetim ve Operasyon Merkezi Devlog](docs/DEVLOG-FAZ-6.md): kapsam, alt görevler, kalite kontrol listesi ve ilerleme kayıtları.
 - [Faz 7 — Hazırlık Planı](docs/FAZ-7-HAZIRLIK-PLANI.md): 7A altyapı/güvenlik çalışmaları ve 7B arayüz görevleri.
 - [Faz 7A — Devlog](docs/DEVLOG-FAZ-7A.md): başlangıç ölçümleri, uygulanan düzeltmeler, test sonuçları ve kalan riskler.
-- [Faz 7B — Devlog](docs/DEVLOG-FAZ-7B.md): arayüz etkileşimleri, görev ilerlemesi, doğrulama sonuçları ve kalan işler.
+- [Faz 7B — Devlog](docs/DEVLOG-FAZ-7B.md): arayüz etkileşimleri, görev ilerlemesi, doğrulama sonuçları ve kalan işler.\n- [Faz 8 — Devlog](docs/DEVLOG-FAZ-8.md): içerik ve pazarlama kapsamı, görev 71–90, ilerleme ve kabul kriterleri.
 
 ## Demo davranışı ve güvenlik notu
 Giriş, `sessionStorage` üzerinde yalnızca arayüz önizlemesi için oturum işareti tutar. Gerçek kimlik doğrulama, yetkilendirme, veri tabanı, e-posta gönderimi, dosya depolama veya ödeme entegrasyonu yoktur. İstemci tarafındaki yönlendirme güvenlik sınırı değildir. Canlı kullanımdan önce sunucu tarafında güvenli kimlik doğrulama ve yetkilendirme uygulanmalıdır.
