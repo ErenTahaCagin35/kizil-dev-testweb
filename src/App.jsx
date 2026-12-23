@@ -16,6 +16,7 @@ import {PortalRoutes} from './PortalRoutes.jsx'
 import {SiteLoader} from './components/SiteLoader.jsx'
 
 import {GlobalCommandMenu} from './components/GlobalCommandMenu.jsx'
+import {KeyboardShortcutsHelp} from './components/KeyboardShortcutsHelp.jsx'
 import {BackToTop} from './components/BackToTop.jsx'
 import {CustomCursor} from './components/CustomCursor.jsx'
 import {MediaLightbox} from './components/MediaLightbox.jsx'
@@ -31,5 +32,5 @@ export default function App(){
  const content=portal
   ? (portalAuthorized ? <PortalLayout admin={admin}><Suspense fallback={<PageSkeleton/>}><PortalRoutes/></Suspense></PortalLayout> : <Navigate to={admin?'/admin-giris':'/giris'} replace/>)
   : <><Header/><main id="main-content" tabIndex="-1" key={loc.pathname} className="route-enter"><Suspense fallback={<PageSkeleton/>}><PublicRoutes authorizeDemo={authorizeDemo}/></Suspense></main><Footer/></>
- return <><GlobalCommandMenu/><MediaLightbox/><CustomCursor/><a className="skip-link" href="#main-content">İçeriğe geç</a><ScrollProgress/>{loading&&<SiteLoader exiting={exiting}/>}<div className="app-shell"><AppErrorBoundary>{content}</AppErrorBoundary></div><BackToTop/></>
+ return <><GlobalCommandMenu/><KeyboardShortcutsHelp/><MediaLightbox/><CustomCursor/><a className="skip-link" href="#main-content">İçeriğe geç</a><ScrollProgress/>{loading&&<SiteLoader exiting={exiting}/>}<div className="app-shell"><AppErrorBoundary>{content}</AppErrorBoundary></div><BackToTop/></>
 }
