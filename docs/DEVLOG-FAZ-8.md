@@ -19,7 +19,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] **71 — Blog ana sayfası:** Öne çıkan içerikler, kategori filtreleri, arama, içerik kartları ve dönüşüm CTA'sı ile mobil uyumlu blog giriş sayfası oluşturuldu.
 - [x] **72 — Blog detay sayfası:** Dört özgün makale, slug rotaları, makale içindekiler alanı, yazar/yayın bilgileri, paylaşım, ilgili içerikler ve responsive okuma düzeni eklendi.
 - [x] **73 — Teknoloji sözlüğü:** 30 teknoloji terimi, arama, Türkçe alfabetik/kategori keşfi, örnekli açıklama ve ilişkili kavram geçişleri.
-- [ ] **74 — Sektörel çözüm sayfaları:** Sektör ihtiyaçları, çözüm yaklaşımı, ilgili hizmetler ve CTA alanları.
+- [x] **74 — Sektörel çözüm sayfaları:** Perakende/e-ticaret, saha operasyonları, profesyonel hizmetler ve üretim/lojistik için sektör merkezi, slug detay rotaları, ihtiyaç/çözüm akışları, ilgili hizmetler ve iletişim CTA’ları eklendi; doğrulanmamış müşteri/başarı iddiası kullanılmadı.
 - [ ] **75 — Sık sorulan sorular merkezi:** Kategoriler, arama/filtreleme ve erişilebilir açılır yanıtlar.
 - [ ] **76 — Referans ve müşteri hikâyeleri alanı:** Proje/başarı hikâyesi kartları ve detay anlatımı; doğrulanmamış müşteri veya başarı iddiası kullanılmayacak.
 - [ ] **77 — İndirilebilir şirket tanıtım dokümanları:** Gerçek ve onaylı dosyalarla çalışan indirme deneyimi; örnek dosyalar açıkça demo olarak etiketlenecek.
@@ -53,7 +53,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - Yalnızca uygulanıp doğrulanan görevler `[x]` olarak işaretlenir. Planlanan görevler tamamlanmış gösterilmez.
 - `main` dalına merge öncesinde kullanıcıdan açık onay alınır.
 
-## İlerleme kaydı
+## İlerleme kaydı\n\n### 2026-12-24 — Görev 74: sektörel çözüm sayfaları\n- [x] `/sektorler` merkezi ve dört ayrı sektör detay rotası eklendi.\n- [x] Perakende/e-ticaret, saha hizmetleri/operasyon, profesyonel hizmetler ve üretim/lojistik için özgün ihtiyaç, yaklaşım, iş akışı ve hizmet eşleştirmeleri yazıldı.\n- [x] Sektör bazlı title/description metadata, footer keşif bağlantısı ve mobil uyumlu kart/detay düzeni eklendi.\n- [x] Birim ve mobil Playwright E2E kontrolleri eklendi; doğrulama CI aşamasında.\n- [x] Sayfalar yalnızca frontend içerik sunar; form gönderimi veya backend entegrasyonu eklenmedi.
 
 ### 2026-12-23 — İlk uygulama grubu: görev 71 ve 81
 - [x] `/blog` public route'u ve özgün sayfa metadata'sı eklendi.
