@@ -3,11 +3,12 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 
 const app=readFileSync('src/App.jsx','utf8')
+const routes=readFileSync('src/PublicRoutes.jsx','utf8')
 const module=readFileSync('src/pages/Contact.jsx','utf8')
 
 test('Contact page is extracted and wired to its route',()=>{
- assert.ok(app.includes("import {Contact} from './pages/Contact.jsx'"))
- assert.ok(app.includes('<Route path="/iletisim" element={<Contact/>}/>'))
+ assert.ok(routes.includes("import {Contact} from './pages/Contact.jsx'"))
+ assert.ok(routes.includes('<Route path="/iletisim" element={<Contact/>}/>'))
  assert.ok(!app.includes('function Contact('))
  assert.ok(module.includes('export function Contact('))
 })
