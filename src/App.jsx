@@ -21,9 +21,6 @@ import {CustomCursor} from './components/CustomCursor.jsx'
 import {MediaLightbox} from './components/MediaLightbox.jsx'
 import {ScrollProgress} from './components/ScrollProgress.jsx'
 import {AppErrorBoundary} from './components/AppErrorBoundary.jsx'
-import {ScrollStory} from './components/ScrollStory.jsx'
-import {ProductCard} from './components/ProductCard.jsx'
-import {ProductPreview} from './components/ProductPreview.jsx'
 
 export default function App(){
  const loc=useLocation()
