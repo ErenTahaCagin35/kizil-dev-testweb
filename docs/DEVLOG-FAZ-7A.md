@@ -949,3 +949,12 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [ ] Gerçek ekran okuyucu/VoiceOver, kapsamlı klavye-odak ve kontrast kabulü otomatik Chromium testleriyle tam ikame edilemez; kalan gerçek cihaz/manuel kabul işleri Faz 7A kapanış raporunda listelenecek.
 - [ ] Production ana alan adı güvenlik başlıkları yalnızca main dağıtımı sonrasında doğrulanabilir. PR #26 merge edilmediği için bu kontrol beklemede.
 - [ ] Faz 7B başlatılmadı. `main` dalına merge için açık kullanıcı onayı gereklidir.
+
+
+## 2026-12-23 — Admin mobil regresyon ve komut menüsü klavye testi
+
+- [x] Yeni Faz 6 yönetim ekranları mobil regresyon testi eklendi: 390px viewport'ta 14 admin rotasının her birinde ana içerik/başlık görünürlüğü, sayfa düzeyi yatay taşma ve uncaught runtime hataları kontrol ediliyor.
+- [x] Test commit'i `c8aef9741b82d7bc835ea53e116c1d3a95c1c3db` için Push CI #51386809129 tamamen başarılı; yeni mobil regresyon testi dahil E2E adımı başarıyla tamamlandı.
+- [x] Global komut menüsü için klavye erişilebilirlik E2E testi eklendi: odak döngüsü, Shift+Tab/Tab sınırları, Escape ile kapanma ve açan kontrole odak geri yükleme doğrulanıyor.
+- [ ] Son head `fc8271a858f1d6d25c3f2b250dab749c785ee77c` için Push CI #51389696239 çalıştırması bekleniyor; tüm adımlar bitmeden bu son test başarılı kabul edilmeyecek.
+- [x] PR #26 açık/taslak; `main` merge edilmedi. Faz 7B başlamadı.
