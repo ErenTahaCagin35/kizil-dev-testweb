@@ -65,11 +65,14 @@
 - [x] Filtreler birlikte çalışır; sonuç sayısı mevcut filtrelenmiş kayıt kümesine göre güncellenir.
 - [x] Birleşik filtreleme mantığı ve erişilebilir kontroller test kapsamına alındı; branch CI #966 tüm kontrolleri ve Chromium E2E/preview header doğrulamasını geçti.
 
-### CI doğrulaması — doğrulanmış kod commit'i
+### Son CI doğrulaması — PR head `e08d8412`
 
-- [x] Branch workflow run #959 (commit `33c08dbc`) tamamlandı: birim testleri, kalite/lint/güvenlik/bağımlılık kontrolleri, production build, Chromium E2E ve Cloudflare Pages preview header doğrulaması başarılı.
-- [x] Görev 61, 64 ve 67 için ilgili kod ve testler bu CI çalışmasında doğrulandı.
-- [ ] Görev 62–63 için son branch commit'lerinde CI doğrulaması bekleniyor.
+- [x] CI #997 push ve CI #998 pull request kontrolleri başarılı.
+- [x] Smoke, security scan, depcheck, dependency audit, ESLint, CSS audit ve duplicate-code audit başarılı.
+- [x] Birim testleri, quality check, production build ve bundle raporu başarılı.
+- [x] Chromium E2E: 22/22 test başarılı.
+- [x] Cloudflare Pages preview güvenlik başlıkları ve cache politikaları başarılı.
+- [x] Tüm Faz 7B görevleri 61–70 uygulandı ve CI ile doğrulandı.
 
 ### Görev 65 — Form doğrulama ve hata deneyimi
 
@@ -78,7 +81,7 @@
 - [x] Teklif kalemlerinde güvenli tam sayı adet, geçerli birim fiyat ve sonlu toplam kontrolü eklendi.
 - [x] Proje ve teklif formu hata mesajları `role="alert"` ve assertive live region ile duyuruluyor.
 - [x] Proje tarihi regex kontrolündeki fazla kaçış düzeltildi; form doğrulama testleri eklendi.
-- [ ] Düzeltme ve testlerin son branch CI doğrulaması bekleniyor.
+- [x] Son PR head commit'i için CI #997/#998: test, kalite, production build ve Chromium E2E kontrolleri başarılı.
 
 ### Görev 68 — Demo rol ve kullanıcı senaryoları
 
@@ -87,7 +90,7 @@
 - [x] Yönetici demo girişi ayrı rol olarak korunuyor; müşteri persona seçimi yönetici girişinde gösterilmiyor.
 - [x] Demo kimlik doğrulama olmadığı ve girilen e-posta/şifrenin doğrulanmadığı açıklaması korunuyor.
 - [x] Persona seçimi için birim testi eklendi.
-- [ ] Son branch CI doğrulaması bekleniyor.
+- [x] Son PR head commit'i için CI #997/#998 başarılı.
 
 ### Görev 69 — Frontend aktivite kaydı
 
@@ -96,7 +99,7 @@
 - [x] Proje çizelgesi aşaması, durum, tarih ve ilerleme düzenlemeleri aktivite kaydı oluşturuyor.
 - [x] Aktivite kayıtları müşteri ve proje bağlamıyla ilişkilendiriliyor ve son 100 kayıtla sınırlandırılıyor.
 - [x] İşlem ve aktivite entegrasyonu için regresyon testi eklendi.
-- [ ] Son branch CI doğrulaması bekleniyor.
+- [x] Son PR head commit'i için CI #997/#998 başarılı.
 
 ### Görev 70 — Dashboard grafiklerinin örnek veri doğrulaması
 
@@ -104,10 +107,13 @@
 - [x] Dönem seçimi trendleri ve demo gelir metriklerini değiştiriyor; örnek veri olduğu kullanıcıya açıklanıyor.
 - [x] Her KPI trend grafiği örnek değerleri `role="img"` ve dinamik `aria-label` ile ekran okuyucuya sunuyor.
 - [x] 7/30/90 günlük örnek trend ve açıklama sözleşmesi için regresyon testi eklendi.
-- [ ] Son branch CI doğrulaması bekleniyor.
-- [ ] Görev 68–70 demo persona, frontend aktivite ve dashboard veri tutarlılığı.
-- [ ] Mobil, klavye, reduced-motion, regresyon ve production build kontrolleri.
-- [ ] Faz 7 sonunda production domain header ve gerçek cihaz/VoiceOver kabul testleri.
+- [x] Son PR head commit'i için CI #997/#998 başarılı.
+- [x] Görev 68–70 için persona, aktivite kaydı ve dashboard erişilebilirlik testleri eklendi; son PR head CI #997/#998 başarılı.
+- [x] CI regresyonu, lint, güvenlik/bağımlılık taramaları, kalite kontrolü ve production build başarılı.
+- [x] Chromium E2E: 22/22 başarılı.
+- [x] Cloudflare Pages branch preview: HTTP 200, güvenlik başlıkları, HTML no-store ve statik asset immutable cache politikası doğrulandı.
+- [ ] Gerçek cihaz iPhone Safari/VoiceOver kabul testi Faz 7 son yayın kapısında.
+- [ ] Production domain güvenlik başlıkları, domain hazır olduğunda Faz 7 son yayın kapısında doğrulanacak.
 
 ### Güncelleme kuralı
 
