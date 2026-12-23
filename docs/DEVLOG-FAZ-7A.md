@@ -873,3 +873,18 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [ ] Masaüstü/Faz 6 ekranları genel regresyonu, gerçek cihaz Safari/VoiceOver ve manuel erişilebilirlik kabulü devam ediyor.
 - [ ] Production ana alan adı HTTP güvenlik başlıkları ancak main dağıtımından sonra doğrulanabilir.
 - [x] Backend'e dokunulmadı; PR #26 açık/taslak; `main` dalına merge yapılmadı ve Faz 7B başlatılmadı.
+
+
+## 2026-12-23 — Admin settings logic extraction and regression coverage
+
+- [x] `src/lib/adminSettings.js` eklendi; e-posta normalizasyonu/tekrar kontrolü, ekip üyesi güncelleme, yetki toggle ve audit geçmişi yardımcı fonksiyonları bileşenden ayrıldı.
+- [x] `AdminSettingsCenter.jsx` mevcut ekran davranışı, ortak demo depolama ve backend'siz prototip sınırları korunarak yeni yardımcı fonksiyonlara bağlandı.
+- [x] `tests/adminSettings.test.js` ile 8 davranış testi eklendi: e-posta normalizasyonu, yinelenen e-posta, audit fallback/limit, ekip güncelleme/no-op ve yetki ekleme/kaldırma.
+- [x] `tests/adminSettingsCenter.test.js` ve `scripts/quality-check.mjs` yeni modül sahipliğine göre güncellendi.
+- [x] Güncel kod commit'i `8f67c67` için PR CI [#51375068683](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51375068683) başarılı.
+- [x] Birim testleri 149/149; Chromium E2E 18/18 başarılı.
+- [x] PR CI'da smoke, security scan, dependency checks/audit, ESLint, CSS audit, duplicate-code audit, quality guard, production build, bundle raporu ve Cloudflare Pages preview security/cache header kontrolleri başarılı.
+- [ ] CSS'teki tekrarlanan selector grupları ve `!important` kullanımları, görsel regresyon riski nedeniyle otomatik silinmedi; kontrollü sınıflandırma/temizlik devam ediyor.
+- [ ] Masaüstü ve Faz 6 ekranları genel regresyonu, gerçek iPhone Safari/VoiceOver ve manuel erişilebilirlik kabulü devam ediyor.
+- [ ] Production ana alan adı HTTP güvenlik başlıkları ancak main dağıtımı sonrasında doğrulanabilir.
+- [x] Backend'e dokunulmadı; PR #26 açık/taslak; `main` dalına merge yapılmadı ve Faz 7B başlatılmadı.
