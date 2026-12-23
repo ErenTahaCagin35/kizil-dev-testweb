@@ -5,6 +5,7 @@ import {ServiceDetail,ServiceCompare,SolutionFinder,ProjectWizard,QuoteConfigura
 import {Support} from './components/Support.jsx'
 import {Legal} from './components/Legal.jsx'
 import {Home} from './pages/Home.jsx'
+import {BlogHome} from './pages/BlogHome.jsx'
 import {Services} from './pages/Services.jsx'
 import {Solutions} from './pages/Solutions.jsx'
 import {Products} from './pages/Products.jsx'
@@ -18,6 +19,7 @@ export function PublicRoutes({authorizeDemo}){
   <Route path="/hizmetler" element={<Services/>}/>
   <Route path="/calismalar" element={<WorkShowcase/>}/>
   <Route path="/notlar" element={<InsightsPage/>}/>
+  <Route path="/blog" element={<BlogHome/>}/>
   <Route path="/surec" element={<ProcessPage/>}/>
   <Route path="/hizmetler/:slug" element={<ServiceDetail/>}/>
   <Route path="/hizmet-karsilastir" element={<ServiceCompare/>}/>
