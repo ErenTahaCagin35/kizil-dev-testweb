@@ -86,7 +86,7 @@ import {glossaryCategories,glossaryTerms,getGlossaryTerm} from '../src/lib/gloss
 const glossaryPage=readFileSync('src/pages/TechnologyGlossary.jsx','utf8')
 
 test('technology glossary is registered, discoverable and has dedicated metadata',()=>{
- assert.ok(routes.includes("import {TechnologyGlossary} from './pages/TechnologyGlossary.jsx'"))
+ assert.ok(routes.includes("const TechnologyGlossary=lazy(()=>import('./pages/TechnologyGlossary.jsx')"))
  assert.ok(routes.includes('<Route path="/teknoloji-sozlugu" element={<TechnologyGlossary/>}/>'))
  assert.ok(footer.includes('to="/teknoloji-sozlugu">Teknoloji sözlüğü</Link>'))
  const meta=getRouteMetadata('/teknoloji-sozlugu')
