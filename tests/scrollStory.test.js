@@ -7,7 +7,7 @@ const home=readFileSync('src/pages/Home.jsx','utf8')
 const module=readFileSync('src/components/ScrollStory.jsx','utf8')
 
 test('ScrollStory is extracted and rendered by Home',()=>{
- assert.ok(app.includes("import {ScrollStory} from './components/ScrollStory.jsx'"))
+ assert.ok(home.includes("import {ScrollStory} from '../components/ScrollStory.jsx'"))
  assert.ok(home.includes('<ScrollStory/>'))
  assert.ok(!app.includes('function ScrollStory('))
  assert.ok(module.includes('export function ScrollStory('))
