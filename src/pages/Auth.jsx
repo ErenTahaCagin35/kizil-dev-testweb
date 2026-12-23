@@ -2,17 +2,19 @@ import {useState} from 'react'
 import {useNavigate,Link} from 'react-router-dom'
 import {Info,EyeOff,Eye,AlertCircle,ArrowRight} from 'lucide-react'
 import {Brand} from '../components/SitePrimitives.jsx'
-import {sessionStore} from '../lib/demoStorage.js'
+import {localStore,sessionStore} from '../lib/demoStorage.js'
 
 export function Auth({admin=false,onAuthorized}){
  const [show,setShow]=useState(false)
  const [err,setErr]=useState(false)
+ const [customerId,setCustomerId]=useState('studio')
  const nav=useNavigate()
  const roleKey=admin?'kizil_demo_admin':'kizil_demo_client'
  const submitDemo=e=>{
   e.preventDefault()
   const form=e.currentTarget
   if(!form.reportValidity())return
+  if(!admin)localStore.setItem('cw_customer_id',customerId)
   try{sessionStore.setItem(roleKey,'1')}catch{}
   onAuthorized?.()
   nav(admin?'/admin':'/panel',{replace:true})
@@ -26,6 +28,7 @@ export function Auth({admin=false,onAuthorized}){
     <h1>{admin?'Yönetici önizlemesi':'Müşteri paneli önizlemesi'}</h1>
     <p>{admin?'Yönetim arayüzünün örnek görünümünü açın.':'Müşteri çalışma alanının örnek görünümünü açın.'}</p>
     <div className="demo-settings-note"><Info size={16}/> Bu ekran gerçek bir giriş sistemi değildir. Sunucu doğrulaması yapılmaz; yalnızca seçtiğiniz demo paneli açılır.</div>
+    {!admin&&<label>Demo müşteri senaryosu<select name="demoCustomer" value={customerId} onChange={e=>setCustomerId(e.target.value)}><option value="studio">kızıl.dev Product Studio · İç ekip</option><option value="nova">Nova Teknoloji · Kurumsal müşteri</option><option value="atlas">Atlas Servis · KOBİ müşterisi</option><option value="mavi">Mavi Lojistik · Teklif aşaması</option></select><small>Seçiminiz müşteri panelindeki örnek proje ve görev kapsamını değiştirir.</small></label>}
     <label>E-posta adresi<input required type="email" name="email" autoComplete="email" placeholder="ornek@kizil.dev"/></label>
     <label>Şifre<div className="password-input"><input required minLength="1" name="password" autoComplete="current-password" type={show?'text':'password'} placeholder="Demo için herhangi bir şifre"/><button type="button" onClick={()=>setShow(!show)} aria-label={show?'Şifreyi gizle':'Şifreyi göster'}>{show?<EyeOff size={17}/>:<Eye size={17}/>}</button></div></label>
     {err&&<div className="inline-alert"><AlertCircle size={15}/> Bu tarayıcı oturumunda demo erişimi başlatılamadı. Tarayıcı depolama izinlerini kontrol edin.</div>}

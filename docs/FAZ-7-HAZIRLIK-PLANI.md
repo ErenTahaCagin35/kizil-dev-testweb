@@ -2,7 +2,7 @@
 
 ## İki aşamalı uygulama planı · Önce 7A, ardından 7B
 
-**Durum:** Faz 7A aktif olarak uygulanıyor; altyapı ve CI kontrollerinin büyük bölümü tamamlandı. Production alan adı/gerçek cihaz doğrulaması ve kontrollü refaktör işleri açık. Faz 7B henüz başlatılmadı; 7A kabul kriterleri kapanmadan başlanmayacak.  
+**Durum:** Faz 7A kod, CI, otomatik test ve Cloudflare Pages branch preview kontrolleri tamamlandı. Kullanıcı kararıyla production alan adı ve fiziksel cihaz/VoiceOver kabul testleri Faz 7'nin son yayın öncesi kontrol kapısına ertelendi. Faz 7B arayüz geliştirmeleri `phase-7b-ui-interactions` dalında başladı; canlı testlerin ertelenmesi 7B çalışmalarını engellemiyor.  
 **Ön koşul:** Faz 6 arayüz modülleri tamamlandı; tam kapsamlı manuel E2E doğrulaması ayrıca sürdürülmeli.  
 **Amaç:** Önce mevcut projenin altyapı, güvenlik, kalite ve sürdürülebilirlik eksiklerini gidermek (7A); ardından arayüz ve etkileşim geliştirmelerini uygulamak (7B).
 
@@ -82,7 +82,7 @@
 
 # Faz 7B — Arayüz ve Akıllı Etkileşim Güncellemeleri
 
-**Ön koşul:** Faz 7A'nın tüm kabul kriterleri tamamlanmış, test/kalite/build sonuçları başarılı ve 7A devlog kaydı oluşturulmuş olmalı.  
+**Ön koşul:** Faz 7A'nın kod, CI, otomatik test, kalite/build ve branch preview kabul kriterleri başarılı olmalı. Production alan adı ve gerçek cihaz/VoiceOver kontrolleri kullanıcı kararıyla final release gate'e ertelenmiştir.  
 **Kapsam:** Önceden belirlenen Görev 61–70 arayüz güncellemeleri. Aşama yalnızca frontend demo deneyimidir; backend veya gerçek servis eklenmez.
 
 
@@ -203,7 +203,7 @@ Bu bölüm yeni görev numarası açmaz; 61–70 arasındaki bütün görevler i
 - [ ] **Tek ve tutarlı geri bildirim:** Mevcut toast/modal bileşenleri yeniden kullanılır. Başarı, uyarı ve hata mesajları aynı dil ve görsel kuralla gösterilir.
 - [ ] **Geri alma:** Uygun sıralama, taşıma, arşivleme ve düzenleme işlemlerinde mümkün olduğunca geri al seçeneği sunulur. Geri alınamayan işlem önceden açıklanır.
 - [ ] **Tek demo veri kaynağı:** Aynı kaydın farklı sayfalarda birbirinden kopuk kopyaları tutulmaz. Ekranlar ortak state/fixture kaynağından beslenir.
-- [ ] **Kalıcılık ve sıfırlama:** Saklanan demo verileri sürümlenir; bozuk/eski veri güvenli varsayılana döndürülür. Kullanıcı demo verisini kontrollü biçimde sıfırlayabilir.
+- [~] **Kalıcılık ve sıfırlama:** Bildirim tercihleri sürümlü depolamaya taşındı ve eski anahtardan göç eklendi; diğer demo veri alanlarının sürümleme/sıfırlama kapsamı devam ediyor.
 - [ ] **Hata dayanıklılığı:** Boş veri, bozuk depolama, depolama kotası, geçersiz seçim ve beklenmeyen UI hataları için anlaşılır geri dönüş davranışı bulunur.
 - [ ] **Erişilebilirlik:** Görünür klavye odağı, etiketli kontroller, yeterli kontrast, modal odak yönetimi, klavye alternatifi ve reduced-motion uyumu korunur.
 - [ ] **Mobil kullanılabilirlik:** Sadece hover ile erişilebilen işlem bırakılmaz; dokunma hedefleri ve dar ekran yerleşimi kontrol edilir.
@@ -269,7 +269,7 @@ Aşağıdakiler bu fazın parçası değildir ve ayrıca yeni kapsam belirlenmed
 
 ## 7. Faz 7A ve 7B — Çalışma ve raporlama ilkesi
 
-- **Zorunlu sıra:** Önce Faz 7A tamamlanır ve kabul kriterleri doğrulanır; ancak bundan sonra Faz 7B başlatılır.
+- **Zorunlu sıra:** Önce Faz 7A kod/CI/otomatik test/preview kapısı doğrulanır; production alan adı ve fiziksel cihaz/VoiceOver testleri kullanıcı kararıyla Faz 7 son kabul kapısına ertelenebilir. 7B bu erteleme kararıyla başlatılabilir.
 - Her faz kendi içinde 2–3 görevlik mantıklı gruplar halinde uygulanır; rutin adımlarda tekrar tekrar onay istenmez.
 - Her grup sonrası ilgili ekranlar, farklı demo personları ve dar/geniş ekran davranışları kontrol edilir.
 - 7A sonunda altyapı, güvenlik, otomatik test, kod tekrarı, dağıtım ve production build sonuçları raporlanır.

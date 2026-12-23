@@ -20,3 +20,10 @@ test('dashboard metrics, activity, project filtering and operational alerts use 
  assert.ok(helpers.includes('overdueProjects')&&helpers.includes('urgentTickets')&&helpers.includes('expiredOffers'))
  assert.ok(css.includes('.admin-home-alert-list')&&css.includes('.admin-home-metrics'))
 })
+
+test('dashboard sample trend charts expose their values to assistive technology',()=>{
+ assert.ok(module.includes('role="img" aria-label={"Örnek trend değerleri: "+item.bars.join(", ")}'))
+ assert.ok(module.includes("detail:'demo dönem verisi'"))
+ assert.ok(module.includes('Son 7 gün')&&module.includes('Son 30 gün')&&module.includes('Son 90 gün'))
+ assert.ok(module.includes('mini trendler örnek veridir'))
+})

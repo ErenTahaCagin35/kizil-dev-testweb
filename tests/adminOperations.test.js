@@ -29,3 +29,8 @@ test('timeline initialization and destructive actions retain safe interaction pa
  assert.ok(css.includes('.admin-op-form'))
  assert.ok(css.includes('@media(max-width:680px)'))
 })
+
+test('task, calendar and timeline changes are recorded in the shared activity feed',()=>{
+ for(const token of ["useSharedAdminData('activity',activitySeed)","createAdminActivity({id:'act-op-'+Date.now()","logActivity('Yeni görev oluşturuldu'","logActivity('Takvim etkinliği oluşturuldu'","logActivity('Proje çizelgesi güncellendi'","logActivity(confirm.kind==='task'?'Görev silindi':'Takvim etkinliği silindi'","changeTaskStatus(t,e.target.value)"])
+  assert.ok(module.includes(token),'Expected activity logging contract: '+token)
+})

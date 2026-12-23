@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 import {Link} from 'react-router-dom'
-import {ArrowUpRight,Check,Plus,Search,Users,MoreHorizontal,Eye,Info,CheckCircle2,AlertCircle} from 'lucide-react'
+import {ArrowUpRight,Check,Plus,Search,Users,MoreHorizontal,Eye,Info,CheckCircle2,AlertCircle,Archive,RotateCcw} from 'lucide-react'
 import {Button} from './SitePrimitives.jsx'
 import {Modal} from './Modal.jsx'
 import {useSharedAdminData} from '../hooks/useSharedAdminData.js'
@@ -22,6 +22,7 @@ export function AdminCustomers({notify}){
  const [selected,setSelected]=useState(null)
  const [confirm,setConfirm]=useState(null)
  const [toast,setToast]=useState('')
+ const [selectedIds,setSelectedIds]=useState([])
  const emptyDraft={name:'',contact:'',email:'',phone:'',sector:'',segment:'KOBİ',status:'Aktif',notes:''}
  const [draft,setDraft]=useState(emptyDraft)
  const [error,setError]=useState('')
@@ -51,7 +52,20 @@ export function AdminCustomers({notify}){
  }
  const restoreCustomer=c=>{setCustomers(list=>list.map(x=>x.id===c.id?{...x,status:'Aktif'}:x));setActivity(list=>[{id:'act-'+Date.now(),title:'Müşteri yeniden aktifleştirildi',detail:c.name,actor:'Yönetim',createdAt:'Şimdi',category:'Müşteri',customerId:c.id},...list].slice(0,100));setToast('Müşteri yeniden aktifleştirildi.')}
  const statusClass=s=>s==='Aktif'?'is-active':s==='Arşivlendi'?'is-archived':s==='Teklif aşamasında'?'is-prospect':'is-paused'
- useEffect(()=>setPage(1),[query,status,segment,sort])
+ useEffect(()=>{setPage(1);setSelectedIds([])},[query,status,segment,sort])
+ const visibleIds=visible.map(c=>c.id)
+ const selectedVisibleCount=visibleIds.filter(id=>selectedIds.includes(id)).length
+ const allVisibleSelected=visibleIds.length>0&&selectedVisibleCount===visibleIds.length
+ const toggleVisibleSelection=()=>setSelectedIds(ids=>allVisibleSelected?ids.filter(id=>!visibleIds.includes(id)):[...new Set([...ids,...visibleIds])])
+ const toggleCustomerSelection=id=>setSelectedIds(ids=>ids.includes(id)?ids.filter(value=>value!==id):[...ids,id])
+ const bulkUpdateStatus=nextStatus=>{
+  const targets=customers.filter(customer=>selectedIds.includes(customer.id)&&customer.status!==nextStatus)
+  if(!targets.length)return
+  setCustomers(list=>list.map(customer=>selectedIds.includes(customer.id)?{...customer,status:nextStatus}:customer))
+  setActivity(list=>[...targets.map(customer=>({id:'act-'+customer.id+'-'+Date.now(),title:nextStatus==='Arşivlendi'?'Müşteri arşivlendi':'Müşteri yeniden aktifleştirildi',detail:customer.name,actor:'Yönetim',createdAt:'Şimdi',category:'Müşteri',customerId:customer.id})),...list].slice(0,100))
+  setToast(targets.length+' müşteri '+(nextStatus==='Arşivlendi'?'arşivlendi.':'yeniden aktifleştirildi.'))
+  setSelectedIds([])
+ }
  return <div className="admin-customers">
   <div className="page-title-row"><div><span className="eyebrow"><i/> CRM / CUSTOMER RELATIONS</span><h1>Müşteri yönetimi</h1><p>Müşteri kayıtlarını, ilişkili projeleri ve iletişim bilgilerini tek merkezden yönetin.</p></div><Button onClick={openCreate}><Plus size={16}/> Müşteri ekle</Button></div>
   <div className="admin-customer-stats">
@@ -67,8 +81,9 @@ export function AdminCustomers({notify}){
     <select aria-label="Segmente göre filtrele" value={segment} onChange={e=>setSegment(e.target.value)}><option>Tümü</option><option>Kurumsal</option><option>KOBİ</option><option>İç ekip</option><option>Startup</option></select>
     <select aria-label="Sıralama" value={sort} onChange={e=>setSort(e.target.value)}><option value="recent">En yeni</option><option value="name">Firma adı</option><option value="status">Durum</option></select>
    </div></div>
-   <div className="admin-customer-table-wrap"><table className="admin-customer-table"><thead><tr><th>Firma / iletişim</th><th>Sektör</th><th>Segment</th><th>Projeler</th><th>Destek</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>
-    {visible.map(c=><tr key={c.id}><td><button type="button" className="admin-customer-name" onClick={()=>setSelected(c)}><span>{c.name.slice(0,1).toLocaleUpperCase('tr')}</span><span><b>{c.name}</b><small>{c.contact||'Yetkili belirtilmedi'} · {c.email}</small></span></button></td><td>{c.sector||'—'}</td><td>{c.segment||'—'}</td><td><b>{projectCount(c)}</b></td><td>{ticketCount(c.id)}</td><td><span className={'admin-customer-status '+statusClass(c.status)}>{c.status}</span></td><td><div className="admin-customer-actions"><button type="button" onClick={()=>setSelected(c)} aria-label={c.name+' detayları'}><Eye size={15}/></button><button type="button" onClick={()=>openEdit(c)} aria-label={c.name+' düzenle'}><MoreHorizontal size={16}/></button></div></td></tr>)}
+   <div className="admin-customer-bulk" aria-live="polite"><span>{selectedIds.length} kayıt seçildi</span><div><button type="button" disabled={!selectedIds.length||!selectedIds.some(id=>customers.some(c=>c.id===id&&c.status!=='Arşivlendi'))} onClick={()=>bulkUpdateStatus('Arşivlendi')}><Archive size={14}/> Seçilenleri arşivle</button><button type="button" disabled={!selectedIds.length||!selectedIds.some(id=>customers.some(c=>c.id===id&&c.status==='Arşivlendi'))} onClick={()=>bulkUpdateStatus('Aktif')}><RotateCcw size={14}/> Seçilenleri aktifleştir</button><button type="button" disabled={!selectedIds.length} onClick={()=>setSelectedIds([])}>Seçimi temizle</button></div></div>
+   <div className="admin-customer-table-wrap"><table className="admin-customer-table"><thead><tr><th><input type="checkbox" aria-label="Görüntülenen müşterilerin tümünü seç" checked={allVisibleSelected} onChange={toggleVisibleSelection}/></th><th>Firma / iletişim</th><th>Sektör</th><th>Segment</th><th>Projeler</th><th>Destek</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>
+    {visible.map(c=><tr key={c.id}><td><input type="checkbox" aria-label={c.name+' kaydını seç'} checked={selectedIds.includes(c.id)} onChange={()=>toggleCustomerSelection(c.id)}/></td><td><button type="button" className="admin-customer-name" onClick={()=>setSelected(c)}><span>{c.name.slice(0,1).toLocaleUpperCase('tr')}</span><span><b>{c.name}</b><small>{c.contact||'Yetkili belirtilmedi'} · {c.email}</small></span></button></td><td>{c.sector||'—'}</td><td>{c.segment||'—'}</td><td><b>{projectCount(c)}</b></td><td>{ticketCount(c.id)}</td><td><span className={'admin-customer-status '+statusClass(c.status)}>{c.status}</span></td><td><div className="admin-customer-actions"><button type="button" onClick={()=>setSelected(c)} aria-label={c.name+' detayları'}><Eye size={15}/></button><button type="button" onClick={()=>openEdit(c)} aria-label={c.name+' düzenle'}><MoreHorizontal size={16}/></button></div></td></tr>)}
    </tbody></table>{!visible.length&&<div className="admin-customer-empty"><Users size={24}/><b>Kayıt bulunamadı</b><span>Filtreleri değiştirin veya yeni müşteri ekleyin.</span></div>}</div>
    <div className="admin-customer-pagination"><span>{sorted.length?((page-1)*pageSize+1):0}–{Math.min(page*pageSize,sorted.length)} / {sorted.length} kayıt</span><div><button type="button" disabled={page===1} onClick={()=>setPage(p=>Math.max(1,p-1))}>Önceki</button><b>{currentPage} / {pageCount}</b><button type="button" disabled={page===pageCount} onClick={()=>setPage(p=>Math.min(pageCount,p+1))}>Sonraki</button></div></div>
   </section>
