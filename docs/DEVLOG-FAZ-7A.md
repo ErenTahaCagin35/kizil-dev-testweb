@@ -38,7 +38,7 @@
 **Çalışma dalı:** `phase-7a-hardening`  
 **Ana dal başlangıç noktası:** `main` — `df5db9359276add857399450691c013fdc3149a2`  
 **Başlangıç tarihi:** 2026-12-21  
-**Genel durum:** Devam ediyor. 2026-12-23 tarihli son doğrulanmış head `9dc5934061aa2ac824085052f895e99681e7cd08` üzerinde Push ve PR CI başarılı; kullanıcı mobil regresyon önizlemesini kontrol edip şimdilik sorun görmediğini bildirdi. Kapsamlı manuel erişilebilirlik/regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
+**Genel durum:** Devam ediyor. 2026-12-23 tarihli son doğrulanmış head `80a1756b03790684b021efd4fe0ccdba89fbc09c` üzerinde Push ve PR CI başarılı; 18/18 Chromium E2E testi geçti. Kullanıcı mobil regresyon önizlemesini kontrol edip şimdilik sorun görmediğini bildirdi. Kapsamlı manuel erişilebilirlik/regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
 
 ## Kapsam sınırı
 
@@ -831,3 +831,16 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] Test 390px mobil viewport üzerinde çalışacak şekilde tanımlandı; müşteri destek akışının daha önce yalnızca kaynak-kod seviyesinde kontrol edilen davranışları tarayıcı E2E kapsamına alındı.
 - [ ] Yeni commit için Push CI ve PR CI, birim testleri, Chromium E2E, production build ve Cloudflare preview header kontrolleri bekleniyor.
 - [x] Yalnızca frontend test kapsamı genişletildi; backend'e dokunulmadı. `main` dalına merge yapılmadı ve Faz 7B başlatılmadı.
+
+
+## 2026-12-23 — Müşteri destek sohbeti E2E ve tam CI doğrulaması
+
+- [x] Son commit: `80a1756b03790684b021efd4fe0ccdba89fbc09c`; destek akışı E2E senaryosunda müşteri paneli gezinme alanı ve bağlantısı erişilebilir isimleriyle kapsamlandırıldı.
+- [x] Push CI [#51359894179](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51359894179) başarılı.
+- [x] PR CI [#51359911088](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51359911088) başarılı.
+- [x] Her iki CI kanalında temiz kurulum, dev smoke, secret scan, dependency kontrolü/audit, ESLint, CSS audit, duplicate-code audit, birim testleri, quality guard, production build ve bundle raporu adımları başarılı.
+- [x] Chromium E2E: 18/18 başarılı. Müşteri destek akışında mevcut talep seçimi, sohbet panelinin açılması, yanıt gönderimi ve yeni talep oluşturulması 390px mobil viewport'ta doğrulandı.
+- [x] Cloudflare Pages branch preview HTTP 200 döndürdü; CSP, Referrer-Policy, Permissions-Policy, X-Frame-Options, X-Content-Type-Options, HTML no-store ve fingerprinted JS için bir yıllık immutable cache başlıkları doğrulandı.
+- [x] Bu doğrulama yalnızca `phase-7a-hardening` branch preview kapsamındadır; production ana alan adı henüz doğrulanmadı.
+- [x] PR #26 açık/taslak; `main` dalına merge yapılmadı. Faz 7B başlatılmadı.
+- [ ] Gerçek iPhone Safari/VoiceOver ve kapsamlı manuel erişilebilirlik-regresyon kabulü açık.
