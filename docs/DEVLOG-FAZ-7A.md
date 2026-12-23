@@ -38,7 +38,7 @@
 **Çalışma dalı:** `phase-7a-hardening`  
 **Ana dal başlangıç noktası:** `main` — `df5db9359276add857399450691c013fdc3149a2`  
 **Başlangıç tarihi:** 2026-12-21  
-**Genel durum:** Devam ediyor. 2026-12-23 tarihli güncel Push ve PR CI kontrolleri (head `fc12860d`) bütünüyle başarılı; kapsamlı manuel regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
+**Genel durum:** Devam ediyor. 2026-12-23 tarihli son doğrulanmış head `9dc5934061aa2ac824085052f895e99681e7cd08` üzerinde Push ve PR CI başarılı; kullanıcı mobil regresyon önizlemesini kontrol edip şimdilik sorun görmediğini bildirdi. Kapsamlı manuel erişilebilirlik/regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
 
 ## Kapsam sınırı
 
@@ -821,3 +821,13 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] PR #26 açık ve taslak durumda; `main` dalına merge yapılmadı. Faz 7B başlatılmadı.
 - [ ] Fiziksel iPhone Safari/VoiceOver, gerçek ekran okuyucu ve kapsamlı manuel erişilebilirlik-regresyon kabulü.
 - [ ] Production ana alan adı HTTP güvenlik başlıklarının `main` dağıtımı sonrasında doğrulanması.
+
+
+## 2026-12-23 — Müşteri destek sohbeti E2E kapsamı
+
+- [x] Müşteri portalında destek sayfasına geçiş, mevcut talep seçimi ve sohbet panelinin görünmesi için mobil Chromium E2E senaryosu eklendi.
+- [x] Mevcut görüşmeye yanıt gönderme ve yanıtın konuşma geçmişinde/durum etiketinde görünmesi doğrulanıyor.
+- [x] Yeni destek talebi oluşturma, listenin güncellenmesi ve yeni talebin sohbet panelinin açılması doğrulanıyor.
+- [x] Test 390px mobil viewport üzerinde çalışacak şekilde tanımlandı; müşteri destek akışının daha önce yalnızca kaynak-kod seviyesinde kontrol edilen davranışları tarayıcı E2E kapsamına alındı.
+- [ ] Yeni commit için Push CI ve PR CI, birim testleri, Chromium E2E, production build ve Cloudflare preview header kontrolleri bekleniyor.
+- [x] Yalnızca frontend test kapsamı genişletildi; backend'e dokunulmadı. `main` dalına merge yapılmadı ve Faz 7B başlatılmadı.
