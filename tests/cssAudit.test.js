@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {collectSourceFiles,hasClassToken} from '../scripts/css-audit.mjs'
+import {readFileSync} from 'node:fs'
+import {collectSourceFiles,hasClassToken,collectOverrideGroups} from '../scripts/css-audit.mjs'
 
 test('CSS audit recursively scans nested component and hook source files',()=>{
  const sources=collectSourceFiles()
@@ -25,7 +26,6 @@ test('CSS class matching treats punctuation as a token boundary',()=>{
 })
 
 test('CSS override report preserves selector context and declaration details',async()=>{
- const {collectOverrideGroups}=await import('../scripts/css-audit.mjs')
  const css='.card{color:red;margin:0}\n@media(max-width:600px){.card{color:blue!important}}\n.card{color:red;margin:0}'
  const groups=collectOverrideGroups(css,'fixture.css')
  assert.equal(groups.length,1)
@@ -35,4 +35,21 @@ test('CSS override report preserves selector context and declaration details',as
  assert.deepEqual(groups[0].properties,['color','margin'])
  assert.deepEqual(groups[0].entries.map(entry=>entry.line),[1,3])
  assert.equal(groups[0].entries[0].body,'color:red;margin:0')
+})
+
+test('verified admin CSS consolidations remove global duplicate selectors',()=>{
+ const css=readFileSync('src/admin-operations.css','utf8')
+ const groups=collectOverrideGroups(css,'src/admin-operations.css')
+ const consolidated=[
+  '.admin-op-form label',
+  '.admin-op-form input,.admin-op-form select',
+  '.admin-support-filters',
+  '.admin-support-ticket',
+  '.admin-project-card-top',
+  '.admin-order-list article',
+  '.admin-media-filters select'
+ ]
+ for(const selector of consolidated){
+  assert.equal(groups.some(group=>group.context==='global'&&group.selector===selector),false,`Expected ${selector} to have one global rule`)
+ }
 })
