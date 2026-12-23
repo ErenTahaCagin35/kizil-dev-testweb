@@ -20,12 +20,22 @@
 - [x] Bilinmeyen anahtarlar ve boolean olmayan değerler normalize ediliyor.
 - [x] Tüm tercihleri aç/kapat ve varsayılana dön kontrolleri eklendi.
 - [x] Depolama yazma hatasında kullanıcıya erişilebilir hata mesajı gösteriliyor; gerçek e-posta/push/SMS gönderimi olmadığı açıkça belirtiliyor.
-- [x] Saf yardımcı fonksiyonlar için birim testleri eklendi; CI doğrulaması bekleniyor.
+- [x] Tercihlerin bildirim üretim akışını kontrol ettiği servis testiyle doğrulandı.
+- [x] GitHub Actions doğrulaması başarılı: 170/170 birim testi, Chromium E2E, kalite/lint/güvenlik/bağımlılık kontrolleri, production build ve Cloudflare Pages preview header kontrolü geçti.
+
+### Görev 67 — Global klavye kısayolları ve yardım paneli
+
+- [x] Global yardım paneli React uygulamasına bağlandı; herkese açık sayfalarda ve portal ekranlarında kullanılabilir.
+- [x] Görünür, erişilebilir kısayol düğmesi eklendi.
+- [x] `?` ve `Ctrl/⌘ + /` ile yardım panelini açma davranışı eklendi.
+- [x] Ctrl/⌘ + K hızlı gezinme kısayolu yardım panelinde belgelendi.
+- [x] Escape ile kapatma, odak yönetimi ve Tab odak döngüsü eklendi.
+- [x] Yazı alanlarında kısayolların yanlışlıkla tetiklenmesi engellendi.
+- [x] Türkçe arayüz metinleri ve küçük ekran düzeni eklendi.
+- [ ] Yeni görev 67 kodu için branch CI ve E2E doğrulaması.
 
 ### Sonraki işler
 
-- [ ] Bildirim tercihleri değişikliklerinin bildirim üretim akışına etkisini tüm ilgili modüllerde doğrulama.
-- [ ] Görev 67 global kısayol yardım paneli ve çakışma/etkinleştirme tercihleri.
 - [ ] Görev 61–65 ortak tablo, filtre, toplu işlem, form doğrulama ve sürükle-bırak altyapısı.
 - [ ] Görev 68–70 demo persona, frontend aktivite ve dashboard veri tutarlılığı.
 - [ ] Mobil, klavye, reduced-motion, regresyon ve production build kontrolleri.
