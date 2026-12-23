@@ -1,3 +1,4 @@
+import {getBlogArticle} from './blogArticles.js'
 export const routeMetadata ={
    "/":{title:"kızıl.dev — Fikirden teknolojiye",description:"Özel yazılım, yapay zekâ ve otomasyonla işletmeler için akıllı dijital ürünler ve sürdürülebilir sistemler geliştiriyoruz."},
    "/hizmetler":{title:"Hizmetlerimiz — kızıl.dev",description:"Özel yazılım, yapay zekâ, otomasyon, dijital ürün, web ve e-ticaret çözümlerimizi keşfedin."},
@@ -21,6 +22,8 @@ export const routeMetadata ={
 
 export function getRouteMetadata(pathname){
  if(routeMetadata[pathname])return routeMetadata[pathname]
+ const blogMatch=pathname.match(/^\\/blog\\/([a-z0-9-]+)$/i)
+ if(blogMatch){const article=getBlogArticle(blogMatch[1]);if(article)return {title:article.title+' | kızıl.dev Blog',description:article.description}}
  const serviceSlugs=new Set(['ozel-yazilim','yapay-zeka','otomasyon','dijital-urunler','web-eticaret','teknik-danismanlik'])
  if(/^\/hizmetler\/[a-z0-9-]+$/i.test(pathname)&&serviceSlugs.has(pathname.split('/')[2]))return {title:'Hizmet detayları — kızıl.dev',description:'kızıl.dev özel yazılım, yapay zekâ, otomasyon ve dijital ürün hizmetlerinin kapsamını keşfedin.'}
  if(pathname==='/panel'||pathname.startsWith('/panel/'))return {title:'Müşteri çalışma alanı — kızıl.dev',description:'Projelerinizi, görevlerinizi, dosyalarınızı ve destek süreçlerinizi yönetin.'}
