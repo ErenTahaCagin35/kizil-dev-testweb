@@ -16,7 +16,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 
 ### İçerik ve marka deneyimi · 71–80
 
-- [ ] **71 — Blog ana sayfası:** Öne çıkan içerikler, son yazılar, kategori alanları ve içerik keşfi.
+- [x] **71 — Blog ana sayfası:** Öne çıkan içerikler, kategori filtreleri, arama, içerik kartları ve dönüşüm CTA'sı ile mobil uyumlu blog giriş sayfası oluşturuldu.
 - [ ] **72 — Blog detay sayfası:** Okunabilir makale düzeni, yazar/yayın bilgileri, ilgili içerik ve paylaşım alanı.
 - [ ] **73 — Teknoloji sözlüğü:** Terim arama, alfabetik/kategori keşfi ve açıklama detayları.
 - [ ] **74 — Sektörel çözüm sayfaları:** Sektör ihtiyaçları, çözüm yaklaşımı, ilgili hizmetler ve CTA alanları.
@@ -29,7 +29,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 
 ### SEO, dağıtım ve dönüşüm altyapısı · 81–90
 
-- [ ] **81 — İçerik stratejisi ve yayın takvimi:** Hedef kitle, konu kümeleri, anahtar kelime niyeti ve editoryal takvim.
+- [x] **81 — İçerik stratejisi ve yayın takvimi:** Hedef kitleler, arama niyetleri, beş içerik kümesi, ilk editoryal backlog, önerilen yayın ritmi ve ölçüm çerçevesi `docs/FAZ-8-ICERIK-STRATEJISI.md` dosyasında tanımlandı.
 - [ ] **82 — Teknik ve sayfa içi SEO altyapısı:** Özgün title/description, canonical, robots.txt, XML sitemap ve tutarlı URL yapısı.
 - [ ] **83 — Yapısal veri ve Schema.org entegrasyonu:** İçeriğe uygun Organization, Article ve BreadcrumbList gibi şemalar; geçerlilik testleri.
 - [ ] **84 — Blog kategori, etiket ve keşif sistemi:** Kategori/etiket sayfaları, arama, filtreleme, ilgili yazılar ve dahili bağlantılar.
@@ -55,7 +55,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 
 ## İlerleme kaydı
 
-### 2026-12-23 — Faz kapsamı ve devlog başlangıcı
+### 2026-12-23 — İlk uygulama grubu: görev 71 ve 81\n- [x] `/blog` public route'u ve özgün sayfa metadata'sı eklendi.\n- [x] Blog ana sayfası; öne çıkan içerik, kategori filtreleri, arama, içerik kartları ve iletişim CTA'sı ile oluşturuldu.\n- [x] Header ve footer üzerinden Blog sayfasına erişim eklendi.\n- [x] İçerik stratejisi, hedef kitle, konu kümeleri, ilk başlık backlog'u ve yayın ritmi belgelendi.\n- [ ] Görev 72 — blog detay şablonu ve dinamik içerik rotası sonraki grupta.\n- [ ] Birim testleri, lint, kalite kontrolü ve production build doğrulaması devam ediyor.\n\n### 2026-12-23 — Faz kapsamı ve devlog başlangıcı
 - [x] Faz 8 görev kapsamı 71–90 olarak netleştirildi.
 - [x] İçerik, SEO, yapılandırılmış veri, içerik dağıtımı, dönüşüm, analitik tasarımı, gizlilik ve erişilebilirlik başlıkları tek yol haritasında toplandı.
 - [ ] Uygulama görevleri henüz başlamadı.
