@@ -27,7 +27,7 @@ export function paginateAdminCustomers(customers,page,pageSize=6) {
 export function validateAdminCustomerDraft(draft) {
  if(!String(draft.name||'').trim()||!String(draft.email||'').trim())
   return 'Firma adı ve e-posta alanları zorunludur.'
- if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(String(draft.email).trim()))
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(draft.email).trim()))
   return 'Geçerli bir e-posta adresi girin.'
  return ''
 }
