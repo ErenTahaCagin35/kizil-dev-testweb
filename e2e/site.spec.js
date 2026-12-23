@@ -63,6 +63,31 @@ test('mobile navigation opens and navigates to a public route', async ({page}) =
   await expect(page.locator('#primary-navigation')).not.toHaveClass(/nav-open/)
 })
 
+test('mobile navigation traps keyboard focus, locks background scroll and restores focus on Escape', async ({page}) => {
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/')
+  await waitForLoader(page)
+
+  const trigger=page.getByRole('button',{name:'Menüyü aç'})
+  await trigger.click()
+  const nav=page.locator('#primary-navigation')
+  const first=nav.getByRole('link',{name:'Çözümler'})
+  const last=nav.getByRole('button',{name:/Projenizi konuşalım/})
+  await expect(nav).toBeVisible()
+  await expect(first).toBeFocused()
+  expect(await page.locator('body').evaluate(element=>element.style.overflow)).toBe('hidden')
+
+  await page.keyboard.press('Shift+Tab')
+  await expect(last).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(first).toBeFocused()
+  await page.keyboard.press('Escape')
+
+  await expect(nav).not.toHaveClass(/nav-open/)
+  await expect(trigger).toBeFocused()
+  expect(await page.locator('body').evaluate(element=>element.style.overflow)).toBe('')
+})
+
 test('customer demo cannot open administrator routes', async ({page}) => {
   await page.goto('/giris')
   await waitForLoader(page)
