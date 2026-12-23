@@ -79,9 +79,18 @@
 - [x] Proje ve teklif formu hata mesajları `role="alert"` ve assertive live region ile duyuruluyor.
 - [ ] Yeni form doğrulama testleri ve son branch CI doğrulaması.
 
+### Görev 68 — Demo rol ve kullanıcı senaryoları
+
+- [x] Müşteri demo girişine dört seçilebilir persona eklendi: kızıl.dev Product Studio, Nova Teknoloji, Atlas Servis ve Mavi Lojistik.
+- [x] Seçilen müşteri persona kimliği `cw_customer_id` anahtarına yazılıyor; müşteri panelindeki proje ve görev kapsamı bu kimliğe göre filtreleniyor.
+- [x] Yönetici demo girişi ayrı rol olarak korunuyor; müşteri persona seçimi yönetici girişinde gösterilmiyor.
+- [x] Demo kimlik doğrulama olmadığı ve girilen e-posta/şifrenin doğrulanmadığı açıklaması korunuyor.
+- [ ] Persona seçimi için birim testleri ve son branch CI doğrulaması.
+
 ### Sonraki işler
 
-- [ ] Görev 68–70 demo persona, frontend aktivite ve dashboard veri tutarlılığı.
+- [ ] Görev 69 frontend aktivite kaydı kapsamı ve tutarlılığı.
+- [ ] Görev 70 dashboard grafiklerinin örnek verilerle doğrulanması.
 - [ ] Görev 68–70 demo persona, frontend aktivite ve dashboard veri tutarlılığı.
 - [ ] Mobil, klavye, reduced-motion, regresyon ve production build kontrolleri.
 - [ ] Faz 7 sonunda production domain header ve gerçek cihaz/VoiceOver kabul testleri.
