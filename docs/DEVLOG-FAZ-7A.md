@@ -968,3 +968,18 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] CI job'ındaki tüm adımlar başarılı: temiz kurulum, dev smoke, secret scan, dependency kontrolleri/audit, ESLint, CSS/duplicate audit, birim testleri, quality guard, production build, bundle raporu, Chromium E2E ve preview header doğrulaması.
 - [x] PR #26 head `8729ad6666bdc9e5df72405cf532190b30c6c49c`; PR açık/taslak ve merge edilmemiştir. Devlog-only güncellemesi bu CI sonucunu değiştirmez; test edilen kod commit'i `fc8271a858f1d6d25c3f2b250dab749c785ee77c`'dir.
 - [ ] Gerçek cihaz/VoiceOver kapsamlı erişilebilirlik kabulü ve production ana alan adı header doğrulaması merge/dağıtım koşullarına bağlıdır. Faz 7B başlatılmadı.
+
+## 2026-12-23 — Müşteri portalı mobil regresyonu ve tam CI doğrulaması
+
+- [x] 390px mobil viewport'ta müşteri çalışma alanının 12 rotası için E2E regresyon senaryosu eklendi: ana içerik ve sayfa başlığı görünürlüğü, document düzeyinde yatay taşma ve uncaught page error kontrolleri.
+- [x] Yönetim panelinin 14 rotası için önceki mobil regresyon testi ve global komut menüsünün klavye odak döngüsü/odak geri yükleme testi korunarak birlikte çalıştırıldı.
+- [x] Son kod head: `de54a0c90c495f070a29224932ad7520a9987cbb`.
+- [x] Push CI [#51394276414](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51394276414) tamamen başarılı; tüm 19 iş adımı geçti.
+- [x] Birim testleri 163/163, Chromium E2E 21/21 başarılı. E2E kapsamı admin 14 rota, müşteri portalı 12 rota ve komut menüsü klavye erişilebilirliği dahil 21 senaryoya ulaştı.
+- [x] Secret scan 146 metin dosyasında yüksek güvenilirlikli credential bulgusu üretmedi; dependency audit tüm önem seviyelerinde 0 açık; ESLint, Knip, CSS audit, duplicate-code audit ve quality guard geçti.
+- [x] CSS envanteri: 107 tekrarlanan selector/context grubu, 0 birebir aynı grup ve 100 `!important` bildirimi. Raporlama dışında otomatik toplu CSS silme yapılmadı.
+- [x] Production build ve bundle bütçeleri geçti: toplam JS 144.19 KB gzip, toplam CSS 52.93 KB gzip, ana JS chunk 80.84 KB gzip.
+- [x] Cloudflare Pages branch preview HTTP 200 döndürdü; CSP ve güvenlik başlıkları, HTML no-store ve fingerprinted JS asset için bir yıllık immutable cache doğrulandı.
+- [x] PR #26 açık/taslak ve merge edilmemiş durumda; `main` dalına değişiklik aktarılmadı. Faz 7B başlatılmadı.
+- [ ] Gerçek iPhone Safari/VoiceOver, fiziksel cihaz ve kapsamlı manuel erişilebilirlik kabulü otomatik Chromium testlerinin kapsamı dışındadır.
+- [ ] Production ana alan adı güvenlik başlıkları yalnızca main dağıtımı sonrasında doğrulanabilir.
