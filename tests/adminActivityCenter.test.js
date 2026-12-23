@@ -13,11 +13,11 @@ test('AdminActivityCenter is extracted and remains connected to its admin route'
 })
 
 test('notification and activity data remain shared and filterable',()=>{
- for(const token of ["useSharedAdminData('notifications',notificationSeed)","useSharedAdminData('activity',activitySeed)","useSharedAdminData('notificationRules'","const markRead=id=>","const markAll=()=>","const activityRows=activities.filter","activityQuery.trim()","activityFilter==='Tümü'"])
+ for(const token of ["useSharedAdminData('notifications',notificationSeed)","useSharedAdminData('activity',activitySeed)","useState(readNotificationPreferences)","saveNotificationPreferences(next)","const markRead=id=>","const markAll=()=>","const activityRows=activities.filter","activityQuery.trim()","activityFilter==='Tümü'"])
   assert.ok(module.includes(token),`Expected activity center contract: ${token}`)
 })
 
 test('notification preferences and empty states remain accessible',()=>{
- for(const token of ['disabled={unread===0}','aria-label="Bildirimlerde ara"','aria-label="Aktivite akışında ara"','!rows.length','!activityRows.length','admin-activity-demo-note'])
+ for(const token of ['disabled={unread===0}','aria-label="Bildirimlerde ara"','aria-label="Aktivite akışında ara"','!rows.length','!activityRows.length','admin-activity-demo-note','role="alert"','Varsayılana dön','Tümünü aç','Tümünü kapat'])
   assert.ok(module.includes(token),`Expected activity center UI contract: ${token}`)
 })
