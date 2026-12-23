@@ -658,7 +658,7 @@ assert.ok(siteLoaderHook.includes('windowRef.setTimeout(onExit,3900)')&&siteLoad
 console.log('Site loader extraction and timer lifecycle guards passed.')
 
 const portalAccessHook=read('src/hooks/usePortalAccess.js')
-const portalAccessApp=read('src/App.jsx')
+const portalAccessApp=read('src/App.jsx')+read('src/PublicRoutes.jsx')
 assert.ok(portalAccessApp.includes("import {usePortalAccess} from './hooks/usePortalAccess.js'")&&portalAccessApp.includes('usePortalAccess(loc.pathname)'),'App must delegate portal route and demo authorization state to the portal access hook')
 assert.ok(!portalAccessApp.includes('sessionStore')&&!portalAccessApp.includes('setDemoFallback'),'App must not own portal session reads or demo fallback state')
 assert.ok(portalAccessApp.includes("authorizeDemo('client')")&&portalAccessApp.includes("authorizeDemo('admin')"),'Both demo entry points must authorize through the portal access hook')
