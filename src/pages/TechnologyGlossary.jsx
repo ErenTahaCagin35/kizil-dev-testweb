@@ -3,7 +3,7 @@ import {ArrowDownRight,ArrowUpRight,BookOpen,Search,Sparkles} from 'lucide-react
 import {Link} from 'react-router-dom'
 import {glossaryCategories,glossaryTerms} from '../lib/glossaryTerms.js'
 
-const alphabet=[...'ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ']
+const alphabet=[...'ABCÇDEFGHIİJKLMNOÖPRSŞTUVWYZ']
 
 export function TechnologyGlossary(){
  const [query,setQuery]=useState('')
