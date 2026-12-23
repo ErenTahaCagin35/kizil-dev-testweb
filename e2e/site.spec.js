@@ -72,7 +72,7 @@ test('mobile navigation traps keyboard focus, locks background scroll and restor
   await trigger.click()
   const nav=page.locator('#primary-navigation')
   const first=nav.getByRole('link',{name:'Çözümler'})
-  const last=nav.getByRole('button',{name:/Projenizi konuşalım/})
+  const last=nav.getByRole('link').last()
   await expect(nav).toBeVisible()
   await expect(first).toBeFocused()
   expect(await page.locator('body').evaluate(element=>element.style.overflow)).toBe('hidden')
