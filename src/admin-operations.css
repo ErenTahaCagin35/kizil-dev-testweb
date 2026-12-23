@@ -37,7 +37,7 @@
 .admin-support-empty{display:grid;place-content:center;flex:1;text-align:center;color:#aeb6ce}
 .admin-support-empty svg{justify-self:center;color:#a99aff}
 .admin-support-empty h3{color:#eef0ff}
-@media(max-width:760px){.admin-op-scope,.admin-op-timeline{grid-template-columns:minmax(0,1fr)}.admin-op-form input[type=date],.admin-op-form input[type=time]{width:100%;min-width:0;max-width:100%;display:block;box-sizing:border-box}.admin-op-form>.btn{grid-column:auto;width:100%}.admin-support-layout{grid-template-columns:minmax(0,1fr)}.admin-support-chat{min-height:400px}.admin-support-filters{width:100%;grid-template-columns:1fr}.admin-support-filters select{flex:1}}
+@media(max-width:760px){.admin-op-scope,.admin-op-timeline{grid-template-columns:minmax(0,1fr)}.admin-op-form input[type=date],.admin-op-form input[type=time]{width:100%;min-width:0;max-width:100%;display:block;box-sizing:border-box}.admin-support-layout{grid-template-columns:minmax(0,1fr)}.admin-support-chat{min-height:400px}.admin-support-filters{width:100%;grid-template-columns:1fr}.admin-support-filters select{flex:1}}
 
 /* Admin event form, confirmation and mobile record fixes */
 .admin-op-form,
