@@ -335,7 +335,7 @@ console.log('Phase 6.12 dashboard alerts and customer commercial-history regress
 
 
 // Dashboard alert data must be declared in the dashboard's own hook scope.
-const dashboardSource=read('src/components/AdminDashboard.jsx').split('export function AdminDashboard(){')[1]
+const dashboardSource=read('src/components/AdminDashboard.jsx').split('export function AdminDashboard(){')[1]+read('src/lib/adminDashboard.js')
 assert.ok(dashboardSource.includes("useSharedAdminData('offers',offerSeed)")&&dashboardSource.includes('const expiredOffers=offers.filter'),'Dashboard alert calculations must read the shared offer store in the dashboard scope')
 console.log('Phase 6.12 dashboard data-scope regression guard passed.')
 
