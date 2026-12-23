@@ -371,7 +371,7 @@ const mediaModule=read('src/components/AdminMediaLibrary.jsx').split('export fun
 const settingsModule=read('src/components/AdminSettingsCenter.jsx').split('export function AdminSettingsCenter(){')[1]
 assert.ok(mediaModule.includes('const usageCount=item=>')&&mediaModule.includes("usage==='Kullanımda'")&&mediaModule.includes('usageCount(m)===0'),'Media library must filter assets by cross-module usage')
 assert.ok(mediaModule.includes('usageCount(preview)>0')&&mediaModule.includes('disabled={usageCount(preview)>0}'),'Linked media must be protected from deletion in the detail view')
-assert.ok(settingsModule.includes("toLocaleLowerCase('en')")&&settingsModule.includes("settings.team.some(m=>String(m.email||'').trim().toLocaleLowerCase('en')===email)"),'Team creation must reject duplicate email addresses')
+assert.ok(settingsModule.includes('isAdminEmailTaken(email,settings.profile.email,settings.team)')&&read('src/lib/adminSettings.js').includes('normalizeAdminEmail'),'Team creation must reject duplicate email addresses through the shared helper')
 assert.ok(settingsModule.includes('Ekip üyesi güncellendi:')&&settingsModule.includes('Yetki matrisi güncellendi:'),'Team role/status and permission changes must be audited')
 assert.ok(settingsModule.includes('teamRoleFilter')&&settingsModule.includes('teamQuery'),'Team list must support role and text filters')
 assert.ok(governanceCss.includes('.admin-team-filters')&&governanceCss.includes('.admin-media-linked-note'),'Governance and media usage controls must be responsive and styled')
