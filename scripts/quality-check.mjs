@@ -15,7 +15,7 @@ const portalStyles=read('src/customer-workspace.css')
 const html=read('index.html')
 assert.ok(publicRoutes.includes("import {BlogHome} from './pages/BlogHome.jsx'")&&publicRoutes.includes('<Route path="/blog" element={<BlogHome/>}/>'),'Phase 8 blog must be eagerly registered as a public route')
 assert.ok(blogSource.includes('aria-label="Blog kategorileri"')&&blogSource.includes('aria-label="Blog içeriklerinde ara"')&&blogSource.includes('aria-pressed={category===item}'),'Blog category filters and search must be accessible')
-assert.ok(!/dangerouslySetInnerHTML|innerHTML|eval\\s*\\(/.test(blogSource),'Blog content must not use unsafe HTML injection or dynamic execution')
+assert.ok(!/dangerouslySetInnerHTML|innerHTML|eval\s*\(/.test(blogSource),'Blog content must not use unsafe HTML injection or dynamic execution')
 const requiredRoutes=['/panel/zaman-cizelgesi','/panel/gorevler','/panel/dosya-merkezi','/panel/destek','/panel/aktiviteler','/panel/hizmetlerim','/panel/takvim','/panel/faturalar','/panel/ayarlar']
 for(const route of requiredRoutes)assert.ok(portalRoutes.includes(route),'Missing portal route: '+route)
 for(const page of ['timeline','tasks','files','support','activity','services','calendar','billing','settings'])assert.ok(portal.includes(page),'Missing workspace module: '+page)
@@ -33,7 +33,7 @@ assert.ok(portal.includes('Gerçek tahsilat'),'Billing demo limitations must be 
 assert.ok(portal.includes('Gerçek dosya yükleme'),'File storage demo limitations must be explicit')
 console.log('Quality guard passed: portal routes, lazy loading, responsive/reduced-motion, private SEO, eager route loading and demo disclosures.')
 
-const securitySources=['src/App.jsx','src/PublicRoutes.jsx','src/CustomerWorkspace.jsx','src/Phase3.jsx','src/Phase4.jsx','src/Phase4Plus.jsx','src/lib/demoStorage.js']
+const securitySources=['src/pages/BlogHome.jsx','src/App.jsx','src/PublicRoutes.jsx','src/CustomerWorkspace.jsx','src/Phase3.jsx','src/Phase4.jsx','src/Phase4Plus.jsx','src/lib/demoStorage.js']
 for(const path of securitySources){
  const source=read(path)
  assert.ok(!/\b(?:dangerouslySetInnerHTML|innerHTML)\b/.test(source),'Unsafe HTML injection API found in '+path)
