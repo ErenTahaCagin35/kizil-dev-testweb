@@ -3,15 +3,8 @@ import {ArrowDownRight,ArrowUpRight,BookOpen,Clock3,Search,Sparkles} from 'lucid
 import {Link} from 'react-router-dom'
 import {blogArticles} from '../lib/blogArticles.js'
 
-const categories=['Tümü','Yazılım & Ürün','Yapay Zekâ','Otomasyon','Dijital Strateji']
-const articles=[
- {id:'discovery',category:'Dijital Strateji',read:'5 dk',title:'İyi bir dijital ürün, doğru soruyla başlar',desc:'Teknoloji seçmeden önce problemi, kullanıcıyı ve başarı ölçütünü netleştirmenin yolu.',type:'STRATEJİ NOTU',tone:'violet',featured:true,href:'/blog/dijital-urun-dogru-soruyla-baslar'},
- {id:'ai-workflows',category:'Yapay Zekâ',read:'7 dk',title:'Yapay zekâyı iş akışına dahil etmeden önce',desc:'Veri kalitesi, insan kontrolü ve ölçülebilir fayda üzerinden doğru başlangıç noktasını bulmak.',type:'AI & INTELLIGENCE',tone:'blue',href:'/blog/isletmelerde-yapay-zeka-dogru-baslangic'},
- {id:'automation',category:'Otomasyon',read:'6 dk',title:'Hangi süreçler otomasyona hazır?',desc:'Tekrarlanan işleri analiz ederek güvenli ve sürdürülebilir otomasyon fırsatlarını belirlemek.',type:'WORKFLOW DESIGN',tone:'pink',href:'/blog/hangi-is-surecleri-otomasyona-hazir'},
- {id:'architecture',category:'Yazılım & Ürün',read:'8 dk',title:'Ürününüz büyürken mimari nasıl düşünülmeli?',desc:'Bugünün ihtiyacını karşılayan, yarının değişimine alan bırakan teknik kararlar.',type:'ENGINEERING',tone:'blue',href:'/blog/ozel-yazilim-mi-hazir-saas-mi'},
- {id:'website',category:'Dijital Strateji',read:'4 dk',title:'Kurumsal web sitesi bir vitrin olmaktan fazlası',desc:'Güven, içerik ve dönüşüm deneyimini aynı dijital yolculukta birleştirmek.',type:'DIGITAL PRESENCE',tone:'violet',href:'/blog/isletmelerde-yapay-zeka-dogru-baslangic'},
- {id:'product',category:'Yazılım & Ürün',read:'6 dk',title:'MVP kapsamını doğru belirlemek',desc:'İlk sürümde neyin bulunması, neyin sonraya bırakılması gerektiğine karar vermek.',type:'PRODUCT THINKING',tone:'pink',href:'/blog/dijital-urun-dogru-soruyla-baslar'}
-]
+const categories=['Tümü',...new Set(blogArticles.map(article=>article.category))]
+const articles=blogArticles.map(article=>({id:article.slug,category:article.category,read:article.readMinutes+' dk',title:article.title,desc:article.description,type:article.type,tone:article.category==='Yapay Zekâ'?'blue':article.category==='Otomasyon'?'pink':'violet',featured:article.featured,href:'/blog/'+article.slug}))
 
 export function BlogHome(){
  const [category,setCategory]=useState('Tümü')
