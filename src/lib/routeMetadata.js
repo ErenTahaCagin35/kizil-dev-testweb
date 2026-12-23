@@ -22,7 +22,7 @@ export const routeMetadata ={
 
 export function getRouteMetadata(pathname){
  if(routeMetadata[pathname])return routeMetadata[pathname]
- const blogMatch=pathname.match(/^\\/blog\\/([a-z0-9-]+)$/i)
+ const blogMatch=pathname.match(/^\/blog\/([a-z0-9-]+)$/i)
  if(blogMatch){const article=getBlogArticle(blogMatch[1]);if(article)return {title:article.title+' | kızıl.dev Blog',description:article.description}}
  const serviceSlugs=new Set(['ozel-yazilim','yapay-zeka','otomasyon','dijital-urunler','web-eticaret','teknik-danismanlik'])
  if(/^\/hizmetler\/[a-z0-9-]+$/i.test(pathname)&&serviceSlugs.has(pathname.split('/')[2]))return {title:'Hizmet detayları — kızıl.dev',description:'kızıl.dev özel yazılım, yapay zekâ, otomasyon ve dijital ürün hizmetlerinin kapsamını keşfedin.'}
