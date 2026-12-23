@@ -441,3 +441,29 @@ test('all customer workspace screens remain usable without page-level horizontal
   }
   expect(errors).toEqual([])
 })
+
+
+test('Phase 8 blog article detail renders editorial content and mobile reading navigation', async ({page}) => {
+  const errors=[]
+  page.on('pageerror',error=>errors.push(error.message))
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/blog/dijital-urun-dogru-soruyla-baslar')
+  await waitForLoader(page)
+  await expect(page.locator('#main-content')).toBeVisible()
+  await expect(page.getByRole('heading',{level:1,name:'İyi bir dijital ürün, doğru soruyla başlar'})).toBeVisible()
+  await expect(page.getByRole('navigation',{name:'Makale içindekiler'})).toBeVisible()
+  await expect(page.getByRole('heading',{name:'Önce problemi tanımlayın'})).toBeVisible()
+  await page.getByRole('navigation',{name:'Makale içindekiler'}).getByRole('link',{name:/Kullanıcıyı ve bağlamı anlayın/}).click()
+  await expect(page).toHaveURL(/#kullaniciyi-anla$/)
+  const width=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}))
+  expect(width.document,width.document+'px document width must fit '+width.viewport+'px viewport').toBeLessThanOrEqual(width.viewport+1)
+  await expect(page.getByRole('link',{name:'Tüm yazılara dön'})).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('unknown blog article slug shows a helpful not-found state', async ({page}) => {
+  await page.goto('/blog/this-article-does-not-exist')
+  await waitForLoader(page)
+  await expect(page.getByRole('heading',{level:1,name:'Bu yazıyı bulamadık.'})).toBeVisible()
+  await expect(page.getByRole('link',{name:/Blog'a dön/})).toBeVisible()
+})
