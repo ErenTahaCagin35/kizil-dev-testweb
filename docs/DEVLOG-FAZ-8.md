@@ -4,7 +4,7 @@
 
 **Çalışma dalı:** `phase-8-content-marketing`  
 **Başlangıç noktası:** `main` — `d936f966ffce6312c7e861cc0d4c4a7dcbf9e581`  
-**Durum:** Planlama kaydı oluşturuldu; uygulama henüz başlamadı.  
+**Durum:** İlk uygulama grubu geliştirildi; otomatik doğrulama ve CI sonucu bekleniyor.  
 **Kapsam:** Görev 71–90 · İçerik ve pazarlama / dijital marka görünürlüğü.  
 **Teknik sınır:** Bu faz mevcut karar doğrultusunda yalnızca React/Vite frontend prototipidir. Backend, API, SQL/veritabanı, gerçek e-posta gönderimi, form teslimi, demo rezervasyon servisi veya üçüncü taraf analitik entegrasyonu eklenmeyecek.
 
@@ -55,9 +55,17 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 
 ## İlerleme kaydı
 
-### 2026-12-23 — İlk uygulama grubu: görev 71 ve 81\n- [x] `/blog` public route'u ve özgün sayfa metadata'sı eklendi.\n- [x] Blog ana sayfası; öne çıkan içerik, kategori filtreleri, arama, içerik kartları ve iletişim CTA'sı ile oluşturuldu.\n- [x] Header ve footer üzerinden Blog sayfasına erişim eklendi.\n- [x] İçerik stratejisi, hedef kitle, konu kümeleri, ilk başlık backlog'u ve yayın ritmi belgelendi.\n- [ ] Görev 72 — blog detay şablonu ve dinamik içerik rotası sonraki grupta.\n- [ ] Birim testleri, lint, kalite kontrolü ve production build doğrulaması devam ediyor.\n\n### 2026-12-23 — Faz kapsamı ve devlog başlangıcı
+### 2026-12-23 — İlk uygulama grubu: görev 71 ve 81
+- [x] `/blog` public route'u ve özgün sayfa metadata'sı eklendi.
+- [x] Blog ana sayfası; öne çıkan içerik, kategori filtreleri, arama, içerik kartları ve iletişim CTA'sı ile oluşturuldu.
+- [x] Header ve footer üzerinden Blog sayfasına erişim eklendi.
+- [x] İçerik stratejisi, hedef kitle, konu kümeleri, ilk başlık backlog'u ve yayın ritmi belgelendi.
+- [ ] Görev 72 — blog detay şablonu ve dinamik içerik rotası sonraki grupta.
+- [ ] Birim testleri, lint, kalite kontrolü ve production build doğrulaması devam ediyor.
+
+### 2026-12-23 — Faz kapsamı ve devlog başlangıcı
 - [x] Faz 8 görev kapsamı 71–90 olarak netleştirildi.
 - [x] İçerik, SEO, yapılandırılmış veri, içerik dağıtımı, dönüşüm, analitik tasarımı, gizlilik ve erişilebilirlik başlıkları tek yol haritasında toplandı.
-- [ ] Uygulama görevleri henüz başlamadı.
-- [ ] Otomatik test, kalite kontrolü ve production build bu planlama kaydı için çalıştırılmadı.
+- [x] İlk uygulama grubu kapsamında görev 71 ve 81 üzerinde çalışıldı.
+- [ ] Otomatik test, lint, kalite kontrolü ve production build sonuçları doğrulama aşamasında.
 
