@@ -38,7 +38,7 @@
 **Çalışma dalı:** `phase-7a-hardening`  
 **Ana dal başlangıç noktası:** `main` — `df5db9359276add857399450691c013fdc3149a2`  
 **Başlangıç tarihi:** 2026-12-21  
-**Genel durum:** Devam ediyor. 2026-12-23 tarihli son doğrulanmış head `682e8be51b8db08396c427c667af550c73e7f08b` üzerinde Push ve PR CI başarılı; birim testleri, kalite guard, production build, Chromium E2E ve Cloudflare Pages preview güvenlik başlıkları kontrolleri geçti. App kabuğu 36 satıra indirildi; portal ve public route ağaçları ayrı modüllerde. 161/161 birim testi ve 18/18 Chromium E2E başarılı. Admin settings/customers/support/dashboard yardımcı mantıkları ayrıştırıldı. Gerçek cihaz/ekran okuyucu ve kapsamlı manuel kabul, CSS override incelemesi ve production ana alan adı doğrulaması açık. Kullanıcı mobil regresyon önizlemesini kontrol edip şimdilik sorun görmediğini bildirdi. Kapsamlı manuel erişilebilirlik/regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
+**Genel durum:** Devam ediyor. 2026-12-23 tarihli son doğrulanmış head `682e8be51b8db08396c427c667af550c73e7f08b` üzerinde Push ve PR CI başarılı; birim testleri, kalite guard, production build, Chromium E2E ve Cloudflare Pages preview güvenlik başlıkları kontrolleri geçti. App kabuğu 36 satıra indirildi; portal ve public route ağaçları ayrı modüllerde. 163/163 birim testi ve 18/18 Chromium E2E başarılı. Admin settings/customers/support/dashboard yardımcı mantıkları ayrıştırıldı. Gerçek cihaz/ekran okuyucu ve kapsamlı manuel kabul, CSS override incelemesi ve production ana alan adı doğrulaması açık. Kullanıcı mobil regresyon önizlemesini kontrol edip şimdilik sorun görmediğini bildirdi. Kapsamlı manuel erişilebilirlik/regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
 
 ## Kapsam sınırı
 
@@ -902,4 +902,21 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [ ] CSS selector tekrarları ve `!important` kullanımları bağlamlarına göre sınıflandırılacak; görsel regresyon riski nedeniyle otomatik/toplu silme yapılmayacak.
 - [ ] Gerçek cihaz Safari/VoiceOver ve kapsamlı masaüstü/mobil erişilebilirlik-regresyon kabulü devam ediyor.
 - [ ] Production ana alan adı güvenlik başlıkları yalnızca main dağıtımı sonrasında doğrulanabilir.
+- [x] Backend'e dokunulmadı; PR #26 açık/taslak; main'e merge yapılmadı ve Faz 7B başlatılmadı.
+
+
+## 2026-12-23 — CSS override raporu ve güvenli admin CSS sadeleştirmesi
+
+- [x] CSS audit artık tüm tekrarlanan selector/context gruplarını dosya, bağlam, satır, property listesi ve her kuralın declaration değerleriyle raporluyor; otomatik CSS silme yapmıyor.
+- [x] `collectOverrideGroups` için fixture tabanlı test eklendi; selector/context ayrımı ve declaration ayrıntıları doğrulanıyor.
+- [x] Admin operations CSS'te yalnızca aynı global selector için sonradan eklenmiş, final davranışı açıkça belirleyen kurallar birleştirildi: operasyon formu label/input sınırları, destek filtreleri ve talep kartları, proje kartı başlığı, sipariş listesi ve medya filtreleri.
+- [x] Yedi admin selector için regresyon guard eklendi; birden çok aynı bağlam kuralı kalmadığı test ediliyor.
+- [x] CSS envanteri 119 tekrarlanan selector/context grubundan 111'e düştü; birebir aynı kural grubu 0. `!important` bildirimi 102'den 100'e indi.
+- [x] Admin operations CSS'teki tekrarlanan grup sayısı 14'ten 6'ya indi. Müşteri portalı modal/chat mobil override'ları ve responsive/print/reduced-motion kuralları görsel davranış riski nedeniyle korunuyor.
+- [x] Son doğrulanmış head: `b43b8b5091a3c1fb11ab79a37db199c396ab9722`.
+- [x] Push CI [#51383210529](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51383210529) ve PR CI [#51383224010](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51383224010) başarılı.
+- [x] Her iki CI'da 163/163 birim testi ve 18/18 Chromium E2E geçti; lint, security/secret scan, dependency kontrolleri/audit, CSS audit, duplicate-code audit, quality guard, production build, bundle raporu ve Cloudflare Pages preview güvenlik/cache başlık kontrolleri başarılı.
+- [x] Bundle gzip ölçümü: toplam JS 144.19 KB, toplam CSS 52.96 KB, ana JS chunk 80.84 KB; bütçelerin tamamı geçti.
+- [ ] Gerçek masaüstü ve iPhone Safari/VoiceOver manuel regresyon ve erişilebilirlik kabulü devam ediyor.
+- [ ] Production ana alan adı güvenlik başlıkları main dağıtımı sonrasında doğrulanabilir.
 - [x] Backend'e dokunulmadı; PR #26 açık/taslak; main'e merge yapılmadı ve Faz 7B başlatılmadı.
