@@ -102,7 +102,8 @@
 
 - [x] Dashboard KPI kartları 7/30/90 günlük örnek trend dizileriyle görselleştiriliyor.
 - [x] Dönem seçimi trendleri ve demo gelir metriklerini değiştiriyor; örnek veri olduğu kullanıcıya açıklanıyor.
-- [ ] Grafiklerin erişilebilir metin özeti ve veri tutarlılığı için son kontrol/test.
+- [x] Her KPI trend grafiği örnek değerleri `role="img"` ve dinamik `aria-label` ile ekran okuyucuya sunuyor.
+- [x] 7/30/90 günlük örnek trend ve açıklama sözleşmesi için regresyon testi eklendi.
 - [ ] Son branch CI doğrulaması bekleniyor.
 - [ ] Görev 68–70 demo persona, frontend aktivite ve dashboard veri tutarlılığı.
 - [ ] Mobil, klavye, reduced-motion, regresyon ve production build kontrolleri.
