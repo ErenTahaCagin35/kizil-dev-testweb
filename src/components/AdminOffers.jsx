@@ -37,8 +37,8 @@ export function AdminOffers({notify}){
   if(!draft.customerId||!customers.some(c=>c.id===draft.customerId)){setError('Geçerli bir müşteri seçin.');return}
   const linkedCustomer=customers.find(c=>c.id===draft.customerId)
   if(linkedCustomer.status==='Arşivlendi'&&(!selected||selected.customerId!==draft.customerId)){setError('Arşivlenmiş müşteriye yeni teklif bağlanamaz. Önce müşteriyi yeniden aktifleştirin.');return}
-  if(!draft.items.length||draft.items.some(x=>!x.name.trim()||!Number.isInteger(Number(x.qty))||Number(x.qty)<1||!Number.isFinite(Number(x.unitPrice))||Number(x.unitPrice)<0)){setError('Her teklif kalemi için açıklama, en az 1 tam sayı adet ve sıfırdan küçük olmayan geçerli bir tutar girin.');return}
-  if(draft.items.some(x=>!Number.isSafeInteger(Number(x.qty)*100)||!Number.isFinite(Number(x.qty)*Number(x.unitPrice)))){setError('Teklif kalemi tutarı güvenli hesaplama sınırını aşıyor. Adet veya birim fiyatı kontrol edin.');return}
+  if(!draft.items.length||draft.items.some(x=>!x.name.trim()||!Number.isSafeInteger(Number(x.qty))||Number(x.qty)<1||!Number.isFinite(Number(x.unitPrice))||Number(x.unitPrice)<0)){setError('Her teklif kalemi için açıklama, en az 1 tam sayı adet ve sıfırdan küçük olmayan geçerli bir tutar girin.');return}
+  if(draft.items.some(x=>!Number.isFinite(Number(x.qty)*Number(x.unitPrice)))){setError('Teklif kalemi tutarı güvenli hesaplama sınırını aşıyor. Adet veya birim fiyatı kontrol edin.');return}
   const record={...draft,title:draft.title.trim(),items:draft.items.map(x=>({...x,qty:Number(x.qty),unitPrice:Number(x.unitPrice)})),updatedAt:new Date().toISOString()}
   if(selected){
    const linkedOrder=orders.find(order=>order.offerId===selected.id)
