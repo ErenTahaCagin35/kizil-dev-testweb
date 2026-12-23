@@ -34,6 +34,15 @@
 - [x] Türkçe arayüz metinleri ve küçük ekran düzeni eklendi.
 - [ ] Yeni görev 67 kodu için branch CI ve E2E doğrulaması.
 
+### Görev 64 — Müşteri tablosunda toplu işlemler
+
+- [x] Görüntülenen sayfadaki tüm müşterileri seçme ve tekil seçim kutuları eklendi.
+- [x] Seçilen müşterileri topluca arşivleme veya yeniden aktifleştirme eklendi.
+- [x] Toplu işlemler müşteri aktivite akışına kayıt düşüyor; ilişkili proje, teklif ve destek kayıtları silinmiyor.
+- [x] Filtre değiştiğinde eski seçimler temizleniyor; işlem düğmeleri uygun kayıt yoksa devre dışı.
+- [x] Dar ekran düzeni ve görünür klavye odak stilleri eklendi.
+- [ ] Yeni toplu işlem kodu için branch CI, birim testleri ve E2E doğrulaması.
+
 ### Sonraki işler
 
 - [ ] Görev 61–65 ortak tablo, filtre, toplu işlem, form doğrulama ve sürükle-bırak altyapısı.
