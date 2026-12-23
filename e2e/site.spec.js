@@ -340,3 +340,31 @@ test('customer support ticket selection, conversation reply and new ticket flow 
   await expect(page.locator('.cw-chat-panel')).toBeVisible()
   await expect(page.locator('.cw-chat-panel')).toContainText('Müşteri portalındaki mobil destek ekranını kontrol etmek istiyorum.')
 })
+
+
+test('all Phase 6 admin screens remain usable without page-level horizontal overflow', async ({page}) => {
+  const errors=[]
+  page.on('pageerror',error=>errors.push(error.message))
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/admin-giris')
+  await waitForLoader(page)
+  await page.locator('input[name="email"]').fill('admin@kizil.dev')
+  await page.locator('input[name="password"]').fill('demo-only')
+  await page.getByRole('button',{name:'Yönetici demosunu aç'}).click()
+  await expect(page).toHaveURL(/\/admin$/)
+
+  const routes=[
+    '/admin','/admin/musteriler','/admin/projeler','/admin/teklifler',
+    '/admin/hizmetler','/admin/gorevler','/admin/etkinlikler','/admin/cizelge',
+    '/admin/talepler','/admin/leadler','/admin/icerik','/admin/medya',
+    '/admin/aktivite-merkezi','/admin/ayarlar'
+  ]
+  for(const route of routes){
+    await page.goto(route)
+    await expect(page.locator('#main-content')).toBeVisible()
+    await expect(page.locator('#main-content h1').first()).toBeVisible()
+    const width=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}))
+    expect(width.document,width.document+'px document width must fit '+width.viewport+'px viewport on '+route).toBeLessThanOrEqual(width.viewport+1)
+  }
+  expect(errors).toEqual([])
+})
