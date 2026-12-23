@@ -116,13 +116,13 @@ console.log('Global route loading and Cloudflare cache/MIME regression guards pa
 
 
 // Phase 6 customer management regression guards.
-const phase6App=read('src/App.jsx')+portalRoutes+read('src/components/AdminCustomers.jsx')+read('src/components/AdminDashboard.jsx')
+const phase6App=read('src/App.jsx')+portalRoutes+read('src/components/AdminCustomers.jsx')+read('src/components/AdminDashboard.jsx')+read('src/lib/adminDashboard.js')
 const adminStyles=read('src/admin-operations.css')
 assert.ok(portalRoutes.includes("import {AdminDashboard} from './components/AdminDashboard.jsx'")&&read('src/components/AdminDashboard.jsx').includes('export function AdminDashboard('),'Admin Control Center dashboard must be extracted and imported')
 assert.ok(phase6App.includes("useSharedAdminData('customers',customerSeed)")&&phase6App.includes("useSharedAdminData('projects',projectSeed)")&&phase6App.includes("useSharedAdminData('support',[{id:'TK-1042'"),'Dashboard KPIs must read shared customer, project and support records')
 assert.ok(phase6App.includes("useSharedAdminData('activity',activitySeed)")&&phase6App.includes('const activity=activities.slice(0,5).map'),'Dashboard recent activity must read the shared activity feed')
 assert.ok(phase6App.includes('const activeProjects=projects.filter')&&phase6App.includes('const openTickets=tickets.filter'),'Dashboard active project and open ticket counts must be derived from records')
-assert.ok(phase6App.includes('const tasks=activeProjects.map')&&phase6App.includes('p.dueDate||p.date'),'Dashboard project list must reflect current project records and due dates')
+assert.ok(phase6App.includes('filterDashboardProjects(activeProjects,query)')&&phase6App.includes('project.dueDate||project.date'),'Dashboard project list must reflect current project records and due dates')
 assert.ok(phase6App.includes("new Date().toLocaleDateString('tr-TR'"),'Dashboard hero date must not be hard-coded')
 assert.ok(phase6App.includes("value:period==='7'?'₺48.200':period==='90'?'₺512.800':'₺184.500'")&&phase6App.includes("bars:period==='7'"),'Dashboard period selection must update demo revenue and trend data')
 assert.ok(portalRoutes.includes("import {AdminCustomers} from './components/AdminCustomers.jsx'")&&!read('src/App.jsx').includes('function AdminCustomers(')&&read('src/components/AdminCustomers.jsx').includes('export function AdminCustomers('),'Admin customer management module must be extracted and imported')
@@ -324,7 +324,7 @@ console.log('Phase 6.11 quote export and contract tracking regression guards pas
 
 
 // Phase 6.12 dashboard alerts and customer commercial-history guards.
-const operationsApp=read('src/App.jsx')+read('src/components/AdminCustomers.jsx')+read('src/components/AdminDashboard.jsx')
+const operationsApp=read('src/App.jsx')+read('src/components/AdminCustomers.jsx')+read('src/components/AdminDashboard.jsx')+read('src/lib/adminDashboard.js')
 const operationsCss=read('src/admin-operations.css')
 assert.ok(operationsApp.includes('const criticalAlerts=')&&operationsApp.includes('overdueProjects')&&operationsApp.includes('urgentTickets')&&operationsApp.includes('expiredOffers'),'Dashboard must derive overdue project, urgent support and expired offer alerts from shared records')
 assert.ok(operationsApp.includes('admin-home-alert-list')&&operationsApp.includes('ATTENTION REQUIRED'),'Dashboard must expose actionable priority alerts')
