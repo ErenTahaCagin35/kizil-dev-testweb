@@ -1,0 +1,63 @@
+# kızıl.dev — Faz 8 Devlog
+
+## Başlangıç kaydı · 2026-12-23
+
+**Çalışma dalı:** `phase-8-content-marketing`  
+**Başlangıç noktası:** `main` — `d936f966ffce6312c7e861cc0d4c4a7dcbf9e581`  
+**Durum:** Planlama kaydı oluşturuldu; uygulama henüz başlamadı.  
+**Kapsam:** Görev 71–90 · İçerik ve pazarlama / dijital marka görünürlüğü.  
+**Teknik sınır:** Bu faz mevcut karar doğrultusunda yalnızca React/Vite frontend prototipidir. Backend, API, SQL/veritabanı, gerçek e-posta gönderimi, form teslimi, demo rezervasyon servisi veya üçüncü taraf analitik entegrasyonu eklenmeyecek.
+
+## Fazın amacı
+
+Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven oluşturan içerik deneyimleri sunmak; organik keşfi, hizmet incelemesini ve potansiyel müşteri dönüşümünü destekleyen tutarlı bir frontend deneyimi geliştirmek.
+
+## Görev listesi · 71–90
+
+### İçerik ve marka deneyimi · 71–80
+
+- [ ] **71 — Blog ana sayfası:** Öne çıkan içerikler, son yazılar, kategori alanları ve içerik keşfi.
+- [ ] **72 — Blog detay sayfası:** Okunabilir makale düzeni, yazar/yayın bilgileri, ilgili içerik ve paylaşım alanı.
+- [ ] **73 — Teknoloji sözlüğü:** Terim arama, alfabetik/kategori keşfi ve açıklama detayları.
+- [ ] **74 — Sektörel çözüm sayfaları:** Sektör ihtiyaçları, çözüm yaklaşımı, ilgili hizmetler ve CTA alanları.
+- [ ] **75 — Sık sorulan sorular merkezi:** Kategoriler, arama/filtreleme ve erişilebilir açılır yanıtlar.
+- [ ] **76 — Referans ve müşteri hikâyeleri alanı:** Proje/başarı hikâyesi kartları ve detay anlatımı; doğrulanmamış müşteri veya başarı iddiası kullanılmayacak.
+- [ ] **77 — İndirilebilir şirket tanıtım dokümanları:** Gerçek ve onaylı dosyalarla çalışan indirme deneyimi; örnek dosyalar açıkça demo olarak etiketlenecek.
+- [ ] **78 — Sosyal medya paylaşım önizlemeleri:** Open Graph/Twitter Card metadata ve paylaşım görünümü.
+- [ ] **79 — İletişim ve teklif formu deneyiminin geliştirilmesi:** Alan gruplama, doğrulama, hata/başarı durumları ve erişilebilir geri bildirim; gerçek gönderim yok.
+- [ ] **80 — Demo rezervasyon arayüzü:** Takvim/saat seçimi ve rezervasyon özeti demo etkileşimi; gerçek takvim veya rezervasyon servisi yok.
+
+### SEO, dağıtım ve dönüşüm altyapısı · 81–90
+
+- [ ] **81 — İçerik stratejisi ve yayın takvimi:** Hedef kitle, konu kümeleri, anahtar kelime niyeti ve editoryal takvim.
+- [ ] **82 — Teknik ve sayfa içi SEO altyapısı:** Özgün title/description, canonical, robots.txt, XML sitemap ve tutarlı URL yapısı.
+- [ ] **83 — Yapısal veri ve Schema.org entegrasyonu:** İçeriğe uygun Organization, Article ve BreadcrumbList gibi şemalar; geçerlilik testleri.
+- [ ] **84 — Blog kategori, etiket ve keşif sistemi:** Kategori/etiket sayfaları, arama, filtreleme, ilgili yazılar ve dahili bağlantılar.
+- [ ] **85 — Gelişmiş makale okuma deneyimi:** İçindekiler, tahmini okuma süresi, yazar, yayın/güncelleme tarihi ve kaynaklar.
+- [ ] **86 — Dönüşüm ve aksiyon bileşenleri:** İçerik içi CTA, hizmet yönlendirmeleri, teklif/demo çağrıları ve doküman indirme bağlantıları.
+- [ ] **87 — Çok kanallı içerik dağıtımı:** Blog içerikleri için Instagram, LinkedIn ve uygun diğer platformlarda kullanılabilir paylaşım formatları.
+- [ ] **88 — Pazarlama analitiği ve dönüşüm ölçümü:** UTM parametreleri ve ölçüm olaylarının frontend tasarımı/şeması; gerçek analitik sağlayıcı entegrasyonu bu fazın dışında.
+- [ ] **89 — KVKK, gizlilik ve çerez tercihleri arayüzü:** Tercih merkezi, bilgilendirme ve izin durumlarının kullanıcı deneyimi; nihai hukuki metin ve uygulama uzman incelemesine tabi.
+- [ ] **90 — İçerik erişilebilirliği ve medya optimizasyonu:** Alt metinler, video altyazıları, responsive görseller, sıkıştırma, lazy loading ve erişilebilir içerik kontrolleri.
+
+## Uygulama ve kabul ilkeleri
+
+- Görevler küçük ve mantıklı gruplar halinde uygulanır; her grup sonrasında ilgili sayfalar entegre edilir ve regresyon kontrolü yapılır.
+- Mobil öncelikli yaklaşım korunur; iPhone Safari, tablet ve masaüstü kırılımları kontrol edilir.
+- Klavye navigasyonu, görünür odak, semantik HTML, ekran okuyucu etiketleri ve reduced-motion desteği gözetilir.
+- SEO metadata ve yapılandırılmış veri sayfa bazında doğrulanır; arama motorlarında zengin sonuç garantisi verilmez.
+- Gerçek müşteri referansı, ölçüm sonucu, istatistik veya başarı iddiası uydurulmaz.
+- Demo formu/rezervasyon/analitik akışları gerçek servis bağlantısı varmış gibi gösterilmez.
+- KVKK ve çerez tercihleri için arayüz hazırlanması, tek başına hukuki uyumluluk garantisi sayılmaz.
+- Her grup sonrası lint, ilgili birim/E2E testleri, kalite kontrolleri ve production build çalıştırılır.
+- Yalnızca uygulanıp doğrulanan görevler `[x]` olarak işaretlenir. Planlanan görevler tamamlanmış gösterilmez.
+- `main` dalına merge öncesinde kullanıcıdan açık onay alınır.
+
+## İlerleme kaydı
+
+### 2026-12-23 — Faz kapsamı ve devlog başlangıcı
+- [x] Faz 8 görev kapsamı 71–90 olarak netleştirildi.
+- [x] İçerik, SEO, yapılandırılmış veri, içerik dağıtımı, dönüşüm, analitik tasarımı, gizlilik ve erişilebilirlik başlıkları tek yol haritasında toplandı.
+- [ ] Uygulama görevleri henüz başlamadı.
+- [ ] Otomatik test, kalite kontrolü ve production build bu planlama kaydı için çalıştırılmadı.
+
