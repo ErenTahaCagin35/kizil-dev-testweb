@@ -920,3 +920,17 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [ ] Gerçek masaüstü ve iPhone Safari/VoiceOver manuel regresyon ve erişilebilirlik kabulü devam ediyor.
 - [ ] Production ana alan adı güvenlik başlıkları main dağıtımı sonrasında doğrulanabilir.
 - [x] Backend'e dokunulmadı; PR #26 açık/taslak; main'e merge yapılmadı ve Faz 7B başlatılmadı.
+
+
+## 2026-12-23 — Admin responsive override consolidation and final PR validation
+
+- [x] Admin operasyon formunun 760px responsive kuralları tek medya sorgusunda toplandı; eski 420px tekrar kuralı ve aynı 760px bağlamındaki çakışan form/submit/label tanımları kaldırıldı. Sonuçta 760px altındaki tek sütun düzeni korunuyor.
+- [x] Admin destek filtrelerinin 760px tek sütun kuralı mevcut responsive tanıma taşındı; yinelenen medya sorgusu kaldırıldı.
+- [x] `tests/cssAudit.test.js`, konsolide edilen global ve 760px selector gruplarının tekrar oluşmamasını denetliyor.
+- [x] Güncel CSS envanteri: 107 tekrarlanan selector/context grubu, 0 birebir aynı grup, 100 `!important` bildirimi. Admin operations CSS'te yalnızca 2 tekrar grubu kaldı; bunlar ayrı bağlamlarda korunan responsive/izin matrisi kuralları.
+- [x] Son kod head: `06a627a0311fbc8a843a42919dddbc8cec620371`.
+- [x] PR CI [#51384139366](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51384139366) başarılı: 163/163 birim testi, 18/18 Chromium E2E, lint, security/dependency audit, CSS/duplicate audit, quality guard, production build, bundle ve Cloudflare preview header kontrolleri geçti.
+- [ ] Aynı head için Push CI [#51384128162](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51384128162) bu kayıt hazırlanırken hâlâ çalışıyordu; tamamlandığında ayrıca doğrulanmalı.
+- [ ] Gerçek masaüstü ve iPhone Safari/VoiceOver manuel regresyon ve erişilebilirlik kabulü devam ediyor.
+- [ ] Production ana alan adı güvenlik başlıkları main dağıtımı sonrasında doğrulanabilir.
+- [x] Backend'e dokunulmadı; PR #26 açık/taslak; main'e merge yapılmadı ve Faz 7B başlatılmadı.
