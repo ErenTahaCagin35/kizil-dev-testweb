@@ -668,3 +668,14 @@ assert.ok(!portalAccessApp.includes('sessionStore')&&!portalAccessApp.includes('
 assert.ok(portalAccessApp.includes("authorizeDemo('client')")&&portalAccessApp.includes("authorizeDemo('admin')"),'Both demo entry points must authorize through the portal access hook')
 for(const token of ['getPortalRouteState','isDemoPortalAuthorized','kizil_demo_admin','kizil_demo_client','storage.getItem'])assert.ok(portalAccessHook.includes(token),'Portal access hook must preserve '+token)
 console.log('Portal access extraction, role isolation and storage fallback guards passed.')
+
+ 
+// Phase 8 technology glossary route, data and safe interaction guards.
+const glossaryRouteSource=read('src/PublicRoutes.jsx')
+const glossaryPageSource=read('src/pages/TechnologyGlossary.jsx')
+const glossaryDataSource=read('src/lib/glossaryTerms.js')
+assert.ok(glossaryRouteSource.includes("import {TechnologyGlossary} from './pages/TechnologyGlossary.jsx'")&&glossaryRouteSource.includes('<Route path="/teknoloji-sozlugu" element={<TechnologyGlossary/>}/>'),'Technology glossary must be registered as a public route')
+assert.ok(glossaryPageSource.includes('aria-label="Teknoloji sözlüğünde ara"')&&glossaryPageSource.includes('aria-label="Alfabetik filtre"')&&glossaryPageSource.includes('aria-label="Sözlük kategorileri"'),'Glossary search and filters must be accessible')
+assert.ok(glossaryDataSource.includes('export const glossaryTerms=')&&glossaryDataSource.includes('export function getGlossaryTerm(term)'),'Glossary terms must use a structured local dataset')
+assert.ok(!glossaryPageSource.includes('dangerouslySetInnerHTML')&&!glossaryPageSource.includes('innerHTML')&&!glossaryPageSource.includes('eval('),'Glossary must not use unsafe HTML injection or dynamic execution')
+console.log('Phase 8 technology glossary route, dataset and accessibility guards passed.')
