@@ -34,6 +34,15 @@
 - [x] Türkçe arayüz metinleri ve küçük ekran düzeni eklendi.
 - [ ] Yeni görev 67 kodu için branch CI ve E2E doğrulaması.
 
+### Görev 61 — Proje panosunda sürükle-bırak
+
+- [x] Proje kartları pano görünümünde sürüklenebilir hale getirildi.
+- [x] Kartlar durum sütunlarına bırakıldığında mevcut durum güncelleme akışı kullanılıyor.
+- [x] Durum değişikliği aktivite kaydına ve demo bildirim akışına yansıyor.
+- [x] Sürükleme sırasında kart ve hedef sütun için görsel geri bildirim eklendi.
+- [x] Mobil/klavye kullanımında mevcut durum seçimi korunuyor; sürükle-bırak tek yol değil.
+- [ ] Branch CI, birim testleri ve Chromium E2E doğrulaması.
+
 ### Görev 64 — Müşteri tablosunda toplu işlemler
 
 - [x] Görüntülenen sayfadaki tüm müşterileri seçme ve tekil seçim kutuları eklendi.
@@ -42,6 +51,11 @@
 - [x] Filtre değiştiğinde eski seçimler temizleniyor; işlem düğmeleri uygun kayıt yoksa devre dışı.
 - [x] Dar ekran düzeni ve görünür klavye odak stilleri eklendi.
 - [ ] Yeni toplu işlem kodu için branch CI, birim testleri ve E2E doğrulaması.
+
+### CI doğrulaması — son commit
+
+- [ ] Branch workflow run #959 (`33c08dbc`) sırada; sonuç bekleniyor.
+- [ ] Yeni görev 61, 64 ve 67 testleri CI'da doğrulanacak.
 
 ### Sonraki işler
 
