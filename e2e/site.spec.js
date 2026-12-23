@@ -489,3 +489,25 @@ test('technology glossary supports search, category and alphabet filtering on mo
  expect(width.document,width.document+'px document width must fit '+width.viewport+'px viewport').toBeLessThanOrEqual(width.viewport+1)
  expect(errors).toEqual([])
 })
+
+
+test('Phase 8 sector solution hub and detail pages work responsively',async({page})=>{
+ const errors=[]
+ page.on('pageerror',error=>errors.push(error.message))
+ await page.setViewportSize({width:390,height:844})
+ await page.goto('/sektorler')
+ await waitForLoader(page)
+ await expect(page.getByRole('heading',{level:1,name:/Sektörünüzü anlayan/})).toBeVisible()
+ await expect(page.getByRole('link',{name:/Perakende ve e-ticaret/})).toBeVisible()
+ await page.getByRole('link',{name:/Saha hizmetleri ve operasyon/}).click()
+ await expect(page).toHaveURL(/\/sektorler\/saha-hizmetleri-operasyon$/)
+ await expect(page.getByRole('heading',{level:1,name:/Saha hizmetleri ve operasyon/})).toBeVisible()
+ await expect(page.getByText('THE CHALLENGE')).toBeVisible()
+ await expect(page.getByText('OUR APPROACH')).toBeVisible()
+ await expect(page.getByRole('link',{name:/İhtiyacınızı konuşalım/})).toHaveAttribute('href','/iletisim')
+ const width=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}))
+ expect(width.document,width.document+'px document width must fit '+width.viewport+'px viewport').toBeLessThanOrEqual(width.viewport+1)
+ await page.goto('/sektorler/unknown-sector')
+ await expect(page.getByRole('heading',{name:'Bu sektör sayfasını bulamadık.'})).toBeVisible()
+ expect(errors).toEqual([])
+})
