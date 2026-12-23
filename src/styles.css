@@ -1248,3 +1248,17 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
  .modal-head{gap:12px;min-width:0}.modal-head h3{min-width:0;overflow-wrap:anywhere}
 }
 @media(max-width:420px){.footer-single-bottom{gap:12px}.footer-single-bottom>div{gap:10px 13px}.footer-single-bottom>div a{font-size:9px}.modal-backdrop{padding-inline:9px}.modal{padding:15px}}
+
+
+/* Global keyboard shortcuts help */
+.keyboard-help-trigger{position:fixed;left:22px;bottom:22px;z-index:1200;display:inline-flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid rgba(170,160,255,.25);border-radius:999px;background:rgba(16,20,38,.92);color:#c8c5e8;box-shadow:0 8px 28px rgba(0,0,0,.28);backdrop-filter:blur(14px);font-size:11px;font-weight:700;transition:border-color .2s,transform .2s}
+.keyboard-help-trigger:hover{transform:translateY(-2px);border-color:rgba(170,160,255,.6)}
+.keyboard-help-trigger kbd,.keyboard-shortcut-keys kbd{min-width:23px;padding:3px 6px;border:1px solid rgba(255,255,255,.16);border-radius:5px;background:rgba(255,255,255,.05);color:#d9d5ff;text-align:center;font:10px ui-monospace,monospace}
+.keyboard-help-dialog{width:min(520px,100%);max-height:min(620px,78vh);overflow:auto;border:1px solid rgba(164,151,255,.22);border-radius:20px;background:#101426;box-shadow:0 30px 100px rgba(0,0,0,.55),0 0 60px rgba(100,89,255,.12);color:#f7f7ff}
+.keyboard-help-intro{margin:0 24px 16px;color:#a0a7bf;font-size:12px;line-height:1.7}
+.keyboard-shortcut-list{margin:0 20px;border-top:1px solid rgba(255,255,255,.08)}
+.keyboard-shortcut-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 4px;border-bottom:1px solid rgba(255,255,255,.07);color:#d8dcef;font-size:12px}
+.keyboard-shortcut-keys{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.keyboard-help-note{margin:17px 24px 22px;color:#828ba7;font-size:10px;line-height:1.7}
+.keyboard-help-trigger:focus-visible,.keyboard-help-dialog .command-close:focus-visible{outline:2px solid #a99cff;outline-offset:3px}
+@media(max-width:600px){.keyboard-help-trigger{left:12px;bottom:14px;padding:9px 10px;gap:7px}.keyboard-help-trigger span{display:none}.keyboard-help-backdrop{padding:8vh 12px 16px}.keyboard-help-dialog{border-radius:17px}.keyboard-help-intro{margin-inline:18px}.keyboard-shortcut-list{margin-inline:14px}.keyboard-help-note{margin-inline:18px}}
