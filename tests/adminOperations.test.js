@@ -24,7 +24,7 @@ test('timeline initialization and destructive actions retain safe interaction pa
  assert.ok(module.includes('role="alertdialog"'))
  assert.ok(module.includes('role="alertdialog"'))
  assert.ok(modal.includes('aria-modal="true"'))
- assert.ok(modal.includes('last.focus()')&&modal.includes('first.focus()'))
+ assert.ok(modal.includes('last.focus({preventScroll:true})')&&modal.includes('first.focus({preventScroll:true})'))
  assert.ok(module.includes('Kaydı silmek istiyor musunuz?'))
  assert.ok(css.includes('.admin-op-form'))
  assert.ok(css.includes('@media(max-width:680px)'))
