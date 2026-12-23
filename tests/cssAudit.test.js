@@ -1,0 +1,25 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {collectSourceFiles,hasClassToken} from '../scripts/css-audit.mjs'
+
+test('CSS audit recursively scans nested component and hook source files',()=>{
+ const sources=collectSourceFiles()
+ assert.ok(sources.some(file=>file.path==='src/components/SiteHeader.jsx'))
+ assert.ok(sources.some(file=>file.path.startsWith('src/hooks/')))
+ const sourceText=sources.map(file=>file.content).join('\n')
+ assert.ok(hasClassToken(sourceText,'primary-navigation'))
+})
+
+test('CSS class matching uses complete tokens rather than partial substrings',()=>{
+ const source='className="brand brand-dot footer-single-bottom"'
+ assert.equal(hasClassToken(source,'brand'),true)
+ assert.equal(hasClassToken(source,'brand-dot'),true)
+ assert.equal(hasClassToken(source,'footer-single'),false)
+ assert.equal(hasClassToken(source,'single-bottom'),false)
+})
+
+test('CSS class matching treats punctuation as a token boundary',()=>{
+ assert.equal(hasClassToken('className="card card--active"','card'),true)
+ assert.equal(hasClassToken('className="card card--active"','card--active'),true)
+ assert.equal(hasClassToken('className="cardinal"','card'),false)
+})
