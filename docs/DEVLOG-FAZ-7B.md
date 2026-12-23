@@ -32,7 +32,7 @@
 - [x] Escape ile kapatma, odak yönetimi ve Tab odak döngüsü eklendi.
 - [x] Yazı alanlarında kısayolların yanlışlıkla tetiklenmesi engellendi.
 - [x] Türkçe arayüz metinleri ve küçük ekran düzeni eklendi.
-- [ ] Yeni görev 67 kodu için branch CI ve E2E doğrulaması.
+- [x] Branch CI #959: görev 67 kodu için birim testleri, Chromium E2E ve Cloudflare Pages preview header doğrulaması başarılı.
 
 ### Görev 61 — Proje panosunda sürükle-bırak
 
@@ -41,7 +41,7 @@
 - [x] Durum değişikliği aktivite kaydına ve demo bildirim akışına yansıyor.
 - [x] Sürükleme sırasında kart ve hedef sütun için görsel geri bildirim eklendi.
 - [x] Mobil/klavye kullanımında mevcut durum seçimi korunuyor; sürükle-bırak tek yol değil.
-- [ ] Branch CI, birim testleri ve Chromium E2E doğrulaması.
+- [x] Branch CI #959: görev 61 kodu ve sürükle-bırak testleri, Chromium E2E ve Cloudflare Pages preview header doğrulaması başarılı.
 
 ### Görev 64 — Müşteri tablosunda toplu işlemler
 
@@ -50,16 +50,30 @@
 - [x] Toplu işlemler müşteri aktivite akışına kayıt düşüyor; ilişkili proje, teklif ve destek kayıtları silinmiyor.
 - [x] Filtre değiştiğinde eski seçimler temizleniyor; işlem düğmeleri uygun kayıt yoksa devre dışı.
 - [x] Dar ekran düzeni ve görünür klavye odak stilleri eklendi.
-- [ ] Yeni toplu işlem kodu için branch CI, birim testleri ve E2E doğrulaması.
+- [x] Branch CI #959: görev 64 kodu ve toplu işlem testleri, Chromium E2E ve Cloudflare Pages preview header doğrulaması başarılı.
 
-### CI doğrulaması — son commit
+### Görev 62 — Etkileşimli proje veri tablosu
 
-- [ ] Branch workflow run #959 (`33c08dbc`) sırada; sonuç bekleniyor.
-- [ ] Yeni görev 61, 64 ve 67 testleri CI'da doğrulanacak.
+- [x] Proje liste görünümünde proje, müşteri, sorumlu, teslim tarihi ve ilerleme sütunları sıralanabilir.
+- [x] Sıralama yönü değiştirilebilir ve aktif sütun `aria-sort` ile yardımcı teknolojilere bildirilir.
+- [x] Sıralama için Türkçe metin karşılaştırması ve sayısal ilerleme karşılaştırması kullanılır.
+- [ ] Yeni tablo kontrolleri için branch CI, birim testleri ve Chromium E2E doğrulaması.
+
+### Görev 63 — Gelişmiş filtreleme ve sıralama
+
+- [x] Proje listesi ve panosuna durum, öncelik, sorumlu ekip ve metin araması filtreleri eklendi.
+- [x] Filtreler birlikte çalışır; sonuç sayısı mevcut filtrelenmiş kayıt kümesine göre güncellenir.
+- [ ] Yeni filtre kontrolleri için branch CI, birim testleri ve Chromium E2E doğrulaması.
+
+### CI doğrulaması — doğrulanmış kod commit'i
+
+- [x] Branch workflow run #959 (commit `33c08dbc`) tamamlandı: birim testleri, kalite/lint/güvenlik/bağımlılık kontrolleri, production build, Chromium E2E ve Cloudflare Pages preview header doğrulaması başarılı.
+- [x] Görev 61, 64 ve 67 için ilgili kod ve testler bu CI çalışmasında doğrulandı.
+- [ ] Görev 62–63 için son branch commit'lerinde CI doğrulaması bekleniyor.
 
 ### Sonraki işler
 
-- [ ] Görev 61–65 ortak tablo, filtre, toplu işlem, form doğrulama ve sürükle-bırak altyapısı.
+- [ ] Görev 65 form doğrulama ve hata deneyimi.
 - [ ] Görev 68–70 demo persona, frontend aktivite ve dashboard veri tutarlılığı.
 - [ ] Mobil, klavye, reduced-motion, regresyon ve production build kontrolleri.
 - [ ] Faz 7 sonunda production domain header ve gerçek cihaz/VoiceOver kabul testleri.
