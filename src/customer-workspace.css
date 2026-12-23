@@ -210,3 +210,23 @@
  .cw-root .cw-support-form-grid{grid-template-columns:1fr}
 }
 .cw-root button:focus-visible,.cw-root a:focus-visible,.cw-root input:focus-visible,.cw-root select:focus-visible,.cw-root textarea:focus-visible{outline:2px solid #b4a4ff;outline-offset:2px}
+
+
+/* PHASE 7A — CUSTOMER SUPPORT MOBILE OVERFLOW / IOS ZOOM */
+.cw-root,.cw-root .cw-chat-panel,.cw-root .cw-support-modal{min-width:0;max-width:100%}
+.cw-root .cw-chat-panel,.cw-root .cw-chat-header,.cw-root .cw-chat-messages,.cw-root .cw-chat-reply{min-width:0}
+.cw-root .cw-chat-header>div{min-width:0;overflow-wrap:anywhere}
+.cw-root .cw-chat-reply input{min-width:0;width:100%;font-size:16px}
+.cw-support-modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+.cw-support-modal form{width:min(100%,560px);min-width:0;max-width:560px;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
+.cw-support-modal form>*{min-width:0;max-width:100%}
+.cw-support-modal input,.cw-support-modal select,.cw-support-modal textarea{width:100%;min-width:0;max-width:100%;box-sizing:border-box;font-size:16px!important}
+@media(max-width:680px){
+ .cw-support-modal{align-items:center;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+ .cw-support-modal form{width:100%;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px);padding:16px}
+ .cw-support-form-grid{grid-template-columns:minmax(0,1fr)}
+ .cw-support-form-foot>div{flex-wrap:wrap}
+ .cw-root .cw-chat-reply{flex-wrap:wrap}
+ .cw-root .cw-chat-reply input{flex:1 1 100%}
+ .cw-root .cw-chat-reply button{min-height:42px;margin-left:auto;padding:0 14px}
+}
