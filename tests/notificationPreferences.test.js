@@ -58,7 +58,17 @@ test('saving preferences reports storage failure and stores only known boolean k
 })
 
 test('bulk toggles and enabled counts stay consistent',()=>{
- const allOff=setAllNotificationPreferences(DEFAULT_NOTIFICATION_PREFERENCES,false)
+ const allOff=setAllNotificationPreferences(false)
  assert.equal(countEnabledNotificationPreferences(allOff),0)
- assert.equal(countEnabledNotificationPreferences(setAllNotificationPreferences(allOff,true)),4)
+ assert.equal(countEnabledNotificationPreferences(setAllNotificationPreferences(true)),4)
+})
+
+test('activity center exposes bulk preference controls and a storage failure message',()=>{
+ const {readFileSync}=await import('node:fs')
+ const component=readFileSync(new URL('../src/components/AdminActivityCenter.jsx',import.meta.url),'utf8')
+ assert.ok(component.includes('Varsayılana dön'))
+ assert.ok(component.includes('Tümünü aç'))
+ assert.ok(component.includes('Tümünü kapat'))
+ assert.ok(component.includes('role="alert"'))
+ assert.ok(component.includes('saveNotificationPreferences(next)'))
 })
