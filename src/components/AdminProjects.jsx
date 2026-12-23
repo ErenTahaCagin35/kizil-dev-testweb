@@ -71,7 +71,7 @@ export function AdminProjects({notify}){
   if(!draft.customerId||!customers.some(c=>c.id===draft.customerId)){setError('Geçerli bir müşteri seçin.');return}
   const progressValue=Number(draft.progress)
   if(!Number.isFinite(progressValue)||progressValue<0||progressValue>100){setError('İlerleme oranı 0 ile 100 arasında geçerli bir sayı olmalıdır.');return}
-  if(draft.dueDate&&!/^\\d{4}-\\d{2}-\\d{2}$/.test(draft.dueDate)){setError('Geçerli bir teslim tarihi seçin.');return}
+  if(draft.dueDate&&!/^\d{4}-\d{2}-\d{2}$/.test(draft.dueDate)){setError('Geçerli bir teslim tarihi seçin.');return}
   const customer=customers.find(c=>c.id===draft.customerId)
   if(customer.status==='Arşivlendi'&&(!selected||selected.customerId!==draft.customerId)){setError('Arşivlenmiş müşteriye yeni proje bağlanamaz. Önce müşteriyi yeniden aktifleştirin.');return}
   const record={...draft,name:draft.name.trim(),client:customer.name,progress:progressValue}
