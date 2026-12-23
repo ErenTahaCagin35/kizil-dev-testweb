@@ -38,7 +38,7 @@
 **Çalışma dalı:** `phase-7a-hardening`  
 **Ana dal başlangıç noktası:** `main` — `df5db9359276add857399450691c013fdc3149a2`  
 **Başlangıç tarihi:** 2026-12-21  
-**Genel durum:** Devam ediyor. 2026-12-23 tarihli son doğrulanmış head `80a1756b03790684b021efd4fe0ccdba89fbc09c` üzerinde Push ve PR CI başarılı; 18/18 Chromium E2E testi geçti. Kullanıcı mobil regresyon önizlemesini kontrol edip şimdilik sorun görmediğini bildirdi. Kapsamlı manuel erişilebilirlik/regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
+**Genel durum:** Devam ediyor. 2026-12-23 tarihli son doğrulanmış head `086603aac319e9afeba82e6b60b12e587a955940` üzerinde Push ve PR CI başarılı; birim testleri, kalite guard, production build, Chromium E2E ve Cloudflare Pages preview güvenlik başlıkları kontrolleri geçti. App kabuğu 36 satıra indirildi; portal ve public route ağaçları ayrı modüllerde. Gerçek cihaz/ekran okuyucu ve kapsamlı manuel kabul, CSS override incelemesi ve production ana alan adı doğrulaması açık. Kullanıcı mobil regresyon önizlemesini kontrol edip şimdilik sorun görmediğini bildirdi. Kapsamlı manuel erişilebilirlik/regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
 
 ## Kapsam sınırı
 
@@ -844,3 +844,18 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] Bu doğrulama yalnızca `phase-7a-hardening` branch preview kapsamındadır; production ana alan adı henüz doğrulanmadı.
 - [x] PR #26 açık/taslak; `main` dalına merge yapılmadı. Faz 7B başlatılmadı.
 - [ ] Gerçek iPhone Safari/VoiceOver ve kapsamlı manuel erişilebilirlik-regresyon kabulü açık.
+
+
+## 2026-12-23 — Public route ağacı ayrıştırması ve tam CI doğrulaması
+
+- [x] Genel site route ağacı `src/PublicRoutes.jsx` modülüne taşındı; `App.jsx` uygulama kabuğu, global hook'lar ve route ağacı bağlantısına indirildi (36 satır).
+- [x] Public sayfalar, auth/demo girişleri, destek ve yasal sayfaların route kapsamı `tests/publicRoutes.test.js` ile doğrulanıyor.
+- [x] Public route ayrıştırması sonrası sayfa bazlı testler ve kalite guard'ları yeni modül sahipliğine göre güncellendi.
+- [x] Push CI [#51369416975](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51369416975) başarılı.
+- [x] PR CI [#51369435780](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51369435780) başarılı.
+- [x] Her iki CI'da temiz kurulum, dev smoke, secret scan, dependency kontrolü/audit, ESLint, CSS audit, duplicate audit, birim testleri, quality guard, production build, bundle raporu, Chromium E2E ve Cloudflare Pages preview güvenlik/cache başlıkları adımları geçti.
+- [x] PR #26 açık/taslak; `main` dalına merge yapılmadı. Faz 7B başlatılmadı.
+- [ ] Gerçek iPhone Safari/VoiceOver ve kapsamlı manuel erişilebilirlik-regresyon kabulü.
+- [ ] CSS override ve `!important` envanterinin görsel regresyonla kontrollü incelenmesi; gereksiz tekrarların doğrulanarak sadeleştirilmesi.
+- [ ] Ortak UI bileşenleri ve form/state dönüşümleri için kalan component test kapsamının değerlendirilmesi.
+- [ ] Production ana alan adı HTTP güvenlik başlıklarının main dağıtımı sonrasında doğrulanması.
