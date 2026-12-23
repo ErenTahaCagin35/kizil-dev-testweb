@@ -66,7 +66,7 @@ test('article dataset contains complete, unique editorial content',()=>{
 test('article detail provides accessible reading, navigation, sharing and related content',()=>{
  for(const token of ['aria-label="Makale içindekiler"','role="status"','navigator.share','navigator.clipboard','blog-article-section','blog-related-grid','/iletisim'])
   assert.ok(articlePage.includes(token),'Missing article interaction: '+token)
- assert.ok(!/dangerouslySetInnerHTML|innerHTML|eval\\s*\\(/.test(articlePage))
+ assert.ok(!/dangerouslySetInnerHTML|innerHTML|eval\s*\(/.test(articlePage))
 })
 
 test('article routes receive unique title and description metadata',()=>{
