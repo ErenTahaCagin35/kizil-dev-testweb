@@ -24,7 +24,7 @@ test('blog homepage exposes featured content, categories, search and empty state
 test('blog filters use local editorial data and links stay within known routes',()=>{
  assert.ok(page.includes('useMemo')&&page.includes('useState'))
  assert.ok(page.includes("to={item.href}"))
- assert.ok(page.includes("href:'/notlar'"))
+ assert.ok(page.includes("href:'/blog/'+article.slug"))
  assert.ok(!/dangerouslySetInnerHTML|innerHTML|eval\s*\(/.test(page))
 })
 
