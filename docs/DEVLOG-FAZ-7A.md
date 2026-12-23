@@ -38,7 +38,7 @@
 **Çalışma dalı:** `phase-7a-hardening`  
 **Ana dal başlangıç noktası:** `main` — `df5db9359276add857399450691c013fdc3149a2`  
 **Başlangıç tarihi:** 2026-12-21  
-**Genel durum:** Devam ediyor. 2026-12-23 tarihli son doğrulanmış head `086603aac319e9afeba82e6b60b12e587a955940` üzerinde Push ve PR CI başarılı; birim testleri, kalite guard, production build, Chromium E2E ve Cloudflare Pages preview güvenlik başlıkları kontrolleri geçti. App kabuğu 36 satıra indirildi; portal ve public route ağaçları ayrı modüllerde. Gerçek cihaz/ekran okuyucu ve kapsamlı manuel kabul, CSS override incelemesi ve production ana alan adı doğrulaması açık. Kullanıcı mobil regresyon önizlemesini kontrol edip şimdilik sorun görmediğini bildirdi. Kapsamlı manuel erişilebilirlik/regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
+**Genel durum:** Devam ediyor. 2026-12-23 tarihli son doğrulanmış head `682e8be51b8db08396c427c667af550c73e7f08b` üzerinde Push ve PR CI başarılı; birim testleri, kalite guard, production build, Chromium E2E ve Cloudflare Pages preview güvenlik başlıkları kontrolleri geçti. App kabuğu 36 satıra indirildi; portal ve public route ağaçları ayrı modüllerde. 161/161 birim testi ve 18/18 Chromium E2E başarılı. Admin settings/customers/support/dashboard yardımcı mantıkları ayrıştırıldı. Gerçek cihaz/ekran okuyucu ve kapsamlı manuel kabul, CSS override incelemesi ve production ana alan adı doğrulaması açık. Kullanıcı mobil regresyon önizlemesini kontrol edip şimdilik sorun görmediğini bildirdi. Kapsamlı manuel erişilebilirlik/regresyon ve production ana alan adı doğrulaması açık. Faz 7B henüz başlatılmadı. `main` dalına birleştirme için kullanıcı onayı zorunludur.
 
 ## Kapsam sınırı
 
@@ -888,3 +888,18 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [ ] Masaüstü ve Faz 6 ekranları genel regresyonu, gerçek iPhone Safari/VoiceOver ve manuel erişilebilirlik kabulü devam ediyor.
 - [ ] Production ana alan adı HTTP güvenlik başlıkları ancak main dağıtımı sonrasında doğrulanabilir.
 - [x] Backend'e dokunulmadı; PR #26 açık/taslak; `main` dalına merge yapılmadı ve Faz 7B başlatılmadı.
+
+
+## 2026-12-23 — Admin operasyon bileşenleri yardımcı mantık ayrıştırması
+
+- [x] Admin müşteri yönetiminin filtreleme, sıralama/sayfalama ve form doğrulama mantıkları `src/lib/adminCustomers.js` modülüne taşındı; bileşen bağlantısı ve regresyon testleri güncellendi.
+- [x] Admin destek yönetiminin bilet filtreleme, istatistik ve taslak doğrulama mantıkları `src/lib/adminSupport.js` modülüne taşındı; arşivlenmiş müşteri koruması helper kapsamına alındı ve kalite guard buna göre güncellendi.
+- [x] Admin dashboard kritik uyarıları ve proje liste filtreleme/ilerleme normalizasyonu `src/lib/adminDashboard.js` modülüne taşındı; geçersiz tarih, sınır tarih, arama, liste limiti ve veri mutasyonsuzluğu test edildi.
+- [x] Yeni helper testleri ve mevcut component/quality guard kontrolleri güncellendi. Son doğrulanmış toplam birim testi: 161/161.
+- [x] Güncel head: `682e8be51b8db08396c427c667af550c73e7f08b`.
+- [x] Push CI [#51380676290](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51380676290) ve PR CI [#51380692119](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51380692119) başarılı.
+- [x] Her iki CI kanalında temiz kurulum, dev smoke, secret/security scan, dependency kontrolü ve audit, ESLint, CSS audit, duplicate-code audit, 161/161 birim testi, quality guard, production build, bundle raporu, Chromium E2E 18/18 ve Cloudflare Pages preview güvenlik/cache başlık doğrulaması geçti.
+- [ ] CSS selector tekrarları ve `!important` kullanımları bağlamlarına göre sınıflandırılacak; görsel regresyon riski nedeniyle otomatik/toplu silme yapılmayacak.
+- [ ] Gerçek cihaz Safari/VoiceOver ve kapsamlı masaüstü/mobil erişilebilirlik-regresyon kabulü devam ediyor.
+- [ ] Production ana alan adı güvenlik başlıkları yalnızca main dağıtımı sonrasında doğrulanabilir.
+- [x] Backend'e dokunulmadı; PR #26 açık/taslak; main'e merge yapılmadı ve Faz 7B başlatılmadı.
