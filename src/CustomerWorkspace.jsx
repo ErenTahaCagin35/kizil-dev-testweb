@@ -1,4 +1,4 @@
-import React,{useState} from 'react'
+import React,{useEffect,useRef,useState} from 'react'
 import {localStore} from './lib/demoStorage.js'
 import {Link} from 'react-router-dom'
 import {Activity,ArrowRight,ArrowUpRight,CalendarDays,Check,CheckCircle2,Clock,Download,FileText,Filter,FolderOpen,LifeBuoy,MessageSquare,Plus,Search,Send,ShieldCheck,Wallet,Workflow,X} from 'lucide-react'
@@ -27,6 +27,8 @@ const supportSeed=[{id:'TK-1042',title:'SahaLink erişim desteği',status:'Yanı
 function Support(){
  const [items,setItems]=store('support',supportSeed);
  const [active,setActive]=useState(null);
+ const chatPanelRef=useRef(null);
+ useEffect(()=>{if(active&&window.matchMedia('(max-width: 760px)').matches)chatPanelRef.current?.scrollIntoView({behavior:'smooth',block:'start'})},[active]);
  const [open,setOpen]=useState(false);
  const [title,setTitle]=useState('');
  const [detail,setDetail]=useState('');
@@ -52,7 +54,7 @@ function Support(){
     <LifeBuoy/><span><b>{t.title}</b><small>{t.id} · {t.created}</small><small>{t.project||'Genel destek'} · {t.messages.length} mesaj · İlgilenen: {t.assignee}</small></span><em>{t.status}</em><ArrowRight size={15}/>
    </button>)}
   </Panel>
-  {current&&<section className="cw-chat-panel">
+  {current&&<section ref={chatPanelRef} className="cw-chat-panel" tabIndex="-1">
    <header className="cw-chat-header"><div><small>{current.id} · DESTEK GÖRÜŞMESİ</small><h2>{current.title}</h2><span className="cw-ticket-status">{current.status}</span></div><button type="button" onClick={()=>setActive(null)} aria-label="Sohbeti kapat"><X size={17}/></button></header>
    <div className="cw-ticket-meta"><div><small>İlgilenen kişi</small><b>{current.assignee}</b></div><div><small>İlk yanıt / SLA</small><b>{current.sla}</b></div><div><small>Oluşturulma</small><b>{current.created}</b></div><div><small>Kapanma</small><b>{current.closedAt}</b></div></div>
    <div className="cw-chat-messages">{current.messages.map((m,i)=><article key={i} className={'cw-message '+(m.from==='customer'?'mine':'')}><small>{m.name} · {m.time}</small><p>{m.text}</p></article>)}</div>

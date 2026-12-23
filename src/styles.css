@@ -1232,3 +1232,19 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .portal-content{width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:22px 15px}
   .portal-footer{width:100%;min-width:0;box-sizing:border-box}
 }
+
+
+/* PHASE 7A — MOBILE FOOTER, MODAL VIEWPORT AND IOS FORM ZOOM */
+@media(max-width:760px){
+ .footer-single-bottom{align-items:flex-start;gap:13px 18px;padding:20px 0 26px}
+ .footer-single-bottom>.footer-wordmark{width:100%;margin:0}
+ .footer-single-bottom>span{max-width:100%;overflow-wrap:anywhere;line-height:1.6}
+ .footer-single-bottom>div{display:flex;flex:1 1 100%;flex-wrap:wrap;gap:11px 16px;width:100%;min-width:0}
+ .footer-single-bottom>div a{min-width:0;max-width:100%;overflow-wrap:anywhere;line-height:1.6}
+ .modal-backdrop{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;width:100%;height:100%;height:100dvh;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+ .modal{width:100%;max-width:480px;min-width:0;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:18px}
+ .modal form,.modal label,.modal input,.modal select,.modal textarea{min-width:0;max-width:100%;box-sizing:border-box}
+ .modal input,.modal select,.modal textarea,.form-card input,.form-card select,.form-card textarea,.auth-form input{font-size:16px!important}
+ .modal-head{gap:12px;min-width:0}.modal-head h3{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:420px){.footer-single-bottom{gap:12px}.footer-single-bottom>div{gap:10px 13px}.footer-single-bottom>div a{font-size:9px}.modal-backdrop{padding-inline:9px}.modal{padding:15px}}

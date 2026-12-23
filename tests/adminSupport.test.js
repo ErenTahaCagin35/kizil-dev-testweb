@@ -19,3 +19,9 @@ test('support desk preserves shared ticket records, conversation, filters and ar
   assert.ok(module.includes(token),'Expected support workflow contract: '+token)
  assert.ok(css.includes('.admin-support-stats')&&css.includes('@media(max-width:600px){.admin-support-stats'))
 })
+
+
+test('admin support chat scrolls into view after selecting or creating a ticket on mobile',()=>{
+ assert.ok(module.includes("useEffect(()=>{if(active&&window.matchMedia('(max-width: 760px)').matches)"))
+ assert.ok(module.includes('ref={chatRef} className="panel-card admin-support-chat"'))
+});

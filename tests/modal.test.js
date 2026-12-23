@@ -12,5 +12,5 @@ test('shared portal Modal is extracted and wired into the extracted data page',(
 })
 
 test('Modal preserves dialog semantics, close actions and listener cleanup',()=>{
- for(const token of ["role='dialog'",'role={role}','aria-modal="true"','aria-labelledby={titleId}',"event.key==='Escape'","event.key!=='Tab'","e.target===e.currentTarget","removeEventListener('keydown',onKeyDown)",'aria-label="Pencereyi kapat"','dialog?.focus()','last.focus()','first.focus()','previous?.focus?.()']) assert.ok(module.includes(token),token+' must remain')
+ for(const token of ["role='dialog'",'role={role}','aria-modal="true"','aria-labelledby={titleId}',"event.key==='Escape'","event.key!=='Tab'","e.target===e.currentTarget","removeEventListener('keydown',onKeyDown)",'aria-label="Pencereyi kapat"','dialog?.focus({preventScroll:true})','last.focus()','first.focus()','previous?.focus?.({preventScroll:true})']) assert.ok(module.includes(token),token+' must remain')
 })
