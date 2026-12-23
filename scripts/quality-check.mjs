@@ -409,7 +409,7 @@ console.log('Page loading component extraction and accessibility guards passed.'
 
 
 // Not-found page extraction guards.
-const notFoundApp=read('src/App.jsx')
+const notFoundApp=read('src/PublicRoutes.jsx')
 const notFoundModule=read('src/components/NotFound.jsx')
 assert.ok(notFoundApp.includes("import {NotFound} from './components/NotFound.jsx'"),'App must use the extracted not-found page')
 assert.ok(!notFoundApp.includes('function NotFound('),'Not-found page must not be duplicated in App.jsx')
@@ -505,13 +505,13 @@ console.log('AppErrorBoundary extraction and recovery guards passed.')
 
  
 // Public Support and Legal page extraction guards.
-const supportApp=read('src/App.jsx')
+const supportApp=read('src/PublicRoutes.jsx')
 const supportModule=read('src/components/Support.jsx')
 assert.ok(supportApp.includes("import {Support} from './components/Support.jsx'"),'App must import the extracted Support page')
 assert.ok(supportApp.includes('<Route path="/destek" element={<Support/>}/>'),'Support route must render the extracted page')
 assert.ok(!supportApp.includes('function Support('),'Support page must not remain inline in App.jsx')
 for(const token of ['SUPPORT / KNOWLEDGE BASE','FREQUENTLY ASKED QUESTIONS','aria-expanded={open===i}','/iletisim','/giris'])assert.ok(supportModule.includes(token),'Support page must preserve '+token)
-const legalApp=read('src/App.jsx')
+const legalApp=read('src/PublicRoutes.jsx')
 const legalModule=read('src/components/Legal.jsx')
 assert.ok(legalApp.includes("import {Legal} from './components/Legal.jsx'"),'App must import the extracted Legal page')
 assert.ok(!legalApp.includes('function Legal('),'Legal page must not remain inline in App.jsx')
@@ -555,7 +555,7 @@ console.log('Homepage ProductPreview extraction guards passed.')
 
  
 // Home page extraction and route guards.
-const homeApp=read('src/App.jsx')
+const homeApp=read('src/PublicRoutes.jsx')
 const homeModule=read('src/pages/Home.jsx')
 assert.ok(homeApp.includes("import {Home} from './pages/Home.jsx'"),'App must import the extracted Home page')
 assert.ok(homeApp.includes('<Route path="/" element={<Home/>}/>'),'Root route must render Home')
@@ -565,7 +565,7 @@ console.log('Home page extraction and route/content guards passed.')
 
  
 // Services page extraction and interaction guards.
-const servicesApp=read('src/App.jsx')
+const servicesApp=read('src/PublicRoutes.jsx')
 const servicesModule=read('src/pages/Services.jsx')
 assert.ok(servicesApp.includes("import {Services} from './pages/Services.jsx'"),'App must import the extracted Services page')
 assert.ok(servicesApp.includes('<Route path="/hizmetler" element={<Services/>}/>'),'Services route must render the extracted page')
@@ -575,7 +575,7 @@ console.log('Services page extraction and interaction guards passed.')
 
  
 // Solutions page extraction and use-case interaction guards.
-const solutionsApp=read('src/App.jsx')
+const solutionsApp=read('src/PublicRoutes.jsx')
 const solutionsModule=read('src/pages/Solutions.jsx')
 assert.ok(solutionsApp.includes("import {Solutions} from './pages/Solutions.jsx'"),'App must import the extracted Solutions page')
 assert.ok(solutionsApp.includes('<Route path="/cozumler" element={<Solutions/>}/>'),'Solutions route must render the extracted page')
@@ -585,7 +585,7 @@ console.log('Solutions page extraction and interaction guards passed.')
 
  
 // Products page extraction and SahaLink presentation guards.
-const productsApp=read('src/App.jsx')
+const productsApp=read('src/PublicRoutes.jsx')
 const productsModule=read('src/pages/Products.jsx')
 assert.ok(productsApp.includes("import {Products} from './pages/Products.jsx'"),'App must import the extracted Products page')
 assert.ok(productsApp.includes('<Route path="/urunler" element={<Products/>}/>'),'Products route must render the extracted page')
@@ -595,7 +595,7 @@ console.log('Products page extraction and SahaLink presentation guards passed.')
 
  
 // About page extraction and principle content guards.
-const aboutApp=read('src/App.jsx')
+const aboutApp=read('src/PublicRoutes.jsx')
 const aboutModule=read('src/pages/About.jsx')
 assert.ok(aboutApp.includes("import {About} from './pages/About.jsx'"),'App must import the extracted About page')
 assert.ok(aboutApp.includes('<Route path="/hakkimizda" element={<About/>}/>'),'About route must render the extracted page')
@@ -605,7 +605,7 @@ console.log('About page extraction and principle guards passed.')
 
  
 // Contact page extraction, validation and demo boundary guards.
-const contactApp=read('src/App.jsx')
+const contactApp=read('src/PublicRoutes.jsx')
 const contactModule=read('src/pages/Contact.jsx')
 assert.ok(contactApp.includes("import {Contact} from './pages/Contact.jsx'"),'App must import the extracted Contact page')
 assert.ok(contactApp.includes('<Route path="/iletisim" element={<Contact/>}/>'),'Contact route must render the extracted page')
