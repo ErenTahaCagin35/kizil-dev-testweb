@@ -7,6 +7,7 @@ import {Legal} from './components/Legal.jsx'
 import {Home} from './pages/Home.jsx'
 import {BlogHome} from './pages/BlogHome.jsx'
 import {BlogArticle} from './pages/BlogArticle.jsx'
+import {TechnologyGlossary} from './pages/TechnologyGlossary.jsx'
 import {Services} from './pages/Services.jsx'
 import {Solutions} from './pages/Solutions.jsx'
 import {Products} from './pages/Products.jsx'
@@ -22,6 +23,7 @@ export function PublicRoutes({authorizeDemo}){
   <Route path="/notlar" element={<InsightsPage/>}/>
   <Route path="/blog" element={<BlogHome/>}/>
   <Route path="/blog/:slug" element={<BlogArticle/>}/>
+  <Route path="/teknoloji-sozlugu" element={<TechnologyGlossary/>}/>
   <Route path="/surec" element={<ProcessPage/>}/>
   <Route path="/hizmetler/:slug" element={<ServiceDetail/>}/>
   <Route path="/hizmet-karsilastir" element={<ServiceCompare/>}/>
