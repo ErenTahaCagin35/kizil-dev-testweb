@@ -956,5 +956,15 @@ Son tam temiz CI (route metadata düzeltmeleri ve yeni testler dahil): [run #508
 - [x] Yeni Faz 6 yönetim ekranları mobil regresyon testi eklendi: 390px viewport'ta 14 admin rotasının her birinde ana içerik/başlık görünürlüğü, sayfa düzeyi yatay taşma ve uncaught runtime hataları kontrol ediliyor.
 - [x] Test commit'i `c8aef9741b82d7bc835ea53e116c1d3a95c1c3db` için Push CI #51386809129 tamamen başarılı; yeni mobil regresyon testi dahil E2E adımı başarıyla tamamlandı.
 - [x] Global komut menüsü için klavye erişilebilirlik E2E testi eklendi: odak döngüsü, Shift+Tab/Tab sınırları, Escape ile kapanma ve açan kontrole odak geri yükleme doğrulanıyor.
-- [ ] Son head `fc8271a858f1d6d25c3f2b250dab749c785ee77c` için Push CI #51389696239 çalıştırması bekleniyor; tüm adımlar bitmeden bu son test başarılı kabul edilmeyecek.
+- [x] Son kod head `fc8271a858f1d6d25c3f2b250dab749c785ee77c` için Push CI #51389696239 tamamen başarılı; 163/163 birim testi ve 20/20 Chromium E2E geçti. Smoke, secret scan, dependency audit, ESLint, CSS/duplicate audit, quality guard, production build, bundle raporu ve Cloudflare Pages preview güvenlik/cache başlıkları kontrolleri de başarılı.
 - [x] PR #26 açık/taslak; `main` merge edilmedi. Faz 7B başlamadı.
+
+
+## 2026-12-23 — Son CI kapanışı ve test güncellemesi
+
+- [x] Push CI [#51389696239](https://github.com/ErenTahaCagin35/kizil-dev-testweb/actions/runs/51389696239) tüm job adımlarıyla başarılı tamamlandı.
+- [x] 163/163 birim testi ve 20/20 Chromium E2E testi geçti. Yeni senaryolar: 14 admin ekranında 390px mobil taşma/regresyon kontrolü ve global komut menüsünde klavye odak döngüsü/odak geri yükleme.
+- [x] Branch preview HTML yanıtında CSP, Referrer-Policy, Permissions-Policy, X-Frame-Options, X-Content-Type-Options ve no-store; fingerprinted JS asset için bir yıllık immutable cache doğrulandı.
+- [x] CI job'ındaki tüm adımlar başarılı: temiz kurulum, dev smoke, secret scan, dependency kontrolleri/audit, ESLint, CSS/duplicate audit, birim testleri, quality guard, production build, bundle raporu, Chromium E2E ve preview header doğrulaması.
+- [x] PR #26 head `8729ad6666bdc9e5df72405cf532190b30c6c49c`; PR açık/taslak ve merge edilmemiştir. Devlog-only güncellemesi bu CI sonucunu değiştirmez; test edilen kod commit'i `fc8271a858f1d6d25c3f2b250dab749c785ee77c`'dir.
+- [ ] Gerçek cihaz/VoiceOver kapsamlı erişilebilirlik kabulü ve production ana alan adı header doğrulaması merge/dağıtım koşullarına bağlıdır. Faz 7B başlatılmadı.
