@@ -81,3 +81,41 @@ test('article reading layout supports responsive and reduced-motion preferences'
  for(const token of ['.blog-article-layout','.blog-toc nav','.blog-article-page a:focus-visible','@media(max-width:560px){.blog-article-hero','@media(prefers-reduced-motion:reduce){.blog-article-page'])
   assert.ok(styles.includes(token),'Missing article style: '+token)
 })
+
+import {glossaryCategories,glossaryTerms,getGlossaryTerm} from '../src/lib/glossaryTerms.js'
+const glossaryPage=readFileSync('src/pages/TechnologyGlossary.jsx','utf8')
+
+test('technology glossary is registered, discoverable and has dedicated metadata',()=>{
+ assert.ok(routes.includes("import {TechnologyGlossary} from './pages/TechnologyGlossary.jsx'"))
+ assert.ok(routes.includes('<Route path="/teknoloji-sozlugu" element={<TechnologyGlossary/>}/>'))
+ assert.ok(footer.includes('to="/teknoloji-sozlugu">Teknoloji sözlüğü</Link>'))
+ const meta=getRouteMetadata('/teknoloji-sozlugu')
+ assert.match(meta.title,/Teknoloji sözlüğü/)
+ assert.match(meta.description,/kavramlarını/)
+})
+
+test('glossary dataset is complete, categorized and alphabetically ordered',()=>{
+ assert.ok(glossaryTerms.length>=25)
+ assert.equal(new Set(glossaryTerms.map(item=>item.term)).size,glossaryTerms.length)
+ assert.ok(glossaryCategories.includes('Tümü'))
+ for(const item of glossaryTerms){
+  assert.ok(item.term&&item.letter&&item.category&&item.short&&item.definition&&item.example)
+  assert.ok(glossaryCategories.includes(item.category))
+  assert.ok(item.related.length>0)
+  assert.equal(getGlossaryTerm(item.term),item)
+ }
+ assert.deepEqual([...glossaryTerms].sort((a,b)=>a.term.localeCompare(b.term,'tr')).map(item=>item.term),glossaryTerms.map(item=>item.term))
+})
+
+test('glossary page supports search, category, alphabet and related-term interactions',()=>{
+ for(const token of ['aria-label="Teknoloji sözlüğünde ara"','aria-label="Sözlük kategorileri"','aria-label="Alfabetik filtre"','aria-live="polite"','setCategory(item)','setLetter(item)','active.related.map','Filtreleri temizle'])
+  assert.ok(glossaryPage.includes(token),'Missing glossary interaction: '+token)
+ assert.ok(!glossaryPage.includes('dangerouslySetInnerHTML'))
+ assert.ok(!glossaryPage.includes('innerHTML'))
+ assert.ok(!glossaryPage.includes('eval('))
+})
+
+test('glossary layout includes mobile, keyboard focus and reduced-motion support',()=>{
+ for(const token of ['.glossary-results','.glossary-definition','.glossary-page button:focus-visible','@media(max-width:600px){.glossary-hero','@media(prefers-reduced-motion:reduce){.glossary-page'])
+  assert.ok(styles.includes(token),'Missing glossary style: '+token)
+})
