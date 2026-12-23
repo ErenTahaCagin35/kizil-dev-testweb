@@ -80,7 +80,7 @@ function runAudit(){
   let importantCount=0
   let duplicateGroups=0
   let identicalGroups=0
-  const sourceText=collectSourceFiles().map(file=>file.content).join('\\n')
+  const sourceText=collectSourceFiles().map(file=>file.content).join('\n')
   const unusedClassCandidates=new Set()
 
   for(const file of files){
@@ -89,7 +89,7 @@ function runAudit(){
     root.walkDecls(decl=>{if(decl.important)importantCount++})
     root.walkRules(rule=>{
       ruleCount++
-      for(const match of rule.selector.matchAll(/\\.([A-Za-z_][\\w-]*)/g)){
+      for(const match of rule.selector.matchAll(/\.([A-Za-z_][\w-]*)/g)){
         const className=match[1]
         if(!hasClassToken(sourceText,className))unusedClassCandidates.add(`${file}: .${className}`)
       }
