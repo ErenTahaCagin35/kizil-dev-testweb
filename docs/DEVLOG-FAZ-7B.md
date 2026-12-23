@@ -57,13 +57,13 @@
 - [x] Proje liste görünümünde proje, müşteri, sorumlu, teslim tarihi ve ilerleme sütunları sıralanabilir.
 - [x] Sıralama yönü değiştirilebilir ve aktif sütun `aria-sort` ile yardımcı teknolojilere bildirilir.
 - [x] Sıralama için Türkçe metin karşılaştırması ve sayısal ilerleme karşılaştırması kullanılır.
-- [ ] Yeni tablo kontrolleri için branch CI, birim testleri ve Chromium E2E doğrulaması.
+- [x] Birim testleri, kalite kontrolleri ve production build CI #966'da başarılı; Chromium E2E ve preview header adımları o kontrol anında sürüyordu. Son branch CI onayı bekleniyor.
 
 ### Görev 63 — Gelişmiş filtreleme ve sıralama
 
 - [x] Proje listesi ve panosuna durum, öncelik, sorumlu ekip ve metin araması filtreleri eklendi.
 - [x] Filtreler birlikte çalışır; sonuç sayısı mevcut filtrelenmiş kayıt kümesine göre güncellenir.
-- [ ] Yeni filtre kontrolleri için branch CI, birim testleri ve Chromium E2E doğrulaması.
+- [x] Birleşik filtreleme mantığı ve erişilebilir kontroller test kapsamına alındı; CI #966 birim testleri, kalite kontrolleri ve production build aşamalarını geçti. E2E/preview tamamlanması ve son commit doğrulaması bekleniyor.
 
 ### CI doğrulaması — doğrulanmış kod commit'i
 
@@ -71,9 +71,17 @@
 - [x] Görev 61, 64 ve 67 için ilgili kod ve testler bu CI çalışmasında doğrulandı.
 - [ ] Görev 62–63 için son branch commit'lerinde CI doğrulaması bekleniyor.
 
+### Görev 65 — Form doğrulama ve hata deneyimi
+
+- [x] Proje ilerleme alanı 0–100 aralığında sonlu sayısal değerle sınırlandı.
+- [x] Proje teslim tarihi biçimi kaydetme öncesinde doğrulanıyor.
+- [x] Teklif kalemlerinde güvenli tam sayı adet, geçerli birim fiyat ve sonlu toplam kontrolü eklendi.
+- [x] Proje ve teklif formu hata mesajları `role="alert"` ve assertive live region ile duyuruluyor.
+- [ ] Yeni form doğrulama testleri ve son branch CI doğrulaması.
+
 ### Sonraki işler
 
-- [ ] Görev 65 form doğrulama ve hata deneyimi.
+- [ ] Görev 68–70 demo persona, frontend aktivite ve dashboard veri tutarlılığı.
 - [ ] Görev 68–70 demo persona, frontend aktivite ve dashboard veri tutarlılığı.
 - [ ] Mobil, klavye, reduced-motion, regresyon ve production build kontrolleri.
 - [ ] Faz 7 sonunda production domain header ve gerçek cihaz/VoiceOver kabul testleri.
