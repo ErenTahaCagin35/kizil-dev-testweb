@@ -34,7 +34,7 @@ export function saveNotificationPreferences(preferences,storage=localStore){
  })
 }
 
-export function setAllNotificationPreferences(preferences,enabled){
+export function setAllNotificationPreferences(enabled){
  return Object.fromEntries(Object.keys(DEFAULT_NOTIFICATION_PREFERENCES).map(key=>[key,Boolean(enabled)]))
 }
 
