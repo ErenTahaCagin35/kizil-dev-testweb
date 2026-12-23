@@ -400,7 +400,7 @@ test('all customer workspace screens remain usable without page-level horizontal
   await page.locator('input[name="email"]').fill('customer@kizil.dev')
   await page.locator('input[name="password"]').fill('demo-only')
   await page.getByRole('button',{name:'Müşteri demosunu aç'}).click()
-  await expect(page).toHaveURL(/\\/panel$/)
+  await expect(page).toHaveURL(/\/panel$/)
 
   const routes=[
     '/panel','/panel/zaman-cizelgesi','/panel/gorevler','/panel/dosya-merkezi',
