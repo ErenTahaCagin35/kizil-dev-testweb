@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {
  countEnabledNotificationPreferences,
  DEFAULT_NOTIFICATION_PREFERENCES,
@@ -64,8 +65,7 @@ test('bulk toggles and enabled counts stay consistent',()=>{
 })
 
 test('activity center exposes bulk preference controls and a storage failure message',()=>{
- const {readFileSync}=await import('node:fs')
- const component=readFileSync(new URL('../src/components/AdminActivityCenter.jsx',import.meta.url),'utf8')
+  const component=readFileSync(new URL('../src/components/AdminActivityCenter.jsx',import.meta.url),'utf8')
  assert.ok(component.includes('Varsayılana dön'))
  assert.ok(component.includes('Tümünü aç'))
  assert.ok(component.includes('Tümünü kapat'))
