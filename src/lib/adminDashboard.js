@@ -2,7 +2,7 @@ export function getDashboardCriticalAlerts({tickets=[],projects=[],offers=[],tod
  const activeProjects=projects.filter(project=>project.status!=='Tamamlandı'&&project.status!=='Arşivlendi')
  const openTickets=tickets.filter(ticket=>ticket.status!=='Kapatıldı')
  const urgentTickets=openTickets.filter(ticket=>ticket.priority==='Yüksek')
- const overdueProjects=activeProjects.filter(project=>/^\\d{4}-\\d{2}-\\d{2}$/.test(project.dueDate||'')&&project.dueDate<todayISO)
+ const overdueProjects=activeProjects.filter(project=>/^\d{4}-\d{2}-\d{2}$/.test(project.dueDate||'')&&project.dueDate<todayISO)
  const expiredOffers=offers.filter(offer=>offer.status==='Gönderildi'&&offer.validUntil&&offer.validUntil<todayISO)
  return [
   ...(urgentTickets.length?[{id:'urgent-support',title:'Yüksek öncelikli destek talepleri',detail:urgentTickets.length+' açık talep hızlı yanıt bekliyor.',count:urgentTickets.length,to:'/admin/talepler',tone:'urgent'}]:[]),
