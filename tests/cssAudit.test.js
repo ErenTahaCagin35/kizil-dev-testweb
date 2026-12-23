@@ -23,3 +23,16 @@ test('CSS class matching treats punctuation as a token boundary',()=>{
  assert.equal(hasClassToken('className="card card--active"','card--active'),true)
  assert.equal(hasClassToken('className="cardinal"','card'),false)
 })
+
+test('CSS override report preserves selector context and declaration details',async()=>{
+ const {collectOverrideGroups}=await import('../scripts/css-audit.mjs')
+ const css='.card{color:red;margin:0}\\n@media(max-width:600px){.card{color:blue!important}}\\n.card{color:red;margin:0}'
+ const groups=collectOverrideGroups(css,'fixture.css')
+ assert.equal(groups.length,1)
+ assert.equal(groups[0].selector,'.card')
+ assert.equal(groups[0].context,'global')
+ assert.equal(groups[0].identical,true)
+ assert.deepEqual(groups[0].properties,['color','margin'])
+ assert.deepEqual(groups[0].entries.map(entry=>entry.line),[1,3])
+ assert.equal(groups[0].entries[0].body,'color:red;margin:0')
+})
