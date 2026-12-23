@@ -1,12 +1,11 @@
 import {notificationSeed,activitySeed} from './adminSeeds.js'
 import {localStore} from './demoStorage.js'
 import {createAdminActivity,createAdminNotification,createAdminRecordId,prependUniqueRecord} from './adminNotifications.js'
+import {readNotificationPreferences} from './notificationPreferences.js'
 
 export function addAdminNotification(ruleKey,category,title,detail,link,eventId,{store=localStore}={}){
  try{
-  const defaults={newCustomer:true,projectUpdates:true,supportTickets:true,offerChanges:true}
-  const storedRules=store.getJSON('cw_notificationRules',null)
-  const rules=storedRules&&typeof storedRules==='object'?{...defaults,...storedRules}:defaults
+  const rules=readNotificationPreferences(store)
   if(rules[ruleKey]!==false){
    const stored=store.getJSON('cw_notifications',null)
    const notifications=Array.isArray(stored)?stored:notificationSeed
