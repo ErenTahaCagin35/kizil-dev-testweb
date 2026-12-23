@@ -89,10 +89,21 @@
 - [x] Persona seçimi için birim testi eklendi.
 - [ ] Son branch CI doğrulaması bekleniyor.
 
-### Sonraki işler
+### Görev 69 — Frontend aktivite kaydı
 
-- [ ] Görev 69 frontend aktivite kaydı kapsamı ve tutarlılığı.
-- [ ] Görev 70 dashboard grafiklerinin örnek verilerle doğrulanması.
+- [x] Yönetim operasyonlarında görev oluşturma, durum değiştirme ve silme işlemleri ortak aktivite akışına kaydediliyor.
+- [x] Takvim etkinliği oluşturma/silme işlemleri ortak aktivite akışına kaydediliyor.
+- [x] Proje çizelgesi aşaması, durum, tarih ve ilerleme düzenlemeleri aktivite kaydı oluşturuyor.
+- [x] Aktivite kayıtları müşteri ve proje bağlamıyla ilişkilendiriliyor ve son 100 kayıtla sınırlandırılıyor.
+- [x] İşlem ve aktivite entegrasyonu için regresyon testi eklendi.
+- [ ] Son branch CI doğrulaması bekleniyor.
+
+### Görev 70 — Dashboard grafiklerinin örnek veri doğrulaması
+
+- [x] Dashboard KPI kartları 7/30/90 günlük örnek trend dizileriyle görselleştiriliyor.
+- [x] Dönem seçimi trendleri ve demo gelir metriklerini değiştiriyor; örnek veri olduğu kullanıcıya açıklanıyor.
+- [ ] Grafiklerin erişilebilir metin özeti ve veri tutarlılığı için son kontrol/test.
+- [ ] Son branch CI doğrulaması bekleniyor.
 - [ ] Görev 68–70 demo persona, frontend aktivite ve dashboard veri tutarlılığı.
 - [ ] Mobil, klavye, reduced-motion, regresyon ve production build kontrolleri.
 - [ ] Faz 7 sonunda production domain header ve gerçek cihaz/VoiceOver kabul testleri.
