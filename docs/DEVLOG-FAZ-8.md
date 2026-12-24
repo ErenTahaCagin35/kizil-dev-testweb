@@ -146,7 +146,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] KVKK ve gizlilik sayfalarına yönlendirme eklendi; hukuki uyumluluk garantisi verilmedi.
 - [x] Mobil Playwright testi zorunlu alan, hatalı e-posta, başarılı demo ve frontend-only açıklamasını doğruluyor.
 - [x] CI'da ortaya çıkan eski kalite kontrol beklentisi, Contact sayfasının lazy-loaded PublicRoutes yapısına taşınmasıyla uyumlu hâle getirildi.
-- [ ] Düzeltilmiş kalite kontrolü ve tüm CI adımları yeni commit üzerinde doğrulanmayı bekliyor.
+- [x] CI run `51544538535` başarılı: 228 birim testi, lint, kalite kontrolü, güvenlik/dependency kontrolleri, production build, bundle report ve 33 Playwright E2E testi geçti.
 - [x] Frontend-only; gerçek veri gönderimi, e-posta veya backend bağlantısı eklenmedi.
 
 
@@ -182,3 +182,11 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - Ana JS 95 KB ve CSS 65 KB bütçelerinin altında kaldı. Toplam JS bütçesi 175 KB'tan 178 KB'a, yalnızca ölçülen 1.95 KB aşım ve sınırlı pay için güncellendi. Bu artış yeni özellikler için açık çek değildir; sonraki değişikliklerde chunk boyutları tekrar optimize edilecek.
 
 - [x] Cloudflare Access korumalı preview, HTTP güvenlik başlığı kontrolünde 302 yönlendirmesi verdi; bu nedenle dış başlık/cache doğrulaması atlandı ve güvenlik doğrulaması olarak sayılmadı.
+
+
+### 2026-12-24 — Görev 79–80 kabul doğrulaması
+- [x] Contact sayfası kalite kontrolü ve iletişim formu E2E doğrulaması geçti.
+- [x] Demo görüşmesi sayfası e-posta doğrulaması, hafta içi/tarih kontrolü ve mobil E2E doğrulamasından geçti.
+- [x] CI run `51544538535` tamamlandı: lint, güvenlik taraması, dependency audit, CSS audit, duplicate audit, 228 birim testi, quality check, production build, bundle report ve 33 Playwright E2E testi başarılı.
+- [ ] Cloudflare Access branch preview için HTTP 302 login redirect döndürdü. Dış güvenlik başlığı ve asset cache kontrolleri atlandı; bu adım doğrulama olarak sayılmadı.
+- [x] PR #28 taslak/açık tutuldu; `main` dalına merge yapılmadı.
