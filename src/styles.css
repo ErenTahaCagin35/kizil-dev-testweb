@@ -1538,3 +1538,21 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @media(max-width:900px){.case-study-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.case-study-disclosure{grid-template-columns:1fr;gap:8px;padding:18px}.case-study-grid,.case-study-detail-grid{grid-template-columns:1fr}.case-study-card{min-height:300px}.case-study-bottom-cta,.case-study-back{align-items:flex-start;flex-direction:column;padding:24px}.case-study-detail-grid>section,.case-study-approach,.case-study-experience,.case-study-capabilities{padding:21px}}
 @media(prefers-reduced-motion:reduce){.case-study-grid *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Phase 8 task 77 — downloadable corporate documents */
+.company-documents-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.company-document-card{min-width:0;padding:26px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#151a30,#0d1120);display:flex;flex-direction:column;min-height:245px}
+.company-document-top{display:flex;align-items:center;justify-content:space-between;color:#b9adff;font:10px 'DM Mono';letter-spacing:1px}
+.company-document-top>span:first-child{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#9b8aff18;border:1px solid #9b8aff35;font-size:20px}
+.company-document-card h2{font-size:19px;line-height:1.35;margin:25px 0 9px;color:#eef0ff}
+.company-document-card p{font-size:11px;line-height:1.8;color:#9da5bd;margin:0 0 22px}
+.company-document-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;align-self:flex-start;color:#c3b8ff;font-size:11px;font-weight:700;border-bottom:1px solid #9d8eff66;padding-bottom:5px}
+.company-document-link:focus-visible,.company-documents-back a:focus-visible{outline:2px solid #b7a8ff;outline-offset:4px;border-radius:3px}
+.company-document-card:focus-within{border-color:#a99aff88}
+.company-documents-note{margin-top:25px;padding:22px 25px;border:1px solid #9c8cff35;border-radius:12px;background:#151a30}
+.company-documents-note strong{font-size:12px;color:#e7e7fa}
+.company-documents-note p{font-size:10px;line-height:1.8;color:#9da5bd;margin:7px 0 0}
+.company-documents-back{margin-top:25px}.company-documents-back a{font-size:11px;color:#b9adff}
+@media(max-width:700px){.company-documents-grid{grid-template-columns:1fr}.company-document-card{min-height:220px;padding:22px}}
+@media(prefers-reduced-motion:reduce){.company-document-card{transition:none}}
