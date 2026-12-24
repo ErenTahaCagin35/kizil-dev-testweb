@@ -32,7 +32,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] **81 — İçerik stratejisi ve yayın takvimi:** Hedef kitleler, arama niyetleri, beş içerik kümesi, ilk editoryal backlog, önerilen yayın ritmi ve ölçüm çerçevesi `docs/FAZ-8-ICERIK-STRATEJISI.md` dosyasında tanımlandı.
 - [x] **82 — Teknik ve sayfa içi SEO altyapısı:** Özgün title/description, canonical, robots.txt, XML sitemap ve tutarlı URL yapısı.
 - [ ] **83 — Yapısal veri ve Schema.org entegrasyonu:** İçeriğe uygun Organization, Article ve BreadcrumbList gibi şemalar; geçerlilik testleri.
-- [ ] **84 — Blog kategori, etiket ve keşif sistemi:** Kategori/etiket sayfaları, arama, filtreleme, ilgili yazılar ve dahili bağlantılar.
+- [x] **84 — Blog kategori, etiket ve keşif sistemi:** Kategori/etiket sayfaları, arama, filtreleme, ilgili yazılar ve dahili bağlantılar.
 - [ ] **85 — Gelişmiş makale okuma deneyimi:** İçindekiler, tahmini okuma süresi, yazar, yayın/güncelleme tarihi ve kaynaklar.
 - [ ] **86 — Dönüşüm ve aksiyon bileşenleri:** İçerik içi CTA, hizmet yönlendirmeleri, teklif/demo çağrıları ve doküman indirme bağlantıları.
 - [ ] **87 — Çok kanallı içerik dağıtımı:** Blog içerikleri için Instagram, LinkedIn ve uygun diğer platformlarda kullanılabilir paylaşım formatları.
@@ -228,3 +228,14 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] CI run `51546422283` başarılı: lint, güvenlik taraması, dependency audit, CSS/duplicate audit, 237 birim testi, quality check, production build, bundle report ve 34 Playwright E2E testi geçti.
 - [x] Build-time HTML çıktısına Organization, Article ve BreadcrumbList JSON-LD şemaları eklendi; schema alanları birim testleriyle doğrulandı.
 - [ ] Cloudflare Access preview hostuna 302 yönlendirmesi nedeniyle dış HTTP güvenlik başlığı kontrolü atlandı; bu kontrol güvenlik doğrulaması sayılmadı.
+
+
+### 2026-12-24 — Görev 84: blog kategori, etiket ve keşif sistemi
+- [x] Türkçe karakterleri normalize eden kategori/etiket slug üretimi ve sayım verileri eklendi.
+- [x] `/blog/kategori/:slug` ve `/blog/etiket/:slug` lazy-loaded arşiv sayfaları oluşturuldu.
+- [x] Kategori ve etiket arşivlerinde arama, içerik sayısı, ilişkili kategori/etiket bağlantıları ve makale kartları eklendi.
+- [x] Blog ana sayfası kartları ve makale detayları kategori/etiket arşivlerine bağlandı; ana sayfa araması etiketleri de kapsıyor.
+- [x] Kategori/etiket sayfalarına route bazlı metadata, canonical sosyal önizleme prerender'ı, sitemap ve BreadcrumbList bağlantıları eklendi.
+- [x] Birim, kalite ve mobil E2E testleri eklendi.
+- [ ] CI doğrulaması bekleniyor.
+- [x] Frontend/build-time only; backend veya CMS entegrasyonu yok.
