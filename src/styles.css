@@ -2024,3 +2024,32 @@ html[data-motion-preference="reduced"] *,html[data-motion-preference="reduced"] 
  .nav>a{padding:14px 5px;border-bottom:1px solid var(--line);font-size:13px}
  .mobile-actions{display:flex;flex-direction:column;margin-top:15px}
 }
+
+
+/* Desktop interaction and readability corrections */
+@media (min-width:1101px){
+ .global-search-trigger{margin-left:18px;margin-right:16px;min-width:74px}
+ .nav-actions{gap:12px}
+}
+.footer-social-links{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-left:auto}
+.footer-social-links a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:7px 10px;border:1px solid rgba(151,158,207,.18);border-radius:9px;background:rgba(255,255,255,.025);color:#aeb7d1;font-size:10px;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.footer-social-links a:hover{transform:translateY(-2px);border-color:rgba(164,146,255,.5);background:rgba(141,125,255,.1);color:#fff}
+.footer-social-links a b{font:700 9px 'DM Mono',monospace;letter-spacing:.3px}
+.keyboard-help-trigger{left:22px;bottom:22px;border-radius:12px}
+.phase8-cookie-center{left:22px;right:auto;bottom:78px;z-index:1201}
+.phase8-cookie-reopen{border-radius:12px!important}
+.phase8-cookie-panel{border-radius:12px!important}
+.keyboard-help-trigger,.phase8-cookie-reopen{border-radius:12px!important}
+.p3-page .p3-panel>.p3-btn.secondary{margin-bottom:18px}
+.p3-page .p3-workflow-layout>.p3-panel>.p3-btn.secondary,.p3-page .p3-architecture>.p3-panel>.p3-btn.secondary{margin-bottom:18px}
+p,small{font-size:clamp(calc(1em + 1px),calc(1em + .12vw),calc(1em + 2px))}
+@media(max-width:720px){
+ .phase8-cookie-center{left:12px;right:auto;bottom:68px;max-width:calc(100vw - 24px)}
+ .keyboard-help-trigger{left:12px;bottom:12px}
+ .footer-social-links{margin-left:0;width:100%}
+ .footer-social-links a{font-size:10px}
+}
+/* The saved site preference is authoritative; explicit "full" restores motion
+   even when the operating system requests reduced motion. */
+html[data-motion-preference="full"] *,html[data-motion-preference="full"] *::before,html[data-motion-preference="full"] *::after{animation:revert!important;transition:revert!important;scroll-behavior:smooth!important}
+html[data-motion-preference="reduced"] *,html[data-motion-preference="reduced"] *::before,html[data-motion-preference="reduced"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
