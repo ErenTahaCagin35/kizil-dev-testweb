@@ -9,7 +9,7 @@ const routes=readFileSync('src/PublicRoutes.jsx','utf8')
 
 test('contact form groups fields and provides native validation and accessible feedback',()=>{
  for(const token of ['<fieldset className="phase2-form-group">','<legend>İletişim bilgileriniz</legend>','type="email"','minLength="20"','maxLength="2000"','reportValidity()','aria-live="polite"','role="status"','contact-message-count'])assert.ok(contact.includes(token),'Missing contact form feature: '+token)
- assert.ok(contact.includes('setSent(true)')&&contact.includes('Bilgileriniz sunucuya gönderilmez')===false)
+ assert.ok(contact.includes('setSent(true)')&&contact.includes('Bilgileriniz sunucuya gönderilmez'))
  assert.ok(contact.includes('herhangi bir veri göndermez'))
 })
 
