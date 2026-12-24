@@ -41,7 +41,7 @@ test('micro-interaction primitives provide reusable surface and action component
 })
 
 test('motion preference follows system default, can be overridden and persists locally',()=>{
- for(const token of ['prefers-reduced-motion: reduce','localStorage.getItem','localStorage.setItem','data-motion-preference','aria-pressed={reduced}'])
+ for(const token of ['prefers-reduced-motion: reduce','localStorage.getItem','localStorage.setItem','dataset.motionPreference','aria-pressed={reduced}'])
   assert.ok(motion.includes(token),'Missing motion preference behavior: '+token)
  assert.ok(styles.includes('html[data-motion-preference="reduced"]'))
 })
