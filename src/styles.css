@@ -2013,7 +2013,7 @@ html[data-motion-preference="reduced"] *,html[data-motion-preference="reduced"] 
 
 
 /* Tablet header: switch to the compact navigation before desktop links overflow. */
-@media(min-width:721px) and (max-width:820px){
+@media(min-width:721px) and (max-width:1100px){
  .header{height:70px}
  .nav-wrap{width:calc(100% - 36px)}
  .nav-actions{display:none}
