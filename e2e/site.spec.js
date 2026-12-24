@@ -558,3 +558,26 @@ test('Phase 8 concept case studies disclose demo status and render details on mo
  expect(width.document,width.document+'px document width must fit '+width.viewport+'px viewport').toBeLessThanOrEqual(width.viewport+1)
  expect(errors).toEqual([])
 })
+
+
+test('Phase 8 corporate documents open and download from the mobile document hub',async({page})=>{
+ const errors=[]
+ page.on('pageerror',error=>errors.push(error.message))
+ await page.setViewportSize({width:390,height:844})
+ await page.goto('/dokumanlar')
+ await waitForLoader(page)
+ await expect(page.getByRole('heading',{level:1,name:/Markamızı/})).toBeVisible()
+ await expect(page.getByRole('heading',{name:'Kurumsal tanıtım · Web dokümanı'})).toBeVisible()
+ const popupPromise=page.waitForEvent('popup')
+ await page.getByRole('link',{name:/Dokümanı aç/}).click()
+ const popup=await popupPromise
+ await expect(popup.getByRole('heading',{level:1,name:'Fikirden teknolojiye.'})).toBeVisible()
+ await popup.close()
+ const downloadPromise=page.waitForEvent('download')
+ await page.getByRole('link',{name:/Dosyayı indir/}).click()
+ const download=await downloadPromise
+ expect(download.suggestedFilename()).toBe('kizil-dev-kurumsal-tanitim.md')
+ const width=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}))
+ expect(width.document).toBeLessThanOrEqual(width.viewport+1)
+ expect(errors).toEqual([])
+})
