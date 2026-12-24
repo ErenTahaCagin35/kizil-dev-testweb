@@ -581,3 +581,14 @@ test('Phase 8 corporate documents open and download from the mobile document hub
  expect(width.document).toBeLessThanOrEqual(width.viewport+1)
  expect(errors).toEqual([])
 })
+
+
+test('social sharing metadata updates for article routes',async({page})=>{
+ await page.goto('/blog/dijital-urun-dogru-soruyla-baslar')
+ await expect(page).toHaveTitle('İyi bir dijital ürün, doğru soruyla başlar | kızıl.dev Blog')
+ await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content','İyi bir dijital ürün, doğru soruyla başlar | kızıl.dev Blog')
+ await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content','article')
+ await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content',/kizil-dev-logo\.png/)
+ await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content','summary_large_image')
+ await expect(page.locator('meta[name="twitter:description"]')).not.toHaveAttribute('content','')
+})
