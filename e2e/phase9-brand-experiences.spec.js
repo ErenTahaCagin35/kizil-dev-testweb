@@ -37,7 +37,7 @@ test('Developer Mode tabs and technology wall filters update the selected detail
  await waitForLoader(page)
  await page.getByRole('group',{name:'Teknoloji kategorileri'}).getByRole('button',{name:'Backend'}).click()
  await expect(page.getByRole('heading',{name:'Laravel'})).toBeVisible()
- await page.getByRole('button',{name:'PHP',exact:true}).click()
+ await page.getByRole('button',{name:/PHP/}).click()
  await expect(page.getByRole('heading',{name:'PHP'})).toBeVisible()
 })
 
