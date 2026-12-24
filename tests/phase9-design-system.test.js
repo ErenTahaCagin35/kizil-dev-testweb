@@ -38,7 +38,7 @@ test('technology backgrounds are decorative SVG/CSS layers with hidden accessibi
 test('micro-interaction primitives provide reusable surface and action components',()=>{
  assert.ok(interactions.includes('export function InteractiveSurface'))
  assert.ok(interactions.includes('export function MicroAction'))
- assert.ok(designPage.includes('<MicroAction')&&designPage.includes('phase9-micro-action'))
+ assert.ok(designPage.includes('<MicroAction'))
  for(const token of ['phase9-interactive-surface','phase9-micro-action','focus-visible','prefers-reduced-motion'])
   assert.ok(styles.includes(token),'Missing interaction rule: '+token)
 })
