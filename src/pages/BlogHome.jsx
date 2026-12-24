@@ -12,7 +12,7 @@ export function BlogHome(){
  const [query,setQuery]=useState('')
  const filtered=useMemo(()=>{
   const q=query.trim().toLocaleLowerCase('tr')
-  return articles.filter(item=>(category==='Tümü'||item.category===category)&&(!q||[item.title,item.desc,item.category].some(v=>v.toLocaleLowerCase('tr').includes(q))))
+  return articles.filter(item=>(category==='Tümü'||item.category===category)&&(!q||[item.title,item.desc,item.category,...item.tags].some(v=>v.toLocaleLowerCase('tr').includes(q))))
  },[category,query])
  const featured=articles[0]
  return <main className="blog-page">
