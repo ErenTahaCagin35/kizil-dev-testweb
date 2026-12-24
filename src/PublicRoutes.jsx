@@ -15,6 +15,7 @@ const CaseStudies=lazy(()=>import('./pages/CaseStudies.jsx').then(module=>({defa
 const CompanyDocuments=lazy(()=>import('./pages/CompanyDocuments.jsx').then(module=>({default:module.CompanyDocuments})))
 const Contact=lazy(()=>import('./pages/Contact.jsx').then(module=>({default:module.Contact})))
 const DemoBooking=lazy(()=>import('./pages/DemoBooking.jsx').then(module=>({default:module.DemoBooking})))
+const BlogCollection=lazy(()=>import('./pages/BlogCollection.jsx').then(module=>({default:module.BlogCollection})))
 import {Services} from './pages/Services.jsx'
 import {Solutions} from './pages/Solutions.jsx'
 import {Products} from './pages/Products.jsx'
@@ -28,6 +29,8 @@ export function PublicRoutes({authorizeDemo}){
   <Route path="/calismalar" element={<WorkShowcase/>}/>
   <Route path="/notlar" element={<InsightsPage/>}/>
   <Route path="/blog" element={<BlogHome/>}/>
+  <Route path="/blog/kategori/:slug" element={<BlogCollection kind="category"/>}/>
+  <Route path="/blog/etiket/:slug" element={<BlogCollection kind="tag"/>}/>
   <Route path="/blog/:slug" element={<BlogArticle/>}/>
   <Route path="/sektorler" element={<SectorSolutions/>}/>
   <Route path="/sektorler/:slug" element={<SectorSolutions/>}/>
