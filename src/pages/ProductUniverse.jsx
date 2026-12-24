@@ -15,7 +15,7 @@ export function ProductUniverse(){
    <div className="phase9-product-selector" role="group" aria-label="Ürün kimlikleri">
     {productIdentities.map(item=><button key={item.id} type="button" className={active===item.id?'phase9-product-identity is-active':'phase9-product-identity'} style={{'--identity-accent':item.accent,'--identity-soft':item.accentSoft,'--identity-surface':item.surface}} aria-pressed={active===item.id} onClick={()=>setActive(item.id)}><span>{item.descriptor}</span><b>{item.name}</b><small>{item.role}</small></button>)}
    </div>
-   <article className="phase9-product-detail" style={{'--identity-accent':selected.accent,'--identity-soft':selected.accentSoft,'--identity-surface':selected.surface}} aria-live="polite">
+   <article className={'phase9-product-detail identity-type-'+selected.id} style={{'--identity-accent':selected.accent,'--identity-soft':selected.accentSoft,'--identity-surface':selected.surface}} aria-live="polite">
     <div><span className="phase9-kicker">{selected.descriptor}</span><h2>{selected.headline}</h2><p>{selected.description}</p><div className="phase9-product-features">{selected.features.map(feature=><span key={feature}><i/> {feature}</span>)}</div></div>
     <aside className="phase9-product-meta">
      <div className="phase9-product-signature">
