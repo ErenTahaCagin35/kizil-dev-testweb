@@ -1,7 +1,8 @@
 import {test,expect} from '@playwright/test'
 
 async function waitForLoader(page){
- await expect(page.locator('.site-loader')).toHaveCount(0,{timeout:10000})
+ // Assert the routed page is ready instead of depending on decorative loader teardown.
+ await expect(page.locator('#main-content h1').first()).toBeVisible({timeout:15000})
 }
 
 test('Faz 9 public brand experiences render with correct route metadata',async({page})=>{
@@ -64,7 +65,7 @@ test('manifesto and brand story preserve clear values and distinguish future int
  await page.goto('/marka-hikayemiz')
  await waitForLoader(page)
  await expect(page.getByRole('region',{name:'Kızıl.dev marka hikâyesi'})).toBeVisible()
- await expect(page.getByText('NEXT CHAPTER')).toBeVisible()
+ await expect(page.getByText('NEXT CHAPTER',{exact:true})).toBeVisible()
  await expect(page.getByText(/takvim tarihi veya tamamlanmış başarı iddiası değil/)).toBeVisible()
 })
 
