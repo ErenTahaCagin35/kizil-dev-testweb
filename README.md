@@ -90,3 +90,5 @@ Resmî kızıl.dev logosu: `public/kizil-dev-logo.png` (şeffaf PNG). Navbar ve 
 ## Kurumsal tanıtım dokümanları
 - `/dokumanlar` — HTML ve Markdown formatlarında indirilebilir kurumsal tanıtım materyalleri.
 - HTML sürümü yazdırma düzenine sahiptir; tarayıcıdan PDF olarak kaydedilebilir.
+
+- `/demo-randevu` — hafta içi tarih/saat seçimi ve görüşme özeti içeren frontend demo rezervasyon arayüzü; gerçek takvim kaydı oluşturmaz.
