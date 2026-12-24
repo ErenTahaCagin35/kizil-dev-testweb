@@ -1974,3 +1974,23 @@ html[data-motion-preference="reduced"] *,html[data-motion-preference="reduced"] 
 @media(max-width:900px){.phase9-swatch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.phase9-component-grid{grid-template-columns:1fr 1fr}.phase9-component-card:last-child{grid-column:1/-1}}
 @media(max-width:620px){.phase9-swatch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.phase9-swatch-card>div{display:grid;grid-template-columns:1fr;justify-content:start;gap:5px}.phase9-swatch-card code{font-size:8px}.phase9-design-system-head,.phase9-type-header{align-items:flex-start;flex-direction:column}.phase9-type-showcase{padding:18px}.phase9-type-row{grid-template-columns:1fr;gap:7px;padding:14px 0}.phase9-type-row>code{display:none}.phase9-component-grid{grid-template-columns:1fr}.phase9-component-card:last-child{grid-column:auto}.phase9-atmosphere svg{width:100%;right:-28%;top:12%}.phase9-atmosphere-orbit{width:65%;right:-10%}.phase9-motion-toggle{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.footer-single-orbit,.footer-single-emblem{animation:none!important}.phase9-interactive-surface,.phase9-micro-action,.phase9-swatch-color span{transition:none!important}.phase9-interactive-surface:hover,.phase9-micro-action:hover{transform:none}}
+
+
+/* Faz 9 completion pass: product identity, design tokens and interaction states */
+.phase9-product-signature{display:grid;gap:12px;margin-top:22px}
+.phase9-product-signature>div{padding:14px 15px;border:1px solid color-mix(in srgb,var(--identity-accent),transparent 78%);border-radius:10px;background:rgba(5,9,20,.28)}
+.phase9-product-signature small{display:block;margin-bottom:7px;color:var(--identity-accent);font:9px 'DM Mono',monospace;letter-spacing:1.1px}
+.phase9-product-signature p{margin:0;color:#e0e4f2;font-size:11px;line-height:1.65}
+.phase9-spacing-showcase{padding:26px;border:1px solid rgba(180,190,255,.14);border-radius:18px;background:rgba(14,20,39,.55)}
+.phase9-spacing-showcase h2{margin:16px 0 8px;font-size:clamp(24px,3vw,34px)}
+.phase9-spacing-showcase>.muted{max-width:620px;font-size:12px;line-height:1.7}
+.phase9-spacing-list{display:grid;gap:10px;margin:24px 0}
+.phase9-spacing-row{display:grid;grid-template-columns:55px minmax(0,1fr) 100px;align-items:center;gap:14px}
+.phase9-spacing-row code,.phase9-spacing-row small{color:#9da8c4;font:9px 'DM Mono',monospace}
+.phase9-spacing-row>span{display:block;max-width:128px;height:8px;border-radius:8px;background:linear-gradient(90deg,#6e8cff,#a58bff)}
+.phase9-state-samples{display:flex;flex-wrap:wrap;gap:9px;padding-top:18px;border-top:1px solid rgba(180,190,255,.12)}
+.phase9-state-chip{padding:8px 12px;border:1px solid rgba(180,190,255,.2);border-radius:8px;color:#d9def0;font-size:10px}
+.phase9-state-chip.is-selected{border-color:#9a83f4;background:rgba(154,131,244,.15);color:#fff}
+.phase9-state-chip.is-disabled{opacity:.38}
+.phase9-state-chip.is-success{border-color:rgba(115,205,170,.4);color:#a8e2ca}
+@media(max-width:560px){.phase9-spacing-showcase{padding:18px}.phase9-spacing-row{grid-template-columns:45px minmax(0,1fr) 85px;gap:8px}.phase9-spacing-row small{font-size:8px}}
