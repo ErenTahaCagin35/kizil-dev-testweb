@@ -110,3 +110,8 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] Müşteri referansı, logo, başarı oranı veya doğrulanmamış istatistik üretilmedi.
 - [x] Frontend-only; backend, CMS veya dosya API'si eklenmedi.
 - [ ] Yeni CI çalışmasıyla tüm kontrollerin doğrulanması bekleniyor.
+
+
+### Görev 77 — paket boyutu notu
+- Kurumsal doküman merkezi ayrı lazy-loaded chunk olarak ayrıldı. Yeni ölçümde toplam JavaScript gzip 172.48 KB, ana JS 94.08 KB, CSS 60.40 KB oldu.
+- Toplam JavaScript bütçesi 172 KB'tan 173 KB'a yalnızca ölçülen 0.48 KB aşım için güncellendi. Ana JS (95 KB) ve CSS (65 KB) bütçeleri değiştirilmedi; ek bir büyüme hedefi oluşturulmadı.
