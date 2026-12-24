@@ -21,6 +21,7 @@ import {BackToTop} from './components/BackToTop.jsx'
 import {CustomCursor} from './components/CustomCursor.jsx'
 import {MediaLightbox} from './components/MediaLightbox.jsx'
 import {ScrollProgress} from './components/ScrollProgress.jsx'
+import {MotionPreferenceControl} from './components/Phase9MotionPreference.jsx'
 import {AppErrorBoundary} from './components/AppErrorBoundary.jsx'
 const CookiePreferenceCenter=lazy(()=>import('./components/Phase8Enhancements.jsx').then(module=>({default:module.CookiePreferenceCenter})))
 
