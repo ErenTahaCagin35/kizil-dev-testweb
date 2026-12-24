@@ -27,7 +27,7 @@ test('booking demo supports date, time, topic and contact selection with live su
 test('booking remains a transparent frontend-only prototype',()=>{
  assert.ok(page.includes('Takvime kayıt yapılmadı'))
  assert.ok(page.includes('e-posta gönderilmedi'))
- assert.ok(page.includes('kişisel verileri sunucuya göndermez'))
+ assert.ok(page.includes('henüz gerçek takvim rezervasyonu veya e-posta gönderimi yapmaz'))
  assert.ok(!/fetch\s*\(|axios|localStorage|sessionStorage/.test(page))
 })
 
