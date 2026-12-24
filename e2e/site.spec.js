@@ -530,7 +530,7 @@ test('Phase 8 FAQ center supports category filtering, search and accessible acco
  await categories.getByRole('button',{name:'Teknik'}).click()
  await expect(page.getByText('4 soru')).toBeVisible()
  await expect(page.getByRole('button',{name:/SEO dikkate alınıyor/})).toBeVisible()
- await page.getByRole('textbox',{name:'Sık sorulan sorularda ara'}).fill('OAuth-olmayan-aranan')
+ await page.getByRole('searchbox',{name:'Sık sorulan sorularda ara'}).fill('OAuth-olmayan-aranan')
  await expect(page.getByRole('heading',{name:'Bu aramayla eşleşen bir soru bulamadık.'})).toBeVisible()
  await page.getByRole('button',{name:'Filtreleri temizle'}).click()
  await expect(page.getByText('18 soru')).toBeVisible()
