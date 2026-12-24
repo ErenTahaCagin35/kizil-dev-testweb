@@ -1,6 +1,6 @@
 import {Code2,Sparkles,Workflow,ShieldCheck,Layers,MonitorSmartphone} from 'lucide-react'
 
-const HERO_PHRASES=['dijital sistemler.','akıllı deneyimler.','güçlü ürünler.']
+const HERO_PHRASES=['dijital sistemler.','akıllı deneyimler.','güçlü ürünler.','fikrinizi ürüne dönüştürürüz.','geleceği birlikte tasarlarız.','işinize değer katan teknoloji.']
 const services=[
  {icon:Code2,n:"Özel Yazılım",d:"İş süreçlerinize uyum sağlayan, ölçeklenebilir web ve iş yazılımları.",tags:["Laravel","React","API"]},
  {icon:Sparkles,n:"Yapay Zekâ",d:"Verinizi anlamlandıran, karar süreçlerini hızlandıran akıllı sistemler.",tags:["AI Agents","LLM","RAG"]},

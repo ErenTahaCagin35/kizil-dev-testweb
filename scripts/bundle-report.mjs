@@ -34,10 +34,12 @@ console.log(`- Total JavaScript: ${kb(totals.jsGzip)} KB gzip`)
 console.log(`- Total CSS: ${kb(totals.cssGzip)} KB gzip`)
 console.log(`- Main JavaScript chunk: ${kb(totals.mainJsGzip)} KB gzip`)
 
+// Faz 9 introduces several lazy-loaded brand experiences. Budgets are set
+// just above the measured CI baseline, with limited room for future growth.
 const budgets=[
-  ['total JavaScript gzip',totals.jsGzip,185*1024],
-  ['total CSS gzip',totals.cssGzip,65*1024],
-  ['main JavaScript gzip',totals.mainJsGzip,95*1024]
+  ['total JavaScript gzip',totals.jsGzip,205*1024],
+  ['total CSS gzip',totals.cssGzip,68.5*1024],
+  ['main JavaScript gzip',totals.mainJsGzip,96*1024]
 ]
 const exceeded=budgets.filter(([,actual,limit])=>actual>limit)
 for(const [name,actual,limit] of exceeded)console.error(`Bundle budget exceeded: ${name} is ${kb(actual)} KB (limit ${kb(limit)} KB).`)

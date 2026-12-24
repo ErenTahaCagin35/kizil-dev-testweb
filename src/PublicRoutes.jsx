@@ -16,6 +16,13 @@ const CompanyDocuments=lazy(()=>import('./pages/CompanyDocuments.jsx').then(modu
 const Contact=lazy(()=>import('./pages/Contact.jsx').then(module=>({default:module.Contact})))
 const DemoBooking=lazy(()=>import('./pages/DemoBooking.jsx').then(module=>({default:module.DemoBooking})))
 const BlogCollection=lazy(()=>import('./pages/BlogCollection.jsx').then(module=>({default:module.BlogCollection})))
+const DeveloperMode=lazy(()=>import('./pages/DeveloperMode.jsx').then(module=>({default:module.DeveloperMode})))
+const TechnologyWall=lazy(()=>import('./pages/TechnologyWall.jsx').then(module=>({default:module.TechnologyWall})))
+const HowWeBuild=lazy(()=>import('./pages/HowWeBuild.jsx').then(module=>({default:module.HowWeBuild})))
+const Manifesto=lazy(()=>import('./pages/Manifesto.jsx').then(module=>({default:module.Manifesto})))
+const BrandStory=lazy(()=>import('./pages/BrandStory.jsx').then(module=>({default:module.BrandStory})))
+const ProductUniverse=lazy(()=>import('./pages/ProductUniverse.jsx').then(module=>({default:module.ProductUniverse})))
+const DesignSystemExplorer=lazy(()=>import('./pages/DesignSystemExplorer.jsx').then(module=>({default:module.DesignSystemExplorer})))
 import {Services} from './pages/Services.jsx'
 import {Solutions} from './pages/Solutions.jsx'
 import {Products} from './pages/Products.jsx'
@@ -40,6 +47,13 @@ export function PublicRoutes({authorizeDemo}){
   <Route path="/referanslar/:slug" element={<CaseStudies/>}/>
   <Route path="/dokumanlar" element={<CompanyDocuments/>}/>
   <Route path="/surec" element={<ProcessPage/>}/>
+  <Route path="/developer-mode" element={<DeveloperMode/>}/>
+  <Route path="/teknoloji-duvari" element={<TechnologyWall/>}/>
+  <Route path="/how-we-build" element={<HowWeBuild/>}/>
+  <Route path="/manifesto" element={<Manifesto/>}/>
+  <Route path="/marka-hikayemiz" element={<BrandStory/>}/>
+  <Route path="/urun-ekosistemi" element={<ProductUniverse/>}/>
+  <Route path="/tasarim-sistemi" element={<DesignSystemExplorer/>}/>
   <Route path="/hizmetler/:slug" element={<ServiceDetail/>}/>
   <Route path="/hizmet-karsilastir" element={<ServiceCompare/>}/>
   <Route path="/cozum-bulucu" element={<SolutionFinder/>}/>
