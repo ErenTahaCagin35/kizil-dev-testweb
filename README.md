@@ -49,7 +49,7 @@ npm run preview
 
 ## Sayfalar
 - `/` — Kurumsal ana sayfa
-- `/hizmetler`, `/cozumler`, `/urunler`, `/hakkimizda`, `/iletisim`, `/blog`, `/teknoloji-sozlugu`, `/notlar`
+- `/hizmetler`, `/cozumler`, `/urunler`, `/hakkimizda`, `/iletisim`, `/dokumanlar`, `/blog`, `/teknoloji-sozlugu`, `/notlar`
 - `/giris` — Müşteri demo girişi
 - `/admin-giris` — Yönetici demo girişi
 - `/panel` — Müşteri paneli (demo oturumu gerekir)
@@ -85,3 +85,8 @@ Giriş, `sessionStorage` üzerinde yalnızca arayüz önizlemesi için oturum i�
 Mevcut GitHub deposundaki dosyaları bu proje içeriğiyle değiştirip commit ettiğinizde Cloudflare Pages yeni sürümü derleyebilir.
 
 Resmî kızıl.dev logosu: `public/kizil-dev-logo.png` (şeffaf PNG). Navbar ve footer marka işareti olarak; açılış ekranında ise animasyonlu orbit çekirdeğinin içinde kullanılır.
+
+
+## Kurumsal tanıtım dokümanları
+- `/dokumanlar` — HTML ve Markdown formatlarında indirilebilir kurumsal tanıtım materyalleri.
+- HTML sürümü yazdırma düzenine sahiptir; tarayıcıdan PDF olarak kaydedilebilir.
