@@ -779,3 +779,10 @@ assert.ok(blogCollectionPage.includes('aria-label="Arşiv içeriklerinde ara"')&
 assert.ok(blogHomePage.includes("'/blog/kategori/'+")&&blogHomePage.includes("'/blog/etiket/'+")&&blogArticlePage.includes("'/blog/etiket/'+"),'Blog home and article detail must link to taxonomy archives')
 assert.ok(taxonomyPrerender.includes('blogCategories')&&taxonomyPrerender.includes('blogTags'),'Category and tag archive routes must be statically prerendered for crawlers')
 console.log('Blog taxonomy guard passed: category/tag archives, search, internal links and static SEO discovery.')
+
+
+const editorialSources=read('src/lib/blogSources.js')
+const articleReadingPage=read('src/pages/BlogArticle.jsx')
+assert.ok(['dijital-urun-dogru-soruyla-baslar','isletmelerde-yapay-zeka-dogru-baslangic','hangi-is-surecleri-otomasyona-hazir','ozel-yazilim-mi-hazir-saas-mi'].every(slug=>editorialSources.includes(slug)),'Every editorial article must have a curated source list')
+assert.ok(articleReadingPage.includes('role="progressbar"')&&articleReadingPage.includes('Kaynaklar ve ileri okuma')&&articleReadingPage.includes('getBlogSources'),'Article detail must expose accessible reading progress and source references')
+console.log('Editorial reading guard passed: all articles sourced, progress accessible, citation links rendered.')
