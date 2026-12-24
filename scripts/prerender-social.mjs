@@ -25,7 +25,10 @@ function renderSocialHtml(template,route){
  const metadata=getRouteMetadata(route)
  const canonical=siteOrigin+(route==='/'?'/':route)
  const type=route.startsWith('/blog/')?'article':'website'
- let html=template.replace(/<title>[^<]*<\\/title>/i,'<title>'+escapeHtml(metadata.title)+'</title>')
+ let html=template
+ const titleStart=html.indexOf('<title>')
+ const titleEnd=html.indexOf('</title>',titleStart)
+ if(titleStart>=0&&titleEnd>=0)html=html.slice(0,titleStart)+'<title>'+escapeHtml(metadata.title)+'</title>'+html.slice(titleEnd+8)
  html=replaceMeta(html,'name','description',metadata.description)
  for(const [key,value] of Object.entries({
   'og:type':type,
@@ -43,14 +46,14 @@ function renderSocialHtml(template,route){
   'twitter:description':metadata.description,
   'twitter:image':socialImage
  }))html=replaceMeta(html,key.startsWith('og:')?'property':'name',key,value)
- html=html.replace(/<link\\s+rel=["']canonical["'][^>]*>/i,'<link rel="canonical" href="'+canonical+'"/>')
+ html=html.replace(/<link rel="canonical"[^>]*>/i,'<link rel="canonical" href="'+canonical+'"/>')
  return html
 }
 
 const template=fs.readFileSync(path.join(outputRoot,'index.html'),'utf8')
 for(const route of routes){
  const html=renderSocialHtml(template,route)
- const target=route==='/'?path.join(outputRoot,'index.html'):path.join(outputRoot,route.replace(/^\\//,''),'index.html')
+ const target=route==='/'?path.join(outputRoot,'index.html'):path.join(outputRoot,route.slice(1),'index.html')
  fs.mkdirSync(path.dirname(target),{recursive:true})
  fs.writeFileSync(target,html)
 }
