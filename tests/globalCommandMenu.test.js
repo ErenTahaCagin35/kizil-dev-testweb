@@ -13,7 +13,8 @@ test('global command menu is extracted and wired into App',()=>{
 
 test('command menu preserves navigation destinations and keyboard shortcuts',()=>{
  for(const route of ["to:'/'","to:'/hizmetler'","to:'/cozumler'","to:'/urunler'","to:'/hakkimizda'","to:'/iletisim'","to:'/destek'","to:'/giris'","to:'/admin-giris'"]) assert.ok(module.includes(route),route+' must remain available')
- assert.ok(module.includes("e.key.toLowerCase()==='k'"))
+ assert.ok(module.includes("e.key==='/'"))
+ assert.ok(module.includes("e.ctrlKey&&e.code==='Slash'"))
  assert.ok(module.includes("'kizil:open-search'"))
  assert.ok(module.includes("e.key==='Escape'"))
 })
