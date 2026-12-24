@@ -33,3 +33,14 @@ test('known dynamic content routes are prerendered to crawler-readable HTML',()=
 test('private sign-in routes are excluded from static public social prerender',()=>{
  assert.ok(prerender.includes("!['/giris','/admin-giris'].includes(route)"))
 })
+
+
+test('robots and sitemap expose canonical public URLs while excluding private routes',()=>{
+ const robots=readFileSync('public/robots.txt','utf8')
+ const sitemap=readFileSync('public/sitemap.xml','utf8')
+ for(const token of ['User-agent: *','Disallow: /giris','Disallow: /admin-giris','Disallow: /panel','Sitemap: https://kizil.dev/sitemap.xml'])assert.ok(robots.includes(token),'Missing robots directive: '+token)
+ assert.ok(sitemap.includes('https://kizil.dev/demo-randevu')&&sitemap.includes('https://kizil.dev/blog'),'Sitemap must include the current public content routes')
+ assert.ok(!sitemap.includes('https://kizil.dev/giris')&&!sitemap.includes('https://kizil.dev/admin-giris'),'Sitemap must not index authentication routes')
+ assert.ok(prerender.includes("fs.writeFileSync(path.join(outputRoot,'sitemap.xml'),sitemap)"))
+ assert.ok(prerender.includes('const sitemapEntries=[...routes].sort()'))
+})
