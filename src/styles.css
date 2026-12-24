@@ -1726,3 +1726,35 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 .phase8-cookie-panel button:focus-visible,.phase8-cookie-reopen:focus-visible,.phase8-share-actions button:focus-visible,.phase8-conversion-cta a:focus-visible{outline:2px solid #c5baff;outline-offset:3px}
 @media(max-width:680px){.phase8-conversion-cta,.phase8-distribution{align-items:flex-start;flex-direction:column;padding:20px;margin:24px 0}.phase8-cta-links{width:100%}.phase8-cta-links .btn{width:100%}.phase8-share-actions{width:100%}.phase8-share-actions button{flex:1;justify-content:center}.phase8-cookie-center{right:10px;bottom:10px;max-width:calc(100vw - 20px)}.phase8-cookie-panel{padding:16px}}
 @media(prefers-reduced-motion:reduce){.phase8-cookie-center *{scroll-behavior:auto;transition:none!important;animation:none!important}}
+
+
+/* Mobile acceptance fixes — Phase 8 */
+@media (max-width: 760px) {
+  .demo-booking-layout,.demo-booking-form,.demo-booking-summary,.demo-booking-section,
+  .demo-booking-fields,.form-card,.field-row,.phase8-conversion-cta,.phase8-distribution {
+    min-width: 0; max-width: 100%;
+  }
+  .demo-booking-section input,.demo-booking-section select,.demo-booking-fields input,
+  .form-card input,.form-card textarea,.form-card select,.modal input,.modal textarea,
+  .settings-grid input,.auth-form input,.auth-form select,input,select,textarea {
+    box-sizing: border-box; display: block; width: 100%; max-width: 100%; min-width: 0; font-size: 16px;
+  }
+  .demo-booking-section label,.demo-booking-fields label,.form-card label { min-width: 0; width: 100%; }
+  .demo-booking-form *,.demo-booking-summary *,.form-card * { min-width: 0; }
+  .demo-booking-section input[type="date"] { appearance: none; -webkit-appearance: none; min-height: 56px; padding-inline: 14px; }
+  .field-row,.demo-booking-fields { grid-template-columns: minmax(0,1fr); }
+  .phase8-share-actions button { min-height: 48px; gap: 9px; }
+  .phase8-share-status { width: 100%; padding: 11px 13px; border: 1px solid rgba(139,224,192,.25); border-radius: 9px; background: rgba(139,224,192,.07); color: #b9f0dc !important; font-size: 12px !important; line-height: 1.6; }
+  .footer { padding-bottom: calc(120px + env(safe-area-inset-bottom,0px)); }
+  .footer-single-bottom { gap: 14px; }
+  .footer-single-bottom > div { flex-wrap: wrap; min-width: 0; row-gap: 12px; }
+  .keyboard-help-trigger { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom,0px)); z-index: 1300; }
+  .phase8-cookie-center { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom,0px)); z-index: 1301; max-width: min(280px,calc(100vw - 96px)); }
+  .phase8-cookie-reopen { min-height: 48px; padding-inline: 12px; white-space: nowrap; }
+  .phase8-cookie-panel { max-height: min(72dvh,620px); overflow-y: auto; }
+  .back-to-top { right: 16px; bottom: calc(76px + env(safe-area-inset-bottom,0px)); z-index: 1302; }
+}
+@media (max-width: 390px) {
+  .phase8-cookie-center { max-width: calc(100vw - 92px); }
+  .phase8-cookie-reopen { font-size: 10px; padding-inline: 9px; }
+}
