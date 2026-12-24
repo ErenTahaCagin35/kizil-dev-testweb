@@ -19,7 +19,7 @@ test('demo booking route is lazy-loaded, discoverable and has metadata',()=>{
 
 test('booking demo supports date, time, topic and contact selection with live summary',()=>{
  for(const token of ['type="date"','min={today()}','timeSlots.map','aria-pressed={time===slot}','role="group" aria-label="Görüşme saati"','summary.date','summary.time','summary.topic','type="email"','role="alert"','role="status"'])assert.ok(page.includes(token),'Missing booking interaction: '+token)
- assert.ok(page.includes('hafta içi bir gün seçin'))
+ assert.ok(page.includes('Lütfen hafta içi bir gün seçin'))
  assert.ok(page.includes('Geçmiş bir tarih seçilemez'))
  assert.ok(page.includes('Geçerli bir e-posta adresi girin'))
 })
