@@ -175,10 +175,13 @@ Bu bölüm, görev başlıklarının altındaki işlerin atlanmaması için kont
 
 ## Son doğrulama kaydı · 2026-12-24
 
-- [x] PR #29 head commit'i `012d613f642ddeb453e7b878adc41bc9b34ca430` için CI run `51649547794` başarılı.
+- [x] PR #29 head commit'i `012d613f642ddeb453e7b878adc41bc9b34ca430` için CI run `51651488954` başarılı.
 - [x] Lint, güvenlik/dependency kontrolleri, CSS/duplicate audit, birim testleri, quality check ve production build başarılı.
 - [x] Playwright E2E paketi: 50 test geçti.
 - [x] Bundle: 202.05 KB gzip JavaScript, 68.49 KB gzip CSS, 95.50 KB gzip ana JavaScript; bütçeler geçti.
 - [ ] Cloudflare Pages preview güvenlik başlığı kontrolü tamamlanmadı. CI kontrolü Faz 8 preview adresine yönlenip Cloudflare Access'e takıldığı için doğrulama atlandı.
 - [ ] Gerçek cihazda tüm Faz 9 sayfalarını kapsayan manuel mobil kabulü bekliyor. Son iPhone ekran görüntüsünde footer için değişiklik talep edilmedi; mevcut footer korunacak.
 - [ ] Görev 105, yukarıdaki manuel/preview kontrolleri tamamlanana kadar açık kalacak.
+
+- [x] CI tekrar çalışması `51651488954` son kod/yapılandırma commit'inde başarılı; 50/50 Playwright E2E testi geçti.
+- [ ] Cloudflare Access yönlendirmesi nedeniyle preview güvenlik başlıkları dışarıdan doğrulanamadı; başarılı workflow sonucu bu kontrolün geçtiği anlamına gelmiyor.
