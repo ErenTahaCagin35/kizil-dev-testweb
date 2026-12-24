@@ -107,10 +107,10 @@ test('slash shortcut opens global search and navigates to Design System Explorer
  await expect(page.locator('#main-content h1')).toContainText('Tutarlı bir dil')
 })
 
-test('Phase 9 public experiences have no horizontal overflow or page errors on mobile',async({page})=>{
+test('Phase 9 public experiences have no horizontal overflow or page errors at 320px mobile width',async({page})=>{
  const errors=[]
  page.on('pageerror',error=>errors.push(error.message))
- await page.setViewportSize({width:390,height:844})
+ await page.setViewportSize({width:320,height:720})
  const routes=['/developer-mode','/teknoloji-duvari','/how-we-build','/manifesto','/marka-hikayemiz','/urun-ekosistemi','/tasarim-sistemi']
  for(const path of routes){
   await page.goto(path)
