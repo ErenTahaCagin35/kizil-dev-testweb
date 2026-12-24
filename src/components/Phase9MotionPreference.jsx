@@ -4,11 +4,13 @@ import {Activity} from 'lucide-react'
 const STORAGE_KEY='kizil.motion-preference'
 
 function initialPreference(){
+ // A system-level reduced-motion request takes precedence over a saved "full" preference.
+ if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return 'reduced'
  try{
   const saved=window.localStorage.getItem(STORAGE_KEY)
   if(saved==='reduced'||saved==='full')return saved
  }catch{}
- return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'reduced':'full'
+ return 'full'
 }
 
 export function MotionPreferenceControl(){
