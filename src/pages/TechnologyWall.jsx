@@ -2,6 +2,7 @@ import {useState} from 'react'
 import {ArrowUpRight} from 'lucide-react'
 import {Button,PageShell} from '../components/SitePrimitives.jsx'
 import {technologyCategories,technologyItems} from '../lib/phase9Experience.js'
+import {TechnologyAtmosphere} from '../components/TechnologyAtmosphere.jsx'
 
 export function TechnologyWall(){
  const [category,setCategory]=useState('Tümü')
@@ -9,7 +10,8 @@ export function TechnologyWall(){
  const visibleItems=technologyItems.filter(item=>category==='Tümü'||item.category===category)
  const selected=visibleItems.find(item=>item.id===selectedId)||visibleItems[0]
  return <PageShell eyebrow="THE TECHNOLOGY WALL / KIZIL.DEV" title={<>Doğru araç,<br/><span className="gradient-text">doğru problem için.</span></>} intro="Teknolojiyi bir vitrin listesi olarak değil, çözülmesi gereken probleme göre seçilen yapı taşları olarak görüyoruz. Alanları filtreleyin ve her yaklaşımın ne işe yaradığını keşfedin.">
-  <section className="phase9-section">
+  <section className="phase9-section phase9-atmosphere-host">
+   <TechnologyAtmosphere variant="circuit"/>
    <div className="phase9-kicker">EXPLORE OUR TOOLBOX</div>
    <div className="phase9-category-list" role="group" aria-label="Teknoloji kategorileri">{technologyCategories.map(item=><button type="button" key={item} className="phase9-category" aria-pressed={category===item} onClick={()=>setCategory(item)}>{item}</button>)}</div>
    <div className="phase9-wall-layout">
