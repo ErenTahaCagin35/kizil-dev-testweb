@@ -38,6 +38,6 @@ test('FAQ page supports category filters, search, accessible accordion and empty
 })
 
 test('FAQ page has responsive, keyboard focus and reduced-motion styling',()=>{
- for(const token of ['.faq-center-item button:focus-visible','@media(max-width:700px){.faq-center-hero-grid','@media(prefers-reduced-motion:reduce){.faq-center-page'])
+ for(const token of ['.faq-center-item h2 button:focus-visible','@media(max-width:700px){.faq-center-hero-grid','@media(prefers-reduced-motion:reduce){.faq-center-page'])
   assert.ok(styles.includes(token),'Missing FAQ accessibility style: '+token)
 })
