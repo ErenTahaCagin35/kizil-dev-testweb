@@ -36,7 +36,6 @@ export function PublicRoutes({authorizeDemo}){
   <Route path="/referanslar" element={<CaseStudies/>}/>
   <Route path="/referanslar/:slug" element={<CaseStudies/>}/>
   <Route path="/dokumanlar" element={<CompanyDocuments/>}/>
-  <Route path="/demo-rezervasyon" element={<DemoBooking/>}/>
   <Route path="/surec" element={<ProcessPage/>}/>
   <Route path="/hizmetler/:slug" element={<ServiceDetail/>}/>
   <Route path="/hizmet-karsilastir" element={<ServiceCompare/>}/>
