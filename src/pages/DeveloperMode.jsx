@@ -1,6 +1,7 @@
 import {useState} from 'react'
 import {ArrowUpRight,Code2,ShieldCheck,Terminal,Workflow} from 'lucide-react'
 import {Button,PageShell} from '../components/SitePrimitives.jsx'
+import {TechnologyAtmosphere} from '../components/TechnologyAtmosphere.jsx'
 
 const panels={
  stack:{label:'TECH STACK',title:'Kullandığımız yapı taşları',description:'Bu sayfa, mevcut kızıl.dev frontend projesinin doğrulanmış araç zincirini gösterir.',items:[['React 18','Bileşen tabanlı arayüz katmanı'],['Vite 6','Geliştirme ve production build'],['React Router 7','İstemci tarafı sayfa yönlendirmesi'],['Lucide React','Arayüz ikon sistemi'],['Playwright','Tarayıcı tabanlı E2E kontrolleri'],['GitHub Actions','Otomatik CI doğrulaması']]},
@@ -14,6 +15,7 @@ export function DeveloperMode(){
  const panel=panels[active]
  return <PageShell eyebrow="DEVELOPER MODE / KIZIL.DEV" title={<>Merak edenler için,<br/><span className="gradient-text">perdenin arkasına bakın.</span></>} intro="Arayüzün nasıl kurulduğunu, hangi araçlarla geliştirildiğini ve hangi mühendislik ilkelerini izlediğimizi keşfedin. Bu alan canlı sunucu telemetrisi değil, şeffaf bir frontend teknik turudur.">
   <section className="phase9-hero phase9-section">
+   <TechnologyAtmosphere variant="mesh"/>
    <span className="phase9-kicker">INTERACTIVE ENGINEERING TOUR</span>
    <div className="phase9-panel-grid">
     <article className="phase9-panel-card"><Terminal size={22}/><small>01 / EXPLORE</small><h3>Kaynağı tanıyın</h3><p>Arayüzün gerçek proje yapısı ve kullanılan teknoloji seti.</p></article>
