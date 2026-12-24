@@ -1,13 +1,15 @@
 import {useState} from 'react'
 import {ArrowUpRight} from 'lucide-react'
 import {Button,PageShell} from '../components/SitePrimitives.jsx'
+import {TechnologyAtmosphere} from '../components/TechnologyAtmosphere.jsx'
 import {productIdentities} from '../lib/phase9BrandData.js'
 
 export function ProductUniverse(){
  const [active,setActive]=useState('sahalink')
  const selected=productIdentities.find(item=>item.id===active)||productIdentities[0]
  return <PageShell eyebrow="THE KIZIL.DEV PRODUCT UNIVERSE" title={<>Farklı ürünler.<br/><span className="gradient-text">Ayrı kimlikler, ortak vizyon.</span></>} intro="Her ürün kendi ihtiyacına ve karakterine göre tasarlanır. Kızıl.dev ise onları ortak bir mühendislik ve üretim yaklaşımı etrafında bir araya getirir.">
-  <section className="phase9-product-universe phase9-section">
+  <section className="phase9-product-universe phase9-section phase9-atmosphere-host">
+   <TechnologyAtmosphere variant="orbit"/>
    <div className="phase9-universe-core"><span>THE STUDIO</span><b>kızıl.dev</b><small>ONE VISION / DISTINCT PRODUCTS</small></div>
    <div className="phase9-universe-connectors" aria-hidden="true"><i/><i/><i/></div>
    <div className="phase9-product-selector" role="group" aria-label="Ürün kimlikleri">
@@ -15,6 +17,10 @@ export function ProductUniverse(){
    </div>
    <article className="phase9-product-detail" style={{'--identity-accent':selected.accent,'--identity-soft':selected.accentSoft,'--identity-surface':selected.surface}} aria-live="polite">
     <div><span className="phase9-kicker">{selected.descriptor}</span><h2>{selected.headline}</h2><p>{selected.description}</p><div className="phase9-product-features">{selected.features.map(feature=><span key={feature}><i/> {feature}</span>)}</div></div>
+    <div className="phase9-product-signature">
+     <div><small>TYPOGRAPHIC CHARACTER</small><p>{selected.typography}</p></div>
+     <div><small>VISUAL MOTIF</small><p>{selected.motif}</p></div>
+    </div>
     <div className="phase9-palette"><small>VISUAL IDENTITY / COLOR PALETTE</small>{selected.palette.map(color=><span key={color}><i style={{backgroundColor:color}}/><code>{color}</code></span>)}</div>
    </article>
   </section>
