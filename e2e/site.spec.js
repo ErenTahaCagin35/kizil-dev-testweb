@@ -655,3 +655,19 @@ test('demo booking builds a date/time summary and clearly does not create a real
  const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}))
  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport+1)
 })
+
+
+test('robots.txt and XML sitemap expose canonical public routes only',async({page})=>{
+ const robots=await page.request.get('/robots.txt')
+ expect(robots.ok()).toBe(true)
+ const robotsText=await robots.text()
+ expect(robotsText).toContain('Sitemap: https://kizil.dev/sitemap.xml')
+ expect(robotsText).toContain('Disallow: /panel')
+ const sitemap=await page.request.get('/sitemap.xml')
+ expect(sitemap.ok()).toBe(true)
+ const xml=await sitemap.text()
+ expect(xml).toContain('https://kizil.dev/blog/dijital-urun-dogru-soruyla-baslar')
+ expect(xml).toContain('https://kizil.dev/demo-randevu')
+ expect(xml).not.toContain('https://kizil.dev/giris')
+ expect(xml).not.toContain('https://kizil.dev/admin')
+})
