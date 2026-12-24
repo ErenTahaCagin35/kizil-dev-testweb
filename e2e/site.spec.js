@@ -538,3 +538,23 @@ test('Phase 8 FAQ center supports category filtering, search and accessible acco
  expect(width.document,width.document+'px document width must fit '+width.viewport+'px viewport').toBeLessThanOrEqual(width.viewport+1)
  expect(errors).toEqual([])
 })
+
+
+test('Phase 8 concept case studies disclose demo status and render details on mobile',async({page})=>{
+ const errors=[]
+ page.on('pageerror',error=>errors.push(error.message))
+ await page.setViewportSize({width:390,height:844})
+ await page.goto('/referanslar')
+ await waitForLoader(page)
+ await expect(page.getByRole('heading',{level:1,name:/Gerçek ihtiyaçlardan/})).toBeVisible()
+ await expect(page.getByRole('note').first()).toContainText('temsili senaryolardır')
+ await expect(page.locator('.case-study-card')).toHaveCount(3)
+ await page.getByRole('link',{name:/Senaryoyu incele/}).first().click()
+ await expect(page).toHaveURL(/\/referanslar\/perakende-operasyon-paneli$/)
+ await expect(page.getByRole('note')).toContainText('Gerçek müşteri projesi')
+ await expect(page.getByRole('heading',{name:'Çözüm nasıl kurgulanabilir?'})).toBeVisible()
+ await expect(page.getByRole('link',{name:/Tüm konsept senaryolarına dön/})).toBeVisible()
+ const width=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}))
+ expect(width.document,width.document+'px document width must fit '+width.viewport+'px viewport').toBeLessThanOrEqual(width.viewport+1)
+ expect(errors).toEqual([])
+})
