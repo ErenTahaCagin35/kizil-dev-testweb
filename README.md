@@ -54,7 +54,8 @@ npm run preview
 - `/admin-giris` — Yönetici demo girişi
 - `/panel` — Müşteri paneli (demo oturumu gerekir)
 - `/admin` — Yönetim paneli (demo oturumu gerekir)
-- `/developer-mode`, `/teknoloji-duvari`, `/how-we-build` — Faz 9 marka ve mühendislik deneyimleri\n- `/destek`, `/gizlilik`, `/kosullar`
+- `/developer-mode`, `/teknoloji-duvari`, `/how-we-build` — Faz 9 marka ve mühendislik deneyimleri
+- `/destek`, `/gizlilik`, `/kosullar`
 
 ## Arayüz özellikleri
 - Açılış animasyonu, typewriter başlık ve Faz 9 etkileşimli Developer Mode / teknoloji duvarı / How We Build deneyimleri
@@ -70,7 +71,9 @@ npm run preview
 - [Faz 7A — Devlog](docs/DEVLOG-FAZ-7A.md): başlangıç ölçümleri, uygulanan düzeltmeler, test sonuçları ve kalan riskler.
 - [Faz 7B — Devlog](docs/DEVLOG-FAZ-7B.md): arayüz etkileşimleri, görev ilerlemesi, doğrulama sonuçları ve kalan işler.
 - [Faz 8 — Devlog](docs/DEVLOG-FAZ-8.md): içerik ve pazarlama kapsamı, görev 71–90 ve ilerleme kayıtları.
-- [Faz 8 — İçerik stratejisi](docs/FAZ-8-ICERIK-STRATEJISI.md): hedef kitleler, içerik kümeleri, editoryal backlog ve yayın ritmi.\n- [Faz 9 — Kızıl.dev'e özgü deneyimler](docs/FAZ-9-KAPSAM-PLANI.md): Developer Mode, interaktif teknoloji duvarı, marka deneyimleri ve kalite kapsamı.\n- [Faz 9 — Devlog](docs/DEVLOG-FAZ-9.md): görev durumu, uygulama grupları, test sonuçları ve ilerleme kayıtları.
+- [Faz 8 — İçerik stratejisi](docs/FAZ-8-ICERIK-STRATEJISI.md): hedef kitleler, içerik kümeleri, editoryal backlog ve yayın ritmi.
+- [Faz 9 — Kızıl.dev'e özgü deneyimler](docs/FAZ-9-KAPSAM-PLANI.md): Developer Mode, interaktif teknoloji duvarı, marka deneyimleri ve kalite kapsamı.
+- [Faz 9 — Devlog](docs/DEVLOG-FAZ-9.md): görev durumu, uygulama grupları, test sonuçları ve ilerleme kayıtları.
 
 ## Demo davranışı ve güvenlik notu
 Giriş, `sessionStorage` üzerinde yalnızca arayüz önizlemesi için oturum işareti tutar. Gerçek kimlik doğrulama, yetkilendirme, veri tabanı, e-posta gönderimi, dosya depolama veya ödeme entegrasyonu yoktur. İstemci tarafındaki yönlendirme güvenlik sınırı değildir. Canlı kullanımdan önce sunucu tarafında güvenli kimlik doğrulama ve yetkilendirme uygulanmalıdır.
