@@ -30,7 +30,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 ### SEO, dağıtım ve dönüşüm altyapısı · 81–90
 
 - [x] **81 — İçerik stratejisi ve yayın takvimi:** Hedef kitleler, arama niyetleri, beş içerik kümesi, ilk editoryal backlog, önerilen yayın ritmi ve ölçüm çerçevesi `docs/FAZ-8-ICERIK-STRATEJISI.md` dosyasında tanımlandı.
-- [ ] **82 — Teknik ve sayfa içi SEO altyapısı:** Özgün title/description, canonical, robots.txt, XML sitemap ve tutarlı URL yapısı.
+- [x] **82 — Teknik ve sayfa içi SEO altyapısı:** Özgün title/description, canonical, robots.txt, XML sitemap ve tutarlı URL yapısı.
 - [ ] **83 — Yapısal veri ve Schema.org entegrasyonu:** İçeriğe uygun Organization, Article ve BreadcrumbList gibi şemalar; geçerlilik testleri.
 - [ ] **84 — Blog kategori, etiket ve keşif sistemi:** Kategori/etiket sayfaları, arama, filtreleme, ilgili yazılar ve dahili bağlantılar.
 - [ ] **85 — Gelişmiş makale okuma deneyimi:** İçindekiler, tahmini okuma süresi, yazar, yayın/güncelleme tarihi ve kaynaklar.
@@ -190,3 +190,12 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] CI run `51544538535` tamamlandı: lint, güvenlik taraması, dependency audit, CSS audit, duplicate audit, 228 birim testi, quality check, production build, bundle report ve 33 Playwright E2E testi başarılı.
 - [ ] Cloudflare Access branch preview için HTTP 302 login redirect döndürdü. Dış güvenlik başlığı ve asset cache kontrolleri atlandı; bu adım doğrulama olarak sayılmadı.
 - [x] PR #28 taslak/açık tutuldu; `main` dalına merge yapılmadı.
+
+
+### 2026-12-24 — Görev 82: teknik ve sayfa içi SEO
+- [x] Sayfa bazlı title, description, canonical, Open Graph ve Twitter Card metadata sistemi route registry ile eşleştirildi.
+- [x] Giriş, yönetici ve panel rotaları noindex/nofollow olarak işaretlendi; robots.txt bu alanların taranmasını engelliyor.
+- [x] Robots.txt sitemap adresi canonical `https://kizil.dev/sitemap.xml` olarak doğrulandı.
+- [x] Production build sırasında route registry ve dinamik blog/sektör/referans slug'larından sıralı XML sitemap üretiliyor; kimlik doğrulama rotaları dışarıda bırakılıyor.
+- [x] Mevcut public URL yapısı ve sayfa metadata'sı testlerle kontrol edildi.
+- [ ] CI doğrulaması bekleniyor.
