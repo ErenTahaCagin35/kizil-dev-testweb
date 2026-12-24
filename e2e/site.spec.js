@@ -712,7 +712,7 @@ test('cookie preference center stays unobtrusive until explicitly opened',async(
  await page.setViewportSize({width:390,height:844})
  await page.goto('/')
  await waitForLoader(page)
- const openPreferences=page.getByRole('button',{name:'Gizlilik tercihlerini aç'})
+ const openPreferences=page.getByRole('button',{name:'Çerez tercihlerini aç'})
  await expect(openPreferences).toBeVisible()
  await expect(page.getByRole('dialog',{name:'Gizlilik ve çerez tercihleri'})).toHaveCount(0)
  await openPreferences.click()
