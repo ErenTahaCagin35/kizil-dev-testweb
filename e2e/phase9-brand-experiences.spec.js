@@ -132,6 +132,7 @@ test('system reduced-motion preference takes priority and saved choice persists'
  const page=await context.newPage()
  await page.goto('/tasarim-sistemi');await waitForPage(page)
  await expect(page.locator('html')).toHaveAttribute('data-motion-preference','reduced')
+ await expect(page.getByRole('button',{name:/Sistem tercihi: hareket azaltıldı/})).toBeDisabled()
  await page.evaluate(()=>localStorage.setItem('kizil.motion-preference','full'))
  await page.reload();await waitForPage(page)
  await expect(page.locator('html')).toHaveAttribute('data-motion-preference','reduced')
