@@ -1,7 +1,7 @@
 import {useState} from 'react'
 import {ArrowUpRight,Check,Palette,Type} from 'lucide-react'
 import {Button,PageShell} from '../components/SitePrimitives.jsx'
-import {InteractiveSurface} from '../components/Phase9Interactions.jsx'
+import {InteractiveSurface,MicroAction} from '../components/Phase9Interactions.jsx'
 
 const systems=[
  {id:'kizil',name:'kızıl.dev',label:'CORE BRAND',colors:[['Coal Navy','#0B1020'],['Deep Navy','#111A32'],['Electric Blue','#6E8CFF'],['Violet','#9A83F4'],['Soft Magenta','#D68BCF']]},
@@ -9,6 +9,8 @@ const systems=[
  {id:'renek',name:'RENEK',label:'KIZIL.DEV SUB-BRAND',colors:[['Coal Black','#0B0F14'],['Deep Slate','#1F2937'],['Amber','#F59E0B'],['Bronze','#B45309'],['Sage Teal','#0F766E']]},
  {id:'intelligence',name:'Kızıl Intelligence',label:'AI ASSISTANT',colors:[['Deep Ink','#0B0B1B'],['Violet Slate','#211C3E'],['Soft Violet','#A58BFF'],['Iris','#6C5ACD']]}
 ]
+const spacingSamples=[4,8,12,16,24,32,48,64]
+
 const typeSamples=[
  {name:'Display / H1',size:'clamp(38px,6vw,64px)',weight:700,tracking:'-2px'},
  {name:'Heading / H2',size:'clamp(28px,4vw,42px)',weight:650,tracking:'-1.2px'},
@@ -49,10 +51,17 @@ export function DesignSystemExplorer(){
   <section className="phase9-section">
    <div className="phase9-kicker">03 / INTERFACE COMPONENTS</div>
    <div className="phase9-component-grid">
-    <InteractiveSurface className="phase9-component-card"><small>PRIMARY ACTION</small><h3>Birlikte üretelim.</h3><p>Yüksek öncelikli eylemler için güçlü vurgu.</p><Button to="/iletisim">Projenizi konuşalım <ArrowUpRight size={16}/></Button></InteractiveSurface>
-    <InteractiveSurface className="phase9-component-card"><small>SECONDARY ACTION</small><h3>Keşfetmeye devam edin.</h3><p>İkincil yollar için sade ve kontrollü görünüm.</p><Button to="/how-we-build" variant="outline">Süreci inceleyin</Button></InteractiveSurface>
+    <InteractiveSurface className="phase9-component-card"><small>PRIMARY ACTION</small><h3>Birlikte üretelim.</h3><p>Yüksek öncelikli eylemler için güçlü vurgu.</p><MicroAction to="/iletisim">Projenizi konuşalım <ArrowUpRight size={16}/></MicroAction></InteractiveSurface>
+    <InteractiveSurface className="phase9-component-card"><small>SECONDARY ACTION</small><h3>Keşfetmeye devam edin.</h3><p>İkincil yollar için sade ve kontrollü görünüm.</p><MicroAction to="/how-we-build">Süreci inceleyin <ArrowUpRight size={16}/></MicroAction></InteractiveSurface>
     <InteractiveSurface className="phase9-component-card"><small>STATUS / INFORMATION</small><h3>Deneyim ilkeleri</h3><p>Durum ve bilgi kartları, dikkat çekmeden netlik sağlar.</p><div className="phase9-component-status"><i/> Responsive · Accessible · Motion-aware</div></InteractiveSurface>
    </div>
+  </section>
+  <section className="phase9-section phase9-spacing-showcase">
+   <div className="phase9-kicker">04 / SPACING & COMPONENT STATES</div>
+   <h2>Boşluk ve durum sistemi</h2>
+   <p className="muted">Tekrarlanabilir aralık ölçeği ve etkileşim durumları, arayüzün tümünde tutarlı davranır.</p>
+   <div className="phase9-spacing-list">{spacingSamples.map(value=><div className="phase9-spacing-row" key={value}><code>{value}px</code><span style={{width:value*2+'px'}}/><small>SPACE / {value}</small></div>)}</div>
+   <div className="phase9-state-samples"><span className="phase9-state-chip">Default</span><span className="phase9-state-chip is-selected">Selected</span><span className="phase9-state-chip is-disabled" aria-disabled="true">Disabled</span><span className="phase9-state-chip is-success">Success</span></div>
   </section>
   <div className="phase2-bottom-cta"><div><span className="eyebrow"><i/> ONE SYSTEM / DISTINCT IDENTITIES</span><h2>Birlikte tutarlı, ayrı ayrı karakterli.</h2></div><Button to="/urun-ekosistemi">Ürün kimliklerini keşfedin <ArrowUpRight size={16}/></Button></div>
  </PageShell>
