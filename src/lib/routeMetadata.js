@@ -29,7 +29,7 @@ export const routeMetadata ={
 export function getRouteMetadata(pathname){
  if(routeMetadata[pathname])return routeMetadata[pathname]
  const casePrefix='/referanslar/'
- if(pathname.startsWith(casePrefix)){const item=getCaseStudy(pathname.slice(casePrefix.length));if(item)return {title:item.title+' | Konsept senaryo — kızıl.dev',description:item.summary}}
+ if(pathname.startsWith(casePrefix)){const item=getCaseStudy(pathname.slice(casePrefix.length));if(item)return {title:item.sector+' — '+item.title+' | Konsept senaryo — kızıl.dev',description:item.summary}}
  const sectorMatch=pathname.match(/^\/sektorler\/([a-z0-9-]+)$/i)
  if(sectorMatch){const sector=getSectorSolution(sectorMatch[1]);if(sector)return {title:sector.name+' için dijital çözümler | kızıl.dev',description:sector.summary}}
  const blogMatch=pathname.match(/^\/blog\/([a-z0-9-]+)$/i)
