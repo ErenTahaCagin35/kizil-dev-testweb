@@ -690,3 +690,14 @@ assert.ok(faqPageSource.includes('aria-label="SSS kategorileri"')&&faqPageSource
 assert.ok(faqDataSource.includes('export const faqItems=')&&faqDataSource.includes('export function getFaqItem(id)'),'FAQ must use structured local content')
 assert.ok(!faqPageSource.includes('dangerouslySetInnerHTML')&&!faqPageSource.includes('innerHTML')&&!faqPageSource.includes('eval('),'FAQ must not use unsafe HTML injection or dynamic execution')
 console.log('Phase 8 FAQ center route, structured content and accessibility guards passed.')
+
+
+// Phase 8 case studies must remain explicitly illustrative; no invented testimonials.
+const caseRouteSource=read('src/PublicRoutes.jsx')
+const casePageSource=read('src/pages/CaseStudies.jsx')
+const caseDataSource=read('src/lib/caseStudies.js')
+assert.ok(caseRouteSource.includes("const CaseStudies=lazy(()=>import('./pages/CaseStudies.jsx')")&&caseRouteSource.includes('<Route path="/referanslar" element={<CaseStudies/>}/>')&&caseRouteSource.includes('<Route path="/referanslar/:slug" element={<CaseStudies/>}/>'),'Case study hub and detail routes must be registered')
+assert.ok(casePageSource.includes('Gerçek müşteri projesi')&&casePageSource.includes('ölçülmüş sonuç')&&casePageSource.includes('role="note"'),'Case studies must disclose illustrative content')
+assert.ok(caseDataSource.includes("type:'Konsept ürün senaryosu'")&&caseDataSource.includes('export function getCaseStudy'),'Case study data must be structured and labeled as concepts')
+assert.ok(!/dangerouslySetInnerHTML|innerHTML|eval\\s*\\(/.test(casePageSource),'Case study page must not use unsafe HTML or dynamic execution')
+console.log('Phase 8 case study disclosure and route guards passed.')
