@@ -35,9 +35,9 @@ export function getRouteMetadata(pathname){
  if(pathname.startsWith(casePrefix)){const item=getCaseStudy(pathname.slice(casePrefix.length));if(item)return {title:item.sector+' — '+item.title+' | Konsept senaryo — kızıl.dev',description:item.summary}}
  const sectorMatch=pathname.match(/^\/sektorler\/([a-z0-9-]+)$/i)
  if(sectorMatch){const sector=getSectorSolution(sectorMatch[1]);if(sector)return {title:sector.name+' için dijital çözümler | kızıl.dev',description:sector.summary}}
- const categoryMatch=pathname.match(/^\\/blog\\/kategori\\/([a-z0-9-]+)$/i)
+ const categoryMatch=pathname.match(/^\/blog\/kategori\/([a-z0-9-]+)$/i)
  if(categoryMatch){const category=getBlogCategoryBySlug(categoryMatch[1]);if(category)return {title:category.name+' kategorisi — Blog | kızıl.dev',description:category.name+' kategorisindeki yazılım, ürün ve teknoloji içeriklerini keşfedin.'}}
- const tagMatch=pathname.match(/^\\/blog\\/etiket\\/([a-z0-9-]+)$/i)
+ const tagMatch=pathname.match(/^\/blog\/etiket\/([a-z0-9-]+)$/i)
  if(tagMatch){const tag=getBlogTagBySlug(tagMatch[1]);if(tag)return {title:'#'+tag.name+' — Blog etiketi | kızıl.dev',description:'“'+tag.name+'” etiketiyle eşleşen yazıları ve ilgili rehberleri keşfedin.'}}
  const blogMatch=pathname.match(/^\/blog\/([a-z0-9-]+)$/i)
  if(blogMatch){const article=getBlogArticle(blogMatch[1]);if(article)return {title:article.title+' | kızıl.dev Blog',description:article.description}}
