@@ -398,7 +398,7 @@ test('all Phase 6 admin screens remain usable without page-level horizontal over
 test('global command menu supports keyboard focus cycling and restores its trigger', async ({page}) => {
   await page.goto('/')
   await waitForLoader(page)
-  const trigger=page.getByRole('button',{name:'Global aramayı aç (Ctrl+K)'})
+  const trigger=page.getByRole('button',{name:'Global aramayı aç ( / veya Ctrl + / )'})
   await trigger.click()
   const dialog=page.getByRole('dialog',{name:'Nereye gitmek istersiniz?'})
   await expect(dialog).toBeVisible()
