@@ -743,3 +743,17 @@ assert.ok(demoBookingSource.includes('timeSlots.map')&&demoBookingSource.include
 assert.ok(demoBookingSource.includes('Geçerli bir e-posta adresi girin')&&demoBookingSource.includes('role="alert"')&&demoBookingSource.includes('role="status"'),'Demo booking must validate email and expose accessible feedback')
 assert.ok(demoBookingSource.includes('Takvime kayıt yapılmadı')&&demoBookingSource.includes('kişisel verileri sunucuya göndermez'),'Demo booking must disclose that it does not create a real reservation or send data')
 console.log('Demo booking guard passed: date/time/topic flow, email validation, accessible feedback and frontend-only boundary.')
+
+
+const seoGenerator=read('scripts/generate-seo-assets.mjs')
+const robotsAsset=read('public/robots.txt')
+const sitemapAsset=read('public/sitemap.xml')
+const routeMetadataHook=read('src/hooks/useRouteMetadata.js')
+assert.ok(dependencyMeta.scripts.build.startsWith('node scripts/generate-seo-assets.mjs && vite build'),'Production build must generate technical SEO assets before Vite copies public files')
+assert.ok(robotsAsset.includes('Sitemap: https://kizil.dev/sitemap.xml')&&!robotsAsset.includes('pages.dev'),'robots.txt must point to the canonical production sitemap')
+assert.ok(sitemapAsset.includes('https://kizil.dev/blog/dijital-urun-dogru-soruyla-baslar')&&sitemapAsset.includes('https://kizil.dev/demo-randevu'),'Sitemap must include current editorial and conversion routes')
+for(const privatePath of ['/giris','/admin-giris','/admin','/panel'])assert.ok(!sitemapAsset.includes('https://kizil.dev'+privatePath),'Sitemap must exclude private route '+privatePath)
+assert.ok(seoGenerator.includes('blogArticles')&&seoGenerator.includes('sectorSolutions')&&seoGenerator.includes('caseStudies')&&seoGenerator.includes('writeFileSync'),'SEO generator must include dynamic editorial routes and emit static assets')
+assert.ok(routeMetadataHook.includes("pathname==='/giris'")&&routeMetadataHook.includes("'noindex,nofollow'"),'Customer sign-in and private routes must receive noindex metadata')
+for(const privatePath of ['/giris','/admin*','/panel*'])assert.ok(hostingHeaders.includes(privatePath),'Missing private-route X-Robots policy for '+privatePath)
+console.log('Technical SEO guard passed: canonical sitemap, robots policy, dynamic routes and private-route noindex headers.')
