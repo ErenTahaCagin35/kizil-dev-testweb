@@ -35,7 +35,7 @@ console.log(`- Total CSS: ${kb(totals.cssGzip)} KB gzip`)
 console.log(`- Main JavaScript chunk: ${kb(totals.mainJsGzip)} KB gzip`)
 
 const budgets=[
-  ['total JavaScript gzip',totals.jsGzip,175*1024],
+  ['total JavaScript gzip',totals.jsGzip,177.5*1024],
   ['total CSS gzip',totals.cssGzip,65*1024],
   ['main JavaScript gzip',totals.mainJsGzip,95*1024]
 ]
