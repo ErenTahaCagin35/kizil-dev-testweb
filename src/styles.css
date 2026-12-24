@@ -1970,14 +1970,15 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 .phase9-motion-toggle[aria-pressed="true"]{border-color:rgba(124,205,179,.38);color:#b9ecd9;background:rgba(124,205,179,.08)}
 .phase9-motion-toggle:focus-visible{outline:2px solid #c5baff;outline-offset:3px}
 html[data-motion-preference="reduced"] *,html[data-motion-preference="reduced"] *:before,html[data-motion-preference="reduced"] *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-@media(prefers-reduced-motion:reduce){html:not([data-motion-preference="full"]) *,html:not([data-motion-preference="full"]) *:before,html:not([data-motion-preference="full"]) *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){html *,html *:before,html *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(max-width:900px){.phase9-swatch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.phase9-component-grid{grid-template-columns:1fr 1fr}.phase9-component-card:last-child{grid-column:1/-1}}
 @media(max-width:620px){.phase9-swatch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.phase9-swatch-card>div{display:grid;grid-template-columns:1fr;justify-content:start;gap:5px}.phase9-swatch-card code{font-size:8px}.phase9-design-system-head,.phase9-type-header{align-items:flex-start;flex-direction:column}.phase9-type-showcase{padding:18px}.phase9-type-row{grid-template-columns:1fr;gap:7px;padding:14px 0}.phase9-type-row>code{display:none}.phase9-component-grid{grid-template-columns:1fr}.phase9-component-card:last-child{grid-column:auto}.phase9-atmosphere svg{width:100%;right:-28%;top:12%}.phase9-atmosphere-orbit{width:65%;right:-10%}.phase9-motion-toggle{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.footer-single-orbit,.footer-single-emblem{animation:none!important}.phase9-interactive-surface,.phase9-micro-action,.phase9-swatch-color span{transition:none!important}.phase9-interactive-surface:hover,.phase9-micro-action:hover{transform:none}}
 
 
 /* Faz 9 completion pass: product identity, design tokens and interaction states */
-.phase9-product-signature{display:grid;gap:12px;margin-top:22px}
+.phase9-product-meta{display:grid;align-content:start;gap:12px}
+.phase9-product-signature{display:grid;gap:12px;margin-top:0}
 .phase9-product-signature>div{padding:14px 15px;border:1px solid color-mix(in srgb,var(--identity-accent),transparent 78%);border-radius:10px;background:rgba(5,9,20,.28)}
 .phase9-product-signature small{display:block;margin-bottom:7px;color:var(--identity-accent);font:9px 'DM Mono',monospace;letter-spacing:1.1px}
 .phase9-product-signature p{margin:0;color:#e0e4f2;font-size:11px;line-height:1.65}
