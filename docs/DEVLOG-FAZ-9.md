@@ -39,10 +39,10 @@
 - [x] Faz 9'un frontend-only kapsamı kullanıcı yönlendirmesiyle netleştirildi.
 - [x] Faz 8'de 81–90 numaraları kullanıldığı için görev numaraları çakışmayı önlemek üzere 91–105 olarak düzenlendi.
 - [x] `phase-9-brand-experience` dalı `main` üzerinden oluşturuldu.
-- [ ] İlk uygulama grubu henüz başlamadı.
+- [ ] İlk uygulama grubu sürüyor: sayfalar, yönlendirme, SEO ve tasarım entegrasyonu branch üzerinde oluşturuldu; CI doğrulaması bekleniyor.
 - [ ] PR oluşturulmadı; `main` dalına merge yapılmadı.
 
-## Kabul ilkeleri
+### 2026-12-24 — Grup A ilk uygulama dilimi\n- [x] Developer Mode, teknoloji duvarı ve How We Build için üç lazy-loaded public sayfa oluşturuldu.\n- [x] Teknoloji duvarına kategorili filtre, seçili teknoloji detayı ve 14 açıklamalı teknoloji/Yetkinlik girdisi eklendi.\n- [x] How We Build alanına altı aşamalı seçimli süreç, aşama çıktısı ve erişilebilir ilerleme göstergesi eklendi.\n- [x] Developer Mode mevcut React/Vite proje dosyalarına dayalı teknoloji ve mimari turu olarak hazırlandı; sahte canlı telemetri eklenmedi.\n- [x] Sayfa rotaları, özgün SEO metadata, global komut menüsü ve footer navigasyonu entegre edildi.\n- [x] Responsive, focus-visible ve reduced-motion stilleri eklendi.\n- [ ] Lint, birim testleri, quality check, production build, bundle raporu ve E2E CI doğrulaması bekleniyor.\n\n## Kabul ilkeleri
 
 - Mobil öncelikli responsive tasarım; 320 px ve üzeri ekranlarda yatay taşma olmamalı.
 - Klavye erişimi, görünür odak, semantik etiketler ve reduced-motion desteği korunmalı.

@@ -54,10 +54,10 @@ npm run preview
 - `/admin-giris` — Yönetici demo girişi
 - `/panel` — Müşteri paneli (demo oturumu gerekir)
 - `/admin` — Yönetim paneli (demo oturumu gerekir)
-- `/destek`, `/gizlilik`, `/kosullar`
+- `/developer-mode`, `/teknoloji-duvari`, `/how-we-build` — Faz 9 marka ve mühendislik deneyimleri\n- `/destek`, `/gizlilik`, `/kosullar`
 
 ## Arayüz özellikleri
-- Açılış animasyonu ve typewriter başlık
+- Açılış animasyonu, typewriter başlık ve Faz 9 etkileşimli Developer Mode / teknoloji duvarı / How We Build deneyimleri
 - Scroll progress, sayfa geçişi, scroll reveal ve hareketli hero
 - Mobil navigasyon; seçim sonrası otomatik kapanır
 - Responsive kurumsal sayfalar, proje/ürün kartları ve iletişim formu

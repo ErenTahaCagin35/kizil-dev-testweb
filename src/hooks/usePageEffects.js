@@ -1,6 +1,6 @@
 import {useEffect} from 'react'
 
-const revealSelector='.section-head,.service-card,.split-band > div:first-child,.architecture,.product-card,.cta-inner,.page-hero .eyebrow,.page-hero h1,.page-hero p,.service-row,.solution-card,.process-item,.value-card,.contact-layout > *, .form-card,.panel-card,.stat-card,.activity-row,.file-card,.settings-grid > *'
+const revealSelector='.phase9-reveal,.phase9-step,.section-head,.service-card,.split-band > div:first-child,.architecture,.product-card,.cta-inner,.page-hero .eyebrow,.page-hero h1,.page-hero p,.service-row,.solution-card,.process-item,.value-card,.contact-layout > *, .form-card,.panel-card,.stat-card,.activity-row,.file-card,.settings-grid > *'
 const glowSelector='.service-card,.product-card'
 
 export function setupPageEffects({documentRef,windowRef}){

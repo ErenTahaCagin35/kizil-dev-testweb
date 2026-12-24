@@ -5,6 +5,9 @@ import {ArrowUpRight,Command,Search,X} from 'lucide-react'
 const commandItems=[
  {label:'Ana sayfa',detail:'kızıl.dev ana sayfa',to:'/'},
  {label:'Hizmetler',detail:'Yazılım, yapay zekâ ve otomasyon',to:'/hizmetler'},
+ {label:'Developer Mode',detail:'Teknoloji yığını ve frontend mimarisi',to:'/developer-mode'},
+ {label:'Teknoloji duvarı',detail:'Araçlar ve yetkinlik alanları',to:'/teknoloji-duvari'},
+ {label:'How We Build',detail:'Ürün geliştirme yolculuğumuz',to:'/how-we-build'},
  {label:'Çözümler',detail:'İşletmeniz için dijital çözümler',to:'/cozumler'},
  {label:'Ürünler',detail:'SahaLink ve ürünlerimiz',to:'/urunler'},
  {label:'Hakkımızda',detail:'Marka yaklaşımımız',to:'/hakkimizda'},
