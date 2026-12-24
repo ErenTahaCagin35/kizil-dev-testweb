@@ -66,6 +66,7 @@ test('product identities expose separate palettes, typography and visual motifs'
  const identities=page.getByRole('group',{name:'Ürün kimlikleri'})
  await identities.getByRole('button',{name:/SahaLink/}).click()
  await expect(page.getByText(/Nötr grotesk/)).toBeVisible()
+ await expect(page.locator('.phase9-product-detail')).toHaveClass(/identity-type-sahalink/)
  await expect(page.getByText(/Saha koordinatları/)).toBeVisible()
  await identities.getByRole('button',{name:/RENEK/}).click()
  await expect(page.getByRole('heading',{name:'Kendine ait bir ürün dili.'})).toBeVisible()
@@ -73,9 +74,11 @@ test('product identities expose separate palettes, typography and visual motifs'
  await expect(page.getByText(/RENEK, kızıl.dev altında konumlanan bir alt markadır/)).toBeVisible()
  await expect(page.getByText(/Geometrik sans/)).toBeVisible()
  await expect(page.getByText(/Asimetrik geometrik sembol/)).toBeVisible()
+ await expect(page.locator('.phase9-product-detail')).toHaveClass(/identity-type-renek/)
  await identities.getByRole('button',{name:/Kızıl Intelligence/}).click()
  await expect(page.getByRole('heading',{name:'Bilgiye daha yakın, işlere daha hazır.'})).toBeVisible()
  await expect(page.getByText(/Katmanlı sinyal halkaları/)).toBeVisible()
+ await expect(page.locator('.phase9-product-detail')).toHaveClass(/identity-type-intelligence/)
 })
 
 test('design system explorer includes palette, typography, spacing, states and reusable micro-actions',async({page})=>{
