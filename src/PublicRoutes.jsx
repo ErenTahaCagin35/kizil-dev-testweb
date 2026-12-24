@@ -14,6 +14,7 @@ const FAQCenter=lazy(()=>import('./pages/FAQCenter.jsx').then(module=>({default:
 const CaseStudies=lazy(()=>import('./pages/CaseStudies.jsx').then(module=>({default:module.CaseStudies})))
 const CompanyDocuments=lazy(()=>import('./pages/CompanyDocuments.jsx').then(module=>({default:module.CompanyDocuments})))
 const Contact=lazy(()=>import('./pages/Contact.jsx').then(module=>({default:module.Contact})))
+const DemoBooking=lazy(()=>import('./pages/DemoBooking.jsx').then(module=>({default:module.DemoBooking})))
 import {Services} from './pages/Services.jsx'
 import {Solutions} from './pages/Solutions.jsx'
 import {Products} from './pages/Products.jsx'
@@ -51,6 +52,7 @@ export function PublicRoutes({authorizeDemo}){
   <Route path="/urunler" element={<Products/>}/>
   <Route path="/hakkimizda" element={<About/>}/>
   <Route path="/iletisim" element={<Contact/>}/>
+  <Route path="/demo-randevu" element={<DemoBooking/>}/>
   <Route path="/giris" element={<Auth onAuthorized={()=>authorizeDemo('client')}/>}/>
   <Route path="/admin-giris" element={<Auth admin onAuthorized={()=>authorizeDemo('admin')}/>}/>
   <Route path="/destek" element={<Support/>}/>
