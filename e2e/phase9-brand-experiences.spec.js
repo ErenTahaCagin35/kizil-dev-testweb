@@ -33,6 +33,9 @@ test('Developer Mode tabs and technology wall filters update selected details',a
  await page.getByRole('button',{name:'ARCHITECTURE'}).click()
  await expect(page.getByRole('heading',{name:'Arayüz nasıl organize ediliyor?'})).toBeVisible()
  await expect(page.getByText('src/PublicRoutes.jsx').first()).toBeVisible()
+ await page.getByRole('button',{name:'ENGINEERING'}).click()
+ await expect(page.getByRole('heading',{name:'Geliştirme ilkelerimiz'})).toBeVisible()
+ await expect(page.getByText('Mobile first')).toBeVisible()
  await page.goto('/teknoloji-duvari');await waitForPage(page)
  await page.getByRole('group',{name:'Teknoloji kategorileri'}).getByRole('button',{name:'Backend'}).click()
  await expect(page.getByRole('heading',{name:'Laravel'})).toBeVisible()
@@ -42,11 +45,13 @@ test('Developer Mode tabs and technology wall filters update selected details',a
 
 test('How We Build stage selection updates output and accessible progress',async({page})=>{
  await page.goto('/how-we-build');await waitForPage(page)
- const stage=page.getByRole('button',{name:/Mühendislik/})
- await stage.click()
- await expect(stage).toHaveAttribute('aria-pressed','true')
- await expect(page.getByRole('heading',{name:'Mühendislik'})).toBeVisible()
- await expect(page.getByRole('progressbar',{name:'Aşama ilerlemesi'})).toHaveAttribute('aria-valuenow','4')
+ const stages=[['Keşif','1'],['Strateji','2'],['Deneyim tasarımı','3'],['Mühendislik','4'],['Doğrulama','5'],['Yayın','6']]
+ for(const [name,progress] of stages){
+  const stage=page.getByRole('button',{name:new RegExp(name)})
+  await stage.click()
+  await expect(stage).toHaveAttribute('aria-pressed','true')
+  await expect(page.getByRole('progressbar',{name:'Aşama ilerlemesi'})).toHaveAttribute('aria-valuenow',progress)
+ }
  await expect(page.getByText('Çalışan ürün parçaları · Kod incelemesi')).toBeVisible()
  await expect(page.locator('#phase9-stage-detail')).toHaveCSS('animation-name','phase9-stage-enter')
 })
@@ -55,6 +60,8 @@ test('manifesto and brand story preserve values and distinguish future intent',a
  await page.goto('/manifesto');await waitForPage(page)
  for(const value of ['Yaratıcılık','Güven','Yenilik','Sadelik','Sürdürülebilirlik'])
   await expect(page.getByRole('heading',{name:value})).toBeVisible()
+ await expect(page.getByText('OUR MISSION')).toBeVisible()
+ await expect(page.getByText('OUR VISION')).toBeVisible()
  await page.goto('/marka-hikayemiz');await waitForPage(page)
  await expect(page.getByRole('region',{name:'Kızıl.dev marka hikâyesi'})).toBeVisible()
  await expect(page.getByText('NEXT CHAPTER',{exact:true})).toBeVisible()
@@ -172,6 +179,15 @@ test('Phase 9 public pages keep named interactive controls and an H1/main landma
   const unnamed=await page.locator('button').evaluateAll(buttons=>buttons.filter(button=>!((button.innerText||'').trim()||button.getAttribute('aria-label')||button.getAttribute('title'))).length)
   expect(unnamed,'Unnamed buttons on '+path).toBe(0)
  }
+})
+
+test('animated footer closure keeps the CTA, navigation and motion control available',async({page})=>{
+ await page.goto('/manifesto');await waitForPage(page)
+ const footer=page.getByRole('contentinfo')
+ await expect(footer).toBeVisible()
+ await expect(footer.getByRole('heading',{name:/Bir sonraki fikriniz/})).toBeVisible()
+ await expect(footer.getByRole('link',{name:'Developer Mode'})).toBeVisible()
+ await expect(footer.getByRole('button',{name:/Animasyonlar açık|Azaltılmış hareket/})).toBeVisible()
 })
 
 test('homepage slogan respects the site-level reduced-motion preference',async({page})=>{
