@@ -18,7 +18,7 @@ export function HowWeBuild(){
     <div className="phase9-stage-list" role="group" aria-label="Ürün geliştirme aşamaları">
      {buildStages.map((item,index)=><button type="button" className="phase9-stage-button" key={item.id} aria-pressed={active===index} aria-controls="phase9-stage-detail" onClick={()=>setActive(index)}><span className="phase9-stage-number">{item.number}</span><span><b>{item.title}</b><small>{item.label}</small></span><ArrowUpRight size={15}/></button>)}
     </div>
-    <article className="phase9-stage-detail" id="phase9-stage-detail" aria-live="polite">
+    <article key={stage.id} className="phase9-stage-detail" id="phase9-stage-detail" aria-live="polite">
      <div><span className="phase9-kicker">{stage.label}</span><div className="phase9-stage-icon"><Icon size={28}/></div><h3>{stage.title}</h3><p>{stage.detail}</p><div className="phase9-progress-track" aria-label="Aşama ilerlemesi" role="progressbar" aria-valuemin="1" aria-valuemax={buildStages.length} aria-valuenow={active+1}><div className="phase9-progress-value" style={{width:((active+1)/buildStages.length*100)+'%'}}/></div></div>
      <div className="phase9-stage-output"><small>BU AŞAMANIN ÇIKTISI</small><b>{stage.output}</b></div>
     </article>
