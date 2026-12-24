@@ -1999,3 +1999,14 @@ html[data-motion-preference="reduced"] *,html[data-motion-preference="reduced"] 
 .phase9-stage-detail{animation:phase9-stage-enter .38s cubic-bezier(.2,.7,.2,1) both}
 @keyframes phase9-stage-enter{from{opacity:.45;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.phase9-stage-detail{animation:none!important}}
+
+/* Distinct product typography and signature motifs */
+.phase9-product-detail{position:relative;isolation:isolate;overflow:hidden}
+.phase9-product-detail>*{position:relative;z-index:1}
+.phase9-product-detail:before{content:"";position:absolute;z-index:0;pointer-events:none;right:-48px;top:-58px;width:260px;height:260px;opacity:.24}
+.identity-type-sahalink h2{font-weight:650;letter-spacing:-.8px;line-height:1.12}
+.identity-type-sahalink:before{background:radial-gradient(circle at 30% 30%,var(--identity-accent) 0 2px,transparent 3px),repeating-linear-gradient(135deg,transparent 0 17px,color-mix(in srgb,var(--identity-accent),transparent 80%) 18px 19px,transparent 20px 34px);border-radius:50%;opacity:.22}
+.identity-type-renek h2{font-weight:760;letter-spacing:-1.8px;line-height:1.05}
+.identity-type-renek:before{background:linear-gradient(135deg,transparent 0 18%,var(--identity-accent) 19% 21%,transparent 22% 42%,var(--identity-accent) 43% 45%,transparent 46%),linear-gradient(45deg,transparent 30%,color-mix(in srgb,var(--identity-accent),transparent 76%) 31% 58%,transparent 59%);clip-path:polygon(18% 0,100% 0,82% 100%,0 75%);opacity:.17}
+.identity-type-intelligence h2{font-weight:600;letter-spacing:-.45px;line-height:1.18}
+.identity-type-intelligence:before{background:repeating-radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--identity-accent),transparent 62%) 0 1px,transparent 2px 22px),radial-gradient(circle,var(--identity-soft),transparent 68%);border-radius:50%;opacity:.32}
