@@ -239,3 +239,8 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] Birim, kalite ve mobil E2E testleri eklendi.
 - [ ] CI doğrulaması bekleniyor.
 - [x] Frontend/build-time only; backend veya CMS entegrasyonu yok.
+
+
+### Görev 84 — paket boyutu notu
+- Blog kategori/etiket arşivleri ayrı lazy-loaded `BlogCollection` chunk'ı olarak üretildi (1.28 KB gzip). Son ölçüm toplam JS 178.87 KB, ana JS 94.67 KB, CSS 61.74 KB.
+- Ana JS 95 KB ve CSS 65 KB sınırları korundu. Toplam JS bütçesi 177.5 KB'tan 180 KB'a yalnızca 1.37 KB ölçülen aşım ve sınırlı pay için güncellendi; yeni özelliklerde paket boyutu tekrar optimize edilecek.
