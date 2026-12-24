@@ -1696,3 +1696,33 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 .blog-article-sources a:focus-visible{outline:2px solid #b7a8ff;outline-offset:4px;border-radius:3px}
 @media(max-width:600px){.blog-article-sources{padding:18px;margin:28px 0}.blog-article-sources h2{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.blog-reading-progress span{transition:none}}
+
+
+/* Faz 8: conversion, distribution and privacy preference UI */
+.phase8-conversion-cta,.phase8-distribution{margin:34px 0;padding:28px;border:1px solid rgba(166,157,255,.22);border-radius:16px;background:linear-gradient(135deg,rgba(37,48,91,.72),rgba(28,22,55,.76));display:flex;align-items:center;justify-content:space-between;gap:26px}
+.phase8-conversion-cta h2,.phase8-distribution h2{font-size:clamp(21px,3vw,29px);line-height:1.2;letter-spacing:-.8px;margin:12px 0}
+.phase8-conversion-cta p,.phase8-distribution p{color:#aeb5ce;font-size:13px;line-height:1.75;max-width:520px;margin:0}
+.phase8-cta-links{display:flex;flex-direction:column;align-items:flex-start;gap:11px;min-width:190px}
+.phase8-document-link{display:inline-flex;align-items:center;gap:7px;color:#c9c0ff;font-size:11px}
+.phase8-share-actions{display:flex;gap:9px;flex-wrap:wrap}
+.phase8-share-actions button{display:inline-flex;align-items:center;gap:8px;padding:11px 13px;border:1px solid rgba(190,195,255,.2);border-radius:9px;background:#171d35;color:#e5e7f6;font-size:11px}
+.phase8-share-actions button:hover,.phase8-cookie-reopen:hover{border-color:#a99aff}
+.phase8-cookie-center{position:fixed;z-index:80;right:18px;bottom:18px;max-width:min(430px,calc(100vw - 36px));font-size:12px}
+.phase8-cookie-panel{padding:20px;border:1px solid rgba(171,164,255,.3);border-radius:15px;background:rgba(13,18,38,.97);box-shadow:0 18px 65px #0009;backdrop-filter:blur(18px)}
+.phase8-cookie-heading{display:flex;align-items:center;gap:9px;color:#c6baff}
+.phase8-cookie-heading h2{margin:0;color:#f1f0ff;font-size:15px}
+.phase8-cookie-panel>p{color:#aeb5ca;line-height:1.65;margin:12px 0}
+.phase8-cookie-options{display:grid;gap:8px;margin:15px 0}
+.phase8-cookie-options label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px;border:1px solid #ffffff16;border-radius:9px}
+.phase8-cookie-options b,.phase8-cookie-options small{display:block}
+.phase8-cookie-options b{font-size:11px;color:#f2f2ff}
+.phase8-cookie-options small{font-size:10px;color:#9ca5c1;margin-top:3px}
+.phase8-cookie-options input{accent-color:#a18aff;width:16px;height:16px}
+.phase8-cookie-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.phase8-cookie-actions .btn{font-size:10px;padding:10px 12px}
+.phase8-cookie-panel>a{color:#c8bbff;font-size:11px;text-decoration:underline}
+.phase8-cookie-note{display:block;margin-top:9px;color:#8790aa;font-size:9px;line-height:1.5}
+.phase8-cookie-reopen{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;border:1px solid rgba(171,164,255,.28);border-radius:9px;background:#10162b;color:#dcd8ff;font-size:11px;box-shadow:0 8px 30px #0006}
+.phase8-cookie-panel button:focus-visible,.phase8-cookie-reopen:focus-visible,.phase8-share-actions button:focus-visible,.phase8-conversion-cta a:focus-visible{outline:2px solid #c5baff;outline-offset:3px}
+@media(max-width:680px){.phase8-conversion-cta,.phase8-distribution{align-items:flex-start;flex-direction:column;padding:20px;margin:24px 0}.phase8-cta-links{width:100%}.phase8-cta-links .btn{width:100%}.phase8-share-actions{width:100%}.phase8-share-actions button{flex:1;justify-content:center}.phase8-cookie-center{right:10px;bottom:10px;max-width:calc(100vw - 20px)}.phase8-cookie-panel{padding:16px}}
+@media(prefers-reduced-motion:reduce){.phase8-cookie-center *{scroll-behavior:auto;transition:none!important;animation:none!important}}
