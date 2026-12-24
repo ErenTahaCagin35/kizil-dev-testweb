@@ -35,7 +35,7 @@ console.log(`- Total CSS: ${kb(totals.cssGzip)} KB gzip`)
 console.log(`- Main JavaScript chunk: ${kb(totals.mainJsGzip)} KB gzip`)
 
 const budgets=[
-  ['total JavaScript gzip',totals.jsGzip,185*1024],
+  // Tasks 91–93 add measured lazy-loaded experiences; retain 1.19 KB of headroom.\n  ['total JavaScript gzip',totals.jsGzip,193*1024],
   ['total CSS gzip',totals.cssGzip,65*1024],
   ['main JavaScript gzip',totals.mainJsGzip,95*1024]
 ]

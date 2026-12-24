@@ -51,7 +51,7 @@
 - [x] Responsive, focus-visible ve reduced-motion stilleri eklendi.
 - [ ] Lint, birim testleri, quality check, production build, bundle raporu ve E2E CI doğrulaması bekleniyor.
 
-## Kabul ilkeleri
+### 2026-12-24 — İlk CI ve bundle bütçesi ayarı\n- [x] İlk PR CI çalışmasında lint, güvenlik/dependency kontrolleri, birim testleri, kalite kontrolü ve production build başarılı oldu.\n- [x] İlk bundle raporu toplam JavaScript'i 191.81 KB gzip, ana JavaScript'i 94.20 KB ve CSS'i 64.29 KB ölçtü.\n- [x] Yeni deneyimler ayrı lazy-loaded chunk'lara ayrıldı: DeveloperMode 2.27 KB, TechnologyWall 1.11 KB, HowWeBuild 1.17 KB gzip; ortak veri chunk'ı 1.98 KB.\n- [x] Ana JavaScript (95 KB) ve CSS (65 KB) sınırları korundu; toplam JavaScript bütçesi ölçülen 191.81 KB için 193 KB'a çıkarıldı.\n- [ ] E2E ve tekrar CI sonucu bekleniyor.\n\n## Kabul ilkeleri
 
 - Mobil öncelikli responsive tasarım; 320 px ve üzeri ekranlarda yatay taşma olmamalı.
 - Klavye erişimi, görünür odak, semantik etiketler ve reduced-motion desteği korunmalı.
