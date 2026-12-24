@@ -671,3 +671,23 @@ test('robots.txt and XML sitemap expose canonical public routes only',async({pag
  expect(xml).not.toContain('https://kizil.dev/giris')
  expect(xml).not.toContain('https://kizil.dev/admin')
 })
+
+
+test('blog category and tag archives filter content and link between related topics',async({page})=>{
+ await page.setViewportSize({width:390,height:844})
+ await page.goto('/blog/kategori/yapay-zeka')
+ await waitForLoader(page)
+ await expect(page.getByRole('heading',{name:/Kategori: Yapay Zekâ/})).toBeVisible()
+ await expect(page.getByRole('heading',{name:'İşletmelerde yapay zekâ için doğru başlangıç noktası'})).toBeVisible()
+ await page.getByLabel('Arşiv içeriklerinde ara').fill('veri')
+ await expect(page.getByText('1 içerik')).toBeVisible()
+ await page.goto('/blog/etiket/is-akisi')
+ await waitForLoader(page)
+ await expect(page.getByRole('heading',{name:'#iş akışı'})).toBeVisible()
+ await expect(page.getByRole('heading',{name:'Hangi iş süreçleri otomasyona hazır?'})).toBeVisible()
+ await page.getByRole('link',{name:/Yazıyı oku/}).click()
+ await expect(page).toHaveURL(/\/blog\/hangi-is-surecleri-otomasyona-hazir$/)
+ await expect(page.getByRole('link',{name:'Otomasyon'})).toBeVisible()
+ const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}))
+ expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport+1)
+})
