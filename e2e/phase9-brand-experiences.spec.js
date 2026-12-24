@@ -1,41 +1,39 @@
 import {test,expect} from '@playwright/test'
 
-async function waitForLoader(page){
- // Assert the routed page is ready instead of depending on decorative loader teardown.
+async function waitForPage(page){
  await expect(page.locator('#main-content h1').first()).toBeVisible({timeout:15000})
 }
 
-test('Faz 9 public brand experiences render with correct route metadata',async({page})=>{
+const routes=[
+ ['/developer-mode',/Merak edenler için/],
+ ['/teknoloji-duvari',/Doğru araç/],
+ ['/how-we-build',/Fikirden ürüne/],
+ ['/manifesto',/Gelecek beklenmez/],
+ ['/marka-hikayemiz',/Bir fikirden doğdu/],
+ ['/urun-ekosistemi',/Farklı ürünler/],
+ ['/tasarim-sistemi',/Tutarlı bir dil/]
+]
+
+test('Faz 9 public experiences render with metadata and no runtime errors',async({page})=>{
  const errors=[]
  page.on('pageerror',error=>errors.push(error.message))
- const routes=[
-  ['/developer-mode',/Merak edenler için/],
-  ['/teknoloji-duvari',/Doğru araç/],
-  ['/how-we-build',/Fikirden ürüne/],
-  ['/manifesto',/Gelecek beklenmez/],
-  ['/marka-hikayemiz',/Bir fikirden doğdu/],
-  ['/urun-ekosistemi',/Farklı ürünler/],
-  ['/tasarim-sistemi',/Tutarlı bir dil/]
- ]
  for(const [path,heading] of routes){
   await page.goto(path)
-  await waitForLoader(page)
+  await waitForPage(page)
   await expect(page.locator('#main-content h1').first()).toContainText(heading)
   await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content','')
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href',new RegExp(path.replaceAll('/','\\/')))
+  await expect(page.getByRole('main')).toBeVisible()
  }
  expect(errors).toEqual([])
 })
 
-test('Developer Mode tabs and technology wall filters update the selected detail',async({page})=>{
- await page.goto('/developer-mode')
- await waitForLoader(page)
+test('Developer Mode tabs and technology wall filters update selected details',async({page})=>{
+ await page.goto('/developer-mode');await waitForPage(page)
  await page.getByRole('button',{name:'ARCHITECTURE'}).click()
  await expect(page.getByRole('heading',{name:'Arayüz nasıl organize ediliyor?'})).toBeVisible()
  await expect(page.getByText('src/PublicRoutes.jsx').first()).toBeVisible()
-
- await page.goto('/teknoloji-duvari')
- await waitForLoader(page)
+ await page.goto('/teknoloji-duvari');await waitForPage(page)
  await page.getByRole('group',{name:'Teknoloji kategorileri'}).getByRole('button',{name:'Backend'}).click()
  await expect(page.getByRole('heading',{name:'Laravel'})).toBeVisible()
  await page.getByRole('button',{name:/PHP/}).click()
@@ -43,8 +41,7 @@ test('Developer Mode tabs and technology wall filters update the selected detail
 })
 
 test('How We Build stage selection updates output and accessible progress',async({page})=>{
- await page.goto('/how-we-build')
- await waitForLoader(page)
+ await page.goto('/how-we-build');await waitForPage(page)
  const stage=page.getByRole('button',{name:/Mühendislik/})
  await stage.click()
  await expect(stage).toHaveAttribute('aria-pressed','true')
@@ -53,41 +50,42 @@ test('How We Build stage selection updates output and accessible progress',async
  await expect(page.getByText('Çalışan ürün parçaları · Kod incelemesi')).toBeVisible()
 })
 
-test('manifesto and brand story preserve clear values and distinguish future intent',async({page})=>{
- await page.goto('/manifesto')
- await waitForLoader(page)
- await expect(page.getByRole('heading',{name:'Yaratıcılık'})).toBeVisible()
- await expect(page.getByRole('heading',{name:'Güven'})).toBeVisible()
- await expect(page.getByRole('heading',{name:'Yenilik'})).toBeVisible()
- await expect(page.getByRole('heading',{name:'Sadelik'})).toBeVisible()
- await expect(page.getByRole('heading',{name:'Sürdürülebilirlik'})).toBeVisible()
-
- await page.goto('/marka-hikayemiz')
- await waitForLoader(page)
+test('manifesto and brand story preserve values and distinguish future intent',async({page})=>{
+ await page.goto('/manifesto');await waitForPage(page)
+ for(const value of ['Yaratıcılık','Güven','Yenilik','Sadelik','Sürdürülebilirlik'])
+  await expect(page.getByRole('heading',{name:value})).toBeVisible()
+ await page.goto('/marka-hikayemiz');await waitForPage(page)
  await expect(page.getByRole('region',{name:'Kızıl.dev marka hikâyesi'})).toBeVisible()
  await expect(page.getByText('NEXT CHAPTER',{exact:true})).toBeVisible()
  await expect(page.getByText(/takvim tarihi veya tamamlanmış başarı iddiası değil/)).toBeVisible()
 })
 
-test('product universe keeps product visual identities separate and RENEK as sub-brand',async({page})=>{
- await page.goto('/urun-ekosistemi')
- await waitForLoader(page)
+test('product identities expose separate palettes, typography and visual motifs',async({page})=>{
+ await page.goto('/urun-ekosistemi');await waitForPage(page)
  const identities=page.getByRole('group',{name:'Ürün kimlikleri'})
- await expect(identities.getByRole('button',{name:/SahaLink/})).toBeVisible()
+ await identities.getByRole('button',{name:/SahaLink/}).click()
+ await expect(page.getByText(/Nötr grotesk/)).toBeVisible()
+ await expect(page.getByText(/Saha koordinatları/)).toBeVisible()
  await identities.getByRole('button',{name:/RENEK/}).click()
  await expect(page.getByRole('heading',{name:'Kendine ait bir ürün dili.'})).toBeVisible()
  await expect(page.getByText('#F59E0B')).toBeVisible()
  await expect(page.getByText(/RENEK, kızıl.dev altında konumlanan bir alt markadır/)).toBeVisible()
+ await expect(page.getByText(/Geometrik sans/)).toBeVisible()
+ await expect(page.getByText(/Asimetrik geometrik sembol/)).toBeVisible()
  await identities.getByRole('button',{name:/Kızıl Intelligence/}).click()
  await expect(page.getByRole('heading',{name:'Bilgiye daha yakın, işlere daha hazır.'})).toBeVisible()
+ await expect(page.getByText(/Katmanlı sinyal halkaları/)).toBeVisible()
 })
 
-test('design system explorer switches palettes and motion preference control is usable',async({page})=>{
- await page.goto('/tasarim-sistemi')
- await waitForLoader(page)
+test('design system explorer includes palette, typography, spacing, states and reusable micro-actions',async({page})=>{
+ await page.goto('/tasarim-sistemi');await waitForPage(page)
  await page.getByRole('group',{name:'Tasarım sistemi markaları'}).getByRole('button',{name:'RENEK'}).click()
  await expect(page.getByText('#F59E0B')).toBeVisible()
  await expect(page.getByRole('heading',{name:'Tipografi sistemi'})).toBeVisible()
+ await expect(page.getByRole('heading',{name:'Boşluk ve durum sistemi'})).toBeVisible()
+ await expect(page.getByText('SPACE / 64')).toBeVisible()
+ await expect(page.getByRole('link',{name:/Projenizi konuşalım/})).toBeVisible()
+ await expect(page.getByRole('link',{name:/Süreci inceleyin/})).toBeVisible()
  const motion=page.getByRole('button',{name:/Animasyonlar açık|Azaltılmış hareket/})
  await expect(motion).toBeVisible()
  const before=await motion.getAttribute('aria-pressed')
@@ -96,29 +94,71 @@ test('design system explorer switches palettes and motion preference control is 
  await expect(page.locator('html')).toHaveAttribute('data-motion-preference',before==='true'?'full':'reduced')
 })
 
-test('slash shortcut opens global search and navigates to Design System Explorer',async({page})=>{
- await page.goto('/')
- await waitForLoader(page)
+test('keyboard shortcuts support slash, Ctrl or Command K, help dialog and Escape',async({page})=>{
+ await page.goto('/');await waitForPage(page)
  await page.keyboard.press('/')
  const dialog=page.getByRole('dialog',{name:'Nereye gitmek istersiniz?'})
  await expect(dialog).toBeVisible()
  await dialog.getByRole('textbox',{name:'Sayfa ara'}).fill('Design System')
  await dialog.getByRole('option',{name:/Design System Explorer/}).click()
- await expect(page).toHaveURL(/\/tasarim-sistemi$/)
- await expect(page.locator('#main-content h1')).toContainText('Tutarlı bir dil')
+ await expect(page).toHaveURL(/\\/tasarim-sistemi$/)
+ await page.keyboard.press('Control+k')
+ await expect(dialog).toBeVisible()
+ await page.keyboard.press('Escape')
+ await expect(dialog).toHaveCount(0)
+ await page.keyboard.press('?')
+ await expect(page.getByRole('dialog',{name:'Klavye kısayolları'})).toBeVisible()
+ await page.keyboard.press('Escape')
+ await expect(page.getByRole('dialog',{name:'Klavye kısayolları'})).toHaveCount(0)
 })
 
-test('Phase 9 public experiences have no horizontal overflow or page errors at 320px mobile width',async({page})=>{
+test('system reduced-motion preference takes priority and saved choice persists',async({browser})=>{
+ const context=await browser.newContext({reducedMotion:'reduce'})
+ const page=await context.newPage()
+ await page.goto('/tasarim-sistemi');await waitForPage(page)
+ await expect(page.locator('html')).toHaveAttribute('data-motion-preference','reduced')
+ await page.evaluate(()=>localStorage.setItem('kizil.motion-preference','full'))
+ await page.reload();await waitForPage(page)
+ await expect(page.locator('html')).toHaveAttribute('data-motion-preference','reduced')
+ await context.close()
+ const normal=await browser.newContext({reducedMotion:'no-preference'})
+ const normalPage=await normal.newPage()
+ await normalPage.goto('/tasarim-sistemi');await waitForPage(normalPage)
+ const toggle=normalPage.getByRole('button',{name:/Animasyonlar açık|Azaltılmış hareket/})
+ await toggle.click()
+ await expect(normalPage.locator('html')).toHaveAttribute('data-motion-preference','reduced')
+ await normalPage.reload();await waitForPage(normalPage)
+ await expect(normalPage.locator('html')).toHaveAttribute('data-motion-preference','reduced')
+ await normal.close()
+})
+
+test('all Phase 9 routes fit mobile, tablet and desktop viewports without horizontal overflow',async({page})=>{
+ test.setTimeout(90000)
  const errors=[]
  page.on('pageerror',error=>errors.push(error.message))
- await page.setViewportSize({width:320,height:720})
- const routes=['/developer-mode','/teknoloji-duvari','/how-we-build','/manifesto','/marka-hikayemiz','/urun-ekosistemi','/tasarim-sistemi']
- for(const path of routes){
-  await page.goto(path)
-  await waitForLoader(page)
-  await expect(page.locator('#main-content h1').first()).toBeVisible()
-  const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}))
-  expect(dimensions.document,dimensions.document+'px document width must fit '+dimensions.viewport+'px viewport on '+path).toBeLessThanOrEqual(dimensions.viewport+1)
+ for(const width of [320,390,768,1024,1440]){
+  await page.setViewportSize({width,height:900})
+  for(const [path] of routes){
+   await page.goto(path);await waitForPage(page)
+   const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}))
+   expect(dimensions.document,dimensions.document+'px document width must fit '+dimensions.viewport+'px viewport on '+path+' at '+width+'px').toBeLessThanOrEqual(dimensions.viewport+1)
+  }
  }
  expect(errors).toEqual([])
+})
+
+test('Phase 9 public pages keep named interactive controls and an H1/main landmark',async({page})=>{
+ for(const [path] of routes){
+  await page.goto(path);await waitForPage(page)
+  await expect(page.getByRole('main')).toBeVisible()
+  await expect(page.getByRole('heading',{level:1}).first()).toBeVisible()
+  const unnamed=await page.locator('button').evaluateAll(buttons=>buttons.filter(button=>!((button.innerText||'').trim()||button.getAttribute('aria-label')||button.getAttribute('title'))).length)
+  expect(unnamed,'Unnamed buttons on '+path).toBe(0)
+ }
+})
+
+test('Phase 9 route JavaScript and CSS transfer remains within the acceptance budget',async({page})=>{
+ await page.goto('/urun-ekosistemi');await waitForPage(page)
+ const bytes=await page.evaluate(()=>performance.getEntriesByType('resource').filter(item=>/\\.(?:js|css)(?:\\?|$)/.test(item.name)).reduce((total,item)=>total+(item.transferSize||item.encodedBodySize||0),0))
+ expect(bytes,'Transferred JS and CSS bytes').toBeLessThan(1500000)
 })
