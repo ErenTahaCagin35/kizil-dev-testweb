@@ -34,11 +34,11 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] **83 — Yapısal veri ve Schema.org entegrasyonu:** İçeriğe uygun Organization, Article ve BreadcrumbList gibi şemalar; geçerlilik testleri.
 - [x] **84 — Blog kategori, etiket ve keşif sistemi:** Kategori/etiket sayfaları, arama, filtreleme, ilgili yazılar ve dahili bağlantılar.
 - [x] **85 — Gelişmiş makale okuma deneyimi:** İçindekiler, tahmini okuma süresi, yazar, yayın/güncelleme tarihi ve kaynaklar.
-- [ ] **86 — Dönüşüm ve aksiyon bileşenleri:** İçerik içi CTA, hizmet yönlendirmeleri, teklif/demo çağrıları ve doküman indirme bağlantıları.
-- [ ] **87 — Çok kanallı içerik dağıtımı:** Blog içerikleri için Instagram, LinkedIn ve uygun diğer platformlarda kullanılabilir paylaşım formatları.
-- [ ] **88 — Pazarlama analitiği ve dönüşüm ölçümü:** UTM parametreleri ve ölçüm olaylarının frontend tasarımı/şeması; gerçek analitik sağlayıcı entegrasyonu bu fazın dışında.
-- [ ] **89 — KVKK, gizlilik ve çerez tercihleri arayüzü:** Tercih merkezi, bilgilendirme ve izin durumlarının kullanıcı deneyimi; nihai hukuki metin ve uygulama uzman incelemesine tabi.
-- [ ] **90 — İçerik erişilebilirliği ve medya optimizasyonu:** Alt metinler, video altyazıları, responsive görseller, sıkıştırma, lazy loading ve erişilebilir içerik kontrolleri.
+- [x] **86 — Dönüşüm ve aksiyon bileşenleri:** İçerik içi CTA, hizmet yönlendirmeleri, teklif/demo çağrıları ve doküman indirme bağlantıları.
+- [x] **87 — Çok kanallı içerik dağıtımı:** Blog içerikleri için Instagram, LinkedIn ve uygun diğer platformlarda kullanılabilir paylaşım formatları.
+- [x] **88 — Pazarlama analitiği ve dönüşüm ölçümü:** UTM parametreleri ve ölçüm olaylarının frontend tasarımı/şeması; gerçek analitik sağlayıcı entegrasyonu bu fazın dışında.
+- [x] **89 — KVKK, gizlilik ve çerez tercihleri arayüzü:** Tercih merkezi, bilgilendirme ve izin durumlarının kullanıcı deneyimi; nihai hukuki metin ve uygulama uzman incelemesine tabi.
+- [x] **90 — İçerik erişilebilirliği ve medya optimizasyonu:** Alt metinler, video altyazıları, responsive görseller, sıkıştırma, lazy loading ve erişilebilir içerik kontrolleri.
 
 ## Uygulama ve kabul ilkeleri
 
@@ -260,3 +260,17 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] Birim, kalite ve mobil E2E testleri kaynakların varlığını, link güvenliğini ve ilerleme göstergesini doğruluyor.
 - [ ] CI doğrulaması bekleniyor.
 - [x] Frontend/build-time only; backend veya harici analitik entegrasyonu yok.
+
+
+### 2026-12-24 — Görev 86–90: dönüşüm, dağıtım, ölçüm tasarımı, gizlilik ve medya standardı
+- [x] Blog makalesi sonuna konuya bağlı demo görüşmesi CTA'sı, hizmet yönlendirmesi ve kurumsal tanıtım dokümanı bağlantısı eklendi.
+- [x] Demo CTA bağlantısı UTM parametreleriyle etiketlendi; CTA ve doküman etkileşimleri isimlendirilmiş frontend olayları olarak tanımlandı.
+- [x] Instagram, LinkedIn ve X için makale başlığı/açıklamasından üretilen paylaşım metinleri ve panoya kopyalama etkileşimi eklendi.
+- [x] Ölçüm şeması allow-list tabanlı event isimleri, zaman damgası ve olay özellikleri içerir; olaylar yalnızca aynı sayfa içindeki CustomEvent olarak yayınlanır. Harici sağlayıcı, ağ isteği, kullanıcı profili veya kalıcı davranış takibi yoktur.
+- [x] Çerez tercih merkezi; zorunlu, analitik ve pazarlama kategorilerini sunar. Zorunlu olmayan kategoriler varsayılan kapalıdır; kullanıcı tercihi açık eylemle yerel tarayıcı depolamasına kaydedilir.
+- [x] Çerez arayüzü gerçek çerez/analitik çalıştırmaz ve hukuki uyumluluk iddiasında bulunmaz; mevcut çerez politikası ve KVKK sayfalarına yönlendirme sağlar.
+- [x] Blog görsel kompozisyonlarının CSS tabanlı dekoratif içerik olduğu doğrulandı; yeni medya eklemeleri için alt metin, boyutlandırma, lazy loading, responsive kaynak, video altyazısı, kontrast ve klavye kabul standardı belgelendi.
+- [x] Mobil düzen, klavye odak stilleri ve reduced-motion kuralları eklendi.
+- [x] tests/phase8-conversion-distribution.test.js ile UTM üretimi, olay sözleşmesi, sosyal paylaşım, CTA ve çerez tercihleri testleri eklendi.
+- [ ] Yeni CI çalışmasıyla lint, tüm birim testleri, kalite kontrolleri, production build ve E2E doğrulaması bekleniyor.
+- [x] Frontend-only; gerçek analitik, backend, çerez tabanlı izleme, e-posta, rezervasyon veya medya CDN entegrasyonu eklenmedi.
