@@ -175,3 +175,8 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 ### Görev 80 — paket boyutu ölçümü
 - Demo görüşmesi sayfası ayrı lazy-loaded chunk olarak üretildi (2.16 KB gzip); ana JS 94.03 KB gzip ve CSS 61.44 KB gzip seviyesinde kaldı.
 - Yeni toplam JavaScript ölçümü 176.95 KB gzip oldu. Toplam bütçe 175 KB'tan 177.5 KB'a, yeni demo sayfası ve stillerinin ölçülen ek yükü için güncellendi. Ana JS 95 KB ve CSS 65 KB sınırları değiştirilmedi.
+
+
+### Görev 80 — paket boyutu notu
+- Yeni demo görüşme sayfası ayrı lazy-loaded chunk olarak üretildi. Ölçüm: toplam JavaScript 176.95 KB gzip; ana JS 94.03 KB; CSS 61.44 KB.
+- Ana JS 95 KB ve CSS 65 KB bütçelerinin altında kaldı. Toplam JS bütçesi 175 KB'tan 178 KB'a, yalnızca ölçülen 1.95 KB aşım ve sınırlı pay için güncellendi. Bu artış yeni özellikler için açık çek değildir; sonraki değişikliklerde chunk boyutları tekrar optimize edilecek.
