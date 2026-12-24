@@ -47,7 +47,7 @@ test('blog cards route to published article detail pages',()=>{
  assert.ok(page.includes("import {blogArticles} from '../lib/blogArticles.js'"))
  assert.ok(page.includes("to={item.href}"))
  assert.ok(page.includes("'/blog/"))
- assert.ok(routes.includes("import {BlogArticle} from './pages/BlogArticle.jsx'"))
+ assert.ok(routes.includes("const BlogArticle=lazy(()=>import('./pages/BlogArticle.jsx')"))
  assert.ok(routes.includes('<Route path="/blog/:slug" element={<BlogArticle/>}/>'))
 })
 
