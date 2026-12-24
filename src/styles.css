@@ -1659,29 +1659,3 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @media(max-width:480px){.demo-booking-fields{grid-template-columns:1fr}.demo-booking-form,.demo-booking-summary{padding:20px}}
 @media(prefers-reduced-motion:reduce){.demo-booking-layout *{scroll-behavior:auto;transition:none!important;animation:none!important}}
 
-
-/* Phase 8 task 80 — demo booking prototype */
-.demo-booking-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
-.demo-booking-panel{padding:26px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#151a30,#0d1223);min-width:0}
-.demo-booking-heading{display:flex;align-items:center;gap:14px;margin-bottom:24px}
-.demo-booking-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#b7a9ff;background:#9b8aff18;border:1px solid #9b8aff35;flex:0 0 auto}
-.demo-booking-heading h2{font-size:19px;line-height:1.35;margin:6px 0 0;color:#eef0ff}
-.demo-booking-date,.demo-booking-panel form>label{display:grid;gap:8px;margin:16px 0;color:#dbe0f4;font-size:11px;font-weight:700}
-.demo-booking-date input,.demo-booking-panel form>label input{width:100%;min-width:0;padding:12px 13px;border:1px solid #ffffff24;border-radius:9px;background:#0b1020;color:#f5f6ff;font:inherit;font-size:12px;color-scheme:dark}
-.demo-booking-duration{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0}
-.demo-booking-duration>span,.demo-booking-slots-head>span{font-size:11px;font-weight:800;color:#e2e6fa;margin-right:auto}
-.demo-booking-duration button,.demo-booking-slot-grid button{padding:10px 14px;border:1px solid #ffffff22;border-radius:9px;background:#ffffff08;color:#c5cce0;font-size:11px}
-.demo-booking-duration button.is-selected,.demo-booking-slot-grid button.is-selected{border-color:#9e8cff;background:#8f7cff20;color:#e4ddff}
-.demo-booking-slots{margin-top:24px}.demo-booking-slots-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.demo-booking-slots-head small{font-size:9px;color:#8f9ab8}
-.demo-booking-slot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.demo-booking-hint,.demo-booking-disclosure{font-size:10px;line-height:1.7;color:#9da5bd;margin:14px 0}
-.demo-booking-summary-card{display:grid;gap:10px;padding:16px;border:1px solid #ffffff1a;border-radius:11px;background:#ffffff06;margin-bottom:20px}
-.demo-booking-summary-card>div,.demo-booking-summary-row{display:flex;align-items:center;gap:10px;color:#b9c2db;font-size:11px}
-.demo-booking-summary-card svg,.demo-booking-success>svg{color:#a99aff}
-.demo-booking-submit,.demo-booking-secondary{width:100%;padding:13px 16px;border:1px solid #9b8aff66;border-radius:9px;background:#7867d8;color:white;font-size:11px;font-weight:800}
-.demo-booking-submit:disabled{opacity:.4;cursor:not-allowed}.demo-booking-secondary{background:transparent;color:#d1caff;margin-top:18px}
-.demo-booking-success{display:grid;gap:13px}.demo-booking-success h2{font-size:22px;margin:0;color:#f0f1ff}.demo-booking-success p{font-size:11px;line-height:1.8;color:#aeb6d0}.demo-booking-summary-row{justify-content:space-between;border-top:1px solid #ffffff18;padding-top:11px}.demo-booking-summary-row b{color:#e9eaff;text-align:right}
-.demo-booking-back{margin-top:22px}.demo-booking-back a,.phase2-contact-demo-link{color:#b9adff;font-size:11px;font-weight:800}.phase2-contact-demo-link{display:inline-flex;gap:8px;margin-top:17px;border-bottom:1px solid #9b8aff55;padding-bottom:6px}
-.demo-booking-panel button:focus-visible,.demo-booking-panel input:focus-visible,.demo-booking-back a:focus-visible,.phase2-contact-demo-link:focus-visible{outline:2px solid #b9adff;outline-offset:3px}
-@media(max-width:760px){.demo-booking-layout{grid-template-columns:1fr}.demo-booking-panel{padding:21px}}
-@media(prefers-reduced-motion:reduce){.demo-booking-panel button{transition:none}}
