@@ -49,7 +49,7 @@
 - [x] Developer Mode mevcut React/Vite proje dosyalarına dayalı teknoloji ve mimari turu olarak hazırlandı; sahte canlı telemetri eklenmedi.
 - [x] Sayfa rotaları, özgün SEO metadata, global komut menüsü ve footer navigasyonu entegre edildi.
 - [x] Responsive, focus-visible ve reduced-motion stilleri eklendi.
-- [ ] Lint, birim testleri, quality check, production build, bundle raporu ve E2E CI doğrulaması bekleniyor.
+- [x] Lint, birim testleri, quality check, production build, bundle raporu ve E2E CI doğrulaması run 51643460029 üzerinde başarılı.
 
 ### 2026-12-24 — İlk CI ve bundle bütçesi ayarı
 - [x] İlk PR CI çalışmasında lint, güvenlik/dependency kontrolleri, birim testleri, kalite kontrolü ve production build başarılı oldu.
@@ -106,3 +106,17 @@ Kullanıcının Faz 9 için verdiği 10 maddelik liste aynen korunmuştur. Faz 8
 
 **Kapsam sınırı:** Faz 9 frontend-only kalacaktır. Backend, API, veritabanı veya gerçek servis entegrasyonu bu faza dahil değildir.
 
+
+### 2026-12-24 — Grup B / C uygulama kapsamı
+- [x] Görev 94 — Dijital manifesto: beş marka değeri, misyon ve vizyon bölümleri.
+- [x] Görev 95 — Marka hikâyesi: doğrulanmamış takvim tarihi veya başarı iddiası olmadan kavramsal zaman çizelgesi.
+- [x] Görev 97 — SahaLink, RENEK ve Kızıl Intelligence için ayrı ürün kimlikleri ve renk paletleri.
+- [x] Görev 98 — Ana sayfanın mevcut typewriter sistemi için altı dinamik slogan.
+- [x] Görev 101 — Ürün ekosistemi: ürün kimlikleri arasında seçimli keşif alanı.
+- [x] Görev 96 — Developer Mode, teknoloji duvarı ve How We Build sayfalarında yeniden kullanılabilir SVG/CSS teknoloji atmosferleri.
+- [x] Görev 99 — InteractiveSurface ve MicroAction bileşenleri ile tekrar kullanılabilir mikro etkileşim temelleri.
+- [x] Görev 100 — Footer orbit/ışık animasyonu ile gelişmiş site kapanışı; reduced-motion uyumlu.
+- [x] Görev 102 — /tasarim-sistemi Design System Explorer: markaya göre renkler, tipografi ve UI bileşen örnekleri; HEX kopyalama.
+- [x] Görev 103 — Footer içinde yerel olarak saklanan, işletim sistemi tercihini başlangıçta dikkate alan hareket azaltma kontrolü.
+- [x] Görev 104 — / hızlı arama kısayolu; Ctrl/⌘+K korunuyor ve kısayol yardımına eklendi.
+- [ ] Görev 94–105 için birleştirilmiş CI, E2E, mobil ve bundle doğrulaması bekleniyor.
