@@ -10,6 +10,7 @@ import {BlogHome} from './pages/BlogHome.jsx'
 import {BlogArticle} from './pages/BlogArticle.jsx'
 import {SectorSolutions} from './pages/SectorSolutions.jsx'
 const TechnologyGlossary=lazy(()=>import('./pages/TechnologyGlossary.jsx').then(module=>({default:module.TechnologyGlossary})))
+const FAQCenter=lazy(()=>import('./pages/FAQCenter.jsx').then(module=>({default:module.FAQCenter})))
 import {Services} from './pages/Services.jsx'
 import {Solutions} from './pages/Solutions.jsx'
 import {Products} from './pages/Products.jsx'
@@ -28,6 +29,7 @@ export function PublicRoutes({authorizeDemo}){
   <Route path="/sektorler" element={<SectorSolutions/>}/>
   <Route path="/sektorler/:slug" element={<SectorSolutions/>}/>
   <Route path="/teknoloji-sozlugu" element={<TechnologyGlossary/>}/>
+  <Route path="/sss" element={<FAQCenter/>}/>
   <Route path="/surec" element={<ProcessPage/>}/>
   <Route path="/hizmetler/:slug" element={<ServiceDetail/>}/>
   <Route path="/hizmet-karsilastir" element={<ServiceCompare/>}/>
