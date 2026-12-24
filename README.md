@@ -92,3 +92,8 @@ Resmî kızıl.dev logosu: `public/kizil-dev-logo.png` (şeffaf PNG). Navbar ve 
 - HTML sürümü yazdırma düzenine sahiptir; tarayıcıdan PDF olarak kaydedilebilir.
 
 - `/demo-randevu` — hafta içi tarih/saat seçimi ve görüşme özeti içeren frontend demo rezervasyon arayüzü; gerçek takvim kaydı oluşturmaz.
+
+
+## Teknik SEO
+- `robots.txt` ve `sitemap.xml` üretim derlemesinden önce `scripts/generate-seo-assets.mjs` ile güncellenir.
+- Sitemap yalnızca `https://kizil.dev` canonical adreslerini ve bilinen public içerik rotalarını içerir; giriş ve özel panel rotaları hariç tutulur.
