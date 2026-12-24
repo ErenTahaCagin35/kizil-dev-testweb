@@ -25,7 +25,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] **77 — İndirilebilir şirket tanıtım dokümanları:** HTML ve Markdown formatlarında kurumsal tanıtım dokümanları, `/dokumanlar` kaynak merkezi ve yazdırma/PDF kaydetme yönergesi eklendi.
 - [x] **78 — Sosyal medya paylaşım önizlemeleri:** Open Graph/Twitter Card metadata ve paylaşım görünümü.
 - [x] **79 — İletişim ve teklif formu deneyiminin geliştirilmesi:** Alan gruplama, doğrulama, hata/başarı durumları ve erişilebilir geri bildirim; gerçek gönderim yok.
-- [ ] **80 — Demo rezervasyon arayüzü:** Takvim/saat seçimi ve rezervasyon özeti demo etkileşimi; gerçek takvim veya rezervasyon servisi yok.
+- [x] **80 — Demo rezervasyon arayüzü:** Takvim/saat seçimi ve rezervasyon özeti demo etkileşimi; gerçek takvim veya rezervasyon servisi yok.
 
 ### SEO, dağıtım ve dönüşüm altyapısı · 81–90
 
@@ -157,3 +157,16 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] İletişim sayfası lazy-loaded route olarak ayrıldı; ana JS 93.88 KB gzip ile 95 KB bütçesinin altında kaldı. Toplam JS 174.58 KB; toplam bütçesi 175 KB, CSS bütçesi 65 KB olarak korundu.
 - [x] CI run `51542782170` başarılı: lint, security scan, dependency checks, CSS/duplicate audit, 221 birim testi, quality check, production build, bundle report ve 32 Playwright E2E testi geçti.
 - [ ] Cloudflare Access korumalı preview nedeniyle dış HTTP güvenlik başlığı ve asset-cache kontrolü 302 yönlendirmesiyle atlandı.
+
+
+### 2026-12-24 — Görev 80: demo görüşme planlama arayüzü
+- [x] Lazy-loaded `/demo-randevu` sayfası ve sayfa bazlı SEO metadata eklendi.
+- [x] Tarih alanına bugünden önceki tarihleri engelleyen minimum tarih sınırı ve hafta sonu kontrolü eklendi.
+- [x] Dört örnek saat seçeneği, konu seçimi ve iletişim bilgileri alanları oluşturuldu.
+- [x] Tarih, saat ve konu seçimine göre anlık güncellenen görüşme özeti eklendi.
+- [x] Eksik alan, geçmiş tarih ve hafta sonu için erişilebilir hata durumları eklendi.
+- [x] Başarı durumu yalnızca demo taslağı üretir; takvim kaydı, e-posta veya sunucu isteği yapmaz.
+- [x] Mobil/tablet/masaüstü düzeni, görünür klavye odağı ve reduced-motion desteği eklendi.
+- [x] Birim ve mobil Playwright E2E testleri eklendi.
+- [ ] CI doğrulaması bekleniyor.
+- [x] Frontend-only; backend veya gerçek rezervasyon servisi eklenmedi.
