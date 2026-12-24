@@ -168,7 +168,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] Başarı durumu yalnızca demo taslağı üretir; takvim kaydı, e-posta veya sunucu isteği yapmaz.
 - [x] Mobil/tablet/masaüstü düzeni, görünür klavye odağı ve reduced-motion desteği eklendi.
 - [x] Birim ve mobil Playwright E2E testleri eklendi.
-- [ ] CI doğrulaması bekleniyor.
+- [x] CI run `51544531716` başarılı: lint, security scan, dependency checks, CSS/duplicate audit, 225 birim testi, quality check, production build, bundle report ve 33 Playwright E2E testi geçti.
 - [x] Frontend-only; backend veya gerçek rezervasyon servisi eklenmedi.
 
 
@@ -180,3 +180,5 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 ### Görev 80 — paket boyutu notu
 - Yeni demo görüşme sayfası ayrı lazy-loaded chunk olarak üretildi. Ölçüm: toplam JavaScript 176.95 KB gzip; ana JS 94.03 KB; CSS 61.44 KB.
 - Ana JS 95 KB ve CSS 65 KB bütçelerinin altında kaldı. Toplam JS bütçesi 175 KB'tan 178 KB'a, yalnızca ölçülen 1.95 KB aşım ve sınırlı pay için güncellendi. Bu artış yeni özellikler için açık çek değildir; sonraki değişikliklerde chunk boyutları tekrar optimize edilecek.
+
+- [x] Cloudflare Access korumalı preview, HTTP güvenlik başlığı kontrolünde 302 yönlendirmesi verdi; bu nedenle dış başlık/cache doğrulaması atlandı ve güvenlik doğrulaması olarak sayılmadı.
