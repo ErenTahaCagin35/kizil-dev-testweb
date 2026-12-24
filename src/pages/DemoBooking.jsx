@@ -17,7 +17,7 @@ export function DemoBooking(){
  const [confirmed,setConfirmed]=useState(false)
  const [error,setError]=useState('')
  const summary=useMemo(()=>({date:date?formatDate(date):'Henüz seçilmedi',time:time||'Henüz seçilmedi',topic:topic||'Henüz seçilmedi'}),[date,time,topic])
- const submit=e=>{e.preventDefault();setError('');if(!date||!time||!topic||!name.trim()||!email.trim()){setError('Devam etmek için zorunlu alanları tamamlayın.');return}if(date<today()){setError('Geçmiş bir tarih seçilemez.');return}if([0,6].includes(new Date(date+'T12:00:00').getDay())){setError('Lütfen hafta içi bir gün seçin.');return}setConfirmed(true)}
+ const submit=e=>{e.preventDefault();setError('');if(!date||!time||!topic||name.trim().length<2||!email.trim()){setError('Devam etmek için zorunlu alanları tamamlayın.');return}if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.trim())){setError('Geçerli bir e-posta adresi girin.');return}if(date<today()){setError('Geçmiş bir tarih seçilemez.');return}if([0,6].includes(new Date(date+'T12:00:00').getDay())){setError('Lütfen hafta içi bir gün seçin.');return}setConfirmed(true)}
  return <PageShell eyebrow="LET'S MEET / DEMO SESSION" title={<>Birlikte<br/><span className="gradient-text">netleştirelim.</span></>} intro="Ürün yaklaşımımızı, ihtiyaç duyduğunuz çözümü veya projenizin kapsamını konuşmak için örnek bir tanışma görüşmesi planı oluşturun.">
   <section className="demo-booking-layout">
    <form className="demo-booking-form" onSubmit={submit} noValidate>
