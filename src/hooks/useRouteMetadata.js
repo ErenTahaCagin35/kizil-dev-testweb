@@ -13,7 +13,7 @@ export function applyRouteMetadata(pathname,documentRef,origin){
  const meta=getRouteMetadata(pathname)
  const canonicalUrl=origin+pathname
  const imageUrl=origin+socialImage
- const isPrivateRoute=pathname.startsWith('/panel')||pathname.startsWith('/admin')
+ const isPrivateRoute=pathname==='/giris'||pathname.startsWith('/panel')||pathname.startsWith('/admin')
  const isArticle=pathname.startsWith('/blog/')
  documentRef.title=meta.title
  setMeta(documentRef,'meta[name="description"]',['name','description'],meta.description)
