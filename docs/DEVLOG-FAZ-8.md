@@ -220,7 +220,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] Ana sayfa, blog, sektör, referans ve diğer public rotalar için sıralı BreadcrumbList üretimi eklendi.
 - [x] Build-time sosyal metadata prerender aşamasında JSON-LD, script güvenli kaçış uygulanarak statik HTML'e ekleniyor.
 - [x] Birim testleri Organization/Article/BreadcrumbList alanlarını ve canonical bağlantıları kontrol ediyor; kalite guard'ları JSON-LD üretimini denetliyor.
-- [ ] CI doğrulaması bekleniyor.
+- [x] CI run `51548648179` başarılı: 242 birim testi, quality check, production build, bundle report ve 35 Playwright E2E testi geçti.
 - [x] Frontend/build-time only; üçüncü taraf schema servisi veya backend eklenmedi.
 
 
@@ -244,3 +244,9 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 ### Görev 84 — paket boyutu notu
 - Blog kategori/etiket arşivleri ayrı lazy-loaded `BlogCollection` chunk'ı olarak üretildi (1.28 KB gzip). Son ölçüm toplam JS 178.87 KB, ana JS 94.67 KB, CSS 61.74 KB.
 - Ana JS 95 KB ve CSS 65 KB sınırları korundu. Toplam JS bütçesi 177.5 KB'tan 180 KB'a yalnızca 1.37 KB ölçülen aşım ve sınırlı pay için güncellendi; yeni özelliklerde paket boyutu tekrar optimize edilecek.
+
+
+### 2026-12-24 — Görev 84 kabul doğrulaması
+- [x] CI run `51548648179` başarılı: lint, güvenlik taraması, dependency audit, CSS/duplicate audit, 242 birim testi, quality check, production build, bundle report ve 35 Playwright E2E testi geçti.
+- [x] Mobil kategori/etiket arşivleri, arama, makale yönlendirmesi ve dahili bağlantı akışı tarayıcıda doğrulandı.
+- [ ] Cloudflare Access preview hostu 302 login redirect döndürdü; dış HTTP güvenlik başlığı/asset cache kontrolü atlandı ve güvenlik doğrulaması sayılmadı.
