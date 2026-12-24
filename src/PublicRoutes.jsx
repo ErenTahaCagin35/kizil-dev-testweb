@@ -13,11 +13,11 @@ const TechnologyGlossary=lazy(()=>import('./pages/TechnologyGlossary.jsx').then(
 const FAQCenter=lazy(()=>import('./pages/FAQCenter.jsx').then(module=>({default:module.FAQCenter})))
 const CaseStudies=lazy(()=>import('./pages/CaseStudies.jsx').then(module=>({default:module.CaseStudies})))
 const CompanyDocuments=lazy(()=>import('./pages/CompanyDocuments.jsx').then(module=>({default:module.CompanyDocuments})))
+const Contact=lazy(()=>import('./pages/Contact.jsx').then(module=>({default:module.Contact})))
 import {Services} from './pages/Services.jsx'
 import {Solutions} from './pages/Solutions.jsx'
 import {Products} from './pages/Products.jsx'
 import {About} from './pages/About.jsx'
-import {Contact} from './pages/Contact.jsx'
 import {Auth} from './pages/Auth.jsx'
 
 export function PublicRoutes({authorizeDemo}){
