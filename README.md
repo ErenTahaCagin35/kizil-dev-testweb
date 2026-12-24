@@ -97,3 +97,5 @@ Resmî kızıl.dev logosu: `public/kizil-dev-logo.png` (şeffaf PNG). Navbar ve 
 ## Teknik SEO
 - `robots.txt` ve `sitemap.xml` üretim derlemesinden önce `scripts/generate-seo-assets.mjs` ile güncellenir.
 - Sitemap yalnızca `https://kizil.dev` canonical adreslerini ve bilinen public içerik rotalarını içerir; giriş ve özel panel rotaları hariç tutulur.
+
+- `/blog/kategori/:slug` ve `/blog/etiket/:slug` — arama, kategori/etiket filtreleri ve ilişkili içerik bağlantılarıyla blog keşif arşivleri.
