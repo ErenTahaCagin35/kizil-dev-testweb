@@ -15,7 +15,6 @@ const CaseStudies=lazy(()=>import('./pages/CaseStudies.jsx').then(module=>({defa
 const CompanyDocuments=lazy(()=>import('./pages/CompanyDocuments.jsx').then(module=>({default:module.CompanyDocuments})))
 const Contact=lazy(()=>import('./pages/Contact.jsx').then(module=>({default:module.Contact})))
 const DemoBooking=lazy(()=>import('./pages/DemoBooking.jsx').then(module=>({default:module.DemoBooking})))
-const DemoBooking=lazy(()=>import('./pages/DemoBooking.jsx').then(module=>({default:module.DemoBooking})))
 import {Services} from './pages/Services.jsx'
 import {Solutions} from './pages/Solutions.jsx'
 import {Products} from './pages/Products.jsx'
