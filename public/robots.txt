@@ -1,3 +1,8 @@
 User-agent: *
 Allow: /
-Sitemap: https://kizil-dev-testweb.pages.dev/sitemap.xml
+Disallow: /giris
+Disallow: /admin
+Disallow: /admin-giris
+Disallow: /panel
+
+Sitemap: https://kizil.dev/sitemap.xml
