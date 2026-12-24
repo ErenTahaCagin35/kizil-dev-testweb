@@ -712,3 +712,15 @@ assert.ok(companyHtml.includes('@media print')&&companyHtml.includes('<html lang
 assert.ok(companyMarkdown.includes('# kızıl.dev — Kurumsal Tanıtım'),'Corporate Markdown document must include the complete profile')
 assert.ok(!companyDocuments.includes('dangerouslySetInnerHTML')&&!companyDocuments.includes('innerHTML')&&!companyDocuments.includes('eval('),'Company document hub must not use unsafe HTML injection or dynamic execution')
 console.log('Phase 8 corporate document guard passed: lazy route, committed assets, print layout and safe rendering.')
+
+
+
+const socialHook=read('src/hooks/useRouteMetadata.js')
+const socialPrerender=read('scripts/prerender-social.mjs')
+const socialIndex=read('index.html')
+assert.ok(socialHook.includes('og:image')&&socialHook.includes('twitter:card')&&socialHook.includes('og:type'),'Route metadata hook must update Open Graph and Twitter Card fields')
+assert.ok(socialPrerender.includes('blogArticles')&&socialPrerender.includes('sectorSolutions')&&socialPrerender.includes('caseStudies'),'Social prerender must emit known dynamic article, sector and case-study routes')
+assert.ok(socialPrerender.includes('writeFileSync')&&socialPrerender.includes('dist'),'Social metadata must be emitted as static HTML for crawlers without JavaScript execution')
+assert.ok(socialIndex.includes('property="og:image"')&&socialIndex.includes('name="twitter:card"')&&socialIndex.includes('rel="canonical"'),'Root document must contain complete social metadata and canonical URL')
+assert.ok(dependencyMeta.scripts.build.includes('prerender-social.mjs'),'Production build must run social metadata prerendering')
+console.log('Social preview guard passed: OG/Twitter metadata, crawler-readable static routes and production build integration.')
