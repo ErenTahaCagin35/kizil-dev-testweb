@@ -2,9 +2,11 @@ import {getRouteMetadata} from './routeMetadata.js'
 import {getBlogArticle} from './blogArticles.js'
 import {getSectorSolution} from './sectorSolutions.js'
 import {getCaseStudy} from './caseStudies.js'
+import {getBlogCategoryBySlug,getBlogTagBySlug} from './blogTaxonomy.js'
 
 const brandDescription='Özel yazılım, web, yapay zekâ ve otomasyonla işletmeler için akıllı dijital deneyimler.'
 const parentLabels={blog:'Blog',sektorler:'Sektörel çözümler',referanslar:'Referanslar',hizmetler:'Hizmetlerimiz'}
+const taxonomyLabels={kategori:'Kategoriler',etiket:'Etiketler'}
 const serviceLabels={'ozel-yazilim':'Özel yazılım','yapay-zeka':'Yapay zekâ','otomasyon':'Otomasyon','dijital-urunler':'Dijital ürünler','web-eticaret':'Web ve e-ticaret','teknik-danismanlik':'Teknik danışmanlık'}
 const cleanTitle=value=>value.replace(/\s*[|—]\s*kızıl\.dev(?:\s+Blog)?$/,'').trim()
 
@@ -28,7 +30,9 @@ export function getStructuredData(route,origin='https://kizil.dev'){
     const label=parentLabels[segment]||cleanTitle(getRouteMetadata(path).title)
     crumbs.push({name:label,path})
    }else{
-    let label=serviceLabels[segment]||decodeURIComponent(segment).replaceAll('-',' ')
+    let label=serviceLabels[segment]||taxonomyLabels[segment]||decodeURIComponent(segment).replaceAll('-',' ')
+    if(path.startsWith('/blog/kategori/'))label=getBlogCategoryBySlug(segment)?.name||label
+    else if(path.startsWith('/blog/etiket/'))label='#'+(getBlogTagBySlug(segment)?.name||label)
     if(path.startsWith('/blog/'))label=getBlogArticle(segment)?.title||label
     else if(path.startsWith('/sektorler/'))label=getSectorSolution(segment)?.name||label
     else if(path.startsWith('/referanslar/'))label=getCaseStudy(segment)?.title||label
