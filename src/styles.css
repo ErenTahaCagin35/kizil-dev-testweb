@@ -1659,3 +1659,24 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @media(max-width:480px){.demo-booking-fields{grid-template-columns:1fr}.demo-booking-form,.demo-booking-summary{padding:20px}}
 @media(prefers-reduced-motion:reduce){.demo-booking-layout *{scroll-behavior:auto;transition:none!important;animation:none!important}}
 
+
+
+/* Phase 8 task 84 — blog taxonomy discovery */
+.blog-card-tags,.blog-collection-tags,.blog-article-tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.blog-card-tags a,.blog-collection-tags a,.blog-article-tags a{font-size:10px;color:#aeb9df;border:1px solid #9da9d326;border-radius:999px;padding:5px 8px;line-height:1.2}
+.blog-card-tags a:hover,.blog-collection-tags a:hover,.blog-article-tags a:hover{color:#d6ceff;border-color:#a99aff88;background:#a99aff12}
+.blog-card-meta>a{font-size:10px;color:#b7aaff}
+.blog-collection-page{padding:10px 0 70px}
+.blog-collection-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.blog-collection-back{display:inline-flex;align-items:center;gap:7px;color:#c3b8ff;font-size:11px;white-space:nowrap}
+.blog-taxonomy-nav{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#11172b;margin:18px 0 30px}
+.blog-taxonomy-nav>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.blog-taxonomy-nav>div>span{width:100%;font:9px 'DM Mono',monospace;letter-spacing:.12em;color:#858eaa;margin-bottom:5px}
+.blog-taxonomy-nav a{display:inline-flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #ffffff17;border-radius:999px;color:#b9c1d9;font-size:10px}
+.blog-taxonomy-nav a.active,.blog-taxonomy-nav a:hover{border-color:#a99aff88;background:#a99aff16;color:#ded8ff}
+.blog-taxonomy-nav a small{font:9px 'DM Mono',monospace;color:#858eaa}
+.blog-taxonomy-nav a:focus-visible,.blog-collection-page a:focus-visible{outline:2px solid #b7a8ff;outline-offset:3px}
+.blog-collection-tags{margin:10px 0 14px}
+.blog-collection-read{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:#c3b8ff;margin-top:4px}
+@media(max-width:700px){.blog-taxonomy-nav{grid-template-columns:1fr;padding:16px}.blog-collection-toolbar{align-items:stretch;flex-direction:column}.blog-collection-back{align-self:flex-start}}
+@media(prefers-reduced-motion:reduce){.blog-collection-page *{transition:none!important;animation:none!important}}
