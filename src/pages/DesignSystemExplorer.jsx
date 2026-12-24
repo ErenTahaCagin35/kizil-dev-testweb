@@ -51,8 +51,8 @@ export function DesignSystemExplorer(){
   <section className="phase9-section">
    <div className="phase9-kicker">03 / INTERFACE COMPONENTS</div>
    <div className="phase9-component-grid">
-    <InteractiveSurface className="phase9-component-card"><small>PRIMARY ACTION</small><h3>Birlikte üretelim.</h3><p>Yüksek öncelikli eylemler için güçlü vurgu.</p><MicroAction to="/iletisim">Projenizi konuşalım <ArrowUpRight size={16}/></MicroAction></InteractiveSurface>
-    <InteractiveSurface className="phase9-component-card"><small>SECONDARY ACTION</small><h3>Keşfetmeye devam edin.</h3><p>İkincil yollar için sade ve kontrollü görünüm.</p><MicroAction to="/how-we-build">Süreci inceleyin <ArrowUpRight size={16}/></MicroAction></InteractiveSurface>
+    <InteractiveSurface className="phase9-component-card"><small>PRIMARY ACTION</small><h3>Birlikte üretelim.</h3><p>Yüksek öncelikli eylemler için güçlü vurgu.</p><MicroAction to="/iletisim" aria-label="Projenizi konuşalım">Projenizi konuşalım <ArrowUpRight size={16}/></MicroAction></InteractiveSurface>
+    <InteractiveSurface className="phase9-component-card"><small>SECONDARY ACTION</small><h3>Keşfetmeye devam edin.</h3><p>İkincil yollar için sade ve kontrollü görünüm.</p><MicroAction to="/how-we-build" aria-label="Süreci inceleyin">Süreci inceleyin <ArrowUpRight size={16}/></MicroAction></InteractiveSurface>
     <InteractiveSurface className="phase9-component-card"><small>STATUS / INFORMATION</small><h3>Deneyim ilkeleri</h3><p>Durum ve bilgi kartları, dikkat çekmeden netlik sağlar.</p><div className="phase9-component-status"><i/> Responsive · Accessible · Motion-aware</div></InteractiveSurface>
    </div>
   </section>
