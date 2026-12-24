@@ -16,7 +16,7 @@ test('site header locks background scroll and supports keyboard focus management
 
 test('site header global search remains connected to the command menu event',()=>{
  assert.ok(header.includes("window.dispatchEvent(new Event('kizil:open-search'))"))
- assert.ok(header.includes('aria-label="Global aramayı aç (Ctrl+K)"'))
+ assert.ok(header.includes('aria-label="Global aramayı aç ( / veya Ctrl + / )"'))
 })
 
 test('site footer retains its accessible brand and legal navigation',()=>{
