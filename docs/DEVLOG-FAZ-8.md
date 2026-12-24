@@ -33,7 +33,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] **82 — Teknik ve sayfa içi SEO altyapısı:** Özgün title/description, canonical, robots.txt, XML sitemap ve tutarlı URL yapısı.
 - [x] **83 — Yapısal veri ve Schema.org entegrasyonu:** İçeriğe uygun Organization, Article ve BreadcrumbList gibi şemalar; geçerlilik testleri.
 - [x] **84 — Blog kategori, etiket ve keşif sistemi:** Kategori/etiket sayfaları, arama, filtreleme, ilgili yazılar ve dahili bağlantılar.
-- [ ] **85 — Gelişmiş makale okuma deneyimi:** İçindekiler, tahmini okuma süresi, yazar, yayın/güncelleme tarihi ve kaynaklar.
+- [x] **85 — Gelişmiş makale okuma deneyimi:** İçindekiler, tahmini okuma süresi, yazar, yayın/güncelleme tarihi ve kaynaklar.
 - [ ] **86 — Dönüşüm ve aksiyon bileşenleri:** İçerik içi CTA, hizmet yönlendirmeleri, teklif/demo çağrıları ve doküman indirme bağlantıları.
 - [ ] **87 — Çok kanallı içerik dağıtımı:** Blog içerikleri için Instagram, LinkedIn ve uygun diğer platformlarda kullanılabilir paylaşım formatları.
 - [ ] **88 — Pazarlama analitiği ve dönüşüm ölçümü:** UTM parametreleri ve ölçüm olaylarının frontend tasarımı/şeması; gerçek analitik sağlayıcı entegrasyonu bu fazın dışında.
@@ -250,3 +250,13 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] CI run `51548648179` başarılı: lint, güvenlik taraması, dependency audit, CSS/duplicate audit, 242 birim testi, quality check, production build, bundle report ve 35 Playwright E2E testi geçti.
 - [x] Mobil kategori/etiket arşivleri, arama, makale yönlendirmesi ve dahili bağlantı akışı tarayıcıda doğrulandı.
 - [ ] Cloudflare Access preview hostu 302 login redirect döndürdü; dış HTTP güvenlik başlığı/asset cache kontrolü atlandı ve güvenlik doğrulaması sayılmadı.
+
+
+### 2026-12-24 — Görev 85: gelişmiş makale okuma deneyimi
+- [x] Dört makalenin her birine iki doğrulanmış birincil/kurumsal kaynak bağlantısı ve açıklayıcı kaynak notu eklendi.
+- [x] Kaynak listeleri makale sonunda yayıncı, başlık ve bağlam açıklamasıyla gösteriliyor; yeni sekme bağlantıları güvenli `rel` değerleri kullanıyor.
+- [x] Okuma ilerleme çubuğu sayfa kaydırma oranına göre güncelleniyor ve erişilebilir progressbar semantiği taşıyor.
+- [x] Article JSON-LD şemasına kaynak URL'leri citation alanı olarak eklendi.
+- [x] Birim, kalite ve mobil E2E testleri kaynakların varlığını, link güvenliğini ve ilerleme göstergesini doğruluyor.
+- [ ] CI doğrulaması bekleniyor.
+- [x] Frontend/build-time only; backend veya harici analitik entegrasyonu yok.
