@@ -1758,3 +1758,20 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .phase8-cookie-center { max-width: calc(100vw - 92px); }
   .phase8-cookie-reopen { font-size: 10px; padding-inline: 9px; }
 }
+
+
+/* Social share icon visibility and tap target */
+.phase8-share-actions button { min-height: 46px; }
+.phase8-share-actions button svg.phase8-instagram-icon,
+.phase8-share-actions button svg.phase8-share-icon {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px;
+  min-height: 18px;
+  flex: 0 0 18px;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.phase8-share-actions button svg.phase8-instagram-icon { stroke-width: 1.9; }
+.phase8-share-actions button span { display: inline-block; }
