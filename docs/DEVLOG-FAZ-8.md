@@ -274,3 +274,11 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] tests/phase8-conversion-distribution.test.js ile UTM üretimi, olay sözleşmesi, sosyal paylaşım, CTA ve çerez tercihleri testleri eklendi.
 - [ ] Yeni CI çalışmasıyla lint, tüm birim testleri, kalite kontrolleri, production build ve E2E doğrulaması bekleniyor.
 - [x] Frontend-only; gerçek analitik, backend, çerez tabanlı izleme, e-posta, rezervasyon veya medya CDN entegrasyonu eklenmedi.
+
+### 2026-12-24 — Faz 8 bütünleşik CI kabul doğrulaması
+- [x] Son commit `f1e0a749069e7d25c6001d62559ca727f13c59cf` için PR CI run `51567244246` ve push CI run `51567236976` başarıyla tamamlandı.
+- [x] Güvenlik taraması, bağımlılık denetimleri, lint, CSS audit, duplicate audit, 250 birim testi, kalite kontrolü, production build ve bundle bütçesi kontrolleri başarılı.
+- [x] Playwright E2E paketi 37/37 test ile başarılı; önceki mobil yönetim paneli, sipariş düzeni ve müşteri destek akışlarındaki çerez paneli kaynaklı etkileşim engeli giderildi.
+- [x] Cloudflare Pages preview kontrol adımı çalıştı; ancak preview hostu Cloudflare Access tarafından HTTP 302 ile giriş sayfasına yönlendirildi. Bu nedenle dış HTTP güvenlik başlıkları ve asset cache doğrulaması atlandı; başarılı güvenlik doğrulaması olarak değerlendirilmedi.
+- [x] Faz 8 görev 71–90 için uygulama ve CI kontrolleri bu commit üzerinde başarılıdır. Gerçek backend, form teslimi, rezervasyon veya analitik entegrasyonu kapsam dışı kalmıştır.
+- [x] PR #28 açık ve taslak durumda bırakıldı; `main` dalına merge yapılmadı.
