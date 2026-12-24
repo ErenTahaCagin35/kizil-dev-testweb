@@ -199,3 +199,15 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] Production build sırasında route registry ve dinamik blog/sektör/referans slug'larından sıralı XML sitemap üretiliyor; kimlik doğrulama rotaları dışarıda bırakılıyor.
 - [x] Mevcut public URL yapısı ve sayfa metadata'sı testlerle kontrol edildi.
 - [ ] CI doğrulaması bekleniyor.
+
+
+### 2026-12-24 — Görev 82: teknik SEO ve indeksleme altyapısı
+- [x] Canonical üretim alan adı `https://kizil.dev` olacak şekilde `robots.txt` güncellendi; eski Pages preview alan adı kaldırıldı.
+- [x] Sitemap, 48 bilinen public URL'yi içerecek şekilde oluşturuldu: ana sayfalar, hizmet detayları, blog makaleleri, sektör sayfaları ve konsept senaryoları.
+- [x] `scripts/generate-seo-assets.mjs` eklendi; üretim build'i Vite kopyalama öncesinde robots ve sitemap dosyalarını route metadata/veri kümelerinden yeniden üretir.
+- [x] Giriş, yönetici ve müşteri paneli yolları sitemap dışına alındı; robots.txt ve Cloudflare Pages `_headers` katmanında noindex politikası tanımlandı.
+- [x] `/giris` için client-side robots metadata'sı noindex,nofollow olarak düzeltildi.
+- [x] Birim, kalite ve mobil E2E testleri robots/sitemap içeriğini ve private route hariç tutmayı doğruluyor.
+- [x] CI run `51545622838` başarılı: lint, güvenlik taraması, dependency kontrolleri, CSS/duplicate audit, 232 birim testi, quality check, production build, bundle report ve 34 Playwright E2E testi geçti.
+- [ ] Cloudflare Access branch preview hostu 302 giriş yönlendirmesi döndürdü; dış HTTP başlık kontrolü atlandı ve güvenlik doğrulaması sayılmadı.
+- [x] Frontend-only; backend, CMS veya üçüncü taraf SEO servisi eklenmedi.
