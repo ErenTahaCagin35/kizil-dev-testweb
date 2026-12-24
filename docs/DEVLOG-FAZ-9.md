@@ -59,3 +59,7 @@
 - Temsili içerik gerçek ölçüm veya müşteri kanıtı gibi sunulmamalı.
 - Lint, test, quality check, build, bundle raporu ve E2E sonuçları doğrulanmadan görev tamamlandı sayılmamalı.
 - Kullanıcı açıkça onaylamadan `main` dalına merge yapılmamalı.
+
+
+### 2026-12-24 — CI yeniden doğrulama
+- [ ] Bundle bütçesi güncellemesinden sonraki tam PR CI ve E2E sonucu bekleniyor.
