@@ -8,6 +8,7 @@ import {caseStudies} from '../src/lib/caseStudies.js'
 
 const hook=readFileSync('src/hooks/useRouteMetadata.js','utf8')
 const prerender=readFileSync('scripts/prerender-social.mjs','utf8')
+const seoGenerator=readFileSync('scripts/generate-seo-assets.mjs','utf8')
 const html=readFileSync('index.html','utf8')
 const packageJson=JSON.parse(readFileSync('package.json','utf8'))
 
@@ -41,6 +42,6 @@ test('robots and sitemap expose canonical public URLs while excluding private ro
  for(const token of ['User-agent: *','Disallow: /giris','Disallow: /admin-giris','Disallow: /panel','Sitemap: https://kizil.dev/sitemap.xml'])assert.ok(robots.includes(token),'Missing robots directive: '+token)
  assert.ok(sitemap.includes('https://kizil.dev/demo-randevu')&&sitemap.includes('https://kizil.dev/blog'),'Sitemap must include the current public content routes')
  assert.ok(!sitemap.includes('https://kizil.dev/giris')&&!sitemap.includes('https://kizil.dev/admin-giris'),'Sitemap must not index authentication routes')
- assert.ok(prerender.includes("fs.writeFileSync(path.join(outputRoot,'sitemap.xml'),sitemap)"))
- assert.ok(prerender.includes('const sitemapEntries=[...routes].sort()'))
+ assert.ok(seoGenerator.includes("fs.writeFileSync('public/sitemap.xml',sitemap)"))
+ assert.ok(seoGenerator.includes('const urls=[...publicRoutes].sort()'))
 })
