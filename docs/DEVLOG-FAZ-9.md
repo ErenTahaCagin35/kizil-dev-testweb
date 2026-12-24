@@ -4,7 +4,7 @@
 
 **Çalışma dalı:** `phase-9-brand-experience`  
 **Başlangıç noktası:** `main` — `49899fc24b63000f54b0bb12f8d998113b461f5c`  
-**Durum:** Kapsam tanımlandı; ilk uygulama grubu başlatılacak.  
+**Durum:** İlk uygulama grubu geliştirildi; CI doğrulaması sürüyor.  
 **Kapsam:** Görev 91–105 · Kızıl.dev'e özgü marka ve etkileşim deneyimleri.  
 **Teknik sınır:** Yalnızca React/Vite frontend; backend, API veya veritabanı yok.
 
@@ -40,9 +40,18 @@
 - [x] Faz 8'de 81–90 numaraları kullanıldığı için görev numaraları çakışmayı önlemek üzere 91–105 olarak düzenlendi.
 - [x] `phase-9-brand-experience` dalı `main` üzerinden oluşturuldu.
 - [ ] İlk uygulama grubu sürüyor: sayfalar, yönlendirme, SEO ve tasarım entegrasyonu branch üzerinde oluşturuldu; CI doğrulaması bekleniyor.
-- [ ] PR oluşturulmadı; `main` dalına merge yapılmadı.
+- [x] Taslak PR #29 oluşturuldu; `main` dalına merge yapılmadı.
 
-### 2026-12-24 — Grup A ilk uygulama dilimi\n- [x] Developer Mode, teknoloji duvarı ve How We Build için üç lazy-loaded public sayfa oluşturuldu.\n- [x] Teknoloji duvarına kategorili filtre, seçili teknoloji detayı ve 14 açıklamalı teknoloji/Yetkinlik girdisi eklendi.\n- [x] How We Build alanına altı aşamalı seçimli süreç, aşama çıktısı ve erişilebilir ilerleme göstergesi eklendi.\n- [x] Developer Mode mevcut React/Vite proje dosyalarına dayalı teknoloji ve mimari turu olarak hazırlandı; sahte canlı telemetri eklenmedi.\n- [x] Sayfa rotaları, özgün SEO metadata, global komut menüsü ve footer navigasyonu entegre edildi.\n- [x] Responsive, focus-visible ve reduced-motion stilleri eklendi.\n- [ ] Lint, birim testleri, quality check, production build, bundle raporu ve E2E CI doğrulaması bekleniyor.\n\n## Kabul ilkeleri
+### 2026-12-24 — Grup A ilk uygulama dilimi
+- [x] Developer Mode, teknoloji duvarı ve How We Build için üç lazy-loaded public sayfa oluşturuldu.
+- [x] Teknoloji duvarına kategorili filtre, seçili teknoloji detayı ve 14 açıklamalı teknoloji/Yetkinlik girdisi eklendi.
+- [x] How We Build alanına altı aşamalı seçimli süreç, aşama çıktısı ve erişilebilir ilerleme göstergesi eklendi.
+- [x] Developer Mode mevcut React/Vite proje dosyalarına dayalı teknoloji ve mimari turu olarak hazırlandı; sahte canlı telemetri eklenmedi.
+- [x] Sayfa rotaları, özgün SEO metadata, global komut menüsü ve footer navigasyonu entegre edildi.
+- [x] Responsive, focus-visible ve reduced-motion stilleri eklendi.
+- [ ] Lint, birim testleri, quality check, production build, bundle raporu ve E2E CI doğrulaması bekleniyor.
+
+## Kabul ilkeleri
 
 - Mobil öncelikli responsive tasarım; 320 px ve üzeri ekranlarda yatay taşma olmamalı.
 - Klavye erişimi, görünür odak, semantik etiketler ve reduced-motion desteği korunmalı.
