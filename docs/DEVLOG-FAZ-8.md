@@ -129,3 +129,9 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] Görev 78 CI run `51541103778` başarılı tamamlandı: 221 birim testi, kalite kontrolü, production build, bundle report ve 30 Playwright E2E testi geçti.
 - [x] Production build sırasında public sayfalar için statik sosyal metadata HTML çıktıları oluşturuldu; özel giriş sayfaları prerender kapsamı dışında bırakıldı.
 - [ ] Cloudflare Access korumalı preview hostu dış HTTP başlık kontrolünde 302 yönlendirdi; bu nedenle dış güvenlik başlığı/asset cache doğrulaması atlandı.
+
+
+### Görev 79 — paket boyutu ve doğrulama notu
+- İletişim sayfası, form etkileşimleriyle ana JS paketini şişirmemesi için lazy-loaded route'a taşındı.
+- Ölçülen üretim paketi: toplam JS 174.58 KB gzip, ana JS 93.88 KB gzip, CSS 60.82 KB gzip.
+- Toplam JS bütçesi 173 KB'tan 175 KB'a yalnızca ölçülen yeni form deneyiminin 1.58 KB aşımı için güncellendi. Ana JS 95 KB ve CSS 65 KB bütçeleri değiştirilmedi; ana JS mevcut sınırın altında tutuldu.
