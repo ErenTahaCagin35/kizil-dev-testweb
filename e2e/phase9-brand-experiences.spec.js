@@ -45,14 +45,21 @@ test('Developer Mode tabs and technology wall filters update selected details',a
 
 test('How We Build stage selection updates output and accessible progress',async({page})=>{
  await page.goto('/how-we-build');await waitForPage(page)
- const stages=[['Keşif','1'],['Strateji','2'],['Deneyim tasarımı','3'],['Mühendislik','4'],['Doğrulama','5'],['Yayın','6']]
- for(const [name,progress] of stages){
+ const stages=[
+  ['Keşif','1','İhtiyaç özeti · Kapsam · Öncelikler'],
+  ['Strateji','2','Ürün yönü · Yol haritası · Teknik kararlar'],
+  ['Deneyim tasarımı','3','Akışlar · Arayüz sistemi · Prototip'],
+  ['Mühendislik','4','Çalışan ürün parçaları · Kod incelemesi'],
+  ['Doğrulama','5','Test sonuçları · Düzeltmeler · Kabul kontrolü'],
+  ['Yayın','6','Yayın planı · Geri bildirim · İyileştirme listesi']
+ ]
+ for(const [name,progress,output] of stages){
   const stage=page.getByRole('button',{name:new RegExp(name)})
   await stage.click()
   await expect(stage).toHaveAttribute('aria-pressed','true')
   await expect(page.getByRole('progressbar',{name:'Aşama ilerlemesi'})).toHaveAttribute('aria-valuenow',progress)
+  await expect(page.locator('.phase9-stage-output b')).toHaveText(output)
  }
- await expect(page.getByText('Çalışan ürün parçaları · Kod incelemesi')).toBeVisible()
 
 })
 
