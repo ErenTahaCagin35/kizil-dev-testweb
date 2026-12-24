@@ -1,10 +1,12 @@
 import {getBlogArticle} from './blogArticles.js'
 import {getSectorSolution} from './sectorSolutions.js'
+import {getCaseStudy} from './caseStudies.js'
 export const routeMetadata ={
    "/":{title:"kızıl.dev — Fikirden teknolojiye",description:"Özel yazılım, yapay zekâ ve otomasyonla işletmeler için akıllı dijital ürünler ve sürdürülebilir sistemler geliştiriyoruz."},
    "/hizmetler":{title:"Hizmetlerimiz — kızıl.dev",description:"Özel yazılım, yapay zekâ, otomasyon, dijital ürün, web ve e-ticaret çözümlerimizi keşfedin."},
    "/calismalar":{title:"Çalışmalar & ürün laboratuvarı — kızıl.dev",description:"kızıl.dev ürün prototiplerini, etkileşimli demolarını ve teknik çalışmalarını keşfedin."},
    "/notlar":{title:"Teknoloji notları — kızıl.dev",description:"Yazılım, ürün geliştirme, yapay zekâ ve otomasyon üzerine pratik notlar."},
+   "/referanslar":{title:"Referanslar ve konsept senaryoları — kızıl.dev",description:"kızıl.dev dijital ürün yaklaşımını örnekleyen temsili çözüm senaryolarını inceleyin. Gerçek müşteri referansı değildir."},
    "/sss":{title:"Sık sorulan sorular — kızıl.dev",description:"kızıl.dev hizmetleri, proje süreci, teknik yaklaşımı ve destek modeli hakkında sık sorulan soruların yanıtlarını keşfedin."},
    "/teknoloji-sozlugu":{title:"Teknoloji sözlüğü — yazılım, yapay zekâ ve altyapı kavramları | kızıl.dev",description:"API, yapay zekâ, otomasyon, bulut ve dijital ürün dünyasındaki teknoloji kavramlarını sade açıklamalar ve örneklerle keşfedin."},
    "/blog":{title:"Blog — yazılım, yapay zekâ ve dijital ürünler | kızıl.dev",description:"Yazılım, yapay zekâ, otomasyon ve dijital ürün geliştirme üzerine rehberler, fikirler ve teknoloji notları."},
@@ -26,7 +28,7 @@ export const routeMetadata ={
 
 export function getRouteMetadata(pathname){
  if(routeMetadata[pathname])return routeMetadata[pathname]
- const sectorMatch=pathname.match(/^\/sektorler\/([a-z0-9-]+)$/i)
+ const caseMatch=pathname.match(/^\\/referanslar\\/([a-z0-9-]+)$/i)\n if(caseMatch){const item=getCaseStudy(caseMatch[1]);if(item)return {title:item.title+' | Konsept senaryo — kızıl.dev',description:item.summary}}\n const sectorMatch=pathname.match(/^\/sektorler\/([a-z0-9-]+)$/i)
  if(sectorMatch){const sector=getSectorSolution(sectorMatch[1]);if(sector)return {title:sector.name+' için dijital çözümler | kızıl.dev',description:sector.summary}}
  const blogMatch=pathname.match(/^\/blog\/([a-z0-9-]+)$/i)
  if(blogMatch){const article=getBlogArticle(blogMatch[1]);if(article)return {title:article.title+' | kızıl.dev Blog',description:article.description}}
