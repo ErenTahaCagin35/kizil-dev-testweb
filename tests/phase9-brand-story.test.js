@@ -41,6 +41,8 @@ test('product identities stay distinct and RENEK remains a Kızıl.dev sub-brand
  assert.ok(renek.role.includes('alt markası'))
  assert.notEqual(productIdentities.find(item=>item.id==='sahalink').accent,'#F59E0B')
  assert.notEqual(productIdentities.find(item=>item.id==='intelligence').accent,'#F59E0B')
+ assert.ok(productIdentities.find(item=>item.id==='sahalink').features.includes('SahaLink Intelligence'))
+ assert.ok(!productIdentities.find(item=>item.id==='intelligence').features.includes('SahaLink Intelligence'))
  for(const identity of productIdentities)assert.ok(identity.typography&&identity.motif,identity.name+' needs its own typographic and visual motif')
  assert.ok(universe.includes('RENEK, kızıl.dev altında konumlanan bir alt markadır'))
  assert.ok(universe.includes('aria-pressed={active===item.id}'))
