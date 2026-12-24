@@ -1906,7 +1906,7 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 .phase9-atmosphere-orbit.orbit-b{width:23%;right:22%;top:19%}
 .phase9-atmosphere-mesh .phase9-atmosphere-grid{background-size:30px 30px}
 .phase9-atmosphere-orbit .phase9-atmosphere-orbit{pointer-events:none}
-.phase9-atmosphere-host{isolation:isolate;overflow:hidden}
+.phase9-atmosphere-host{position:relative;isolation:isolate;overflow:hidden}
 .phase9-atmosphere-host>*:not(.phase9-atmosphere){position:relative;z-index:1}
 .phase9-atmosphere-host>.phase9-atmosphere{z-index:0}
 .phase9-hero{isolation:isolate}
