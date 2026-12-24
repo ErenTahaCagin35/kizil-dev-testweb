@@ -687,7 +687,7 @@ test('blog category and tag archives filter content and link between related top
  await expect(page.getByRole('heading',{name:'Hangi iş süreçleri otomasyona hazır?'})).toBeVisible()
  await page.getByRole('link',{name:/Yazıyı oku/}).click()
  await expect(page).toHaveURL(/\/blog\/hangi-is-surecleri-otomasyona-hazir$/)
- await expect(page.getByRole('link',{name:'Otomasyon'})).toBeVisible()
+ await expect(page.getByRole('link',{name:'Otomasyon',exact:true})).toBeVisible()
  const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}))
  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport+1)
 })
