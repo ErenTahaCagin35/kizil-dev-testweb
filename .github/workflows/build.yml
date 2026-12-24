@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, phase-6-control-center-crm, phase-7a-hardening, phase-7b-ui-interactions, phase-8-content-marketing]
+    branches: [main, phase-6-control-center-crm, phase-7a-hardening, phase-7b-ui-interactions, phase-8-content-marketing, phase-9-brand-experience]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -37,7 +37,7 @@ jobs:
       - run: npm run test:e2e
       - name: Verify Cloudflare Pages preview security headers
         run: |
-          url="https://phase-8-content-marketing.kizil-dev-testweb.pages.dev/"
+          url="https://phase-9-brand-experience.kizil-dev-testweb.pages.dev/"
           status=$(curl -sSI --retry 5 --retry-delay 5 --retry-all-errors --max-time 20 "$url" -o /tmp/pages-headers -w "%{http_code}")
           cat /tmp/pages-headers
           if [ "$status" = "302" ] && grep -qi "^location: https://[^ ]*cloudflareaccess\\.com/" /tmp/pages-headers; then
