@@ -19,8 +19,9 @@ export function MotionPreferenceControl(){
   document.documentElement.dataset.motionPreference=preference
   try{window.localStorage.setItem(STORAGE_KEY,preference)}catch{}
  },[preference])
- const reduced=preference==='reduced'
- return <button type="button" className="phase9-motion-toggle" aria-pressed={reduced} onClick={()=>setPreference(value=>value==='reduced'?'full':'reduced')} title="Animasyon yoğunluğunu değiştir">
-  <Activity size={15}/><span>{reduced?'Azaltılmış hareket':'Animasyonlar açık'}</span>
+ const systemReduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+ const reduced=preference==='reduced'||systemReduced
+ return <button type="button" className="phase9-motion-toggle" aria-pressed={reduced} disabled={systemReduced} onClick={()=>setPreference(value=>value==='reduced'?'full':'reduced')} title={systemReduced?'İşletim sisteminiz hareket azaltmayı zorunlu tutuyor':'Animasyon yoğunluğunu değiştir'}>
+  <Activity size={15}/><span>{systemReduced?'Sistem tercihi: hareket azaltıldı':reduced?'Azaltılmış hareket':'Animasyonlar açık'}</span>
  </button>
 }
