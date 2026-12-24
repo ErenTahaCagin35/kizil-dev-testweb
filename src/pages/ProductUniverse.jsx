@@ -17,11 +17,13 @@ export function ProductUniverse(){
    </div>
    <article className="phase9-product-detail" style={{'--identity-accent':selected.accent,'--identity-soft':selected.accentSoft,'--identity-surface':selected.surface}} aria-live="polite">
     <div><span className="phase9-kicker">{selected.descriptor}</span><h2>{selected.headline}</h2><p>{selected.description}</p><div className="phase9-product-features">{selected.features.map(feature=><span key={feature}><i/> {feature}</span>)}</div></div>
-    <div className="phase9-product-signature">
-     <div><small>TYPOGRAPHIC CHARACTER</small><p>{selected.typography}</p></div>
-     <div><small>VISUAL MOTIF</small><p>{selected.motif}</p></div>
-    </div>
-    <div className="phase9-palette"><small>VISUAL IDENTITY / COLOR PALETTE</small>{selected.palette.map(color=><span key={color}><i style={{backgroundColor:color}}/><code>{color}</code></span>)}</div>
+    <aside className="phase9-product-meta">
+     <div className="phase9-product-signature">
+      <div><small>TYPOGRAPHIC CHARACTER</small><p>{selected.typography}</p></div>
+      <div><small>VISUAL MOTIF</small><p>{selected.motif}</p></div>
+     </div>
+     <div className="phase9-palette"><small>VISUAL IDENTITY / COLOR PALETTE</small>{selected.palette.map(color=><span key={color}><i style={{backgroundColor:color}}/><code>{color}</code></span>)}</div>
+    </aside>
    </article>
   </section>
   <p className="phase9-note">RENEK, kızıl.dev altında konumlanan bir alt markadır. SahaLink ve Kızıl Intelligence kendi ürün kimlikleriyle sunulur; birbirlerinin özellikleriyle karıştırılmaz.</p>
