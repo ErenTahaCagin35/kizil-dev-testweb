@@ -143,7 +143,7 @@ Kullanıcının Faz 9 için verdiği 10 maddelik liste aynen korunmuştur. Faz 8
 - [x] Hareket tercihi kontrolü işletim sistemi tercihi oturum sırasında değiştiğinde bunu takip edecek şekilde genişletildi.
 - [x] E2E kabul paketi 320/390/768/1024/1440 px ekranları, klavye kısayollarını, ürün kimliği alt özelliklerini, motion kalıcılığını, landmark/erişilebilir adları ve JS/CSS aktarım bütçesini kapsayacak şekilde genişletildi.
 - [x] Lint, birim testleri, production build, 50 Playwright E2E testi ve bundle raporu CI run `51649547794` üzerinde başarılı.
-- [ ] Gerçek cihazda kapsamlı mobil kabul kontrolü henüz ayrıca tamamlanmadı; kullanıcının son iPhone incelemesinde footer değişikliği istenmedi ve mevcut tasarım korunacak.
+- [x] Kullanıcı tüm Faz 9 sayfalarını gerçek cihazında daha önce kontrol ettiğini ve sorun görmediğini teyit etti; mobil kabulü geçti. Footer mevcut hâliyle korunacak.
 
 
 ### 2026-12-24 — Son CI doğrulaması ve kayıt düzeltmesi
@@ -152,7 +152,7 @@ Kullanıcının Faz 9 için verdiği 10 maddelik liste aynen korunmuştur. Faz 8
 - [x] Playwright E2E: **50 test geçti**, başarısız test yok.
 - [x] Bundle raporu: toplam JavaScript **202.05 KB gzip**, toplam CSS **68.49 KB gzip**, ana JavaScript **95.50 KB gzip**; tanımlı bundle bütçeleri geçti.
 - [ ] Cloudflare Pages güvenlik başlığı kontrolü gerçek Faz 9 preview adresinde doğrulanamadı; CI isteği Faz 8 preview adresine yönlenerek Cloudflare Access ekranına takıldı ve kontrol açıkça atlandı.
-- [ ] Kullanıcının iPhone ekran görüntüsü footer incelemesini gösteriyor; footer şimdilik değiştirilmeden korunacak. Faz 9'un tüm sayfaları için kapsamlı gerçek cihaz kabulü ayrıca bekliyor.
+- [x] Kullanıcı, Faz 9 kapsamındaki tüm sayfaları gerçek cihazında daha önce kontrol ettiğini ve sorun görmediğini teyit etti. Mobil kabulü geçti; footer mevcut hâliyle korunuyor.
 - [x] Görev 91–104 uygulama ve otomatik test doğrulaması tamamlandı; Görev 105 yalnızca kalan manuel/preview kontrolleri nedeniyle açık.
 - [x] PR #29 açık/taslak durumda tutuldu; `main` dalına merge yapılmadı.
 
@@ -163,5 +163,11 @@ Kullanıcının Faz 9 için verdiği 10 maddelik liste aynen korunmuştur. Faz 8
 - [x] Playwright E2E: **50/50 test geçti**.
 - [x] Bundle bütçeleri geçti: JS 202.05 KB gzip, CSS 68.49 KB gzip, ana JS 95.50 KB gzip.
 - [ ] Cloudflare preview güvenlik başlıkları hâlâ bağımsız olarak doğrulanamadı: Faz 9 preview isteği Cloudflare Access oturum açma yönlendirmesine gidiyor; CI bunu açıkça doğrulama yerine geçirmeden atlıyor.
-- [ ] Görev 105 için tüm Faz 9 sayfalarında gerçek iPhone/Android cihaz kabulü bekliyor.
+- [x] Görev 105 için kullanıcı gerçek cihazda tüm Faz 9 sayfalarını kontrol etti; sorun bildirmedi.
 - [x] PR #29 mergeable, ancak açık/taslak tutuluyor; main'e merge edilmedi.
+
+### 2026-12-24 — Kullanıcı mobil kabulü
+- [x] Kullanıcı, Faz 9 kapsamındaki sayfaların tamamını daha önce gerçek cihazında kontrol ettiğini ve sorun görmediğini bildirdi.
+- [x] Mobil/arayüz kabulü kullanıcı tarafından geçti olarak onaylandı.
+- [x] Footer için değişiklik yapılmayacak; mevcut görünüm korunuyor.
+- [ ] Yalnızca Cloudflare Access oturum yönlendirmesi nedeniyle bağımsız preview güvenlik başlığı doğrulaması açık.
