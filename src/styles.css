@@ -1680,3 +1680,19 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 .blog-collection-read{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:#c3b8ff;margin-top:4px}
 @media(max-width:700px){.blog-taxonomy-nav{grid-template-columns:1fr;padding:16px}.blog-collection-toolbar{align-items:stretch;flex-direction:column}.blog-collection-back{align-self:flex-start}}
 @media(prefers-reduced-motion:reduce){.blog-collection-page *{transition:none!important;animation:none!important}}
+
+
+/* Phase 8 task 85 — editorial reading experience */
+.blog-reading-progress{position:fixed;z-index:1200;inset:0 0 auto;height:3px;background:#aeb7d31a;pointer-events:none}
+.blog-reading-progress span{display:block;height:100%;background:linear-gradient(90deg,#6f8dff,#a78bfa,#e08bd5);transition:width .12s linear}
+.blog-article-sources{margin:38px 0 28px;padding:24px;border:1px solid var(--line);border-radius:14px;background:#11172b}
+.blog-article-sources h2{font-size:21px;letter-spacing:-.4px;margin:10px 0 18px;color:#eef0ff}
+.blog-article-sources ol{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:source}
+.blog-article-sources li{counter-increment:source;border-top:1px solid #ffffff15;padding-top:13px}
+.blog-article-sources li>a{display:grid;gap:6px;color:#dce1f5}
+.blog-article-sources li>a>span{font:9px 'DM Mono',monospace;letter-spacing:.1em;color:#a99aff;text-transform:uppercase}
+.blog-article-sources li>a>strong{font-size:13px;line-height:1.45}
+.blog-article-sources li>a>p{font-size:11px;line-height:1.7;color:#9da6c0;margin:0}
+.blog-article-sources a:focus-visible{outline:2px solid #b7a8ff;outline-offset:4px;border-radius:3px}
+@media(max-width:600px){.blog-article-sources{padding:18px;margin:28px 0}.blog-article-sources h2{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.blog-reading-progress span{transition:none}}
