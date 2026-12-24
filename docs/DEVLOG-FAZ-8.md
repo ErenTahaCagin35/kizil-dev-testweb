@@ -22,7 +22,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] **74 — Sektörel çözüm sayfaları:** Perakende/e-ticaret, saha operasyonları, profesyonel hizmetler ve üretim/lojistik için sektör merkezi, slug detay rotaları, ihtiyaç/çözüm akışları, ilgili hizmetler ve iletişim CTA’ları eklendi; doğrulanmamış müşteri/başarı iddiası kullanılmadı.
 - [x] **75 — Sık sorulan sorular merkezi:** 18 özgün yanıt, kategori filtreleri, Türkçe arama, erişilebilir accordion, boş durum ve iletişim CTA’sı eklendi.
 - [x] **76 — Referans ve konsept hikâyeleri alanı:** Üç örnek senaryo için liste/detay rotaları, şeffaf demo açıklaması, ihtiyaç/çözüm yaklaşımı ve ilgili yetkinlik alanları eklendi; gerçek müşteri veya ölçülmüş başarı iddiası kullanılmadı.
-- [ ] **77 — İndirilebilir şirket tanıtım dokümanları:** HTML ve Markdown formatlarında kurumsal tanıtım dokümanları, `/dokumanlar` kaynak merkezi ve yazdırma/PDF kaydetme yönergesi eklendi.
+- [x] **77 — İndirilebilir şirket tanıtım dokümanları:** HTML ve Markdown formatlarında kurumsal tanıtım dokümanları, `/dokumanlar` kaynak merkezi ve yazdırma/PDF kaydetme yönergesi eklendi.
 - [ ] **78 — Sosyal medya paylaşım önizlemeleri:** Open Graph/Twitter Card metadata ve paylaşım görünümü.
 - [ ] **79 — İletişim ve teklif formu deneyiminin geliştirilmesi:** Alan gruplama, doğrulama, hata/başarı durumları ve erişilebilir geri bildirim; gerçek gönderim yok.
 - [ ] **80 — Demo rezervasyon arayüzü:** Takvim/saat seçimi ve rezervasyon özeti demo etkileşimi; gerçek takvim veya rezervasyon servisi yok.
@@ -115,3 +115,13 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 ### Görev 77 — paket boyutu notu
 - Kurumsal doküman merkezi ayrı lazy-loaded chunk olarak ayrıldı. Yeni ölçümde toplam JavaScript gzip 172.48 KB, ana JS 94.08 KB, CSS 60.40 KB oldu.
 - Toplam JavaScript bütçesi 172 KB'tan 173 KB'a yalnızca ölçülen 0.48 KB aşım için güncellendi. Ana JS (95 KB) ve CSS (65 KB) bütçeleri değiştirilmedi; ek bir büyüme hedefi oluşturulmadı.
+
+
+### 2026-12-24 — Görev 77 doğrulaması ve görev 78 uygulaması
+- [x] Görev 77 için CI run `51530608857` başarılı tamamlandı: lint, güvenlik taraması, dependency kontrolleri, CSS/duplicate audit, birim testleri, quality check, production build, bundle report ve 29 Playwright E2E testi geçti.
+- [x] Cloudflare Pages branch preview adresi `https://phase-8-content-marketing.kizil-dev-testweb.pages.dev/` olarak doğrulandı. Cloudflare Access 302 giriş yönlendirmesi nedeniyle dış HTTP güvenlik başlığı/asset-cache doğrulaması atlandı; bu kontrol güvenlik doğrulaması sayılmadı.
+- [x] Görev 78 kapsamında Open Graph ve Twitter Card metadata alanları; title, description, canonical URL, image, image alt metni ve article/website türü eklendi.
+- [x] Sosyal ağ botlarının JavaScript çalıştırmadan okuyabilmesi için bilinen public route'lar production build sonrasında statik HTML olarak önceden üretilecek.
+- [x] Blog makaleleri, sektör detayları ve konsept senaryoları için ayrı statik metadata sayfaları üretim listesine dahil edildi.
+- [x] Tarayıcı tarafında route değiştikçe OG/Twitter alanlarını güncelleyen hook ve E2E kontrolleri eklendi.
+- [ ] Görev 78 için yeni CI doğrulaması bekleniyor.
