@@ -5,6 +5,7 @@ import {blogArticles} from '../src/lib/blogArticles.js'
 import {sectorSolutions} from '../src/lib/sectorSolutions.js'
 import {caseStudies} from '../src/lib/caseStudies.js'
 import {getStructuredData} from '../src/lib/structuredData.js'
+import {blogCategories,blogTags} from '../src/lib/blogTaxonomy.js'
 
 const outputRoot='dist'
 const siteOrigin='https://kizil.dev'
@@ -14,6 +15,8 @@ const routes=new Set(Object.keys(routeMetadata).filter(route=>!['/giris','/admin
 for(const article of blogArticles)routes.add('/blog/'+article.slug)
 for(const sector of sectorSolutions)routes.add('/sektorler/'+sector.slug)
 for(const study of caseStudies)routes.add('/referanslar/'+study.slug)
+for(const category of blogCategories)routes.add('/blog/kategori/'+category.slug)
+for(const tag of blogTags)routes.add('/blog/etiket/'+tag.slug)
 
 function replaceMeta(html,attribute,key,value){
  const escapedKey=key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
