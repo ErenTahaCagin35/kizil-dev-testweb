@@ -4,6 +4,7 @@ import {routeMetadata,getRouteMetadata} from '../src/lib/routeMetadata.js'
 import {blogArticles} from '../src/lib/blogArticles.js'
 import {sectorSolutions} from '../src/lib/sectorSolutions.js'
 import {caseStudies} from '../src/lib/caseStudies.js'
+import {getStructuredData} from '../src/lib/structuredData.js'
 
 const outputRoot='dist'
 const siteOrigin='https://kizil.dev'
@@ -47,6 +48,8 @@ function renderSocialHtml(template,route){
   'twitter:image':socialImage
  }))html=replaceMeta(html,key.startsWith('og:')?'property':'name',key,value)
  html=html.replace(/<link rel="canonical"[^>]*>/i,'<link rel="canonical" href="'+canonical+'"/>')
+ const schemaScript='<script type="application/ld+json">'+JSON.stringify(getStructuredData(route,siteOrigin)).replaceAll('<','\\u003c')+'</script>'
+ html=html.replace('</head>',schemaScript+'</head>')
  return html
 }
 
