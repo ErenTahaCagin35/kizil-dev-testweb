@@ -155,3 +155,13 @@ Kullanıcının Faz 9 için verdiği 10 maddelik liste aynen korunmuştur. Faz 8
 - [ ] Kullanıcının iPhone ekran görüntüsü footer incelemesini gösteriyor; footer şimdilik değiştirilmeden korunacak. Faz 9'un tüm sayfaları için kapsamlı gerçek cihaz kabulü ayrıca bekliyor.
 - [x] Görev 91–104 uygulama ve otomatik test doğrulaması tamamlandı; Görev 105 yalnızca kalan manuel/preview kontrolleri nedeniyle açık.
 - [x] PR #29 açık/taslak durumda tutuldu; `main` dalına merge yapılmadı.
+
+
+### 2026-12-24 — CI tekrar doğrulaması
+- [x] Son kod ve CI yapılandırması commit'i `a596d1632bd01da78a70dfd38b394fe3dda87994` için GitHub Actions run `51651488954` başarılı tamamlandı.
+- [x] Lint, dependency/security kontrolleri, CSS/duplicate audit, unit test, quality check ve production build başarılı.
+- [x] Playwright E2E: **50/50 test geçti**.
+- [x] Bundle bütçeleri geçti: JS 202.05 KB gzip, CSS 68.49 KB gzip, ana JS 95.50 KB gzip.
+- [ ] Cloudflare preview güvenlik başlıkları hâlâ bağımsız olarak doğrulanamadı: Faz 9 preview isteği Cloudflare Access oturum açma yönlendirmesine gidiyor; CI bunu açıkça doğrulama yerine geçirmeden atlıyor.
+- [ ] Görev 105 için tüm Faz 9 sayfalarında gerçek iPhone/Android cihaz kabulü bekliyor.
+- [x] PR #29 mergeable, ancak açık/taslak tutuluyor; main'e merge edilmedi.
