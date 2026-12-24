@@ -758,9 +758,3 @@ assert.ok(seoRouteMetadataHook.includes("pathname==='/giris'")&&seoRouteMetadata
 for(const privatePath of ['/giris','/admin*','/panel*'])assert.ok(hostingHeaders.includes(privatePath),'Missing private-route X-Robots policy for '+privatePath)
 console.log('Technical SEO guard passed: canonical sitemap, robots policy, dynamic routes and private-route noindex headers.')
 
-
-const seoPrerender=read('scripts/prerender-social.mjs')
-const seoRobots=read('public/robots.txt')
-assert.ok(seoRobots.includes('Sitemap: https://kizil.dev/sitemap.xml')&&seoRobots.includes('Disallow: /giris')&&seoRobots.includes('Disallow: /admin-giris'),'Robots directives must point to canonical sitemap and exclude authentication routes')
-assert.ok(seoPrerender.includes("fs.writeFileSync(path.join(outputRoot,'sitemap.xml'),sitemap)")&&seoPrerender.includes('const sitemapEntries=[...routes].sort()'),'Production build must generate a sorted XML sitemap from the public route registry')
-console.log('Technical SEO guard passed: canonical robots policy and build-generated public sitemap.')
