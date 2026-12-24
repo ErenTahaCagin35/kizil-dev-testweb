@@ -691,3 +691,18 @@ test('blog category and tag archives filter content and link between related top
  const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}))
  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport+1)
 })
+
+
+test('article reading progress and source references are accessible on mobile',async({page})=>{
+ await page.setViewportSize({width:390,height:844})
+ await page.goto('/blog/dijital-urun-dogru-soruyla-baslar')
+ await waitForLoader(page)
+ const progress=page.getByRole('progressbar',{name:'Makale okuma ilerlemesi'})
+ await expect(progress).toBeVisible()
+ await expect(page.getByRole('heading',{name:'Kaynaklar ve ileri okuma'})).toBeVisible()
+ const sources=page.locator('.blog-article-sources a')
+ await expect(sources).toHaveCount(2)
+ await expect(sources.first()).toHaveAttribute('target','_blank')
+ await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight))
+ await expect(progress).toHaveAttribute('aria-valuenow','100')
+})
