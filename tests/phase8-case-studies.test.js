@@ -34,6 +34,6 @@ test('case study content is explicitly illustrative and contains no fabricated c
 test('case study page provides accessible disclosure, navigation and responsive styling',()=>{
  for(const token of ['role="note"','role="note"','/iletisim','/referanslar','case-study-approach','case-study-capabilities'])
   assert.ok(page.includes(token),'Missing case study feature: '+token)
- for(const token of ['.case-study-card:focus-within','@media(max-width:700px){.case-study-grid','@media(prefers-reduced-motion:reduce){.case-study-grid'])
+ for(const token of ['.case-study-card:focus-within','@media(max-width:700px){','.case-study-grid{grid-template-columns:1fr}','@media(prefers-reduced-motion:reduce){.case-study-grid'])
   assert.ok(styles.includes(token),'Missing case study style: '+token)
 })
