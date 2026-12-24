@@ -679,3 +679,14 @@ assert.ok(glossaryPageSource.includes('aria-label="Teknoloji sözlüğünde ara"
 assert.ok(glossaryDataSource.includes('export const glossaryTerms=')&&glossaryDataSource.includes('export function getGlossaryTerm(term)'),'Glossary terms must use a structured local dataset')
 assert.ok(!glossaryPageSource.includes('dangerouslySetInnerHTML')&&!glossaryPageSource.includes('innerHTML')&&!glossaryPageSource.includes('eval('),'Glossary must not use unsafe HTML injection or dynamic execution')
 console.log('Phase 8 technology glossary route, dataset and accessibility guards passed.')
+
+
+// Phase 8 FAQ center route, content, accessible filtering and accordion guards.
+const faqRouteSource=read('src/PublicRoutes.jsx')
+const faqPageSource=read('src/pages/FAQCenter.jsx')
+const faqDataSource=read('src/lib/faqItems.js')
+assert.ok(faqRouteSource.includes("const FAQCenter=lazy(()=>import('./pages/FAQCenter.jsx')")&&faqRouteSource.includes('<Route path="/sss" element={<FAQCenter/>}/>'),'FAQ center must be registered as a lazy public route')
+assert.ok(faqPageSource.includes('aria-label="SSS kategorileri"')&&faqPageSource.includes('aria-label="Sık sorulan sorularda ara"')&&faqPageSource.includes('aria-expanded={isOpen}')&&faqPageSource.includes('aria-controls={panelId}'),'FAQ filters and accordion must be accessible')
+assert.ok(faqDataSource.includes('export const faqItems=')&&faqDataSource.includes('export function getFaqItem(id)'),'FAQ must use structured local content')
+assert.ok(!faqPageSource.includes('dangerouslySetInnerHTML')&&!faqPageSource.includes('innerHTML')&&!faqPageSource.includes('eval('),'FAQ must not use unsafe HTML injection or dynamic execution')
+console.log('Phase 8 FAQ center route, structured content and accessibility guards passed.')
