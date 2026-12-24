@@ -48,6 +48,7 @@ test('How We Build stage selection updates output and accessible progress',async
  await expect(page.getByRole('heading',{name:'Mühendislik'})).toBeVisible()
  await expect(page.getByRole('progressbar',{name:'Aşama ilerlemesi'})).toHaveAttribute('aria-valuenow','4')
  await expect(page.getByText('Çalışan ürün parçaları · Kod incelemesi')).toBeVisible()
+ await expect(page.locator('#phase9-stage-detail')).toHaveCSS('animation-name','phase9-stage-enter')
 })
 
 test('manifesto and brand story preserve values and distinguish future intent',async({page})=>{
@@ -104,6 +105,8 @@ test('keyboard shortcuts support slash, Ctrl or Command K, help dialog and Escap
  await expect(page).toHaveURL(/\/tasarim-sistemi$/)
  await page.keyboard.press('Control+k')
  await expect(dialog).toBeVisible()
+ await page.keyboard.press('Shift+Tab')
+ await expect(dialog.getByRole('option').last()).toBeFocused()
  await page.keyboard.press('Escape')
  await expect(dialog).toHaveCount(0)
  await page.keyboard.press('?')
@@ -155,6 +158,13 @@ test('Phase 9 public pages keep named interactive controls and an H1/main landma
   const unnamed=await page.locator('button').evaluateAll(buttons=>buttons.filter(button=>!((button.innerText||'').trim()||button.getAttribute('aria-label')||button.getAttribute('title'))).length)
   expect(unnamed,'Unnamed buttons on '+path).toBe(0)
  }
+})
+
+test('homepage slogan respects the site-level reduced-motion preference',async({page})=>{
+ await page.goto('/');await waitForPage(page)
+ const motion=page.getByRole('button',{name:/Animasyonlar açık|Azaltılmış hareket/})
+ await motion.click()
+ await expect(page.locator('.typewriter-text')).toHaveText('dijital sistemler.')
 })
 
 test('Phase 9 route JavaScript and CSS transfer remains within the acceptance budget',async({page})=>{
