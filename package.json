@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build && node scripts/prerender-social.mjs",
+    "build": "node scripts/generate-seo-assets.mjs && vite build && node scripts/prerender-social.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "quality:check": "node scripts/quality-check.mjs",
     "test": "node --test",
