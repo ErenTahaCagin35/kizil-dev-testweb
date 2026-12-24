@@ -33,7 +33,7 @@ assert.ok(portal.includes('Gerçek tahsilat'),'Billing demo limitations must be 
 assert.ok(portal.includes('Gerçek dosya yükleme'),'File storage demo limitations must be explicit')
 console.log('Quality guard passed: portal routes, lazy loading, responsive/reduced-motion, private SEO, eager route loading and demo disclosures.')
 
-const securitySources=['src/pages/BlogHome.jsx','src/App.jsx','src/PublicRoutes.jsx','src/CustomerWorkspace.jsx','src/Phase3.jsx','src/Phase4.jsx','src/Phase4Plus.jsx','src/lib/demoStorage.js']
+const securitySources=['src/pages/BlogHome.jsx','src/App.jsx','src/PublicRoutes.jsx','src/CustomerWorkspace.jsx','src/Phase3.jsx','src/Phase4.jsx','src/Phase4Plus.jsx','src/lib/demoStorage.js','src/lib/structuredData.js']
 for(const path of securitySources){
  const source=read(path)
  assert.ok(!/\b(?:dangerouslySetInnerHTML|innerHTML)\b/.test(source),'Unsafe HTML injection API found in '+path)
@@ -758,3 +758,10 @@ assert.ok(seoRouteMetadataHook.includes("pathname==='/giris'")&&seoRouteMetadata
 for(const privatePath of ['/giris','/admin*','/panel*'])assert.ok(hostingHeaders.includes(privatePath),'Missing private-route X-Robots policy for '+privatePath)
 console.log('Technical SEO guard passed: canonical sitemap, robots policy, dynamic routes and private-route noindex headers.')
 
+
+
+const structuredDataSource=read('src/lib/structuredData.js')
+const schemaPrerender=read('scripts/prerender-social.mjs')
+assert.ok(structuredDataSource.includes("'@type':'Organization'")&&structuredDataSource.includes("'@type':'BreadcrumbList'")&&structuredDataSource.includes("'@type':'Article'"),'Structured data must define Organization, BreadcrumbList and Article schemas')
+assert.ok(schemaPrerender.includes('getStructuredData')&&schemaPrerender.includes('application/ld+json')&&schemaPrerender.includes("replaceAll('<','\\\\u003c')"),'Public HTML prerender must safely serialize JSON-LD schema data')
+console.log('Schema.org guard passed: Organization, Article, BreadcrumbList and crawler-readable JSON-LD output.')
