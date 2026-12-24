@@ -16,7 +16,7 @@ for(const study of caseStudies)routes.add('/referanslar/'+study.slug)
 
 function replaceMeta(html,attribute,key,value){
  const escapedKey=key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
- const pattern=new RegExp('<meta\\s+'+attribute+'=["\\']'+escapedKey+'["\\'][^>]*>','gi')
+ const pattern=new RegExp("<meta\\s+"+attribute+"=[\"']"+escapedKey+"[\"'][^>]*>","gi")
  const tag='<meta '+attribute+'="'+key+'" content="'+escapeHtml(value)+'"/>'
  return pattern.test(html)?html.replace(pattern,tag):html.replace('</head>',tag+'</head>')
 }
