@@ -58,10 +58,3 @@ for(const route of routes){
  fs.writeFileSync(target,html)
 }
 console.log('Social metadata prerendered for '+routes.size+' public routes.')
-
-
-const xmlEscape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const sitemapEntries=[...routes].sort().map(route=>'<url><loc>'+xmlEscape(siteOrigin+(route==='/'?'/':route))+'</loc></url>').join('\n  ')
-const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  '+sitemapEntries+'\n</urlset>\n'
-fs.writeFileSync(path.join(outputRoot,'sitemap.xml'),sitemap)
-console.log('XML sitemap generated for '+routes.size+' indexable public routes.')
