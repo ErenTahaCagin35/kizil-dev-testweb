@@ -82,6 +82,7 @@ test('product identities expose separate palettes, typography and visual motifs'
 })
 
 test('design system explorer includes palette, typography, spacing, states and reusable micro-actions',async({page})=>{
+ await page.context().grantPermissions(['clipboard-read','clipboard-write'])
  await page.goto('/tasarim-sistemi');await waitForPage(page)
  await page.getByRole('group',{name:'Tasarım sistemi markaları'}).getByRole('button',{name:'RENEK'}).click()
  await expect(page.getByText('#F59E0B')).toBeVisible()
