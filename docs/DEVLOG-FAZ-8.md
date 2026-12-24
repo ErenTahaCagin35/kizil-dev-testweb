@@ -22,7 +22,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] **74 — Sektörel çözüm sayfaları:** Perakende/e-ticaret, saha operasyonları, profesyonel hizmetler ve üretim/lojistik için sektör merkezi, slug detay rotaları, ihtiyaç/çözüm akışları, ilgili hizmetler ve iletişim CTA’ları eklendi; doğrulanmamış müşteri/başarı iddiası kullanılmadı.
 - [x] **75 — Sık sorulan sorular merkezi:** 18 özgün yanıt, kategori filtreleri, Türkçe arama, erişilebilir accordion, boş durum ve iletişim CTA’sı eklendi.
 - [x] **76 — Referans ve konsept hikâyeleri alanı:** Üç örnek senaryo için liste/detay rotaları, şeffaf demo açıklaması, ihtiyaç/çözüm yaklaşımı ve ilgili yetkinlik alanları eklendi; gerçek müşteri veya ölçülmüş başarı iddiası kullanılmadı.
-- [x] **77 — İndirilebilir şirket tanıtım dokümanları:** HTML ve Markdown formatlarında kurumsal tanıtım dokümanları, `/dokumanlar` kaynak merkezi ve yazdırma/PDF kaydetme yönergesi eklendi.
+- [ ] **77 — İndirilebilir şirket tanıtım dokümanları:** HTML ve Markdown formatlarında kurumsal tanıtım dokümanları, `/dokumanlar` kaynak merkezi ve yazdırma/PDF kaydetme yönergesi eklendi.
 - [ ] **78 — Sosyal medya paylaşım önizlemeleri:** Open Graph/Twitter Card metadata ve paylaşım görünümü.
 - [ ] **79 — İletişim ve teklif formu deneyiminin geliştirilmesi:** Alan gruplama, doğrulama, hata/başarı durumları ve erişilebilir geri bildirim; gerçek gönderim yok.
 - [ ] **80 — Demo rezervasyon arayüzü:** Takvim/saat seçimi ve rezervasyon özeti demo etkileşimi; gerçek takvim veya rezervasyon servisi yok.
