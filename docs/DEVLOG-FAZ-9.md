@@ -4,7 +4,7 @@
 
 **Çalışma dalı:** `phase-9-brand-experience`  
 **Başlangıç noktası:** `main` — `49899fc24b63000f54b0bb12f8d998113b461f5c`  
-**Durum:** İlk uygulama grubu geliştirildi; CI doğrulaması sürüyor.  
+**Durum:** Faz 9 kapsamındaki arayüzler geliştirildi; birleştirilmiş E2E kabulü için test düzeltmesi gönderildi, yeni doğrulama bekleniyor.  
 **Kapsam:** Görev 91–105 · Kızıl.dev'e özgü marka ve etkileşim deneyimleri.  
 **Teknik sınır:** Yalnızca React/Vite frontend; backend, API veya veritabanı yok.
 
@@ -120,3 +120,13 @@ Kullanıcının Faz 9 için verdiği 10 maddelik liste aynen korunmuştur. Faz 8
 - [x] Görev 103 — Footer içinde yerel olarak saklanan, işletim sistemi tercihini başlangıçta dikkate alan hareket azaltma kontrolü.
 - [x] Görev 104 — / hızlı arama kısayolu; Ctrl/⌘+K korunuyor ve kısayol yardımına eklendi.
 - [ ] Görev 94–105 için birleştirilmiş CI, E2E, mobil ve bundle doğrulaması bekleniyor.
+
+
+### 2026-12-24 — Birleştirilmiş E2E kabul testi ve düzeltme
+- [x] Yeni Faz 9 E2E kabul paketi eklendi; önceki CI'da 42 test geçti, 3 test başarısız oldu.
+- [x] Marka hikâyesi testindeki çoklu metin eşleşmesi `exact: true` ile düzeltildi.
+- [x] Sayfa hazır olma kontrolü, dekoratif yükleyicinin DOM'dan kaldırılmasına bağımlı olmayacak şekilde ana içerik başlığı görünürlüğüne taşındı.
+- [x] 320 px mobil genişlikte yedi public rotada yatay taşma ve sayfa hatası kontrolü pakette tutuldu.
+- [x] Düzeltme commit'i: `510c83e713d1572455465e2aa37ec3fb501c9cf9`.
+- [ ] Düzeltme commit'i için yeni CI/E2E sonucu henüz oluşmadı; görevler kabul doğrulaması tamamlanana kadar tamamlandı işaretlenmeyecek.
+- [ ] Cloudflare Pages preview güvenlik başlık kontrolü, yeni E2E paketi yeşile döndükten sonra yeniden doğrulanacak.
