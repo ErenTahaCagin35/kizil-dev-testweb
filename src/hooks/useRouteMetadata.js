@@ -1,23 +1,36 @@
 import {useEffect} from 'react'
 import {getRouteMetadata} from '../lib/routeMetadata.js'
 
+const socialImage='/kizil-dev-logo.png'
+
+function setMeta(documentRef,selector,attribute,value){
+ let element=documentRef.querySelector(selector)
+ if(!element){element=documentRef.createElement('meta');const [key,name]=attribute;element.setAttribute(key,name);documentRef.head.appendChild(element)}
+ element.setAttribute('content',value)
+}
+
 export function applyRouteMetadata(pathname,documentRef,origin){
  const meta=getRouteMetadata(pathname)
- documentRef.title=meta.title
- const description=documentRef.querySelector('meta[name="description"]')
- if(description)description.setAttribute('content',meta.description)
- const ogTitle=documentRef.querySelector('meta[property="og:title"]')
- if(ogTitle)ogTitle.setAttribute('content',meta.title)
- const ogDescription=documentRef.querySelector('meta[property="og:description"]')
- if(ogDescription)ogDescription.setAttribute('content',meta.description)
+ const canonicalUrl=origin+pathname
+ const imageUrl=origin+socialImage
  const isPrivateRoute=pathname.startsWith('/panel')||pathname.startsWith('/admin')
- const robots=documentRef.querySelector('meta[name="robots"]')
- if(robots)robots.setAttribute('content',isPrivateRoute?'noindex,nofollow':'index,follow')
+ const isArticle=pathname.startsWith('/blog/')
+ documentRef.title=meta.title
+ setMeta(documentRef,'meta[name="description"]',['name','description'],meta.description)
+ setMeta(documentRef,'meta[property="og:title"]',['property','og:title'],meta.title)
+ setMeta(documentRef,'meta[property="og:description"]',['property','og:description'],meta.description)
+ setMeta(documentRef,'meta[property="og:type"]',['property','og:type'],isArticle?'article':'website')
+ setMeta(documentRef,'meta[property="og:url"]',['property','og:url'],canonicalUrl)
+ setMeta(documentRef,'meta[property="og:image"]',['property','og:image'],imageUrl)
+ setMeta(documentRef,'meta[property="og:image:alt"]',['property','og:image:alt'],'kızıl.dev marka logosu')
+ setMeta(documentRef,'meta[name="twitter:card"]',['name','twitter:card'],'summary_large_image')
+ setMeta(documentRef,'meta[name="twitter:title"]',['name','twitter:title'],meta.title)
+ setMeta(documentRef,'meta[name="twitter:description"]',['name','twitter:description'],meta.description)
+ setMeta(documentRef,'meta[name="twitter:image"]',['name','twitter:image'],imageUrl)
+ setMeta(documentRef,'meta[name="robots"]',['name','robots'],isPrivateRoute?'noindex,nofollow':'index,follow')
  let canonical=documentRef.querySelector('link[rel="canonical"]')
  if(!canonical){canonical=documentRef.createElement('link');canonical.rel='canonical';documentRef.head.appendChild(canonical)}
- canonical.href=origin+pathname
- const ogUrl=documentRef.querySelector('meta[property="og:url"]')
- if(ogUrl)ogUrl.setAttribute('content',canonical.href)
+ canonical.href=canonicalUrl
 }
 
 export function useRouteMetadata(pathname){
