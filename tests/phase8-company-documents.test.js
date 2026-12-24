@@ -29,6 +29,6 @@ test('downloadable documents are real local assets and offer print-ready HTML pl
 
 test('document cards and disclosure remain accessible and responsive',()=>{
  assert.ok(page.includes('company-documents-note')&&page.includes('role="note"'))
- assert.ok(page.includes('target:\'_blank\',rel:\'noopener noreferrer\''))
+ assert.ok(page.includes("target:'_blank',rel:'noopener noreferrer'"))
  for(const token of ['.company-documents-grid','.company-document-card:focus-within','@media(max-width:700px){','.company-documents-grid{grid-template-columns:1fr}'])assert.ok(styles.includes(token),'Missing responsive document style: '+token)
 })
