@@ -610,7 +610,7 @@ test('contact form validates required fields and announces a frontend-only previ
  expect(await page.locator('input[name="email"]').evaluate(input=>input.validity.typeMismatch)).toBe(true)
  await page.locator('input[name="email"]').fill('test@example.com')
  await submit.click()
- await expect(page.getByRole('heading',{name:'Talep önizlemeniz hazır.'})).toBeVisible()
+ await expect(page.getByRole('heading',{name:'Talebiniz hazır.'})).toBeVisible()
  await expect(page.getByRole('status')).toContainText('sunucuya gönderilmez')
 })
 
