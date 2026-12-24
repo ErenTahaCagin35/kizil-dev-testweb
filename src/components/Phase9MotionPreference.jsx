@@ -15,12 +15,19 @@ function initialPreference(){
 
 export function MotionPreferenceControl(){
  const [preference,setPreference]=useState(initialPreference)
+ const [systemReduced,setSystemReduced]=useState(()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false)
+ useEffect(()=>{
+  const media=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  if(!media)return
+  const onChange=event=>{setSystemReduced(event.matches);if(event.matches)setPreference('reduced')}
+  media.addEventListener?.('change',onChange)
+  return()=>media.removeEventListener?.('change',onChange)
+ },[])
  useEffect(()=>{
   document.documentElement.dataset.motionPreference=preference
   window.dispatchEvent(new Event('kizil:motion-preference-change'))
   try{window.localStorage.setItem(STORAGE_KEY,preference)}catch{}
  },[preference])
- const systemReduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
  const reduced=preference==='reduced'||systemReduced
  return <button type="button" className="phase9-motion-toggle" aria-pressed={reduced} disabled={systemReduced} onClick={()=>setPreference(value=>value==='reduced'?'full':'reduced')} title={systemReduced?'İşletim sisteminiz hareket azaltmayı zorunlu tutuyor':'Animasyon yoğunluğunu değiştir'}>
   <Activity size={15}/><span>{systemReduced?'Sistem tercihi: hareket azaltıldı':reduced?'Azaltılmış hareket':'Animasyonlar açık'}</span>
