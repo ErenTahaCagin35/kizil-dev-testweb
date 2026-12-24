@@ -54,16 +54,16 @@ npm run preview
 - `/admin-giris` — Yönetici demo girişi
 - `/panel` — Müşteri paneli (demo oturumu gerekir)
 - `/admin` — Yönetim paneli (demo oturumu gerekir)
-- `/developer-mode`, `/teknoloji-duvari`, `/how-we-build`, `/manifesto`, `/marka-hikayemiz`, `/urun-ekosistemi` — Faz 9 marka ve mühendislik deneyimleri
+- `/developer-mode`, `/teknoloji-duvari`, `/how-we-build`, `/manifesto`, `/marka-hikayemiz`, `/urun-ekosistemi`, `/tasarim-sistemi` — Faz 9 marka ve mühendislik deneyimleri
 - `/destek`, `/gizlilik`, `/kosullar`
 
 ## Arayüz özellikleri
-- Açılış animasyonu, dinamik typewriter sloganları, Developer Mode, teknoloji duvarı, How We Build, dijital manifesto ve ürün kimliği deneyimleri
+- Açılış animasyonu, dinamik typewriter sloganları, Developer Mode, teknoloji duvarı, How We Build, dijital manifesto, ürün kimliği ve Design System Explorer deneyimleri
 - Scroll progress, sayfa geçişi, scroll reveal ve hareketli hero
 - Mobil navigasyon; seçim sonrası otomatik kapanır
 - Responsive kurumsal sayfalar, proje/ürün kartları ve iletişim formu
 - Demo müşteri ve yönetim panelleri, arama, modal, toast ve örnek dosya indirme
-- `prefers-reduced-motion` desteği ve klavye odak stilleri
+- `prefers-reduced-motion` desteği, saklanabilen hareket azaltma tercihi, `/` hızlı arama kısayolu ve klavye odak stilleri
 
 ## Faz ve geliştirme günlüğü
 - [Faz 6 — Yönetim ve Operasyon Merkezi Devlog](docs/DEVLOG-FAZ-6.md): kapsam, alt görevler, kalite kontrol listesi ve ilerleme kayıtları.
