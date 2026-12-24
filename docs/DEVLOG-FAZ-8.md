@@ -21,7 +21,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] **73 — Teknoloji sözlüğü:** 30 teknoloji terimi, arama, Türkçe alfabetik/kategori keşfi, örnekli açıklama ve ilişkili kavram geçişleri.
 - [x] **74 — Sektörel çözüm sayfaları:** Perakende/e-ticaret, saha operasyonları, profesyonel hizmetler ve üretim/lojistik için sektör merkezi, slug detay rotaları, ihtiyaç/çözüm akışları, ilgili hizmetler ve iletişim CTA’ları eklendi; doğrulanmamış müşteri/başarı iddiası kullanılmadı.
 - [x] **75 — Sık sorulan sorular merkezi:** 18 özgün yanıt, kategori filtreleri, Türkçe arama, erişilebilir accordion, boş durum ve iletişim CTA’sı eklendi.
-- [ ] **76 — Referans ve müşteri hikâyeleri alanı:** Proje/başarı hikâyesi kartları ve detay anlatımı; doğrulanmamış müşteri veya başarı iddiası kullanılmayacak.
+- [x] **76 — Referans ve konsept hikâyeleri alanı:** Üç örnek senaryo için liste/detay rotaları, şeffaf demo açıklaması, ihtiyaç/çözüm yaklaşımı ve ilgili yetkinlik alanları eklendi; gerçek müşteri veya ölçülmüş başarı iddiası kullanılmadı.
 - [ ] **77 — İndirilebilir şirket tanıtım dokümanları:** Gerçek ve onaylı dosyalarla çalışan indirme deneyimi; örnek dosyalar açıkça demo olarak etiketlenecek.
 - [ ] **78 — Sosyal medya paylaşım önizlemeleri:** Open Graph/Twitter Card metadata ve paylaşım görünümü.
 - [ ] **79 — İletişim ve teklif formu deneyiminin geliştirilmesi:** Alan gruplama, doğrulama, hata/başarı durumları ve erişilebilir geri bildirim; gerçek gönderim yok.
@@ -55,7 +55,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 
 ## İlerleme kaydı
 
-### 2026-12-24 — Görev 75: sık sorulan sorular merkezi
+### 2026-12-24 — Görev 76: referans ve konsept senaryoları\n- [x] `/referanslar` merkezi ve üç ayrı detay rotası eklendi.\n- [x] Perakende operasyonu, saha servis koordinasyonu ve profesyonel hizmet müşteri yolculuğu için yapılandırılmış konsept senaryoları yazıldı.\n- [x] Liste ve detay sayfalarında içeriklerin gerçek müşteri projesi, teslimat veya ölçülmüş sonuç olmadığını belirten görünür açıklamalar eklendi.\n- [x] Her senaryo için bağlam, ihtiyaç, çözüm yaklaşımı, hedeflenen deneyim ve ilgili yetkinlik alanları sunuldu.\n- [x] Dinamik SEO metadata, footer bağlantısı, responsive tasarım, klavye odağı ve reduced-motion stilleri eklendi.\n- [x] Birim, kalite ve mobil Playwright E2E kontrolleri eklendi; CI doğrulaması bekleniyor.\n- [x] Frontend-only; backend, API, CMS veya müşteri verisi entegrasyonu eklenmedi.\n\n### 2026-12-24 — Görev 75: sık sorulan sorular merkezi
 - [x] `/sss` rotası lazy-loaded public sayfa olarak eklendi; sayfa başlığı ve açıklaması tanımlandı.
 - [x] Genel, hizmetler, proje süreci, teknik ve destek başlıklarında 18 özgün soru/yanıt içeren yapılandırılmış yerel veri kümesi oluşturuldu.
 - [x] Kategori filtreleri, Türkçe duyarlı arama, sonuç sayısı ve filtreleri temizleme boş durumu geliştirildi.
