@@ -710,5 +710,5 @@ assert.ok(publicRoutes.includes("const CompanyDocuments=lazy(()=>import('./pages
 assert.ok(companyDocuments.includes('/dokumanlar/kizil-dev-kurumsal-tanitim.html')&&companyDocuments.includes('/dokumanlar/kizil-dev-kurumsal-tanitim.md'),'Company document cards must link to the committed static assets')
 assert.ok(companyHtml.includes('@media print')&&companyHtml.includes('<html lang="tr">'),'Corporate HTML must be Turkish and print-ready')
 assert.ok(companyMarkdown.includes('# kızıl.dev — Kurumsal Tanıtım'),'Corporate Markdown document must include the complete profile')
-assert.ok(!/dangerouslySetInnerHTML|innerHTML|eval\\s*\\(/.test(companyDocuments),'Company document hub must not use unsafe HTML injection or dynamic execution')
+assert.ok(!companyDocuments.includes('dangerouslySetInnerHTML')&&!companyDocuments.includes('innerHTML')&&!companyDocuments.includes('eval('),'Company document hub must not use unsafe HTML injection or dynamic execution')
 console.log('Phase 8 corporate document guard passed: lazy route, committed assets, print layout and safe rendering.')
