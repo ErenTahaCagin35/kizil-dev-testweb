@@ -17,6 +17,7 @@ export function MotionPreferenceControl(){
  const [preference,setPreference]=useState(initialPreference)
  useEffect(()=>{
   document.documentElement.dataset.motionPreference=preference
+  window.dispatchEvent(new Event('kizil:motion-preference-change'))
   try{window.localStorage.setItem(STORAGE_KEY,preference)}catch{}
  },[preference])
  const systemReduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
