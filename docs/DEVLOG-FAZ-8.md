@@ -198,7 +198,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] Robots.txt sitemap adresi canonical `https://kizil.dev/sitemap.xml` olarak doğrulandı.
 - [x] Production build sırasında route registry ve dinamik blog/sektör/referans slug'larından sıralı XML sitemap üretiliyor; kimlik doğrulama rotaları dışarıda bırakılıyor.
 - [x] Mevcut public URL yapısı ve sayfa metadata'sı testlerle kontrol edildi.
-- [ ] CI doğrulaması bekleniyor.
+- [x] CI run `51546422283` başarılı: 237 birim testi, quality check, production build, bundle report ve 34 Playwright E2E testi geçti.
 
 
 ### 2026-12-24 — Görev 82: teknik SEO ve indeksleme altyapısı
@@ -222,3 +222,9 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] Birim testleri Organization/Article/BreadcrumbList alanlarını ve canonical bağlantıları kontrol ediyor; kalite guard'ları JSON-LD üretimini denetliyor.
 - [ ] CI doğrulaması bekleniyor.
 - [x] Frontend/build-time only; üçüncü taraf schema servisi veya backend eklenmedi.
+
+
+### 2026-12-24 — Görev 83 kabul doğrulaması
+- [x] CI run `51546422283` başarılı: lint, güvenlik taraması, dependency audit, CSS/duplicate audit, 237 birim testi, quality check, production build, bundle report ve 34 Playwright E2E testi geçti.
+- [x] Build-time HTML çıktısına Organization, Article ve BreadcrumbList JSON-LD şemaları eklendi; schema alanları birim testleriyle doğrulandı.
+- [ ] Cloudflare Access preview hostuna 302 yönlendirmesi nedeniyle dış HTTP güvenlik başlığı kontrolü atlandı; bu kontrol güvenlik doğrulaması sayılmadı.
