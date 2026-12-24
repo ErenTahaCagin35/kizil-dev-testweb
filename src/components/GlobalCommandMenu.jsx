@@ -11,6 +11,7 @@ const commandItems=[
  {label:'Dijital manifesto',detail:'Marka değerleri ve üretim felsefesi',to:'/manifesto'},
  {label:'Marka hikâyemiz',detail:'Kızıl.dev ve ürün yolculuğu',to:'/marka-hikayemiz'},
  {label:'Ürün ekosistemi',detail:'SahaLink, RENEK ve Kızıl Intelligence',to:'/urun-ekosistemi'},
+ {label:'Design System Explorer',detail:'Renk, tipografi ve arayüz bileşenleri',to:'/tasarim-sistemi'},
  {label:'Çözümler',detail:'İşletmeniz için dijital çözümler',to:'/cozumler'},
  {label:'Ürünler',detail:'SahaLink ve ürünlerimiz',to:'/urunler'},
  {label:'Hakkımızda',detail:'Marka yaklaşımımız',to:'/hakkimizda'},
@@ -27,6 +28,9 @@ export function GlobalCommandMenu(){
  useEffect(()=>{
   const openMenu=()=>{setQuery('');setOpen(true)}
   const onKeyDown=e=>{
+   const target=e.target
+   const editable=target instanceof HTMLElement&&(target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(target.tagName))
+   if(!editable&&e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();openMenu()}
    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openMenu()}
    if(e.key==='Escape')setOpen(false)
   }
