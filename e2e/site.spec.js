@@ -650,7 +650,7 @@ test('demo booking builds a date/time summary and clearly does not create a real
  await page.getByLabel('E-posta adresiniz').fill('test@example.com')
  await expect(page.getByText('Özel yazılım').last()).toBeVisible()
  await page.getByRole('button',{name:/Randevu talebi oluştur/}).click()
- await expect(page.getByRole('heading',{name:'Görüşme taslağınız hazır.'})).toBeVisible()
+ await expect(page.getByRole('heading',{name:'Randevu talebiniz hazır.'})).toBeVisible()
  await expect(page.getByRole('status')).toContainText('Takvime kayıt yapılmadı')
  const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}))
  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport+1)
