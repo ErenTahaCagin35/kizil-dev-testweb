@@ -701,3 +701,14 @@ assert.ok(casePageSource.includes('Gerçek müşteri projesi')&&casePageSource.i
 assert.ok(caseDataSource.includes("type:'Konsept ürün senaryosu'")&&caseDataSource.includes('export function getCaseStudy'),'Case study data must be structured and labeled as concepts')
 assert.ok(!casePageSource.includes('dangerouslySetInnerHTML')&&!casePageSource.includes('innerHTML')&&!casePageSource.includes('eval('),'Case study page must not use unsafe HTML or dynamic execution')
 console.log('Phase 8 case study disclosure and route guards passed.')
+
+
+const companyDocuments=read('src/pages/CompanyDocuments.jsx')
+const companyHtml=read('public/dokumanlar/kizil-dev-kurumsal-tanitim.html')
+const companyMarkdown=read('public/dokumanlar/kizil-dev-kurumsal-tanitim.md')
+assert.ok(publicRoutes.includes("const CompanyDocuments=lazy(()=>import('./pages/CompanyDocuments.jsx')")&&publicRoutes.includes('<Route path="/dokumanlar" element={<CompanyDocuments/>}/>'),'Company documents must be a lazy-loaded public route')
+assert.ok(companyDocuments.includes('/dokumanlar/kizil-dev-kurumsal-tanitim.html')&&companyDocuments.includes('/dokumanlar/kizil-dev-kurumsal-tanitim.md'),'Company document cards must link to the committed static assets')
+assert.ok(companyHtml.includes('@media print')&&companyHtml.includes('<html lang="tr">'),'Corporate HTML must be Turkish and print-ready')
+assert.ok(companyMarkdown.includes('# kızıl.dev — Kurumsal Tanıtım'),'Corporate Markdown document must include the complete profile')
+assert.ok(!/dangerouslySetInnerHTML|innerHTML|eval\\s*\\(/.test(companyDocuments),'Company document hub must not use unsafe HTML injection or dynamic execution')
+console.log('Phase 8 corporate document guard passed: lazy route, committed assets, print layout and safe rendering.')
