@@ -122,6 +122,8 @@ test('keyboard shortcuts support slash, Ctrl or Command K, help dialog and Escap
  await page.keyboard.press('Control+k')
  await expect(dialog).toBeVisible()
  await page.keyboard.press('Shift+Tab')
+ await expect(dialog.getByRole('button',{name:'Aramayı kapat'})).toBeFocused()
+ await page.keyboard.press('Shift+Tab')
  await expect(dialog.getByRole('option').last()).toBeFocused()
  await page.keyboard.press('Escape')
  await expect(dialog).toHaveCount(0)
