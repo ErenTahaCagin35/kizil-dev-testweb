@@ -735,3 +735,11 @@ const quoteForm=phase3Forms.slice(quoteStart,quoteEnd)
 assert.ok(quoteForm.includes('type="email"')&&quoteForm.includes('minLength="20"')&&quoteForm.includes('role="status"'),'Quote form must validate contact details and announce its summary')
 assert.ok(quoteForm.includes('herhangi bir API, e-posta veya veritabanına gönderilmez'),'Quote form must clearly disclose frontend-only behavior')
 console.log('Contact/quote form guard passed: grouped fields, validation, live feedback and no fake submission.')
+
+
+const demoBookingSource=read('src/pages/DemoBooking.jsx')
+assert.ok(publicRoutes.includes("const DemoBooking=lazy(()=>import('./pages/DemoBooking.jsx')")&&publicRoutes.includes('<Route path="/demo-randevu" element={<DemoBooking/>}/>'),'Demo booking must be a lazy-loaded public route')
+assert.ok(demoBookingSource.includes('timeSlots.map')&&demoBookingSource.includes('Hafta içi bir gün seçin')&&demoBookingSource.includes('Geçmiş bir tarih seçilemez'),'Demo booking must provide date and weekday-aware time selection')
+assert.ok(demoBookingSource.includes('Geçerli bir e-posta adresi girin')&&demoBookingSource.includes('role="alert"')&&demoBookingSource.includes('role="status"'),'Demo booking must validate email and expose accessible feedback')
+assert.ok(demoBookingSource.includes('Takvime kayıt yapılmadı')&&demoBookingSource.includes('kişisel verileri sunucuya göndermez'),'Demo booking must disclose that it does not create a real reservation or send data')
+console.log('Demo booking guard passed: date/time/topic flow, email validation, accessible feedback and frontend-only boundary.')
