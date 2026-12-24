@@ -2010,3 +2010,17 @@ html[data-motion-preference="reduced"] *,html[data-motion-preference="reduced"] 
 .identity-type-renek:before{background:linear-gradient(135deg,transparent 0 18%,var(--identity-accent) 19% 21%,transparent 22% 42%,var(--identity-accent) 43% 45%,transparent 46%),linear-gradient(45deg,transparent 30%,color-mix(in srgb,var(--identity-accent),transparent 76%) 31% 58%,transparent 59%);clip-path:polygon(18% 0,100% 0,82% 100%,0 75%);opacity:.17}
 .identity-type-intelligence h2{font-weight:600;letter-spacing:-.45px;line-height:1.18}
 .identity-type-intelligence:before{background:repeating-radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--identity-accent),transparent 62%) 0 1px,transparent 2px 22px),radial-gradient(circle,var(--identity-soft),transparent 68%);border-radius:50%;opacity:.32}
+
+
+/* Tablet header: switch to the compact navigation before desktop links overflow. */
+@media(min-width:721px) and (max-width:820px){
+ .header{height:70px}
+ .nav-wrap{width:calc(100% - 36px)}
+ .nav-actions{display:none}
+ .menu-btn{display:block;background:none;border:0;color:#fff;flex:0 0 auto}
+ .global-search-trigger{margin-left:auto;margin-right:10px;flex:0 0 auto}
+ .nav{display:none;position:absolute;top:70px;left:0;right:0;margin:0;padding:20px;background:#0c1123;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+ .nav.nav-open{display:flex}
+ .nav>a{padding:14px 5px;border-bottom:1px solid var(--line);font-size:13px}
+ .mobile-actions{display:flex;flex-direction:column;margin-top:15px}
+}
