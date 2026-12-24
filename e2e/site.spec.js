@@ -706,3 +706,19 @@ test('article reading progress and source references are accessible on mobile',a
  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight))
  await expect(progress).toHaveAttribute('aria-valuenow','100')
 })
+
+
+test('cookie preference center stays unobtrusive until explicitly opened',async({page})=>{
+ await page.setViewportSize({width:390,height:844})
+ await page.goto('/')
+ await waitForLoader(page)
+ const openPreferences=page.getByRole('button',{name:'Gizlilik tercihlerini aç'})
+ await expect(openPreferences).toBeVisible()
+ await expect(page.getByRole('dialog',{name:'Gizlilik ve çerez tercihleri'})).toHaveCount(0)
+ await openPreferences.click()
+ const panel=page.getByRole('dialog',{name:'Gizlilik ve çerez tercihleri'})
+ await expect(panel).toBeVisible()
+ await panel.getByRole('button',{name:'Yalnızca zorunlu'}).click()
+ await expect(panel).toHaveCount(0)
+ await expect(openPreferences).toBeVisible()
+})
