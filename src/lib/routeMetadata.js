@@ -6,6 +6,7 @@ export const routeMetadata ={
    "/hizmetler":{title:"Hizmetlerimiz — kızıl.dev",description:"Özel yazılım, yapay zekâ, otomasyon, dijital ürün, web ve e-ticaret çözümlerimizi keşfedin."},
    "/calismalar":{title:"Çalışmalar & ürün laboratuvarı — kızıl.dev",description:"kızıl.dev ürün prototiplerini, etkileşimli demolarını ve teknik çalışmalarını keşfedin."},
    "/notlar":{title:"Teknoloji notları — kızıl.dev",description:"Yazılım, ürün geliştirme, yapay zekâ ve otomasyon üzerine pratik notlar."},
+   "/dokumanlar":{title:"Kurumsal dokümanlar — kızıl.dev",description:"kızıl.dev kurumsal tanıtım dokümanlarını, hizmet alanlarını ve çalışma yaklaşımını inceleyin."},
    "/referanslar":{title:"Referanslar ve konsept senaryoları — kızıl.dev",description:"kızıl.dev dijital ürün yaklaşımını örnekleyen temsili çözüm senaryolarını inceleyin. Gerçek müşteri referansı değildir."},
    "/sss":{title:"Sık sorulan sorular — kızıl.dev",description:"kızıl.dev hizmetleri, proje süreci, teknik yaklaşımı ve destek modeli hakkında sık sorulan soruların yanıtlarını keşfedin."},
    "/teknoloji-sozlugu":{title:"Teknoloji sözlüğü — yazılım, yapay zekâ ve altyapı kavramları | kızıl.dev",description:"API, yapay zekâ, otomasyon, bulut ve dijital ürün dünyasındaki teknoloji kavramlarını sade açıklamalar ve örneklerle keşfedin."},
