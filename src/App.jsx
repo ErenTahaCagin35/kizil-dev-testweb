@@ -22,6 +22,7 @@ import {CustomCursor} from './components/CustomCursor.jsx'
 import {MediaLightbox} from './components/MediaLightbox.jsx'
 import {ScrollProgress} from './components/ScrollProgress.jsx'
 import {AppErrorBoundary} from './components/AppErrorBoundary.jsx'
+import {CookiePreferenceCenter} from './components/Phase8Enhancements.jsx'
 
 export default function App(){
  const loc=useLocation()
@@ -32,5 +33,5 @@ export default function App(){
  const content=portal
   ? (portalAuthorized ? <PortalLayout admin={admin}><Suspense fallback={<PageSkeleton/>}><PortalRoutes/></Suspense></PortalLayout> : <Navigate to={admin?'/admin-giris':'/giris'} replace/>)
   : <><Header/><main id="main-content" tabIndex="-1" key={loc.pathname} className="route-enter"><Suspense fallback={<PageSkeleton/>}><PublicRoutes authorizeDemo={authorizeDemo}/></Suspense></main><Footer/></>
- return <><GlobalCommandMenu/><KeyboardShortcutsHelp/><MediaLightbox/><CustomCursor/><a className="skip-link" href="#main-content">İçeriğe geç</a><ScrollProgress/>{loading&&<SiteLoader exiting={exiting}/>}<div className="app-shell"><AppErrorBoundary>{content}</AppErrorBoundary></div><BackToTop/></>
+ return <><GlobalCommandMenu/><KeyboardShortcutsHelp/><MediaLightbox/><CustomCursor/><a className="skip-link" href="#main-content">İçeriğe geç</a><ScrollProgress/>{loading&&<SiteLoader exiting={exiting}/>}<div className="app-shell"><AppErrorBoundary>{content}</AppErrorBoundary></div><BackToTop/><CookiePreferenceCenter/></>
 }
