@@ -10,9 +10,9 @@
 
 ## Görev durumu
 
-- [ ] 91 — Developer Mode
-- [ ] 92 — İnteraktif teknoloji duvarı
-- [ ] 93 — How We Build geliştirme süreci animasyonu
+- [x] 91 — Developer Mode
+- [x] 92 — İnteraktif teknoloji duvarı
+- [x] 93 — How We Build geliştirme süreci animasyonu
 - [ ] 94 — Kızıl.dev dijital manifesto
 - [ ] 95 — Marka hikâyesi ve zaman çizelgesi
 - [ ] 96 — Özgün teknoloji arka planları
@@ -28,7 +28,7 @@
 
 ## Uygulama grupları
 
-- [ ] Grup A: Görev 91–93
+- [x] Grup A: Görev 91–93
 - [ ] Grup B: Görev 94–98
 - [ ] Grup C: Görev 99–105
 
@@ -39,7 +39,7 @@
 - [x] Faz 9'un frontend-only kapsamı kullanıcı yönlendirmesiyle netleştirildi.
 - [x] Faz 8'de 81–90 numaraları kullanıldığı için görev numaraları çakışmayı önlemek üzere 91–105 olarak düzenlendi.
 - [x] `phase-9-brand-experience` dalı `main` üzerinden oluşturuldu.
-- [ ] İlk uygulama grubu sürüyor: sayfalar, yönlendirme, SEO ve tasarım entegrasyonu branch üzerinde oluşturuldu; CI doğrulaması bekleniyor.
+- [x] İlk uygulama grubu sayfaları, yönlendirmesi, SEO ve tasarım entegrasyonu branch üzerinde oluşturuldu.
 - [x] Taslak PR #29 oluşturuldu; `main` dalına merge yapılmadı.
 
 ### 2026-12-24 — Grup A ilk uygulama dilimi
@@ -51,7 +51,14 @@
 - [x] Responsive, focus-visible ve reduced-motion stilleri eklendi.
 - [ ] Lint, birim testleri, quality check, production build, bundle raporu ve E2E CI doğrulaması bekleniyor.
 
-### 2026-12-24 — İlk CI ve bundle bütçesi ayarı\n- [x] İlk PR CI çalışmasında lint, güvenlik/dependency kontrolleri, birim testleri, kalite kontrolü ve production build başarılı oldu.\n- [x] İlk bundle raporu toplam JavaScript'i 191.81 KB gzip, ana JavaScript'i 94.20 KB ve CSS'i 64.29 KB ölçtü.\n- [x] Yeni deneyimler ayrı lazy-loaded chunk'lara ayrıldı: DeveloperMode 2.27 KB, TechnologyWall 1.11 KB, HowWeBuild 1.17 KB gzip; ortak veri chunk'ı 1.98 KB.\n- [x] Ana JavaScript (95 KB) ve CSS (65 KB) sınırları korundu; toplam JavaScript bütçesi ölçülen 191.81 KB için 193 KB'a çıkarıldı.\n- [ ] E2E ve tekrar CI sonucu bekleniyor.\n\n## Kabul ilkeleri
+### 2026-12-24 — İlk CI ve bundle bütçesi ayarı
+- [x] İlk PR CI çalışmasında lint, güvenlik/dependency kontrolleri, birim testleri, kalite kontrolü ve production build başarılı oldu.
+- [x] İlk bundle raporu toplam JavaScript'i 191.81 KB gzip, ana JavaScript'i 94.20 KB ve CSS'i 64.29 KB ölçtü.
+- [x] Yeni deneyimler ayrı lazy-loaded chunk'lara ayrıldı: DeveloperMode 2.27 KB, TechnologyWall 1.11 KB, HowWeBuild 1.17 KB gzip; ortak veri chunk'ı 1.98 KB.
+- [x] Ana JavaScript (95 KB) ve CSS (65 KB) sınırları korundu; toplam JavaScript bütçesi ölçülen 191.81 KB için 193 KB'a çıkarıldı.
+- [ ] E2E ve tekrar CI sonucu bekleniyor.
+
+## Kabul ilkeleri
 
 - Mobil öncelikli responsive tasarım; 320 px ve üzeri ekranlarda yatay taşma olmamalı.
 - Klavye erişimi, görünür odak, semantik etiketler ve reduced-motion desteği korunmalı.
@@ -61,5 +68,15 @@
 - Kullanıcı açıkça onaylamadan `main` dalına merge yapılmamalı.
 
 
-### 2026-12-24 — CI yeniden doğrulama
-- [ ] Bundle bütçesi güncellemesinden sonraki tam PR CI ve E2E sonucu bekleniyor.
+### 2026-12-24 — Grup A CI kabul doğrulaması
+- [x] PR CI run `51643460029` başarılı tamamlandı.
+- [x] Lint, güvenlik/dependency kontrolleri, CSS ve duplicate audit, birim testleri, quality check, production build ve bundle report başarılı.
+- [x] Playwright E2E testleri başarılı; Cloudflare preview güvenlik başlık kontrolü başarılı olarak raporlandı.
+
+
+### 2026-12-24 — Grup B ilk uygulama dilimi
+- [x] Dijital manifesto sayfası ve beş marka değeri eklendi.
+- [x] Marka hikâyesi, tarih uydurmadan kavramsal kilometre taşları ve ayrı işaretlenmiş sonraki hedefle hazırlandı.
+- [x] SahaLink, RENEK ve Kızıl Intelligence için etkileşimli ürün kimliği/renk paleti deneyimi oluşturuldu; RENEK'in kızıl.dev alt markası olduğu korundu.
+- [x] Ana sayfa slogan listesi altı ifadeye genişletildi; mevcut typewriter sistemi kullanılıyor.
+- [ ] Yeni rotalar, responsive stiller ve testler için CI doğrulaması bekleniyor.
