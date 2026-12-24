@@ -101,7 +101,7 @@ test('keyboard shortcuts support slash, Ctrl or Command K, help dialog and Escap
  await expect(dialog).toBeVisible()
  await dialog.getByRole('textbox',{name:'Sayfa ara'}).fill('Design System')
  await dialog.getByRole('option',{name:/Design System Explorer/}).click()
- await expect(page).toHaveURL(/\\/tasarim-sistemi$/)
+ await expect(page).toHaveURL(/\/tasarim-sistemi$/)
  await page.keyboard.press('Control+k')
  await expect(dialog).toBeVisible()
  await page.keyboard.press('Escape')
@@ -159,6 +159,6 @@ test('Phase 9 public pages keep named interactive controls and an H1/main landma
 
 test('Phase 9 route JavaScript and CSS transfer remains within the acceptance budget',async({page})=>{
  await page.goto('/urun-ekosistemi');await waitForPage(page)
- const bytes=await page.evaluate(()=>performance.getEntriesByType('resource').filter(item=>/\\.(?:js|css)(?:\\?|$)/.test(item.name)).reduce((total,item)=>total+(item.transferSize||item.encodedBodySize||0),0))
+ const bytes=await page.evaluate(()=>performance.getEntriesByType('resource').filter(item=>/\.(?:js|css)(?:\?|$)/.test(item.name)).reduce((total,item)=>total+(item.transferSize||item.encodedBodySize||0),0))
  expect(bytes,'Transferred JS and CSS bytes').toBeLessThan(1500000)
 })
