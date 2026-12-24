@@ -12,7 +12,7 @@ test('keyboard shortcuts help is globally mounted',()=>{
 })
 
 test('help supports discoverable trigger, question mark and Ctrl slash shortcuts',()=>{
- for(const token of ['keyboard-help-trigger',"event.key==='?'","event.key==='/'",'kizil:open-shortcuts','isEditable(event.target)']) assert.ok(module.includes(token),token+' must be supported')
+ for(const token of ['keyboard-help-trigger',"event.key==='?'","keys:['Ctrl','/']",'kizil:open-shortcuts','isEditable(event.target)']) assert.ok(module.includes(token),token+' must be supported')
 })
 
 test('help dialog is accessible and documents existing navigation shortcut',()=>{
