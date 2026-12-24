@@ -15,6 +15,7 @@ const CaseStudies=lazy(()=>import('./pages/CaseStudies.jsx').then(module=>({defa
 const CompanyDocuments=lazy(()=>import('./pages/CompanyDocuments.jsx').then(module=>({default:module.CompanyDocuments})))
 const Contact=lazy(()=>import('./pages/Contact.jsx').then(module=>({default:module.Contact})))
 const DemoBooking=lazy(()=>import('./pages/DemoBooking.jsx').then(module=>({default:module.DemoBooking})))
+const DemoBooking=lazy(()=>import('./pages/DemoBooking.jsx').then(module=>({default:module.DemoBooking})))
 import {Services} from './pages/Services.jsx'
 import {Solutions} from './pages/Solutions.jsx'
 import {Products} from './pages/Products.jsx'
@@ -36,6 +37,7 @@ export function PublicRoutes({authorizeDemo}){
   <Route path="/referanslar" element={<CaseStudies/>}/>
   <Route path="/referanslar/:slug" element={<CaseStudies/>}/>
   <Route path="/dokumanlar" element={<CompanyDocuments/>}/>
+  <Route path="/demo-rezervasyon" element={<DemoBooking/>}/>
   <Route path="/surec" element={<ProcessPage/>}/>
   <Route path="/hizmetler/:slug" element={<ServiceDetail/>}/>
   <Route path="/hizmet-karsilastir" element={<ServiceCompare/>}/>
