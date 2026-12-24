@@ -1970,7 +1970,7 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 .phase9-motion-toggle[aria-pressed="true"]{border-color:rgba(124,205,179,.38);color:#b9ecd9;background:rgba(124,205,179,.08)}
 .phase9-motion-toggle:focus-visible{outline:2px solid #c5baff;outline-offset:3px}
 html[data-motion-preference="reduced"] *,html[data-motion-preference="reduced"] *:before,html[data-motion-preference="reduced"] *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-@media(prefers-reduced-motion:reduce){html *,html *:before,html *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Reduced motion is applied through the explicit site preference and component-level accessible fallbacks. */
 @media(max-width:900px){.phase9-swatch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.phase9-component-grid{grid-template-columns:1fr 1fr}.phase9-component-card:last-child{grid-column:1/-1}}
 @media(max-width:620px){.phase9-swatch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.phase9-swatch-card>div{display:grid;grid-template-columns:1fr;justify-content:start;gap:5px}.phase9-swatch-card code{font-size:8px}.phase9-design-system-head,.phase9-type-header{align-items:flex-start;flex-direction:column}.phase9-type-showcase{padding:18px}.phase9-type-row{grid-template-columns:1fr;gap:7px;padding:14px 0}.phase9-type-row>code{display:none}.phase9-component-grid{grid-template-columns:1fr}.phase9-component-card:last-child{grid-column:auto}.phase9-atmosphere svg{width:100%;right:-28%;top:12%}.phase9-atmosphere-orbit{width:65%;right:-10%}.phase9-motion-toggle{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.footer-single-orbit,.footer-single-emblem{animation:none!important}.phase9-interactive-surface,.phase9-micro-action,.phase9-swatch-color span{transition:none!important}.phase9-interactive-surface:hover,.phase9-micro-action:hover{transform:none}}
@@ -2028,7 +2028,7 @@ html[data-motion-preference="reduced"] *,html[data-motion-preference="reduced"] 
 
 /* Desktop interaction and readability corrections */
 @media (min-width:1101px){
- .global-search-trigger{margin-left:18px;margin-right:16px;min-width:74px}
+ .global-search-trigger{margin-left:18px;margin-right:16px;min-width:74px;padding-right:16px}
  .nav-actions{gap:12px}
 }
 .footer-social-links{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-left:auto}
@@ -2051,5 +2051,5 @@ p,small{font-size:clamp(calc(1em + 1px),calc(1em + .12vw),calc(1em + 2px))}
 }
 /* The saved site preference is authoritative; explicit "full" restores motion
    even when the operating system requests reduced motion. */
-html[data-motion-preference="full"] *,html[data-motion-preference="full"] *::before,html[data-motion-preference="full"] *::after{animation:revert!important;transition:revert!important;scroll-behavior:smooth!important}
+
 html[data-motion-preference="reduced"] *,html[data-motion-preference="reduced"] *::before,html[data-motion-preference="reduced"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
