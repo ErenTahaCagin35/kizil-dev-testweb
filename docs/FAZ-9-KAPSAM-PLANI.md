@@ -53,3 +53,121 @@ Kızıl.dev'i hazır kurumsal şablonlardan ayrıştıran; teknoloji, mühendisl
 ## Faz 9 dışında
 
 Backend, API, veritabanı, gerçek kullanıcı hesabı/rol yönetimi ve Kızıl Control bu fazın kapsamında değildir. Kızıl Control ayrı repository, backend, veritabanı ve altyapı kararı doğrultusunda mevcut fazlar tamamlandıktan sonra ele alınacaktır.
+
+
+## Ayrıntılı kabul kriterleri — tüm 15 görev
+
+Bu bölüm, görev başlıklarının altındaki işlerin atlanmaması için kontrol listesi olarak kullanılır. Bir görev ancak ilgili maddeler uygulanıp test edildiğinde tamamlanır.
+
+### 91 — Developer Mode
+- [ ] Doğrulanmış frontend teknoloji yığını ve sürümleri gösterilir.
+- [ ] Proje mimarisi; sayfa, bileşen, hook, veri ve rota sorumluluklarıyla açıklanır.
+- [ ] Mühendislik ilkeleri; mobil öncelik, erişilebilirlik, performans, test ve demo sınırlarını kapsar.
+- [ ] Canlı telemetri veya gerçekte bulunmayan backend/servis iddiası gösterilmez.
+- [ ] Sekmeler klavye ile kullanılabilir ve seçili durum erişilebilir biçimde duyurulur.
+
+### 92 — İnteraktif teknoloji duvarı
+- [ ] Teknoloji girdileri kategorilere göre filtrelenir.
+- [ ] Her girdide adı, türü, kategorisi, açıklaması ve kullanım bağlamı bulunur.
+- [ ] Seçilen teknoloji için detay alanı güncellenir.
+- [ ] Filtre ve seçim durumları klavye ve ekran okuyucu için anlamlıdır.
+- [ ] Kategori değişiminde seçili öğe geçersiz kalırsa görünür listedeki ilk öğe seçilir.
+
+### 93 — How We Build
+- [ ] Keşif, strateji, deneyim tasarımı, mühendislik, doğrulama ve yayın/gelişim olmak üzere altı aşama bulunur.
+- [ ] Her aşama açıklama ve somut çıktı listesi sunar.
+- [ ] Aşama seçimi görsel ilerleme göstergesini günceller.
+- [ ] Seçim durumu ve ilerleme semantik/erişilebilir biçimde bildirilir.
+- [ ] Hareket azaltma tercihi geçiş animasyonlarını devre dışı bırakır.
+
+### 94 — Dijital manifesto
+- [ ] Marka inancı, misyon ve vizyon ayrı bölümlerde anlatılır.
+- [ ] Yaratıcılık, güven, yenilik, sadelik ve sürdürülebilirlik değerlerinin tamamı açıklanır.
+- [ ] Editoryal sayfa hiyerarşisi, okunabilirlik ve mobil yerleşim korunur.
+- [ ] İletişime yönlendiren net bir sonraki adım bulunur.
+
+### 95 — Marka hikâyesi ve zaman çizelgesi
+- [ ] Marka kuruluş fikri ve ürün yönü anlaşılır kilometre taşlarıyla anlatılır.
+- [ ] SahaLink, RENEK ve Kızıl Intelligence'ın ürün yolculuğundaki yeri doğru ayrıştırılır.
+- [ ] Doğrulanmamış takvim tarihi, müşteri veya tamamlanmış başarı iddiası eklenmez.
+- [ ] Gelecek hedefi, gerçekleşmiş kilometre taşlarından görsel/metinsel olarak ayrılır.
+- [ ] Zaman çizelgesi mobilde okunabilir ve semantik bir bölge olarak sunulur.
+
+### 96 — Özgün teknoloji arka planları
+- [ ] SVG/CSS tabanlı birden fazla özgün atmosfer varyantı bulunur.
+- [ ] Atmosferler teknoloji/marka deneyimlerinde tutarlı biçimde kullanılır.
+- [ ] Dekoratif grafikler ekran okuyucudan gizlenir.
+- [ ] Küçük ekranlarda taşma ve gereksiz büyük görsel yükü oluşturmaz.
+- [ ] OS ve site hareket azaltma tercihleri animasyonları sınırlar.
+
+### 97 — Ürünlere özel görsel kimlikler
+- [ ] SahaLink, RENEK ve Kızıl Intelligence için ayrı renk paletleri bulunur.
+- [ ] Her ürün için ayrı tipografik karakter ve görsel motif tanımlanır.
+- [ ] Her ürünün kullanım amacı ve ürün anlatımı birbirine karıştırılmaz.
+- [ ] RENEK açık biçimde kızıl.dev alt markası olarak gösterilir.
+- [ ] SahaLink Intelligence yalnızca SahaLink bağlamında kullanılır; Kızıl Intelligence genel amaçlı asistan olarak ayrıştırılır.
+
+### 98 — Dinamik marka sloganları
+- [ ] Ana sayfada birden fazla marka sloganı dönüşümlü gösterilir.
+- [ ] Sloganlar ana marka vaadiyle tutarlı ve okunabilir kalır.
+- [ ] Hareket azaltma tercihinde yazı animasyonu durur ve tam bir slogan gösterilir.
+- [ ] Site içi hareket tercihi değiştiğinde slogan davranışı da güncellenir.
+
+### 99 — Özel mikro etkileşim kütüphanesi
+- [ ] Tekrar kullanılabilir yüzey/kart etkileşimi bulunur.
+- [ ] Tekrar kullanılabilir aksiyon/link etkileşimi bulunur.
+- [ ] Hover, focus-visible ve active durumları tanımlıdır.
+- [ ] Etkileşimler gerçek kullanıcı girdisine bağlıdır; dekoratif efekt işlevi engellemez.
+- [ ] Hareket azaltma tercihinde geçiş ve transform efektleri devre dışı kalır.
+- [ ] Bileşenler yalnızca tanımlı kalmaz, gerçek arayüz örneklerinde kullanılır.
+
+### 100 — Gelişmiş animasyonlu site kapanışı
+- [ ] Footer, ana CTA ve marka imzasını güçlü bir kapanış düzeninde sunar.
+- [ ] Orbit/ışık animasyonları görsel hiyerarşiyi destekler.
+- [ ] Navigasyon, yasal bağlantılar ve iletişim yolları korunur.
+- [ ] Hareket azaltma tercihinde footer animasyonları durur.
+- [ ] Dar ekranlarda footer bağlantıları ve kontrol alanı çakışmaz.
+
+### 101 — Ürün ekosistemi haritası
+- [ ] kızıl.dev ana stüdyo/marka düğümü olarak gösterilir.
+- [ ] SahaLink, RENEK ve Kızıl Intelligence ayrı ürün düğümleri olarak sunulur.
+- [ ] Seçilen ürünün rolü, anlatımı ve kimliği güncellenir.
+- [ ] RENEK'in alt marka ilişkisi açıkça belirtilir.
+- [ ] Ürünlerin birbirine ait olmayan özellikleri karıştırılmaz.
+
+### 102 — Design System Explorer
+- [ ] Kızıl.dev, SahaLink, RENEK ve Kızıl Intelligence renk sistemleri incelenebilir.
+- [ ] Tipografi ölçeği ve hiyerarşi örneklenir.
+- [ ] Temel arayüz bileşenleri ve aksiyon örnekleri gösterilir.
+- [ ] Boşluk/spacing ölçeği görünürdür.
+- [ ] Default, selected, disabled ve success gibi durum örnekleri gösterilir.
+- [ ] HEX renk kodu kopyalama etkileşimi çalışır ve geri bildirim verir.
+- [ ] Mikro etkileşim bileşenleri gerçek örneklerde kullanılır.
+
+### 103 — Hareket ve görünüm tercihleri
+- [ ] İşletim sisteminin reduced-motion tercihi ilk açılışta önceliklidir.
+- [ ] Sistem hareket azaltmayı zorunlu tutuyorsa site tercihi bunu geçersiz kılamaz.
+- [ ] Sistem tercihi engellemiyorsa kullanıcı hareket azaltmayı açıp kapatabilir.
+- [ ] Kullanıcı tercihi yerel olarak saklanır ve sonraki ziyarette uygulanır.
+- [ ] İşletim sistemi tercihi oturum sırasında değişirse arayüz güncellenir.
+- [ ] CSS animasyonları, footer efektleri ve dinamik slogan davranışı aynı tercihe uyar.
+
+### 104 — Keşif odaklı klavye etkileşimleri
+- [ ] / hızlı aramayı açar.
+- [ ] Ctrl+K ve ⌘+K aynı komut menüsünü açar.
+- [ ] ? klavye kısayol yardımını açar.
+- [ ] Escape açık iletişim penceresini kapatır.
+- [ ] Modal/komut menüsünde odak yönetimi ve odak tuzağı bulunur.
+- [ ] Kısayollar yazı yazılan input/textarea gibi alanlarda beklenmedik biçimde tetiklenmez.
+- [ ] Yeni kısayollar mevcut gezinme ve uygulama kısayollarıyla çakışmaz.
+
+### 105 — Faz 9 deneyim kabul paketi
+- [ ] Yedi yeni public rota doğrudan açılışta çalışır; özgün title, description ve canonical üretir.
+- [ ] 320, 390, 768, 1024 ve 1440 px genişliklerde yatay taşma ve sayfa hatası kontrol edilir.
+- [ ] Ana landmark, H1 hiyerarşisi ve etkileşimli kontrollerin erişilebilir adları kontrol edilir.
+- [ ] Klavye etkileşimleri, Escape ve odak yönetimi tarayıcı testleriyle doğrulanır.
+- [ ] OS/site reduced-motion davranışı ve tercih kalıcılığı test edilir.
+- [ ] JavaScript/CSS aktarım bütçesi ve production bundle sınırları kontrol edilir.
+- [ ] Lint, birim testleri, kalite kontrolleri, production build ve E2E CI başarılı olur.
+- [ ] Cloudflare Pages preview ve güvenlik başlıkları doğrulanır.
+- [ ] Kullanıcı mobil/gerçek cihaz kabulü gerekiyorsa ayrıca kaydedilir; otomatik tarayıcı testi bunun yerine geçmez.
