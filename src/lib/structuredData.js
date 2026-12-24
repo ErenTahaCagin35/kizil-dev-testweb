@@ -3,6 +3,7 @@ import {getBlogArticle} from './blogArticles.js'
 import {getSectorSolution} from './sectorSolutions.js'
 import {getCaseStudy} from './caseStudies.js'
 import {getBlogCategoryBySlug,getBlogTagBySlug} from './blogTaxonomy.js'
+import {getBlogSources} from './blogSources.js'
 
 const brandDescription='Özel yazılım, web, yapay zekâ ve otomasyonla işletmeler için akıllı dijital deneyimler.'
 const parentLabels={blog:'Blog',sektorler:'Sektörel çözümler',referanslar:'Referanslar',hizmetler:'Hizmetlerimiz'}
@@ -62,6 +63,7 @@ export function getStructuredData(route,origin='https://kizil.dev'){
    image:[origin+'/kizil-dev-logo.png'],
    articleSection:article.category,
    keywords:article.tags.join(', '),
+   citation:getBlogSources(article.slug).map(source=>source.url),
    mainEntityOfPage:{'@type':'WebPage','@id':origin+route}
   })
  }
