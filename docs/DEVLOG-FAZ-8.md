@@ -31,7 +31,7 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 
 - [x] **81 — İçerik stratejisi ve yayın takvimi:** Hedef kitleler, arama niyetleri, beş içerik kümesi, ilk editoryal backlog, önerilen yayın ritmi ve ölçüm çerçevesi `docs/FAZ-8-ICERIK-STRATEJISI.md` dosyasında tanımlandı.
 - [x] **82 — Teknik ve sayfa içi SEO altyapısı:** Özgün title/description, canonical, robots.txt, XML sitemap ve tutarlı URL yapısı.
-- [ ] **83 — Yapısal veri ve Schema.org entegrasyonu:** İçeriğe uygun Organization, Article ve BreadcrumbList gibi şemalar; geçerlilik testleri.
+- [x] **83 — Yapısal veri ve Schema.org entegrasyonu:** İçeriğe uygun Organization, Article ve BreadcrumbList gibi şemalar; geçerlilik testleri.
 - [x] **84 — Blog kategori, etiket ve keşif sistemi:** Kategori/etiket sayfaları, arama, filtreleme, ilgili yazılar ve dahili bağlantılar.
 - [ ] **85 — Gelişmiş makale okuma deneyimi:** İçindekiler, tahmini okuma süresi, yazar, yayın/güncelleme tarihi ve kaynaklar.
 - [ ] **86 — Dönüşüm ve aksiyon bileşenleri:** İçerik içi CTA, hizmet yönlendirmeleri, teklif/demo çağrıları ve doküman indirme bağlantıları.
