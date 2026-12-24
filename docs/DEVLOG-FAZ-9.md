@@ -154,7 +154,7 @@ Kullanıcının Faz 9 için verdiği 10 maddelik liste aynen korunmuştur. Faz 8
 - [ ] Cloudflare Pages güvenlik başlığı kontrolü gerçek Faz 9 preview adresinde doğrulanamadı; CI isteği Faz 8 preview adresine yönlenerek Cloudflare Access ekranına takıldı ve kontrol açıkça atlandı.
 - [x] Kullanıcı, Faz 9 kapsamındaki tüm sayfaları gerçek cihazında daha önce kontrol ettiğini ve sorun görmediğini teyit etti. Mobil kabulü geçti; footer mevcut hâliyle korunuyor.
 - [x] Görev 91–104 uygulama ve otomatik test doğrulaması tamamlandı; Görev 105 yalnızca kalan manuel/preview kontrolleri nedeniyle açık.
-- [x] PR #29 açık/taslak durumda tutuldu; `main` dalına merge yapılmadı.
+- [x] PR #29, 24 Aralık 2026 tarihinde squash merge ile `main` dalına alındı. Merge commit: `16dc73ae5e287f68dae04804f9d5fc66fb2b8e4f`.
 
 
 ### 2026-12-24 — CI tekrar doğrulaması
@@ -164,10 +164,18 @@ Kullanıcının Faz 9 için verdiği 10 maddelik liste aynen korunmuştur. Faz 8
 - [x] Bundle bütçeleri geçti: JS 202.05 KB gzip, CSS 68.49 KB gzip, ana JS 95.50 KB gzip.
 - [ ] Cloudflare preview güvenlik başlıkları hâlâ bağımsız olarak doğrulanamadı: Faz 9 preview isteği Cloudflare Access oturum açma yönlendirmesine gidiyor; CI bunu açıkça doğrulama yerine geçirmeden atlıyor.
 - [x] Görev 105 için kullanıcı gerçek cihazda tüm Faz 9 sayfalarını kontrol etti; sorun bildirmedi.
-- [x] PR #29 mergeable, ancak açık/taslak tutuluyor; main'e merge edilmedi.
+- [x] PR #29 merge edildi; merge commit `16dc73ae5e287f68dae04804f9d5fc66fb2b8e4f`.
 
 ### 2026-12-24 — Kullanıcı mobil kabulü
 - [x] Kullanıcı, Faz 9 kapsamındaki sayfaların tamamını daha önce gerçek cihazında kontrol ettiğini ve sorun görmediğini bildirdi.
 - [x] Mobil/arayüz kabulü kullanıcı tarafından geçti olarak onaylandı.
 - [x] Footer için değişiklik yapılmayacak; mevcut görünüm korunuyor.
-- [ ] Yalnızca Cloudflare Access oturum yönlendirmesi nedeniyle bağımsız preview güvenlik başlığı doğrulaması açık.
+- [ ] Cloudflare Access oturum yönlendirmesi nedeniyle bağımsız preview güvenlik başlığı doğrulaması yapılamadı; bu sınırlama Faz 9 kapanış notunda korunuyor.
+
+### 2026-12-24 — Faz 9 main merge
+- [x] Kullanıcı açık onay verdi; PR #29 taslaktan incelemeye hazır duruma getirildi ve squash merge edildi.
+- [x] Merge commit: `16dc73ae5e287f68dae04804f9d5fc66fb2b8e4f`.
+- [x] PR #29 GitHub üzerinde `merged=true` ve `closed` olarak doğrulandı.
+- [x] Kullanıcı gerçek cihaz kabulü geçti; 50/50 Playwright E2E testi ve bundle bütçeleri başarılı.
+- [ ] Cloudflare Access yönlendirmesi nedeniyle bağımsız preview güvenlik başlığı doğrulaması yapılamadı; CI bu kontrolü açıkça atladı, başarılı saymadı.
+- [x] Footer değiştirilmedi; mevcut tasarım korundu.
