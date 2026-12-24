@@ -724,3 +724,14 @@ assert.ok(socialPrerender.includes('writeFileSync')&&socialPrerender.includes('d
 assert.ok(socialIndex.includes('property="og:image"')&&socialIndex.includes('name="twitter:card"')&&socialIndex.includes('rel="canonical"'),'Root document must contain complete social metadata and canonical URL')
 assert.ok(dependencyMeta.scripts.build.includes('prerender-social.mjs'),'Production build must run social metadata prerendering')
 console.log('Social preview guard passed: OG/Twitter metadata, crawler-readable static routes and production build integration.')
+
+
+const contactForm=read('src/pages/Contact.jsx')
+const phase3Forms=read('src/Phase3.jsx')
+assert.ok(contactForm.includes('<fieldset className="phase2-form-group">')&&contactForm.includes('aria-live="polite"')&&contactForm.includes('reportValidity()'),'Contact form must group fields and expose accessible validation feedback')
+const quoteStart=phase3Forms.indexOf('export function QuoteConfigurator()')
+const quoteEnd=phase3Forms.indexOf('export function EfficiencyCalculator()',quoteStart)
+const quoteForm=phase3Forms.slice(quoteStart,quoteEnd)
+assert.ok(quoteForm.includes('type="email"')&&quoteForm.includes('minLength="20"')&&quoteForm.includes('role="status"'),'Quote form must validate contact details and announce its summary')
+assert.ok(quoteForm.includes('herhangi bir API, e-posta veya veritabanına gönderilmez'),'Quote form must clearly disclose frontend-only behavior')
+console.log('Contact/quote form guard passed: grouped fields, validation, live feedback and no fake submission.')
