@@ -49,7 +49,7 @@ npm run preview
 
 ## Sayfalar
 - `/` — Kurumsal ana sayfa
-- `/hizmetler`, `/cozumler`, `/urunler`, `/hakkimizda`, `/iletisim`
+- `/hizmetler`, `/cozumler`, `/urunler`, `/hakkimizda`, `/iletisim`, `/dokumanlar`, `/blog`, `/teknoloji-sozlugu`, `/notlar`
 - `/giris` — Müşteri demo girişi
 - `/admin-giris` — Yönetici demo girişi
 - `/panel` — Müşteri paneli (demo oturumu gerekir)
@@ -69,6 +69,8 @@ npm run preview
 - [Faz 7 — Hazırlık Planı](docs/FAZ-7-HAZIRLIK-PLANI.md): 7A altyapı/güvenlik çalışmaları ve 7B arayüz görevleri.
 - [Faz 7A — Devlog](docs/DEVLOG-FAZ-7A.md): başlangıç ölçümleri, uygulanan düzeltmeler, test sonuçları ve kalan riskler.
 - [Faz 7B — Devlog](docs/DEVLOG-FAZ-7B.md): arayüz etkileşimleri, görev ilerlemesi, doğrulama sonuçları ve kalan işler.
+- [Faz 8 — Devlog](docs/DEVLOG-FAZ-8.md): içerik ve pazarlama kapsamı, görev 71–90 ve ilerleme kayıtları.
+- [Faz 8 — İçerik stratejisi](docs/FAZ-8-ICERIK-STRATEJISI.md): hedef kitleler, içerik kümeleri, editoryal backlog ve yayın ritmi.
 
 ## Demo davranışı ve güvenlik notu
 Giriş, `sessionStorage` üzerinde yalnızca arayüz önizlemesi için oturum işareti tutar. Gerçek kimlik doğrulama, yetkilendirme, veri tabanı, e-posta gönderimi, dosya depolama veya ödeme entegrasyonu yoktur. İstemci tarafındaki yönlendirme güvenlik sınırı değildir. Canlı kullanımdan önce sunucu tarafında güvenli kimlik doğrulama ve yetkilendirme uygulanmalıdır.
@@ -83,3 +85,17 @@ Giriş, `sessionStorage` üzerinde yalnızca arayüz önizlemesi için oturum i�
 Mevcut GitHub deposundaki dosyaları bu proje içeriğiyle değiştirip commit ettiğinizde Cloudflare Pages yeni sürümü derleyebilir.
 
 Resmî kızıl.dev logosu: `public/kizil-dev-logo.png` (şeffaf PNG). Navbar ve footer marka işareti olarak; açılış ekranında ise animasyonlu orbit çekirdeğinin içinde kullanılır.
+
+
+## Kurumsal tanıtım dokümanları
+- `/dokumanlar` — HTML ve Markdown formatlarında indirilebilir kurumsal tanıtım materyalleri.
+- HTML sürümü yazdırma düzenine sahiptir; tarayıcıdan PDF olarak kaydedilebilir.
+
+- `/demo-randevu` — hafta içi tarih/saat seçimi ve görüşme özeti içeren frontend demo rezervasyon arayüzü; gerçek takvim kaydı oluşturmaz.
+
+
+## Teknik SEO
+- `robots.txt` ve `sitemap.xml` üretim derlemesinden önce `scripts/generate-seo-assets.mjs` ile güncellenir.
+- Sitemap yalnızca `https://kizil.dev` canonical adreslerini ve bilinen public içerik rotalarını içerir; giriş ve özel panel rotaları hariç tutulur.
+
+- `/blog/kategori/:slug` ve `/blog/etiket/:slug` — arama, kategori/etiket filtreleri ve ilişkili içerik bağlantılarıyla blog keşif arşivleri.

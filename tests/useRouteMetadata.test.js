@@ -4,7 +4,7 @@ import {applyRouteMetadata} from '../src/hooks/useRouteMetadata.js'
 
 function createDocument(){
  const elements=new Map()
- for(const selector of ['meta[name="description"]','meta[property="og:title"]','meta[property="og:description"]','meta[name="robots"]','meta[property="og:url"]','link[rel="canonical"]']){
+ for(const selector of ['meta[name="description"]','meta[property="og:title"]','meta[property="og:description"]','meta[property="og:type"]','meta[property="og:image"]','meta[property="og:image:alt"]','meta[name="twitter:card"]','meta[name="twitter:title"]','meta[name="twitter:description"]','meta[name="twitter:image"]','meta[name="robots"]','meta[property="og:url"]','link[rel="canonical"]']){
   elements.set(selector,{attributes:{},setAttribute(name,value){this.attributes[name]=value}})
  }
  return {title:'',head:{appended:[],appendChild(element){this.appended.push(element)}},elements,querySelector(selector){return this.elements.get(selector)||null},createElement(tag){return {tag,rel:'',href:''}}}
@@ -19,6 +19,9 @@ test('route metadata updates title, descriptions and canonical URL',()=>{
  assert.equal(documentRef.elements.get('meta[property="og:description"]').attributes.content,documentRef.elements.get('meta[name="description"]').attributes.content)
  assert.equal(documentRef.elements.get('link[rel="canonical"]').href,'https://kizil.dev/iletisim')
  assert.equal(documentRef.elements.get('meta[property="og:url"]').attributes.content,'https://kizil.dev/iletisim')
+ assert.equal(documentRef.elements.get('meta[property="og:type"]').attributes.content,'website')
+ assert.equal(documentRef.elements.get('meta[name="twitter:card"]').attributes.content,'summary_large_image')
+ assert.equal(documentRef.elements.get('meta[name="twitter:title"]').attributes.content,documentRef.title)
  assert.equal(documentRef.head.appended.length,0)
 })
 

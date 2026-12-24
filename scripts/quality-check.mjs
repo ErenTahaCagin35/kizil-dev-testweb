@@ -5,6 +5,7 @@ const dependencyMeta=JSON.parse(read('package.json'))
 assert.ok(dependencyMeta.dependencies['react-router-dom'].startsWith('^7.18.'),'React Router must remain on the patched 7.18 line')
 const app=read('src/App.jsx')
 const publicRoutes=read('src/PublicRoutes.jsx')
+const blogSource=read('src/pages/BlogHome.jsx')
 const portalRoutes=read('src/PortalRoutes.jsx')
 const routeMetadataHook=read('src/hooks/useRouteMetadata.js')
 const pageEffectsHook=read('src/hooks/usePageEffects.js')
@@ -12,6 +13,9 @@ const portal=read('src/CustomerWorkspace.jsx')
 const styles=read('src/styles.css')
 const portalStyles=read('src/customer-workspace.css')
 const html=read('index.html')
+assert.ok(publicRoutes.includes("import {BlogHome} from './pages/BlogHome.jsx'")&&publicRoutes.includes('<Route path="/blog" element={<BlogHome/>}/>'),'Phase 8 blog must be eagerly registered as a public route')
+assert.ok(blogSource.includes('aria-label="Blog kategorileri"')&&blogSource.includes('aria-label="Blog içeriklerinde ara"')&&blogSource.includes('aria-pressed={category===item}'),'Blog category filters and search must be accessible')
+assert.ok(!/dangerouslySetInnerHTML|innerHTML|eval\s*\(/.test(blogSource),'Blog content must not use unsafe HTML injection or dynamic execution')
 const requiredRoutes=['/panel/zaman-cizelgesi','/panel/gorevler','/panel/dosya-merkezi','/panel/destek','/panel/aktiviteler','/panel/hizmetlerim','/panel/takvim','/panel/faturalar','/panel/ayarlar']
 for(const route of requiredRoutes)assert.ok(portalRoutes.includes(route),'Missing portal route: '+route)
 for(const page of ['timeline','tasks','files','support','activity','services','calendar','billing','settings'])assert.ok(portal.includes(page),'Missing workspace module: '+page)
@@ -29,7 +33,7 @@ assert.ok(portal.includes('Gerçek tahsilat'),'Billing demo limitations must be 
 assert.ok(portal.includes('Gerçek dosya yükleme'),'File storage demo limitations must be explicit')
 console.log('Quality guard passed: portal routes, lazy loading, responsive/reduced-motion, private SEO, eager route loading and demo disclosures.')
 
-const securitySources=['src/App.jsx','src/PublicRoutes.jsx','src/CustomerWorkspace.jsx','src/Phase3.jsx','src/Phase4.jsx','src/Phase4Plus.jsx','src/lib/demoStorage.js']
+const securitySources=['src/pages/BlogHome.jsx','src/App.jsx','src/PublicRoutes.jsx','src/CustomerWorkspace.jsx','src/Phase3.jsx','src/Phase4.jsx','src/Phase4Plus.jsx','src/lib/demoStorage.js','src/lib/structuredData.js']
 for(const path of securitySources){
  const source=read(path)
  assert.ok(!/\b(?:dangerouslySetInnerHTML|innerHTML)\b/.test(source),'Unsafe HTML injection API found in '+path)
@@ -607,7 +611,7 @@ console.log('About page extraction and principle guards passed.')
 // Contact page extraction, validation and demo boundary guards.
 const contactApp=read('src/PublicRoutes.jsx')
 const contactModule=read('src/pages/Contact.jsx')
-assert.ok(contactApp.includes("import {Contact} from './pages/Contact.jsx'"),'App must import the extracted Contact page')
+assert.ok(contactApp.includes("const Contact=lazy(()=>import('./pages/Contact.jsx')"),'Public route registry must lazy-load the extracted Contact page')
 assert.ok(contactApp.includes('<Route path="/iletisim" element={<Contact/>}/>'),'Contact route must render the extracted page')
 assert.ok(!contactApp.includes('function Contact('),'Contact must not remain inline in App.jsx')
 for(const token of ['reportValidity()','minLength="20"','maxLength="2000"','autoComplete="email"','Talebiniz hazır.','frontend prototipidir','KVKK aydınlatma metni'])assert.ok(contactModule.includes(token),'Contact page must preserve '+token)
@@ -664,3 +668,121 @@ assert.ok(!portalAccessApp.includes('sessionStore')&&!portalAccessApp.includes('
 assert.ok(portalAccessApp.includes("authorizeDemo('client')")&&portalAccessApp.includes("authorizeDemo('admin')"),'Both demo entry points must authorize through the portal access hook')
 for(const token of ['getPortalRouteState','isDemoPortalAuthorized','kizil_demo_admin','kizil_demo_client','storage.getItem'])assert.ok(portalAccessHook.includes(token),'Portal access hook must preserve '+token)
 console.log('Portal access extraction, role isolation and storage fallback guards passed.')
+
+ 
+// Phase 8 technology glossary route, data and safe interaction guards.
+const glossaryRouteSource=read('src/PublicRoutes.jsx')
+const glossaryPageSource=read('src/pages/TechnologyGlossary.jsx')
+const glossaryDataSource=read('src/lib/glossaryTerms.js')
+assert.ok(glossaryRouteSource.includes("const TechnologyGlossary=lazy(()=>import('./pages/TechnologyGlossary.jsx')")&&glossaryRouteSource.includes('<Route path="/teknoloji-sozlugu" element={<TechnologyGlossary/>}/>'),'Technology glossary must be registered as a public route')
+assert.ok(glossaryPageSource.includes('aria-label="Teknoloji sözlüğünde ara"')&&glossaryPageSource.includes('aria-label="Alfabetik filtre"')&&glossaryPageSource.includes('aria-label="Sözlük kategorileri"'),'Glossary search and filters must be accessible')
+assert.ok(glossaryDataSource.includes('export const glossaryTerms=')&&glossaryDataSource.includes('export function getGlossaryTerm(term)'),'Glossary terms must use a structured local dataset')
+assert.ok(!glossaryPageSource.includes('dangerouslySetInnerHTML')&&!glossaryPageSource.includes('innerHTML')&&!glossaryPageSource.includes('eval('),'Glossary must not use unsafe HTML injection or dynamic execution')
+console.log('Phase 8 technology glossary route, dataset and accessibility guards passed.')
+
+
+// Phase 8 FAQ center route, content, accessible filtering and accordion guards.
+const faqRouteSource=read('src/PublicRoutes.jsx')
+const faqPageSource=read('src/pages/FAQCenter.jsx')
+const faqDataSource=read('src/lib/faqItems.js')
+assert.ok(faqRouteSource.includes("const FAQCenter=lazy(()=>import('./pages/FAQCenter.jsx')")&&faqRouteSource.includes('<Route path="/sss" element={<FAQCenter/>}/>'),'FAQ center must be registered as a lazy public route')
+assert.ok(faqPageSource.includes('aria-label="SSS kategorileri"')&&faqPageSource.includes('aria-label="Sık sorulan sorularda ara"')&&faqPageSource.includes('aria-expanded={isOpen}')&&faqPageSource.includes('aria-controls={panelId}'),'FAQ filters and accordion must be accessible')
+assert.ok(faqDataSource.includes('export const faqItems=')&&faqDataSource.includes('export function getFaqItem(id)'),'FAQ must use structured local content')
+assert.ok(!faqPageSource.includes('dangerouslySetInnerHTML')&&!faqPageSource.includes('innerHTML')&&!faqPageSource.includes('eval('),'FAQ must not use unsafe HTML injection or dynamic execution')
+console.log('Phase 8 FAQ center route, structured content and accessibility guards passed.')
+
+
+// Phase 8 case studies must remain explicitly illustrative; no invented testimonials.
+const caseRouteSource=read('src/PublicRoutes.jsx')
+const casePageSource=read('src/pages/CaseStudies.jsx')
+const caseDataSource=read('src/lib/caseStudies.js')
+assert.ok(caseRouteSource.includes("const CaseStudies=lazy(()=>import('./pages/CaseStudies.jsx')")&&caseRouteSource.includes('<Route path="/referanslar" element={<CaseStudies/>}/>')&&caseRouteSource.includes('<Route path="/referanslar/:slug" element={<CaseStudies/>}/>'),'Case study hub and detail routes must be registered')
+assert.ok(casePageSource.includes('Gerçek müşteri projesi')&&casePageSource.includes('ölçülmüş sonuç')&&casePageSource.includes('role="note"'),'Case studies must disclose illustrative content')
+assert.ok(caseDataSource.includes("type:'Konsept ürün senaryosu'")&&caseDataSource.includes('export function getCaseStudy'),'Case study data must be structured and labeled as concepts')
+assert.ok(!casePageSource.includes('dangerouslySetInnerHTML')&&!casePageSource.includes('innerHTML')&&!casePageSource.includes('eval('),'Case study page must not use unsafe HTML or dynamic execution')
+console.log('Phase 8 case study disclosure and route guards passed.')
+
+
+const companyDocuments=read('src/pages/CompanyDocuments.jsx')
+const companyHtml=read('public/dokumanlar/kizil-dev-kurumsal-tanitim.html')
+const companyMarkdown=read('public/dokumanlar/kizil-dev-kurumsal-tanitim.md')
+assert.ok(publicRoutes.includes("const CompanyDocuments=lazy(()=>import('./pages/CompanyDocuments.jsx')")&&publicRoutes.includes('<Route path="/dokumanlar" element={<CompanyDocuments/>}/>'),'Company documents must be a lazy-loaded public route')
+assert.ok(companyDocuments.includes('/dokumanlar/kizil-dev-kurumsal-tanitim.html')&&companyDocuments.includes('/dokumanlar/kizil-dev-kurumsal-tanitim.md'),'Company document cards must link to the committed static assets')
+assert.ok(companyHtml.includes('@media print')&&companyHtml.includes('<html lang="tr">'),'Corporate HTML must be Turkish and print-ready')
+assert.ok(companyMarkdown.includes('# kızıl.dev — Kurumsal Tanıtım'),'Corporate Markdown document must include the complete profile')
+assert.ok(!companyDocuments.includes('dangerouslySetInnerHTML')&&!companyDocuments.includes('innerHTML')&&!companyDocuments.includes('eval('),'Company document hub must not use unsafe HTML injection or dynamic execution')
+console.log('Phase 8 corporate document guard passed: lazy route, committed assets, print layout and safe rendering.')
+
+
+
+const socialHook=read('src/hooks/useRouteMetadata.js')
+const socialPrerender=read('scripts/prerender-social.mjs')
+const socialIndex=read('index.html')
+assert.ok(socialHook.includes('og:image')&&socialHook.includes('twitter:card')&&socialHook.includes('og:type'),'Route metadata hook must update Open Graph and Twitter Card fields')
+assert.ok(socialPrerender.includes('blogArticles')&&socialPrerender.includes('sectorSolutions')&&socialPrerender.includes('caseStudies'),'Social prerender must emit known dynamic article, sector and case-study routes')
+assert.ok(socialPrerender.includes('writeFileSync')&&socialPrerender.includes('dist'),'Social metadata must be emitted as static HTML for crawlers without JavaScript execution')
+assert.ok(socialIndex.includes('property="og:image"')&&socialIndex.includes('name="twitter:card"')&&socialIndex.includes('rel="canonical"'),'Root document must contain complete social metadata and canonical URL')
+assert.ok(dependencyMeta.scripts.build.includes('prerender-social.mjs'),'Production build must run social metadata prerendering')
+console.log('Social preview guard passed: OG/Twitter metadata, crawler-readable static routes and production build integration.')
+
+
+const contactForm=read('src/pages/Contact.jsx')
+const phase3Forms=read('src/Phase3.jsx')
+assert.ok(contactForm.includes('<fieldset className="phase2-form-group">')&&contactForm.includes('aria-live="polite"')&&contactForm.includes('reportValidity()'),'Contact form must group fields and expose accessible validation feedback')
+const quoteStart=phase3Forms.indexOf('export function QuoteConfigurator()')
+const quoteEnd=phase3Forms.indexOf('export function EfficiencyCalculator()',quoteStart)
+const quoteForm=phase3Forms.slice(quoteStart,quoteEnd)
+assert.ok(quoteForm.includes('type="email"')&&quoteForm.includes('minLength="20"')&&quoteForm.includes('role="status"'),'Quote form must validate contact details and announce its summary')
+assert.ok(quoteForm.includes('herhangi bir API, e-posta veya veritabanına gönderilmez'),'Quote form must clearly disclose frontend-only behavior')
+console.log('Contact/quote form guard passed: grouped fields, validation, live feedback and no fake submission.')
+
+
+const demoBookingSource=read('src/pages/DemoBooking.jsx')
+assert.ok(publicRoutes.includes("const DemoBooking=lazy(()=>import('./pages/DemoBooking.jsx')")&&publicRoutes.includes('<Route path="/demo-randevu" element={<DemoBooking/>}/>'),'Demo booking must be a lazy-loaded public route')
+assert.ok(demoBookingSource.includes('timeSlots.map')&&demoBookingSource.includes('Hafta içi bir gün seçin')&&demoBookingSource.includes('Geçmiş bir tarih seçilemez'),'Demo booking must provide date and weekday-aware time selection')
+assert.ok(demoBookingSource.includes('Geçerli bir e-posta adresi girin')&&demoBookingSource.includes('role="alert"')&&demoBookingSource.includes('role="status"'),'Demo booking must validate email and expose accessible feedback')
+assert.ok(demoBookingSource.includes('henüz gerçek takvim rezervasyonu')&&demoBookingSource.includes('e-posta gönderimi yapmaz'),'Demo booking must disclose that it does not create a real reservation or send data')
+console.log('Demo booking guard passed: date/time/topic flow, email validation, accessible feedback and frontend-only boundary.')
+
+
+const seoGenerator=read('scripts/generate-seo-assets.mjs')
+const robotsAsset=read('public/robots.txt')
+const sitemapAsset=read('public/sitemap.xml')
+const seoRouteMetadataHook=read('src/hooks/useRouteMetadata.js')
+assert.ok(dependencyMeta.scripts.build.startsWith('node scripts/generate-seo-assets.mjs && vite build'),'Production build must generate technical SEO assets before Vite copies public files')
+assert.ok(robotsAsset.includes('Sitemap: https://kizil.dev/sitemap.xml')&&!robotsAsset.includes('pages.dev'),'robots.txt must point to the canonical production sitemap')
+assert.ok(sitemapAsset.includes('https://kizil.dev/blog/dijital-urun-dogru-soruyla-baslar')&&sitemapAsset.includes('https://kizil.dev/demo-randevu'),'Sitemap must include current editorial and conversion routes')
+for(const privatePath of ['/giris','/admin-giris','/admin','/panel'])assert.ok(!sitemapAsset.includes('https://kizil.dev'+privatePath),'Sitemap must exclude private route '+privatePath)
+assert.ok(seoGenerator.includes('blogArticles')&&seoGenerator.includes('sectorSolutions')&&seoGenerator.includes('caseStudies')&&seoGenerator.includes('writeFileSync'),'SEO generator must include dynamic editorial routes and emit static assets')
+assert.ok(seoRouteMetadataHook.includes("pathname==='/giris'")&&seoRouteMetadataHook.includes("'noindex,nofollow'"),'Customer sign-in and private routes must receive noindex metadata')
+for(const privatePath of ['/giris','/admin*','/panel*'])assert.ok(hostingHeaders.includes(privatePath),'Missing private-route X-Robots policy for '+privatePath)
+console.log('Technical SEO guard passed: canonical sitemap, robots policy, dynamic routes and private-route noindex headers.')
+
+
+
+const structuredDataSource=read('src/lib/structuredData.js')
+const schemaPrerender=read('scripts/prerender-social.mjs')
+assert.ok(structuredDataSource.includes("'@type':'Organization'")&&structuredDataSource.includes("'@type':'BreadcrumbList'")&&structuredDataSource.includes("'@type':'Article'"),'Structured data must define Organization, BreadcrumbList and Article schemas')
+assert.ok(schemaPrerender.includes('getStructuredData')&&schemaPrerender.includes('application/ld+json')&&schemaPrerender.includes("replaceAll('<','\\\\u003c')"),'Public HTML prerender must safely serialize JSON-LD schema data')
+console.log('Schema.org guard passed: Organization, Article, BreadcrumbList and crawler-readable JSON-LD output.')
+
+
+const blogTaxonomySource=read('src/lib/blogTaxonomy.js')
+const blogCollectionPage=read('src/pages/BlogCollection.jsx')
+const blogHomePage=read('src/pages/BlogHome.jsx')
+const blogArticlePage=read('src/pages/BlogArticle.jsx')
+const taxonomyRoutes=read('src/PublicRoutes.jsx')
+const taxonomyPrerender=read('scripts/prerender-social.mjs')
+assert.ok(taxonomyRoutes.includes("const BlogCollection=lazy(()=>import('./pages/BlogCollection.jsx')")&&taxonomyRoutes.includes('<Route path="/blog/kategori/:slug" element={<BlogCollection kind="category"/>}/>')&&taxonomyRoutes.includes('<Route path="/blog/etiket/:slug" element={<BlogCollection kind="tag"/>}/>'),'Blog category and tag archives must be lazy-loaded public routes')
+assert.ok(blogTaxonomySource.includes('getBlogCategoryBySlug')&&blogTaxonomySource.includes('getBlogTagBySlug')&&blogTaxonomySource.includes('taxonomySlug'),'Blog taxonomy must expose normalized category/tag lookup')
+assert.ok(blogCollectionPage.includes('aria-label="Arşiv içeriklerinde ara"')&&blogCollectionPage.includes('blog-taxonomy-nav'),'Blog archives must support accessible search and taxonomy navigation')
+assert.ok(blogHomePage.includes("'/blog/kategori/'+")&&blogHomePage.includes("'/blog/etiket/'+")&&blogArticlePage.includes("'/blog/etiket/'+"),'Blog home and article detail must link to taxonomy archives')
+assert.ok(taxonomyPrerender.includes('blogCategories')&&taxonomyPrerender.includes('blogTags'),'Category and tag archive routes must be statically prerendered for crawlers')
+console.log('Blog taxonomy guard passed: category/tag archives, search, internal links and static SEO discovery.')
+
+
+const editorialSources=read('src/lib/blogSources.js')
+const articleReadingPage=read('src/pages/BlogArticle.jsx')
+assert.ok(['dijital-urun-dogru-soruyla-baslar','isletmelerde-yapay-zeka-dogru-baslangic','hangi-is-surecleri-otomasyona-hazir','ozel-yazilim-mi-hazir-saas-mi'].every(slug=>editorialSources.includes(slug)),'Every editorial article must have a curated source list')
+assert.ok(articleReadingPage.includes('role="progressbar"')&&articleReadingPage.includes('Kaynaklar ve ileri okuma')&&articleReadingPage.includes('getBlogSources'),'Article detail must expose accessible reading progress and source references')
+console.log('Editorial reading guard passed: all articles sourced, progress accessible, citation links rendered.')

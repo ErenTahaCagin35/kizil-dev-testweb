@@ -1,3 +1,4 @@
+import {lazy} from 'react'
 import {Routes,Route} from 'react-router-dom'
 import {NotFound} from './components/NotFound.jsx'
 import {WorkShowcase,InsightsPage,ProcessPage} from './Phase4.jsx'
@@ -5,11 +6,20 @@ import {ServiceDetail,ServiceCompare,SolutionFinder,ProjectWizard,QuoteConfigura
 import {Support} from './components/Support.jsx'
 import {Legal} from './components/Legal.jsx'
 import {Home} from './pages/Home.jsx'
+import {BlogHome} from './pages/BlogHome.jsx'
+const BlogArticle=lazy(()=>import('./pages/BlogArticle.jsx').then(module=>({default:module.BlogArticle})))
+import {SectorSolutions} from './pages/SectorSolutions.jsx'
+const TechnologyGlossary=lazy(()=>import('./pages/TechnologyGlossary.jsx').then(module=>({default:module.TechnologyGlossary})))
+const FAQCenter=lazy(()=>import('./pages/FAQCenter.jsx').then(module=>({default:module.FAQCenter})))
+const CaseStudies=lazy(()=>import('./pages/CaseStudies.jsx').then(module=>({default:module.CaseStudies})))
+const CompanyDocuments=lazy(()=>import('./pages/CompanyDocuments.jsx').then(module=>({default:module.CompanyDocuments})))
+const Contact=lazy(()=>import('./pages/Contact.jsx').then(module=>({default:module.Contact})))
+const DemoBooking=lazy(()=>import('./pages/DemoBooking.jsx').then(module=>({default:module.DemoBooking})))
+const BlogCollection=lazy(()=>import('./pages/BlogCollection.jsx').then(module=>({default:module.BlogCollection})))
 import {Services} from './pages/Services.jsx'
 import {Solutions} from './pages/Solutions.jsx'
 import {Products} from './pages/Products.jsx'
 import {About} from './pages/About.jsx'
-import {Contact} from './pages/Contact.jsx'
 import {Auth} from './pages/Auth.jsx'
 
 export function PublicRoutes({authorizeDemo}){
@@ -18,6 +28,17 @@ export function PublicRoutes({authorizeDemo}){
   <Route path="/hizmetler" element={<Services/>}/>
   <Route path="/calismalar" element={<WorkShowcase/>}/>
   <Route path="/notlar" element={<InsightsPage/>}/>
+  <Route path="/blog" element={<BlogHome/>}/>
+  <Route path="/blog/kategori/:slug" element={<BlogCollection kind="category"/>}/>
+  <Route path="/blog/etiket/:slug" element={<BlogCollection kind="tag"/>}/>
+  <Route path="/blog/:slug" element={<BlogArticle/>}/>
+  <Route path="/sektorler" element={<SectorSolutions/>}/>
+  <Route path="/sektorler/:slug" element={<SectorSolutions/>}/>
+  <Route path="/teknoloji-sozlugu" element={<TechnologyGlossary/>}/>
+  <Route path="/sss" element={<FAQCenter/>}/>
+  <Route path="/referanslar" element={<CaseStudies/>}/>
+  <Route path="/referanslar/:slug" element={<CaseStudies/>}/>
+  <Route path="/dokumanlar" element={<CompanyDocuments/>}/>
   <Route path="/surec" element={<ProcessPage/>}/>
   <Route path="/hizmetler/:slug" element={<ServiceDetail/>}/>
   <Route path="/hizmet-karsilastir" element={<ServiceCompare/>}/>
@@ -34,6 +55,7 @@ export function PublicRoutes({authorizeDemo}){
   <Route path="/urunler" element={<Products/>}/>
   <Route path="/hakkimizda" element={<About/>}/>
   <Route path="/iletisim" element={<Contact/>}/>
+  <Route path="/demo-randevu" element={<DemoBooking/>}/>
   <Route path="/giris" element={<Auth onAuthorized={()=>authorizeDemo('client')}/>}/>
   <Route path="/admin-giris" element={<Auth admin onAuthorized={()=>authorizeDemo('admin')}/>}/>
   <Route path="/destek" element={<Support/>}/>

@@ -7,7 +7,7 @@ const routes=readFileSync('src/PublicRoutes.jsx','utf8')
 const module=readFileSync('src/pages/Contact.jsx','utf8')
 
 test('Contact page is extracted and wired to its route',()=>{
- assert.ok(routes.includes("import {Contact} from './pages/Contact.jsx'"))
+ assert.ok(routes.includes("const Contact=lazy(()=>import('./pages/Contact.jsx')"))
  assert.ok(routes.includes('<Route path="/iletisim" element={<Contact/>}/>'))
  assert.ok(!app.includes('function Contact('))
  assert.ok(module.includes('export function Contact('))
