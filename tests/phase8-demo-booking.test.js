@@ -14,7 +14,7 @@ test('demo booking route is lazy-loaded, discoverable and has metadata',()=>{
  assert.ok(routes.includes('<Route path="/demo-randevu" element={<DemoBooking/>}/>'))
  assert.ok(footer.includes('to="/demo-randevu">Demo görüşmesi</Link>'))
  assert.match(getRouteMetadata('/demo-randevu').title,/Demo görüşmesi/)
- assert.ok(prerender.includes("'/demo-randevu'"))
+ assert.ok(prerender.includes('Object.keys(routeMetadata)'))
 })
 
 test('booking demo supports date, time, topic and contact selection with live summary',()=>{
