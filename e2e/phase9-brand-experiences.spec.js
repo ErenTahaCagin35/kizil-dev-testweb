@@ -60,7 +60,6 @@ test('How We Build stage selection updates output and accessible progress',async
   await expect(page.getByRole('progressbar',{name:'Aşama ilerlemesi'})).toHaveAttribute('aria-valuenow',progress)
   await expect(page.locator('.phase9-stage-output b')).toHaveText(output)
  }
-
 })
 
 test('manifesto and brand story preserve values and distinguish future intent',async({page})=>{
@@ -129,8 +128,8 @@ test('keyboard shortcuts support slash and Ctrl+Slash, help dialog and Escape',a
  await page.keyboard.press('Control+Slash')
  await expect(dialog).toBeVisible()
  await dialog.getByRole('option',{name:/Design System Explorer/}).click()
- await expect(page).toHaveURL(/\/tasarim-sistemi$/)
- await page.keyboard.press('Control+k')
+ await expect(page).toHaveURL(/\\/tasarim-sistemi$/)
+ await page.keyboard.press('Control+Slash')
  await expect(dialog).toBeVisible()
  await page.keyboard.press('Shift+Tab')
  await expect(dialog.getByRole('button',{name:'Aramayı kapat'})).toBeFocused()
@@ -213,6 +212,6 @@ test('homepage slogan respects the site-level reduced-motion preference',async({
 
 test('Phase 9 route JavaScript and CSS transfer remains within the acceptance budget',async({page})=>{
  await page.goto('/urun-ekosistemi');await waitForPage(page)
- const bytes=await page.evaluate(()=>performance.getEntriesByType('resource').filter(item=>/\.(?:js|css)(?:\?|$)/.test(item.name)).reduce((total,item)=>total+(item.transferSize||item.encodedBodySize||0),0))
+ const bytes=await page.evaluate(()=>performance.getEntriesByType('resource').filter(item=>/\\.(?:js|css)(?:\\?|$)/.test(item.name)).reduce((total,item)=>total+(item.transferSize||item.encodedBodySize||0),0))
  expect(bytes,'Transferred JS and CSS bytes').toBeLessThan(1500000)
 })
