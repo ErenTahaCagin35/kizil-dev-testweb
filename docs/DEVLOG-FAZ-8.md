@@ -211,3 +211,14 @@ Kızıl.dev'in dijital marka görünürlüğünü artırmak; uzmanlık ve güven
 - [x] CI run `51545622838` başarılı: lint, güvenlik taraması, dependency kontrolleri, CSS/duplicate audit, 232 birim testi, quality check, production build, bundle report ve 34 Playwright E2E testi geçti.
 - [ ] Cloudflare Access branch preview hostu 302 giriş yönlendirmesi döndürdü; dış HTTP başlık kontrolü atlandı ve güvenlik doğrulaması sayılmadı.
 - [x] Frontend-only; backend, CMS veya üçüncü taraf SEO servisi eklenmedi.
+
+
+### 2026-12-24 — Görev 83: Schema.org yapılandırılmış veri
+- [x] `src/lib/structuredData.js` içinde Organization, Article ve BreadcrumbList şemaları oluşturuldu.
+- [x] Organization şeması canonical marka URL'si, logo ve mevcut iletişim e-postasını kullanıyor.
+- [x] Blog detayları için headline, description, yayın/güncelleme tarihi, yazar, yayıncı, dil, kategori, etiket ve canonical sayfa bağlantısı içeren Article şeması eklendi.
+- [x] Ana sayfa, blog, sektör, referans ve diğer public rotalar için sıralı BreadcrumbList üretimi eklendi.
+- [x] Build-time sosyal metadata prerender aşamasında JSON-LD, script güvenli kaçış uygulanarak statik HTML'e ekleniyor.
+- [x] Birim testleri Organization/Article/BreadcrumbList alanlarını ve canonical bağlantıları kontrol ediyor; kalite guard'ları JSON-LD üretimini denetliyor.
+- [ ] CI doğrulaması bekleniyor.
+- [x] Frontend/build-time only; üçüncü taraf schema servisi veya backend eklenmedi.
