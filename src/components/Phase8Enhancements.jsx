@@ -1,17 +1,44 @@
 import {useEffect,useMemo,useState} from 'react'
 import {Link} from 'react-router-dom'
-import {ArrowUpRight,Check,Copy,Settings2,ShieldCheck} from 'lucide-react'
+import {ArrowUpRight,Check,Copy,Instagram,Linkedin,Settings2,ShieldCheck,Twitter} from 'lucide-react'
 import {buildCampaignUrl,emitMarketingEvent,MARKETING_EVENTS} from '../lib/marketingMeasurement.js'
 const STORAGE_KEY='kizil-cookie-preferences-v1'
 export function BlogConversionKit({article}) {
  const [copied,setCopied]=useState('')
- const shareText=useMemo(()=>({
-  instagram:`Yeni not: ${article.title}. Yazılım, ürün ve teknoloji üzerine daha fazlası kızıl.dev blogda. Bağlantı bio'da. ${buildCampaignUrl('/blog/'+article.slug,{source:'instagram',medium:'social',campaign:'blog-distribution',content:article.slug})} #kızıldev #dijitalürün #teknoloji`,
-  linkedin:`"${article.title}" — ${article.description}\n\nBu yazıda konuyu uygulanabilir adımlarla ele aldık. Daha fazlası: ${buildCampaignUrl('/blog/'+article.slug,{source:'linkedin',medium:'social',campaign:'blog-distribution',content:article.slug})}`,
-  x:`${article.title} — ${buildCampaignUrl('/blog/'+article.slug,{source:'x',medium:'social',campaign:'blog-distribution',content:article.slug})}`
- }),[article])
- async function copy(platform){try{await navigator.clipboard.writeText(shareText[platform]);setCopied(platform);emitMarketingEvent(MARKETING_EVENTS.socialShareCopy,{platform,article:article.slug})}catch{setCopied('error')}}
- return <section className="phase8-distribution" aria-labelledby="phase8-distribution-title"><div><span className="eyebrow"><i/> CONTENT DISTRIBUTION</span><h2 id="phase8-distribution-title">Bu içeriği paylaşın.</h2><p>Platforma göre uyarlanmış metni kopyalayıp kendi görselinizle yayınlayabilirsiniz.</p></div><div className="phase8-share-actions">{['instagram','linkedin','x'].map(platform=><button type="button" key={platform} onClick={()=>copy(platform)}><Copy size={14}/><span>{platform==='x'?'X':platform[0].toUpperCase()+platform.slice(1)}</span>{copied===platform&&<Check size={14}/>}</button>)}</div>{copied==='error'&&<p role="status">Panoya erişilemedi. Tarayıcı izinlerini kontrol edin.</p>}</section>
+ const [notice,setNotice]=useState('')
+ const shareText=useMemo(()=>{
+  const url=new URL(buildCampaignUrl('/blog/'+article.slug,{source:'instagram',medium:'social',campaign:'blog-distribution',content:article.slug}),window.location.origin).toString()
+  return {
+   instagram:`Yeni not: ${article.title}. Yazılım, ürün ve teknoloji üzerine daha fazlası kızıl.dev blogda. Bağlantı bio'da. ${url} #kızıldev #dijitalürün #teknoloji`,
+   linkedin:`"${article.title}" — ${article.description}\n\nBu yazıda konuyu uygulanabilir adımlarla ele aldık. Daha fazlası: ${url}`,
+   x:`${article.title} — ${url}`
+  }
+ },[article])
+ async function share(platform){
+  const url=new URL('/blog/'+article.slug,window.location.origin).toString()
+  const destination=platform==='instagram'
+   ? 'https://www.instagram.com/'
+   : platform==='linkedin'
+    ? 'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url)
+    : 'https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText.x)
+  const popup=window.open(destination,'_blank','noopener,noreferrer')
+  try{
+   if(platform==='instagram'){
+    await navigator.clipboard.writeText(shareText.instagram)
+    setCopied(platform)
+    setNotice('Paylaşım metni kopyalandı. Instagram açıldı; açıklama alanına yapıştırabilirsiniz.')
+   }else{
+    setCopied(platform)
+    setNotice(popup?'Paylaşım penceresi açıldı.':'Tarayıcı yeni pencereyi engelledi; bağlantıyı kopyalamayı deneyin.')
+   }
+   emitMarketingEvent(MARKETING_EVENTS.socialShareCopy,{platform,article:article.slug})
+  }catch{
+   try{await navigator.clipboard.writeText(shareText[platform]);setCopied(platform);setNotice('Paylaşım metni kopyalandı.')}
+   catch{setCopied('error');setNotice('Panoya erişilemedi. Tarayıcı izinlerini kontrol edin.')}
+  }
+ }
+ const icons={instagram:Instagram,linkedin:Linkedin,x:Twitter}
+ return <section className="phase8-distribution" aria-labelledby="phase8-distribution-title"><div><span className="eyebrow"><i/> CONTENT DISTRIBUTION</span><h2 id="phase8-distribution-title">Bu içeriği paylaşın.</h2><p>Platformu açın; Instagram için hazır açıklamayı kopyalayıp paylaşımınıza ekleyin.</p></div><div className="phase8-share-actions">{['instagram','linkedin','x'].map(platform=>{const Icon=icons[platform];return <button type="button" key={platform} onClick={()=>share(platform)} aria-label={`${platform==='x'?'X':platform[0].toUpperCase()+platform.slice(1)} üzerinde paylaş`}><Icon size={16}/><span>{platform==='x'?'X':platform[0].toUpperCase()+platform.slice(1)}</span>{copied===platform&&<Check size={15} aria-label="Hazır"/>}</button>})}</div>{notice&&<p className="phase8-share-status" role="status" aria-live="polite">{notice}</p>}</section>
 }
 export function BlogConversionCta({article}) {
  const href=buildCampaignUrl('/demo-randevu',{source:'blog',medium:'content-cta',campaign:'phase-8-content',content:article.slug})
