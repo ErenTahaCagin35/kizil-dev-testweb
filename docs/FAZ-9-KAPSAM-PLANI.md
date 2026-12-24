@@ -170,7 +170,7 @@ Bu bölüm, görev başlıklarının altındaki işlerin atlanmaması için kont
 - [x] JavaScript/CSS aktarım bütçesi ve production bundle sınırları kontrol edilir.
 - [x] Lint, birim testleri, kalite kontrolleri, production build ve E2E CI başarılı olur.
 - [ ] Cloudflare Pages preview ve güvenlik başlıkları doğrulanır.
-- [ ] Kullanıcı mobil/gerçek cihaz kabulü gerekiyorsa ayrıca kaydedilir; otomatik tarayıcı testi bunun yerine geçmez.
+- [x] Kullanıcı, Faz 9 kapsamındaki tüm sayfaları gerçek cihazında kontrol ettiğini ve sorun görmediğini teyit etti; mobil kabulü geçti.
 
 
 ## Son doğrulama kaydı · 2026-12-24
@@ -180,8 +180,11 @@ Bu bölüm, görev başlıklarının altındaki işlerin atlanmaması için kont
 - [x] Playwright E2E paketi: 50 test geçti.
 - [x] Bundle: 202.05 KB gzip JavaScript, 68.49 KB gzip CSS, 95.50 KB gzip ana JavaScript; bütçeler geçti.
 - [ ] Cloudflare Pages preview güvenlik başlığı kontrolü tamamlanmadı. CI kontrolü Faz 8 preview adresine yönlenip Cloudflare Access'e takıldığı için doğrulama atlandı.
-- [ ] Gerçek cihazda tüm Faz 9 sayfalarını kapsayan manuel mobil kabulü bekliyor. Son iPhone ekran görüntüsünde footer için değişiklik talep edilmedi; mevcut footer korunacak.
-- [ ] Görev 105, yukarıdaki manuel/preview kontrolleri tamamlanana kadar açık kalacak.
+- [x] Kullanıcı tüm Faz 9 sayfalarını gerçek cihazında daha önce kontrol ettiğini ve sorun görmediğini bildirdi; mobil kabulü geçti. Footer mevcut hâliyle korunacak.
+- [ ] Görev 105 yalnızca Cloudflare Access nedeniyle bağımsız preview güvenlik başlığı doğrulaması beklediği için açık kalacak.
 
 - [x] CI tekrar çalışması `51651488954` son kod/yapılandırma commit'inde başarılı; 50/50 Playwright E2E testi geçti.
 - [ ] Cloudflare Access yönlendirmesi nedeniyle preview güvenlik başlıkları dışarıdan doğrulanamadı; başarılı workflow sonucu bu kontrolün geçtiği anlamına gelmiyor.
+
+- [x] Kullanıcı mobil kabulü: tüm Faz 9 sayfaları daha önce gerçek cihazda kontrol edildi; kullanıcı sorun bildirmedi.
+- [x] Footer değişikliği istenmedi; mevcut tasarım korunacak.
