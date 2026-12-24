@@ -31,7 +31,7 @@ export function GlobalCommandMenu(){
    const target=e.target
    const editable=target instanceof HTMLElement&&(target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(target.tagName))
    if(!editable&&e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();openMenu()}
-   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openMenu()}
+   if(!editable&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openMenu()}
    if(e.key==='Escape')setOpen(false)
   }
   window.addEventListener('keydown',onKeyDown)
