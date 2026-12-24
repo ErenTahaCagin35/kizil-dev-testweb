@@ -2,6 +2,7 @@ import {useState} from 'react'
 import {ArrowUpRight,Code2,Compass,Layers,Rocket,ShieldCheck,Target} from 'lucide-react'
 import {Button,PageShell} from '../components/SitePrimitives.jsx'
 import {buildStages} from '../lib/phase9Experience.js'
+import {TechnologyAtmosphere} from '../components/TechnologyAtmosphere.jsx'
 
 const icons=[Compass,Target,Layers,Code2,ShieldCheck,Rocket]
 
@@ -10,7 +11,8 @@ export function HowWeBuild(){
  const stage=buildStages[active]
  const Icon=icons[active]
  return <PageShell eyebrow="HOW WE BUILD / OUR PROCESS" title={<>Fikirden ürüne,<br/><span className="gradient-text">her adımda netlik.</span></>} intro="İyi bir dijital ürün tek bir kod satırıyla başlamaz. Doğru problemi anlamak, kararları birlikte vermek ve her aşamada kaliteyi korumakla başlar.">
-  <section className="phase9-section">
+  <section className="phase9-section phase9-atmosphere-host">
+   <TechnologyAtmosphere variant="orbit"/>
    <div className="phase9-kicker">THE BUILD JOURNEY / 06 STAGES</div>
    <div className="phase9-build-layout">
     <div className="phase9-stage-list" role="group" aria-label="Ürün geliştirme aşamaları">
