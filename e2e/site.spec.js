@@ -652,3 +652,22 @@ test('demo booking builds a date/time summary and clearly does not create a real
  const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}))
  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport+1)
 })
+
+
+test('demo booking lets visitors select a slot and creates a local preview summary',async({page})=>{
+ await page.setViewportSize({width:390,height:844})
+ await page.goto('/demo-rezervasyon')
+ await waitForLoader(page)
+ await expect(page.getByRole('heading',{name:/Ürünü birlikte keşfedelim/})).toBeVisible()
+ const submit=page.getByRole('button',{name:'Demo rezervasyon özetini oluştur'})
+ await expect(submit).toBeDisabled()
+ await page.getByRole('button',{name:'10:30'}).click()
+ await expect(submit).toBeEnabled()
+ await page.locator('input[autocomplete="name"]').fill('Test Kullanıcı')
+ await page.locator('input[type="email"]').fill('test@example.com')
+ await submit.click()
+ await expect(page.getByRole('heading',{name:'Görüşme taslağınız oluşturuldu.'})).toBeVisible()
+ await expect(page.getByRole('status')).toContainText('takvime eklenmedi')
+ const dimensions=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}))
+ expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.width+1)
+})
