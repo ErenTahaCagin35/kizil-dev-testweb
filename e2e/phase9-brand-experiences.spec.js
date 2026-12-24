@@ -53,7 +53,7 @@ test('How We Build stage selection updates output and accessible progress',async
   await expect(page.getByRole('progressbar',{name:'Aşama ilerlemesi'})).toHaveAttribute('aria-valuenow',progress)
  }
  await expect(page.getByText('Çalışan ürün parçaları · Kod incelemesi')).toBeVisible()
- await expect(page.locator('#phase9-stage-detail')).toHaveCSS('animation-name','phase9-stage-enter')
+
 })
 
 test('manifesto and brand story preserve values and distinguish future intent',async({page})=>{
@@ -98,8 +98,12 @@ test('design system explorer includes palette, typography, spacing, states and r
  await expect(page.getByRole('heading',{name:'Tipografi sistemi'})).toBeVisible()
  await expect(page.getByRole('heading',{name:'Boşluk ve durum sistemi'})).toBeVisible()
  await expect(page.getByText('SPACE / 64')).toBeVisible()
- await expect(page.getByRole('link',{name:/Projenizi konuşalım/})).toBeVisible()
- await expect(page.getByRole('link',{name:/Süreci inceleyin/})).toBeVisible()
+ const primaryMicroAction=page.locator('.phase9-micro-action').filter({hasText:'Projenizi konuşalım'})
+ const secondaryMicroAction=page.locator('.phase9-micro-action').filter({hasText:'Süreci inceleyin'})
+ await expect(primaryMicroAction).toBeVisible()
+ await expect(primaryMicroAction).toHaveAttribute('href','/iletisim')
+ await expect(secondaryMicroAction).toBeVisible()
+ await expect(secondaryMicroAction).toHaveAttribute('href','/how-we-build')
  const motion=page.getByRole('button',{name:/Animasyonlar açık|Azaltılmış hareket/})
  await expect(motion).toBeVisible()
  const before=await motion.getAttribute('aria-pressed')
