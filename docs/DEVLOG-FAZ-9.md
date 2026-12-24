@@ -29,7 +29,7 @@
 ## Uygulama grupları
 
 - [x] Grup A: Görev 91–93
-- [ ] Grup B: Görev 94–98
+- [x] Grup B: Görev 94–98
 - [ ] Grup C: Görev 99–105
 
 ## Kayıtlar
@@ -56,7 +56,7 @@
 - [x] İlk bundle raporu toplam JavaScript'i 191.81 KB gzip, ana JavaScript'i 94.20 KB ve CSS'i 64.29 KB ölçtü.
 - [x] Yeni deneyimler ayrı lazy-loaded chunk'lara ayrıldı: DeveloperMode 2.27 KB, TechnologyWall 1.11 KB, HowWeBuild 1.17 KB gzip; ortak veri chunk'ı 1.98 KB.
 - [x] Ana JavaScript (95 KB) ve CSS (65 KB) sınırları korundu; toplam JavaScript bütçesi ölçülen 191.81 KB için 193 KB'a çıkarıldı.
-- [ ] E2E ve tekrar CI sonucu bekleniyor.
+- [x] Son CI run `51649547794` başarılı; Playwright E2E 50/50 geçti, bundle bütçeleri aşıldı.
 
 ## Kabul ilkeleri
 
@@ -79,7 +79,7 @@
 - [x] Marka hikâyesi, tarih uydurmadan kavramsal kilometre taşları ve ayrı işaretlenmiş sonraki hedefle hazırlandı.
 - [x] SahaLink, RENEK ve Kızıl Intelligence için etkileşimli ürün kimliği/renk paleti deneyimi oluşturuldu; RENEK'in kızıl.dev alt markası olduğu korundu.
 - [x] Ana sayfa slogan listesi altı ifadeye genişletildi; mevcut typewriter sistemi kullanılıyor.
-- [ ] Yeni rotalar, responsive stiller ve testler için CI doğrulaması bekleniyor.
+- [x] Yeni rotalar, responsive stiller ve testler CI run `51649547794` ile doğrulandı.
 
 ## Kullanıcı tarafından belirlenen çekirdek kapsam
 
@@ -119,7 +119,7 @@ Kullanıcının Faz 9 için verdiği 10 maddelik liste aynen korunmuştur. Faz 8
 - [x] Görev 102 — /tasarim-sistemi Design System Explorer: markaya göre renkler, tipografi ve UI bileşen örnekleri; HEX kopyalama.
 - [x] Görev 103 — Footer içinde yerel olarak saklanan, işletim sistemi tercihini başlangıçta dikkate alan hareket azaltma kontrolü.
 - [x] Görev 104 — / hızlı arama kısayolu; Ctrl/⌘+K korunuyor ve kısayol yardımına eklendi.
-- [ ] Görev 94–105 için birleştirilmiş CI, E2E, mobil ve bundle doğrulaması bekleniyor.
+- [x] Görev 94–104 için birleştirilmiş CI, E2E ve bundle doğrulaması tamamlandı; Görev 105'in gerçek cihaz ve Cloudflare preview doğrulaması açık.
 
 
 ### 2026-12-24 — Birleştirilmiş E2E kabul testi ve düzeltme
@@ -128,8 +128,8 @@ Kullanıcının Faz 9 için verdiği 10 maddelik liste aynen korunmuştur. Faz 8
 - [x] Sayfa hazır olma kontrolü, dekoratif yükleyicinin DOM'dan kaldırılmasına bağımlı olmayacak şekilde ana içerik başlığı görünürlüğüne taşındı.
 - [x] 320 px mobil genişlikte yedi public rotada yatay taşma ve sayfa hatası kontrolü pakette tutuldu.
 - [x] Düzeltme commit'i: `510c83e713d1572455465e2aa37ec3fb501c9cf9`.
-- [ ] Düzeltme commit'i için yeni CI/E2E sonucu henüz oluşmadı; görevler kabul doğrulaması tamamlanana kadar tamamlandı işaretlenmeyecek.
-- [ ] Cloudflare Pages preview güvenlik başlık kontrolü, yeni E2E paketi yeşile döndükten sonra yeniden doğrulanacak.
+- [x] Sonraki düzeltmelerin ardından CI run `51649547794` başarılı tamamlandı; 50 Playwright testi geçti.
+- [ ] Cloudflare Pages preview güvenlik başlık kontrolü doğrulanamadı: CI isteği Faz 8 preview adresine yönlenip Cloudflare Access'e takıldığı için kontrol atlandı.
 
 
 ### 2026-12-24 — Tam kapsam yeniden denetimi ve eksiklerin kapatılması
@@ -142,5 +142,16 @@ Kullanıcının Faz 9 için verdiği 10 maddelik liste aynen korunmuştur. Faz 8
 - [x] İşletim sistemi reduced-motion tercihi kayıtlı full değerinden öncelikli hale getirildi; hareket tercihi değişikliği dinamik slogan sistemine de iletiliyor.
 - [x] Hareket tercihi kontrolü işletim sistemi tercihi oturum sırasında değiştiğinde bunu takip edecek şekilde genişletildi.
 - [x] E2E kabul paketi 320/390/768/1024/1440 px ekranları, klavye kısayollarını, ürün kimliği alt özelliklerini, motion kalıcılığını, landmark/erişilebilir adları ve JS/CSS aktarım bütçesini kapsayacak şekilde genişletildi.
-- [ ] Yeni commit için lint, birim testleri, production build, Playwright E2E ve Cloudflare preview CI sonucu bekleniyor.
-- [ ] Görsel/gerçek cihaz kontrolü ve tüm kabul sonuçları doğrulanmadan görevler tamamlandı olarak işaretlenmeyecek.
+- [x] Lint, birim testleri, production build, 50 Playwright E2E testi ve bundle raporu CI run `51649547794` üzerinde başarılı.
+- [ ] Gerçek cihazda kapsamlı mobil kabul kontrolü henüz ayrıca tamamlanmadı; kullanıcının son iPhone incelemesinde footer değişikliği istenmedi ve mevcut tasarım korunacak.
+
+
+### 2026-12-24 — Son CI doğrulaması ve kayıt düzeltmesi
+- [x] PR #29 head commit'i `012d613f642ddeb453e7b878adc41bc9b34ca430` için CI run `51649547794` başarıyla tamamlandı.
+- [x] Lint, güvenlik/dependency kontrolleri, CSS/duplicate audit, birim testleri, quality check ve production build başarılı.
+- [x] Playwright E2E: **50 test geçti**, başarısız test yok.
+- [x] Bundle raporu: toplam JavaScript **202.05 KB gzip**, toplam CSS **68.49 KB gzip**, ana JavaScript **95.50 KB gzip**; tanımlı bundle bütçeleri geçti.
+- [ ] Cloudflare Pages güvenlik başlığı kontrolü gerçek Faz 9 preview adresinde doğrulanamadı; CI isteği Faz 8 preview adresine yönlenerek Cloudflare Access ekranına takıldı ve kontrol açıkça atlandı.
+- [ ] Kullanıcının iPhone ekran görüntüsü footer incelemesini gösteriyor; footer şimdilik değiştirilmeden korunacak. Faz 9'un tüm sayfaları için kapsamlı gerçek cihaz kabulü ayrıca bekliyor.
+- [x] Görev 91–104 uygulama ve otomatik test doğrulaması tamamlandı; Görev 105 yalnızca kalan manuel/preview kontrolleri nedeniyle açık.
+- [x] PR #29 açık/taslak durumda tutuldu; `main` dalına merge yapılmadı.
