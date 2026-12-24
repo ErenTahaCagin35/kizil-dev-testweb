@@ -85,6 +85,8 @@ test('design system explorer includes palette, typography, spacing, states and r
  await page.goto('/tasarim-sistemi');await waitForPage(page)
  await page.getByRole('group',{name:'Tasarım sistemi markaları'}).getByRole('button',{name:'RENEK'}).click()
  await expect(page.getByText('#F59E0B')).toBeVisible()
+ await page.getByRole('button',{name:'Amber rengini kopyala'}).click()
+ await expect(page.getByText('Renk kodu panoya kopyalandı.')).toBeVisible()
  await expect(page.getByRole('heading',{name:'Tipografi sistemi'})).toBeVisible()
  await expect(page.getByRole('heading',{name:'Boşluk ve durum sistemi'})).toBeVisible()
  await expect(page.getByText('SPACE / 64')).toBeVisible()
