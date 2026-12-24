@@ -80,3 +80,29 @@
 - [x] SahaLink, RENEK ve Kızıl Intelligence için etkileşimli ürün kimliği/renk paleti deneyimi oluşturuldu; RENEK'in kızıl.dev alt markası olduğu korundu.
 - [x] Ana sayfa slogan listesi altı ifadeye genişletildi; mevcut typewriter sistemi kullanılıyor.
 - [ ] Yeni rotalar, responsive stiller ve testler için CI doğrulaması bekleniyor.
+
+## Kullanıcı tarafından belirlenen çekirdek kapsam
+
+Kullanıcının Faz 9 için verdiği 10 maddelik liste aynen korunmuştur. Faz 8 devlog'unda 81–90 numaraları zaten kullanıldığı için geçmiş kayıtları değiştirmemek ve görev kimliklerini benzersiz tutmak amacıyla bu maddeler Faz 9'da 91–100 olarak numaralandırılmıştır.
+
+- [x] **91 — Developer Mode:** Kızıl.dev'in teknoloji yığını, mimarisi ve geliştirme yaklaşımını şeffaf biçimde tanıtan deneyim.
+- [x] **92 — İnteraktif teknoloji duvarı:** Teknoloji ve yetkinliklerin kategorilerle keşfedilebildiği etkileşimli alan.
+- [x] **93 — How We Build geliştirme süreci animasyonu:** Ürün geliştirme aşamalarını anlatan etkileşimli süreç deneyimi.
+- [ ] **94 — Kızıl.dev dijital manifesto:** Markanın yaklaşımını, ilkelerini ve değerlerini anlatan özgün manifesto.
+- [ ] **95 — Marka hikâyesi ve zaman çizelgesi:** Kızıl.dev'in oluşumunu ve doğrulanabilir kilometre taşlarını anlatan zaman çizelgesi.
+- [ ] **96 — Özgün teknoloji arka planları:** Marka estetiğine uygun, performans ve reduced-motion gözeten görsel arka plan sistemi.
+- [ ] **97 — Ürünlere özel görsel kimlikler:** SahaLink, RENEK ve Kızıl Intelligence kimliklerini ana marka altında ayrıştıran deneyim.
+- [ ] **98 — Dinamik marka sloganları:** Ana marka mesajlarını bağlama göre dönüşümlü sunan slogan sistemi.
+- [ ] **99 — Özel mikro etkileşim kütüphanesi:** Buton, kart, gezinme ve geri bildirimlerde tutarlı mikro etkileşimler.
+- [ ] **100 — Gelişmiş animasyonlu site kapanışı:** Sayfa sonunda marka hikâyesini güçlü biçimde tamamlayan animasyonlu kapanış.
+
+### Faz 9'a eklenen tamamlayıcı görevler
+
+- [ ] **101 — Ürün ekosistemi haritası:** Kızıl.dev ve alt ürünler arasındaki ilişkiyi görsel olarak anlatan keşif alanı.
+- [ ] **102 — Design System Explorer:** Renk, tipografi, bileşen ve tasarım token'larını etkileşimli tanıtan arayüz.
+- [ ] **103 — Hareket ve görünüm tercihleri:** Kullanıcının animasyon yoğunluğu ve görsel deneyim tercihlerini yönetebilmesi.
+- [ ] **104 — Keşif odaklı klavye etkileşimleri:** Klavye ile erişilebilir gezinme ve bağlamsal kısayollar.
+- [ ] **105 — Faz 9 deneyim kabul paketi:** Responsive, erişilebilirlik, performans, regresyon ve görsel kabul kontrolleri.
+
+**Kapsam sınırı:** Faz 9 frontend-only kalacaktır. Backend, API, veritabanı veya gerçek servis entegrasyonu bu faza dahil değildir.
+
