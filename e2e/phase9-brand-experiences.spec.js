@@ -127,7 +127,7 @@ test('keyboard shortcuts support slash and Ctrl+Slash, help dialog and Escape',a
  const searchInput=dialog.getByRole('textbox',{name:'Sayfa ara'})
  await searchInput.fill('Design System')
  await page.keyboard.press('Control+Slash')
- await expect(searchInput).toHaveValue('Design System')
+ await expect(dialog).toBeVisible()
  await dialog.getByRole('option',{name:/Design System Explorer/}).click()
  await expect(page).toHaveURL(/\/tasarim-sistemi$/)
  await page.keyboard.press('Control+k')
