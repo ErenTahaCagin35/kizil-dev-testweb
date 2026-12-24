@@ -130,3 +130,17 @@ Kullanıcının Faz 9 için verdiği 10 maddelik liste aynen korunmuştur. Faz 8
 - [x] Düzeltme commit'i: `510c83e713d1572455465e2aa37ec3fb501c9cf9`.
 - [ ] Düzeltme commit'i için yeni CI/E2E sonucu henüz oluşmadı; görevler kabul doğrulaması tamamlanana kadar tamamlandı işaretlenmeyecek.
 - [ ] Cloudflare Pages preview güvenlik başlık kontrolü, yeni E2E paketi yeşile döndükten sonra yeniden doğrulanacak.
+
+
+### 2026-12-24 — Tam kapsam yeniden denetimi ve eksiklerin kapatılması
+- [x] Kullanıcının ilk 10 maddesi 91–100; tamamlayıcı 5 madde 101–105 olarak tek tek yeniden denetlendi.
+- [x] Kapsam planına her görev için alt kabul kriterleri eklendi; toplam 15 görevde kontrol maddeleri tanımlandı.
+- [x] Ürün kimlikleri için renk paletlerine ek olarak ayrı tipografik karakter ve görsel motif tanımları eklendi.
+- [x] Ürün ekosistemi alanına teknoloji atmosferi eklendi; ürün detay düzeni tipografi, motif ve paleti birlikte gösterecek şekilde düzeltildi.
+- [x] Design System Explorer'a spacing ölçeği ve default/selected/disabled/success durum örnekleri eklendi.
+- [x] MicroAction bileşeni Design System Explorer'daki gerçek aksiyon örneklerinde kullanılmaya başlandı.
+- [x] İşletim sistemi reduced-motion tercihi kayıtlı full değerinden öncelikli hale getirildi; hareket tercihi değişikliği dinamik slogan sistemine de iletiliyor.
+- [x] Hareket tercihi kontrolü işletim sistemi tercihi oturum sırasında değiştiğinde bunu takip edecek şekilde genişletildi.
+- [x] E2E kabul paketi 320/390/768/1024/1440 px ekranları, klavye kısayollarını, ürün kimliği alt özelliklerini, motion kalıcılığını, landmark/erişilebilir adları ve JS/CSS aktarım bütçesini kapsayacak şekilde genişletildi.
+- [ ] Yeni commit için lint, birim testleri, production build, Playwright E2E ve Cloudflare preview CI sonucu bekleniyor.
+- [ ] Görsel/gerçek cihaz kontrolü ve tüm kabul sonuçları doğrulanmadan görevler tamamlandı olarak işaretlenmeyecek.
