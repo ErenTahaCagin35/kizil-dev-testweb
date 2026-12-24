@@ -7,7 +7,7 @@ import {Support} from './components/Support.jsx'
 import {Legal} from './components/Legal.jsx'
 import {Home} from './pages/Home.jsx'
 import {BlogHome} from './pages/BlogHome.jsx'
-import {BlogArticle} from './pages/BlogArticle.jsx'
+const BlogArticle=lazy(()=>import('./pages/BlogArticle.jsx').then(module=>({default:module.BlogArticle})))
 import {SectorSolutions} from './pages/SectorSolutions.jsx'
 const TechnologyGlossary=lazy(()=>import('./pages/TechnologyGlossary.jsx').then(module=>({default:module.TechnologyGlossary})))
 const FAQCenter=lazy(()=>import('./pages/FAQCenter.jsx').then(module=>({default:module.FAQCenter})))
