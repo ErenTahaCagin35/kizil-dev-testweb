@@ -17,6 +17,7 @@ export const routeMetadata ={
    "/cozumler":{title:"İşletmeniz için dijital çözümler — kızıl.dev",description:"Saha operasyonları, yönetim raporları, yapay zekâ ve müşteri deneyimi için ihtiyacınıza uygun çözümler."},
    "/urunler":{title:"Ürünlerimiz — kızıl.dev",description:"SahaLink saha operasyonları platformunu ve kızıl.dev ürün ekosistemini keşfedin."},
    "/hakkimizda":{title:"Hakkımızda — kızıl.dev",description:"kızıl.dev yaklaşımını, üretim ilkelerini ve strateji, tasarım ve mühendislik modelini tanıyın."},
+   "/demo-randevu":{title:"Demo görüşmesi — kızıl.dev",description:"kızıl.dev ile tanışma görüşmesi için örnek tarih, saat ve konu seçimi yapın. Bu arayüz gerçek rezervasyon oluşturmaz."},
    "/iletisim":{title:"İletişim — kızıl.dev",description:"Dijital ürün, özel yazılım veya otomasyon fikrinizi kızıl.dev ekibiyle konuşun."},
    "/giris":{title:"Müşteri girişi — kızıl.dev",description:"kızıl.dev müşteri çalışma alanı."},
    "/admin-giris":{title:"Yönetici girişi — kızıl.dev",description:"kızıl.dev yönetim alanı."},
