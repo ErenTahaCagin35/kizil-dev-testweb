@@ -12,6 +12,7 @@ import {SectorSolutions} from './pages/SectorSolutions.jsx'
 const TechnologyGlossary=lazy(()=>import('./pages/TechnologyGlossary.jsx').then(module=>({default:module.TechnologyGlossary})))
 const FAQCenter=lazy(()=>import('./pages/FAQCenter.jsx').then(module=>({default:module.FAQCenter})))
 const CaseStudies=lazy(()=>import('./pages/CaseStudies.jsx').then(module=>({default:module.CaseStudies})))
+const CompanyDocuments=lazy(()=>import('./pages/CompanyDocuments.jsx').then(module=>({default:module.CompanyDocuments})))
 import {Services} from './pages/Services.jsx'
 import {Solutions} from './pages/Solutions.jsx'
 import {Products} from './pages/Products.jsx'
@@ -33,6 +34,7 @@ export function PublicRoutes({authorizeDemo}){
   <Route path="/sss" element={<FAQCenter/>}/>
   <Route path="/referanslar" element={<CaseStudies/>}/>
   <Route path="/referanslar/:slug" element={<CaseStudies/>}/>
+  <Route path="/dokumanlar" element={<CompanyDocuments/>}/>
   <Route path="/surec" element={<ProcessPage/>}/>
   <Route path="/hizmetler/:slug" element={<ServiceDetail/>}/>
   <Route path="/hizmet-karsilastir" element={<ServiceCompare/>}/>
