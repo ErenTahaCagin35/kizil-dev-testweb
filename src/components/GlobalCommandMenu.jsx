@@ -26,7 +26,7 @@ export function GlobalCommandMenu(){
  const [query,setQuery]=useState('')
  const navigate=useNavigate()
  useEffect(()=>{
-  const openMenu=()=>{setQuery('');setOpen(true)}
+  const openMenu=event=>{setQuery(event?.detail?.query||'');setOpen(true)}
   const onKeyDown=e=>{
    const target=e.target
    const editable=target instanceof HTMLElement&&(target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(target.tagName))
