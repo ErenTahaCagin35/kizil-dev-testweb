@@ -1,0 +1,42 @@
+/* Desktop workspace navigation refresh */
+.portal-shell{--portal-sidebar-width:260px;min-height:100vh}
+.portal-shell-collapsed{--portal-sidebar-width:78px}
+.portal-shell .sidebar{position:fixed!important;inset:0 auto 0 0;width:var(--portal-sidebar-width)!important;height:100dvh!important;min-height:0;display:flex;flex-direction:column;overflow:hidden;z-index:45;transition:width .24s ease}
+.portal-shell .sidebar-brand{flex:none}
+.portal-shell .workspace-label{flex:none}
+.portal-shell .side-nav{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(165,151,255,.35) transparent;padding:8px 10px 18px}
+.portal-shell .side-nav::-webkit-scrollbar{width:5px}
+.portal-shell .side-nav::-webkit-scrollbar-thumb{background:rgba(165,151,255,.3);border-radius:8px}
+.portal-shell .sidebar-bottom{flex:none;margin-top:auto;padding-bottom:12px}
+.portal-shell .sidebar-small .sidebar-brand{justify-content:center}
+.portal-shell .sidebar-small .sidebar-brand .brand>span:last-child,.portal-shell .sidebar-small .workspace-label,.portal-shell .sidebar-small .side-link span,.portal-shell .sidebar-small .help-box{display:none}
+.portal-shell .sidebar-small .sidebar-brand button{position:absolute;right:8px;top:19px}
+.portal-shell .sidebar-small .side-nav{padding-inline:10px}
+.portal-shell .sidebar-small .side-link{justify-content:center;padding-inline:0}
+.portal-shell .portal-main{margin-left:var(--portal-sidebar-width);min-width:0;width:calc(100% - var(--portal-sidebar-width));transition:margin-left .24s ease,width .24s ease}
+.portal-shell .portal-top{position:sticky;top:0;z-index:35;display:grid;grid-template-columns:minmax(145px,auto) minmax(180px,1fr) auto;gap:clamp(12px,2vw,28px);align-items:center}
+.portal-navbar-search{display:flex;align-items:center;gap:10px;min-width:0;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:rgba(13,18,34,.78);color:#8e98b5}
+.portal-navbar-search:focus-within{border-color:rgba(166,148,255,.65);box-shadow:0 0 0 3px rgba(145,125,255,.09)}
+.portal-navbar-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#f1f2ff;font-size:11px}
+.portal-navbar-search input::placeholder{color:#7984a2}
+.portal-navbar-search kbd{flex:none;padding:3px 6px;border:1px solid rgba(170,178,210,.2);border-radius:5px;color:#8f9ab7;font-size:10px}
+.portal-shell .portal-top-actions{position:relative;display:flex;align-items:center;gap:12px;min-width:0}
+.portal-shell .profile-menu{z-index:60}
+.portal-shell .profile-menu a,.portal-shell .profile-menu button{transition:background .18s ease,color .18s ease}
+.portal-shell .profile-menu a:hover,.portal-shell .profile-menu button:hover{background:rgba(153,132,255,.13);color:#fff}
+.portal-shell .profile-menu a:focus-visible,.portal-shell .profile-menu button:focus-visible{outline:2px solid #a99aff;outline-offset:-2px;background:rgba(153,132,255,.13)}
+.portal-shell .keyboard-help-trigger.portal-keyboard-help{position:static;inset:auto;z-index:auto;transform:none;box-shadow:none;white-space:nowrap}
+.portal-shell .keyboard-help-trigger.portal-keyboard-help:hover{transform:translateY(-1px)}
+@media(max-width:1100px) and (min-width:721px){.portal-shell .portal-top{grid-template-columns:minmax(125px,auto) minmax(130px,1fr) auto;gap:12px}.portal-shell .portal-top-heading h2{font-size:14px}.portal-shell .profile-btn>span:nth-child(2){display:none}.portal-shell .keyboard-help-trigger.portal-keyboard-help span{display:none}}
+@media(max-width:720px){
+ .portal-shell{--portal-sidebar-width:100%}
+ .portal-shell .sidebar{position:sticky!important;inset:auto;width:100%!important;height:auto!important;min-height:0;display:block;overflow:visible}
+ .portal-shell .side-nav{overflow-x:auto;overflow-y:hidden;flex:none}
+ .portal-shell .sidebar-bottom{display:none}
+ .portal-shell .portal-main{margin-left:0;width:100%}
+ .portal-shell .portal-top{display:flex;gap:10px}
+ .portal-navbar-search{display:none}
+ .portal-shell .portal-top-actions{gap:8px}
+ .portal-shell .keyboard-help-trigger.portal-keyboard-help{display:none}
+}
+@media(prefers-reduced-motion:reduce){.portal-shell .sidebar,.portal-shell .portal-main{transition:none}}
