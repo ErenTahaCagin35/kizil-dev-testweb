@@ -33,5 +33,5 @@ export default function App(){
  const content=portal
   ? (portalAuthorized ? <PortalLayout admin={admin}><Suspense fallback={<PageSkeleton/>}><PortalRoutes/></Suspense></PortalLayout> : <Navigate to={admin?'/admin-giris':'/giris'} replace/>)
   : <><Header/><main id="main-content" tabIndex="-1" key={loc.pathname} className="route-enter"><Suspense fallback={<PageSkeleton/>}><PublicRoutes authorizeDemo={authorizeDemo}/></Suspense></main><Footer/></>
- return <><GlobalCommandMenu/><KeyboardShortcutsHelp/><MediaLightbox/><CustomCursor/><a className="skip-link" href="#main-content">İçeriğe geç</a><ScrollProgress/>{loading&&<SiteLoader exiting={exiting}/>}<div className="app-shell"><AppErrorBoundary>{content}</AppErrorBoundary></div><BackToTop/><Suspense fallback={null}><CookiePreferenceCenter/></Suspense></>
+ return <><GlobalCommandMenu/>{!portal&&<KeyboardShortcutsHelp/>}<MediaLightbox/><CustomCursor/><a className="skip-link" href="#main-content">İçeriğe geç</a><ScrollProgress/>{loading&&<SiteLoader exiting={exiting}/>}<div className="app-shell"><AppErrorBoundary>{content}</AppErrorBoundary></div><BackToTop/><Suspense fallback={null}><CookiePreferenceCenter/></Suspense></>
 }
