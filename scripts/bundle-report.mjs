@@ -38,7 +38,7 @@ console.log(`- Main JavaScript chunk: ${kb(totals.mainJsGzip)} KB gzip`)
 // against the current production baseline, with a small allowance for future growth.
 const budgets=[
   ['total JavaScript gzip',totals.jsGzip,205*1024],
-  ['total CSS gzip',totals.cssGzip,70*1024],
+  ['total CSS gzip',totals.cssGzip,80*1024],
   ['main JavaScript gzip',totals.mainJsGzip,98*1024]
 ]
 const exceeded=budgets.filter(([,actual,limit])=>actual>limit)

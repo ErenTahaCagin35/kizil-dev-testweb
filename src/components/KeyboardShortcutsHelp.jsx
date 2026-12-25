@@ -14,7 +14,7 @@ function isEditable(target){
  return target instanceof HTMLElement&&(target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(target.tagName))
 }
 
-export function KeyboardShortcutsHelp(){
+export function KeyboardShortcutsHelp({className=''}){
  const [open,setOpen]=useState(false)
  const closeRef=useRef(null)
  const previousFocus=useRef(null)
@@ -62,7 +62,7 @@ export function KeyboardShortcutsHelp(){
  },[open])
 
  return <>
-  <button type="button" className="keyboard-help-trigger" onClick={show} aria-label="Klavye kısayollarını görüntüle" title="Klavye kısayolları (?)"><Keyboard size={16}/><span>Kısayollar</span><kbd>?</kbd></button>
+  <button type="button" className={`keyboard-help-trigger ${className}`} onClick={show} aria-label="Klavye kısayollarını görüntüle" title="Klavye kısayolları (?)"><Keyboard size={16}/><span>Kısayollar</span><kbd>?</kbd></button>
   {open&&<div className="command-backdrop keyboard-help-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)setOpen(false)}}>
    <section className="keyboard-help-dialog" role="dialog" aria-modal="true" aria-labelledby="keyboard-help-title">
     <div className="command-dialog-head">
