@@ -26,7 +26,7 @@ export function PortalLayout({admin=false,children}){
   <main id="main-content" className="portal-main" tabIndex="-1">
    <header className="portal-top">
     <div className="portal-top-heading"><span className="portal-crumb">KIZIL.DEV <span>/</span> {admin?'ADMIN':'CLIENT PORTAL'}</span><h2>{admin?'Yönetim merkezi':'Müşteri Portalı'}</h2></div>
-    <label className="portal-navbar-search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)}} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();openSearch(search)}}} placeholder={admin?'Yönetimde ara...':'Panelde ara...'} aria-label={admin?'Yönetim panelinde ara':'Müşteri panelinde ara'}/><kbd>/</kbd></label>
+    <label className="portal-navbar-search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();openSearch(search)}}} placeholder={admin?'Yönetimde ara...':'Panelde ara...'} aria-label={admin?'Yönetim panelinde ara':'Müşteri panelinde ara'}/><kbd>/</kbd></label>
     <div className="portal-top-actions">
      <KeyboardShortcutsHelp className="portal-keyboard-help"/>
      <button className="icon-btn" title="Bildirimler" aria-label="Bildirimleri aç" aria-expanded={notifications} onClick={()=>{setNotifications(!notifications);setProfile(false)}}><Bell size={18}/><i/></button>
