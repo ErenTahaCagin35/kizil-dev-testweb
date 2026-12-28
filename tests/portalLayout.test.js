@@ -27,7 +27,7 @@ test('PortalLayout preserves accessible menu state and demo notice',()=>{
 
 test('shared sidebar expands from the brand and has no separate restore control',()=>{
  assert.match(primitives,/export function Brand\(\{light=false,onClick\}\)/)
- assert.match(module,/<Brand onClick=\{event=>\{if\(collapsed\)\{event\.preventDefault\(\);setCollapsed\(false\)\}\}\}\/>/)
+ assert.ok(module.includes('<Brand onClick={event=>{if(collapsed){event.preventDefault();setCollapsed(false)}}}/>'))
  assert.ok(module.includes('onClick={()=>setCollapsed(true)}'))
  assert.doesNotMatch(module,/PanelLeftOpen|Menüyü genişlet/)
 })
