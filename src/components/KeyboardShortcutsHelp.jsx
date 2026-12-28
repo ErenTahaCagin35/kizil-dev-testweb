@@ -4,7 +4,7 @@ import {Keyboard, X} from 'lucide-react'
 const shortcuts=[
  {keys:['Ctrl','/'],label:'Hızlı arama ve sayfa gezinme'},
  {keys:['/'],label:'Hızlı aramayı bulunduğunuz yerden aç'},
- {keys:['?'],label:'Klavye kısayolları yardımını aç'},
+ {keys:['*'],label:'Klavye kısayolları yardımını aç'},
  {keys:['Esc'],label:'Açık pencereyi veya menüyü kapat'},
  {keys:['Tab'],label:'Sonraki etkileşimli öğeye geç'},
  {keys:['Shift','Tab'],label:'Önceki etkileşimli öğeye geç'}
@@ -26,7 +26,7 @@ export function KeyboardShortcutsHelp({className=''}){
 
  useEffect(()=>{
   const onKeyDown=event=>{
-   const helpShortcut=event.key==='?'
+   const helpShortcut=event.key==='*'||event.code==='NumpadMultiply'
    if(helpShortcut&&!isEditable(event.target)){
     event.preventDefault()
     show()

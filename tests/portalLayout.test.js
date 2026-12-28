@@ -21,3 +21,12 @@ test('PortalLayout preserves accessible menu state and demo notice',()=>{
  for(const token of ['aria-expanded={notifications}','aria-haspopup="true"','aria-label="Bildirimleri aç"','role="region"','demo-workspace-notice','portal-footer'])
   assert.ok(module.includes(token),`Expected accessible UI contract: ${token}`)
 })
+
+
+test('shared sidebar expands from the brand and has no separate restore control',()=>{
+ assert.match(module,/<Brand onClick=\{event=>\{if\(collapsed\)\{event\.preventDefault\(\);setCollapsed\(false\)\}\}\}\/>/)
+ assert.doesNotMatch(module,/PanelLeftOpen|PanelLeftClose|Menüyü genişlet/)
+})
+test('privacy preference launcher is not mounted anywhere in the application shell',()=>{
+ assert.doesNotMatch(app,/CookiePreferenceCenter|phase8-cookie-center/)
+})

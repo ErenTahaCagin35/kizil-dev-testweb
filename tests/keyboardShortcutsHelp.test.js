@@ -11,8 +11,10 @@ test('keyboard shortcuts help is globally mounted',()=>{
  assert.ok(app.includes('<KeyboardShortcutsHelp/>'))
 })
 
-test('help supports discoverable trigger, question mark and Ctrl slash shortcuts',()=>{
- for(const token of ['keyboard-help-trigger',"event.key==='?'","keys:['Ctrl','/']",'kizil:open-shortcuts','isEditable(event.target)']) assert.ok(module.includes(token),token+' must be supported')
+test('help keeps the question-mark label but opens with the asterisk key',()=>{
+ for(const token of ['keyboard-help-trigger',"event.key==='*'","event.code==='NumpadMultiply'","keys:['*']","keys:['Ctrl','/']",'kizil:open-shortcuts','isEditable(event.target)']) assert.ok(module.includes(token),token+' must be supported')
+ assert.ok(module.includes('<kbd>?</kbd>'),'The visible trigger label remains ?')
+ assert.ok(!module.includes("event.key==='?'"),'Question mark must not be the activation key')
 })
 
 test('help dialog is accessible and documents existing navigation shortcut',()=>{

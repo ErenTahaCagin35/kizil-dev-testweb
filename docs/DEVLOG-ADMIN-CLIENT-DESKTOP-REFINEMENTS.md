@@ -2,12 +2,17 @@
 
 ## Kapsam
 - Sidebar masaüstünde viewport'a sabitlendi; menü öğeleri kendi alanında dikey kaydırılır.
-- Sidebar daraltma kontrolü, daraltılmış durumda da görünür tutularak genişletme işlevi eklendi.
-- Hesap açılır menüsündeki bağlantı ve butonlara hover/focus durumları eklendi.
-- Yönetici ve müşteri panellerinde arama alanı navbar'a taşındı; arama mevcut global sayfa/işlem arayüzünü açar.
-- Klavye kısayolları kontrolü panellerde navbar'a taşındı.
-- Yönetici panelindeki yardım kartı kaldırıldı; müşteri panelindeki yardım kartı korundu.
+- Daraltılmış sidebar, ayrı bir genişletme kontrolü yerine marka logosuna tıklanarak genişletilir; geniş durumdaki logo ana sayfa bağlantısını korur.
+- Admin ve müşteri panellerinin ortak PortalLayout bileşeni üzerinden aynı sidebar iyileştirmelerini alması sağlandı.
+- Sidebar öğelerinin fixed düzende yatay/dikey hizaları ve daraltılmış durumdaki aktif öğenin ölçüleri düzeltildi.
+- Oturumu kapat kontrolünün hover, focus, radius ve ayırıcı boşlukları ortak tasarım diline uyarlandı.
+- Hesap dropdown seçeneklerine tutarlı hover/focus durumları eklendi.
+- Kısayol yardımının görünür tetikleyici etiketi ? olarak korunurken klavye tetikleyicisi * yapıldı.
+- Gizlilik tercihleri arayüzü uygulama kabuğundan kaldırıldı; böylece herkese açık sayfalar ve her iki panelde görünmez.
+- Yönetici ve müşteri panellerinde navbar arama ve kısayol kontrolleri korunur.
 - Mobil panel yerleşimi mevcut yatay gezinme davranışını korur.
 
 ## Doğrulama
-- Otomatik CI ve gerçek cihaz masaüstü kabul testi PR kontrolleri sonrasında kaydedilecek.
+- Otomatik CI kontrolleri bu commit sonrasında çalıştırılacak.
+- Cloudflare Pages önizlemesi masaüstü ve mobil görsel kabul için kullanıcıya sunulacak.
+- main dalına merge, kullanıcı önizlemeyi kabul edip açıkça onay vermeden yapılmayacak.
