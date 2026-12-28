@@ -21,8 +21,10 @@
 
 /* Desktop workspace refinement: preserve the original navigation rhythm. */
 .portal-shell .sidebar{box-sizing:border-box;padding:25px 16px!important}
-.portal-shell .sidebar-brand{justify-content:flex-start;min-height:58px;padding:0 8px 30px!important}
-.portal-shell .sidebar-brand>button{display:none!important}
+.portal-shell .sidebar-brand{justify-content:space-between;min-height:58px;padding:0 8px 30px!important}
+.portal-shell .sidebar-brand>button{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:7px;background:transparent;color:#7d87a3;transition:background .2s,color .2s}
+.portal-shell .sidebar-brand>button:hover{background:#8e80ff18;color:#ded7ff}
+.portal-shell .sidebar-small .sidebar-brand>button{display:none!important}
 .portal-shell .sidebar-brand .brand{min-width:0}
 .portal-shell .side-nav{padding:8px 0 18px!important;gap:5px;align-items:stretch}
 .portal-shell .side-nav .side-link{width:100%;min-width:0;min-height:42px;box-sizing:border-box;align-self:stretch}

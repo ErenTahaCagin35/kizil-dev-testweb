@@ -1,6 +1,6 @@
 import {useState} from 'react'
 import {Link,NavLink,useNavigate} from 'react-router-dom'
-import {ArrowUpRight,ChevronDown,Info,LayoutDashboard,Users,FolderKanban,Receipt,Layers,CheckCircle2,CalendarDays,Activity,Ticket,FileText,Image as ImageIcon,Bell,Settings,LifeBuoy,LogOut,Search} from 'lucide-react'
+import {ArrowUpRight,ChevronDown,Info,LayoutDashboard,Users,FolderKanban,Receipt,Layers,CheckCircle2,CalendarDays,Activity,Ticket,FileText,Image as ImageIcon,Bell,Settings,LifeBuoy,LogOut,Search,PanelLeftClose} from 'lucide-react'
 import {Brand} from './SitePrimitives.jsx'
 import {sideItems} from '../lib/adminSeeds.js'
 import {sessionStore} from '../lib/demoStorage.js'
@@ -18,7 +18,7 @@ export function PortalLayout({admin=false,children}){
  const items=admin?[{t:"Genel bakış",to:"/admin",ic:LayoutDashboard},{t:"Müşteriler",to:"/admin/musteriler",ic:Users},{t:"Projeler",to:"/admin/projeler",ic:FolderKanban},{t:"Teklifler & siparişler",to:"/admin/teklifler",ic:Receipt},{t:"Hizmet & ürünler",to:"/admin/hizmetler",ic:Layers},{t:"Görevler",to:"/admin/gorevler",ic:CheckCircle2},{t:"Etkinlikler",to:"/admin/etkinlikler",ic:CalendarDays},{t:"Proje çizelgesi",to:"/admin/cizelge",ic:Activity},{t:"Talepler",to:"/admin/talepler",ic:Ticket},{t:"Potansiyel müşteriler",to:"/admin/leadler",ic:Activity},{t:"İçerik yönetimi",to:"/admin/icerik",ic:FileText},{t:"Medya kütüphanesi",to:"/admin/medya",ic:ImageIcon},{t:"Bildirim & aktiviteler",to:"/admin/aktivite-merkezi",ic:Bell},{t:"Ayarlar",to:"/admin/ayarlar",ic:Settings}]:sideItems
  return <div className={`portal-shell ${collapsed?'portal-shell-collapsed':''}`}>
   <aside className={`sidebar ${collapsed?'sidebar-small':''}`}>
-   <div className="sidebar-brand"><Brand onClick={event=>{if(collapsed){event.preventDefault();setCollapsed(false)}}}/></div>
+   <div className="sidebar-brand"><Brand onClick={event=>{if(collapsed){event.preventDefault();setCollapsed(false)}}}/>{!collapsed&&<button type="button" onClick={()=>setCollapsed(true)} aria-label="Menüyü daralt"><PanelLeftClose size={17}/></button>}</div>
    <div className="workspace-label">{admin?'WORKSPACE / ADMIN':'WORKSPACE / CLIENT'}</div>
    <nav className="side-nav" aria-label={admin?"Yönetim menüsü":"Müşteri paneli menüsü"}>{items.map(x=><NavLink end={x.to==='/panel'||x.to==='/admin'} to={x.to} key={x.to} title={collapsed?x.t:undefined} className={({isActive})=>'side-link '+(isActive?'active':'')}><x.ic size={18}/><span>{x.t}</span></NavLink>)}</nav>
    <div className="sidebar-bottom">{!admin&&<div className="help-box"><LifeBuoy size={18}/><b>Yardıma mı ihtiyacınız var?</b><small>Ekibimiz size yardımcı olmaya hazır.</small><Link to="/panel/destek">Destek merkezine git <ArrowUpRight size={13}/></Link></div>}<button className="side-link logout" onClick={logout} title={collapsed?"Oturumu kapat":undefined}><LogOut size={17}/><span>Oturumu kapat</span></button></div>

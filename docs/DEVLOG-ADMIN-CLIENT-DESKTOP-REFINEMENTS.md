@@ -2,7 +2,7 @@
 
 ## Kapsam
 - Sidebar masaüstünde viewport'a sabitlendi; menü öğeleri kendi alanında dikey kaydırılır.
-- Daraltılmış sidebar, ayrı bir genişletme kontrolü yerine marka logosuna tıklanarak genişletilir; geniş durumdaki logo ana sayfa bağlantısını korur.
+- Geniş sidebar'da daraltma kontrolü korunur; daraltılmış durumda kontrol gizlenir ve marka logosuna tıklanarak menü genişletilir. Geniş durumdaki logo ana sayfa bağlantısını korur.
 - Admin ve müşteri panellerinin ortak PortalLayout bileşeni üzerinden aynı sidebar iyileştirmelerini alması sağlandı.
 - Sidebar öğelerinin fixed düzende yatay/dikey hizaları ve daraltılmış durumdaki aktif öğenin ölçüleri düzeltildi.
 - Oturumu kapat kontrolünün hover, focus, radius ve ayırıcı boşlukları ortak tasarım diline uyarlandı.

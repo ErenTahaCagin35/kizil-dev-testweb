@@ -1,4 +1,4 @@
-import {lazy,Suspense} from 'react'
+import {Suspense} from 'react'
 import {Header} from './components/SiteHeader.jsx'
 import {Footer} from './components/SiteFooter.jsx'
 import {PageSkeleton} from './components/PageSkeleton.js'
