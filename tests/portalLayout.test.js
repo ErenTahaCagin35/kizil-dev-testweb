@@ -4,6 +4,8 @@ import {readFileSync} from 'node:fs'
 
 const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8')
 const module=readFileSync(new URL('../src/components/PortalLayout.jsx',import.meta.url),'utf8')
+const primitives=readFileSync(new URL('../src/components/SitePrimitives.jsx',import.meta.url),'utf8')
+const phase8=readFileSync(new URL('../src/components/Phase8Enhancements.jsx',import.meta.url),'utf8')
 
 test('PortalLayout is extracted and used by the application',()=>{
  assert.match(app,/import \{PortalLayout\} from '\.\/components\/PortalLayout\.jsx'/)
@@ -24,9 +26,11 @@ test('PortalLayout preserves accessible menu state and demo notice',()=>{
 
 
 test('shared sidebar expands from the brand and has no separate restore control',()=>{
+ assert.match(primitives,/export function Brand\(\{light=false,onClick\}\)/)
  assert.match(module,/<Brand onClick=\{event=>\{if\(collapsed\)\{event\.preventDefault\(\);setCollapsed\(false\)\}\}\}\/>/)
  assert.doesNotMatch(module,/PanelLeftOpen|PanelLeftClose|Menüyü genişlet/)
 })
 test('privacy preference launcher is not mounted anywhere in the application shell',()=>{
  assert.doesNotMatch(app,/CookiePreferenceCenter|phase8-cookie-center/)
+ assert.doesNotMatch(phase8,/CookiePreferenceCenter|phase8-cookie-reopen|Gizlilik tercihleri/)
 })

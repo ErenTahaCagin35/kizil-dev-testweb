@@ -8,7 +8,7 @@
 - Oturumu kapat kontrolünün hover, focus, radius ve ayırıcı boşlukları ortak tasarım diline uyarlandı.
 - Hesap dropdown seçeneklerine tutarlı hover/focus durumları eklendi.
 - Kısayol yardımının görünür tetikleyici etiketi ? olarak korunurken klavye tetikleyicisi * yapıldı.
-- Gizlilik tercihleri arayüzü uygulama kabuğundan kaldırıldı; böylece herkese açık sayfalar ve her iki panelde görünmez.
+- Gizlilik tercihleri arayüzü uygulama kabuğundan ve bileşen kaynağından tamamen kaldırıldı; böylece herkese açık sayfalar ve her iki panelde görünmez.
 - Yönetici ve müşteri panellerinde navbar arama ve kısayol kontrolleri korunur.
 - Mobil panel yerleşimi mevcut yatay gezinme davranışını korur.
 
