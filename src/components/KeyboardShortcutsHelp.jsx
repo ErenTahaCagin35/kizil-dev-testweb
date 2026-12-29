@@ -2,9 +2,9 @@ import {useEffect,useRef,useState} from 'react'
 import {Keyboard, X} from 'lucide-react'
 
 const shortcuts=[
- {keys:['Ctrl','/'],label:'Hızlı arama ve sayfa gezinme'},
+ {keys:['Shift','/'],label:'Hızlı arama ve sayfa gezinme'},
  {keys:['/'],label:'Hızlı aramayı bulunduğunuz yerden aç'},
- {keys:['?'],label:'Klavye kısayolları yardımını aç'},
+ {keys:['*'],label:'Klavye kısayolları yardımını aç'},
  {keys:['Esc'],label:'Açık pencereyi veya menüyü kapat'},
  {keys:['Tab'],label:'Sonraki etkileşimli öğeye geç'},
  {keys:['Shift','Tab'],label:'Önceki etkileşimli öğeye geç'}
@@ -14,7 +14,7 @@ function isEditable(target){
  return target instanceof HTMLElement&&(target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(target.tagName))
 }
 
-export function KeyboardShortcutsHelp(){
+export function KeyboardShortcutsHelp({className=''}){
  const [open,setOpen]=useState(false)
  const closeRef=useRef(null)
  const previousFocus=useRef(null)
@@ -26,7 +26,7 @@ export function KeyboardShortcutsHelp(){
 
  useEffect(()=>{
   const onKeyDown=event=>{
-   const helpShortcut=event.key==='?'
+   const helpShortcut=event.key==='*'||event.code==='NumpadMultiply'
    if(helpShortcut&&!isEditable(event.target)){
     event.preventDefault()
     show()
@@ -62,7 +62,7 @@ export function KeyboardShortcutsHelp(){
  },[open])
 
  return <>
-  <button type="button" className="keyboard-help-trigger" onClick={show} aria-label="Klavye kısayollarını görüntüle" title="Klavye kısayolları (?)"><Keyboard size={16}/><span>Kısayollar</span><kbd>?</kbd></button>
+  <button type="button" className={`keyboard-help-trigger ${className}`} onClick={show} aria-label="Klavye kısayollarını görüntüle" title="Klavye kısayolları (?)"><Keyboard size={16}/><span>Kısayollar</span><kbd>?</kbd></button>
   {open&&<div className="command-backdrop keyboard-help-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)setOpen(false)}}>
    <section className="keyboard-help-dialog" role="dialog" aria-modal="true" aria-labelledby="keyboard-help-title">
     <div className="command-dialog-head">
@@ -73,7 +73,7 @@ export function KeyboardShortcutsHelp(){
     <div className="keyboard-shortcut-list">
      {shortcuts.map(shortcut=><div className="keyboard-shortcut-row" key={shortcut.label}><span>{shortcut.label}</span><span className="keyboard-shortcut-keys">{shortcut.keys.map(key=><kbd key={key}>{key}</kbd>)}</span></div>)}
     </div>
-    <p className="keyboard-help-note">Arama için / veya Ctrl + / kullanın. Kısayollar yazı alanlarında devre dışıdır.</p>
+    <p className="keyboard-help-note">Arama için / veya Shift + / kullanın. Kısayollar yazı alanlarında devre dışıdır.</p>
    </section>
   </div>}
  </>
