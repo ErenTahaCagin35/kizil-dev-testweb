@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react'
 import {Keyboard, X} from 'lucide-react'
 
 const shortcuts=[
- {keys:['Ctrl','/'],label:'Hızlı arama ve sayfa gezinme'},
+ {keys:['Shift','/'],label:'Hızlı arama ve sayfa gezinme'},
  {keys:['/'],label:'Hızlı aramayı bulunduğunuz yerden aç'},
  {keys:['*'],label:'Klavye kısayolları yardımını aç'},
  {keys:['Esc'],label:'Açık pencereyi veya menüyü kapat'},
@@ -73,7 +73,7 @@ export function KeyboardShortcutsHelp({className=''}){
     <div className="keyboard-shortcut-list">
      {shortcuts.map(shortcut=><div className="keyboard-shortcut-row" key={shortcut.label}><span>{shortcut.label}</span><span className="keyboard-shortcut-keys">{shortcut.keys.map(key=><kbd key={key}>{key}</kbd>)}</span></div>)}
     </div>
-    <p className="keyboard-help-note">Arama için / veya Ctrl + / kullanın. Kısayollar yazı alanlarında devre dışıdır.</p>
+    <p className="keyboard-help-note">Arama için / veya Shift + / kullanın. Kısayollar yazı alanlarında devre dışıdır.</p>
    </section>
   </div>}
  </>
